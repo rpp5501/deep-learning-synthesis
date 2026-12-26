@@ -1,0 +1,31 @@
+\lesson{RECALL  /  05}{Position and reuse}
+
+\topic{Where does the offset enter?}
+
+Adding a position vector to the input creates content-position cross terms. Rotating projected queries and keys by their absolute angles gives a relative rotation in the dot product.
+
+\[
+(R(m\theta)q)^\top R(n\theta)k=q^\top R((n-m)\theta)k .
+\]
+
+Shift both indices together and the score stays fixed for fixed content. A quarter turn applied four times returns to the start. Relative position does not require monotone decay.
+
+\topic{What survives an append?}
+
+Under deterministic causal computation with unchanged prefix positions, old states stay the same at each layer. Store keys and values per layer. Process each new query at its absolute position. With $P$ stored tokens and $C$ arrivals the mask is $C\times(P+C)$ and allows $j\leq P+i$ for zero-based indices.
+
+\topic{What would catch the error?}
+
+Rotate the three example tokens by 0, 1 and 2 quarter turns. The final exponentiated scores are proportional to $(1,4,8)$. The output is $66/13$. Resetting the last index gives $60/13$. An upper-left one-row triangle gives 2. A shape check accepts all three.
+
+\topic{Which head count matters?}
+
+\[
+\mathrm{bytes}=B L T G(d_k+d_v)b .
+\]
+
+Count distinct key-value groups $G$. Holding widths fixed, moving from 32 to eight groups quarters the stored tensor payload. Compute and latency require separate measurement.
+
+\focus{Rebuild the mask for three new queries after five old tokens. Their permitted key counts are six, seven and eight.}
+
+\credit{Lab 04. Su et al., RoFormer, Eq. 16. Shazeer, incremental attention, p. 4. Ainslie et al., GQA, Fig. 2.}

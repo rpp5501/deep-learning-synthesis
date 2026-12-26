@@ -1,0 +1,12 @@
+lesson,idea,source,chapter,pdf_page,printed_page,locator,role,check
+1,Reading source records,aggarwal,12,457,443,Fig. 12.5,motivation,Compare the encoder states accessible to the two decoders
+1,Query key value distinction,prince,12,225,211,Fig. 12.3,mechanism,Recover the first output by hand
+2,Scaled scores,bishop,12,382,366,Eq. 12.14,row tokens,Match PyTorch forward pass and gradients
+3,Column tokens,prince,12,228,214,Eq. 12.9,translation,Transpose all three projections and test a rectangular input
+4,Variance of the score,bishop,12,420,404,Exercise 12.4,derivation,Identify which independence hypotheses delete the cross terms
+4,Softmax sensitivity,prince,12,253,239,Problem 12.4,extension,Check derivative for two keys and a shared shift
+5,Translations versus permutations,berlyand-jabin,11,139,130,Definition 11.6.1,analogy,Separate cyclic shifts from general permutations
+5,Permutation equivariance,prince,12,253,239,Problem 12.3,proof,Compare fixed and transported causal masks
+6,Orthogonal inputs,bishop,12,420,404,Exercise 12.3,correction,Compare equal norms with exponential growth
+6,Limit qualification,bishop-errata,,5,5,Correction to exercise 12.3,official correction,Separate convergence of weights and outputs
+7,Continuous depth,bulte,3,111,98,Eq. 3.50,editorial conjecture,Use unequal scores to expose a constant denominator

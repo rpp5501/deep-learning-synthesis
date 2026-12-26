@@ -1,0 +1,56 @@
+{
+  "prince": {
+    "authors": "Simon J. D. Prince",
+    "title": "Understanding Deep Learning",
+    "edition": "Draft dated 2026-02-08",
+    "url": "https://udlbook.github.io/udlbook/",
+    "filename": "prince.pdf",
+    "pages": 541,
+    "chapters": 21
+  },
+  "bishop": {
+    "authors": "Christopher M. Bishop with Hugh Bishop",
+    "title": "Deep Learning: Foundations and Concepts",
+    "edition": "2024, first-printing errors confirmed in chapter 12",
+    "url": "https://doi.org/10.1007/978-3-031-45468-4",
+    "filename": "bishop.pdf",
+    "pages": 656,
+    "chapters": 20
+  },
+  "aggarwal": {
+    "authors": "Charu C. Aggarwal",
+    "title": "Neural Networks and Deep Learning: A Textbook",
+    "edition": "2nd edition, corrected publication 2023",
+    "url": "https://doi.org/10.1007/978-3-031-29642-0",
+    "filename": "aggarwal.pdf",
+    "pages": 542,
+    "chapters": 12
+  },
+  "berlyand-jabin": {
+    "authors": "Leonid Berlyand and Pierre-Emmanuel Jabin",
+    "title": "Mathematics of Deep Learning",
+    "edition": "2nd revised and extended edition, 2026",
+    "url": "https://doi.org/10.1515/9783112218211",
+    "filename": "berlyand-jabin.pdf",
+    "pages": 159,
+    "chapters": 11
+  },
+  "bulte": {
+    "authors": "Christopher Bülte et al. (eds.)",
+    "title": "Theoretical Foundations of Deep Learning",
+    "edition": "2027 copyright imprint",
+    "url": "https://doi.org/10.1007/978-3-032-19919-5",
+    "filename": "bulte.pdf",
+    "pages": 835,
+    "chapters": 25
+  },
+  "bishop-errata": {
+    "authors": "Christopher M. Bishop and Hugh Bishop",
+    "title": "Corrections to the first printing",
+    "edition": "2025-07-12",
+    "url": "https://www.bishopbook.com/",
+    "filename": "bishop-errata.pdf",
+    "pages": 6,
+    "chapters": 0
+  }
+}

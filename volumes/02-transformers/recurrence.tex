@@ -1,0 +1,218 @@
+\lesson{RECURRENCE  /  01}{What survives the last step?}
+
+Two sensors send three readings each. The first sends $(2,3,4)$ and the second sends $(4,2,4)$. A receiver adds each reading to half its running total. It starts at zero. Can you tell which sensor sent the message if you see only the last total?
+
+\topic{One rule, three uses}
+
+Write $u_t$ for a reading and $h_t$ for the state just after it arrives. A recurrent neural network applies the same function $F_\theta$ at each step. Here we choose a linear function with one shared parameter $a$.
+
+\[
+h_t=F_\theta(h_{t-1},u_t)=a h_{t-1}+u_t,\quad h_0=0,\quad a=1/2.
+\]
+
+For the first sensor, the receiver holds 2, then $1+3=4$, then $2+4=6$. For the second it holds 4, then $2+2=4$, then 6. The states already agree at step two. From there the two receivers see identical inputs.
+
+\topic{Unroll the computation}
+
+Substitute the first update into the second and the result into the third. Each reading picks up one factor of $a$ at every later step.
+
+\[
+h_3=a^2 u_1+a u_2+u_3,\qquad h_T=\sum_{j=1}^T a^{T-j}u_j.
+\]
+
+The general formula follows by induction. Multiplying by $a$ increases every old exponent by one. The new term enters with exponent zero.
+
+For three readings the final state is their dot product with $(1/4,1/2,1)$. The change $(2,-1,0)$ is perpendicular to this vector. It leaves the dot product unchanged even though it changes the first reading.
+
+\focus{Keep the three states of the first sensor. They are precisely the values 2, 4 and 6 in Attention 01. We will give the receiver a way to ask about them separately.}
+
+\credit{Aggarwal, 2nd ed., Fig. 8.2, p. 268. Bishop and Bishop, Fig. 12.13, p. 380. The linear sensor model and paired messages are original examples.}
+
+\lesson{RECURRENCE  /  02}{Count every use of a weight}
+
+Suppose the first sensor should finish at 5. At $a=1/2$ it finishes at 6. If you increase $a$ a little, how fast does the loss $L=(h_3-5)^2/2$ grow?
+
+\topic{Follow the error backwards}
+
+Temporarily give each use of $a$ its own name $a_t$. Let $g_t$ be the derivative of the loss with respect to state $h_t$, including all later effects. For a loss only at the last step, the chain rule gives
+
+\[
+g_3=h_3-5=1,\quad g_{t-1}=a_t g_t,\quad
+\frac{\partial L}{\partial a_t}=g_t h_{t-1}.
+\]
+
+Going backwards, the state derivatives are $1,1/2,1/4$. The corresponding weight derivatives are $1\cdot4$, $(1/2)\cdot2$ and $(1/4)\cdot0$. Changing the shared weight moves every copy by the same amount. Add all three contributions.
+
+\[
+\frac{dL}{da}=\sum_{t=1}^3 g_t h_{t-1}=4+1+0=5.
+\]
+
+This is backpropagation through time (BPTT). Check it another way. The final state is $2a^2+3a+4$. Its slope is $4a+3=5$ here, and the residual is one. Including only the last use of $a$ would give 4.
+
+\topic{What can reach an early reading?}
+
+Each step multiplies a backward signal by $a$. Thus $\partial h_T/\partial u_j=a^{T-j}$. Across ten steps the magnitude falls to $1/1024$ for $a=1/2$ and rises to 1024 for $a=2$. A nonlinear update also contributes its local activation derivative at every step.
+
+\focus{Truncate the backward pass just after step two. The receiver still passes 4 forward. Treating this 4 as a constant cuts off the earlier contribution of 1.}
+
+\credit{Aggarwal, section 8.2.2, pp. 273-274, including truncated BPTT, and Eq. 8.6, p. 279. The slope calculation assumes fixed inputs and a fixed initial state.}
+
+\lesson{RECURRENCE  /  03}{Can the receiver choose to keep?}
+
+Suppose a sensor marks the start of a new trial. A large fixed $a$ carries old readings into the next trial. A small $a$ loses useful readings within a trial. A gate lets the data choose how much to retain.
+
+\topic{A cell with separate controls}
+
+In a long short-term memory network (LSTM), apply an affine map to the joined input and previous hidden state. Split its output into four equal parts. A sigmoid $\sigma(s)=1/(1+e^{-s})$ on the first three produces forget, input and output gates $f_t,i_t,o_t$. A hyperbolic tangent on the fourth gives a candidate $b_t$.
+
+\[
+c_t=f_t\odot c_{t-1}+i_t\odot b_t,\quad h_t=o_t\odot\tanh(c_t).
+\]
+
+The products act coordinate by coordinate. A large forget gate keeps old cell content. The input gate controls the new contribution independently. A small output gate can hide stored content from the next layer while the cell retains it.
+
+\topic{Trace one path through the cell}
+
+Hold gates and candidates fixed along one coordinate. Two steps carry a perturbation in $c_1$ to $c_3$ with factor $f_2 f_3$. Two gates of 0.9 retain 0.81, compared with 0.25 for two gates of 0.5. This counts the direct path only. A change to $c_1$ can also change $h_1$ and hence the next gates and candidate.
+
+\topic{A gated recurrent unit shares the state}
+
+A GRU uses one state. In the convention below, the update gate $z_t$ weights the old state. The reset gate $r_t$ controls the old information used to form the candidate. Both gates are sigmoid functions of the input and previous state.
+
+\[
+h_t=z_t\odot h_{t-1}+(1-z_t)\odot B(u_t,r_t\odot h_{t-1}).
+\]
+
+Here $B$ applies an affine map and then $\tanh$. Even if the reset gate approaches zero, the old state can still pass through the first term.
+
+\credit{Aggarwal, section 8.5, pp. 286-287, Eq. 8.9, and section 8.6, p. 288. We use the variant that applies the reset gate before the candidate's hidden projection.}
+
+\lesson{RECURRENCE  /  04}{A decoder with one clue}
+
+A decoder sees only the final state. Can it report whether the first reading exceeded 3, then emit a stop symbol?
+
+\topic{Specify the interface}
+
+Map the final encoder state $h_M$ to a decoder state with $G$. Starting with symbol $w_0$, the decoder $D$ takes the previous state and an embedding $E$ of the previous symbol. Using single column vectors, it predicts the distribution $p_i$ of $w_i$.
+
+\[
+s_0=G(h_M),\quad s_i=D(s_{i-1},E(w_{i-1})),\quad
+p_i=\mathrm{softmax}(W s_i+b).
+\]
+
+For $C$ symbols and state width $d$, $W$ has shape $C\times d$. Softmax runs over symbols. For a sequence ending with stop at $N$, the chain rule gives
+
+\[
+p(w_1,\ldots,w_N\mid u)=\prod_{i=1}^N p(w_i\mid w_{<i},u).
+\]
+
+\topic{Which symbol comes next?}
+
+Teacher forcing supplies the recorded previous symbol during training. At generation time the decoder receives its own previous choice.
+
+\topic{Prove the obstruction}
+
+Both messages end at $h_3=6$. The initial decoder states agree. For any common target prefix, repeated applications of the same deterministic $D$ give the same next state and distribution. Thus the two messages induce the same distribution over complete outputs.
+
+The two messages require different answers. If they are equally likely, any common prediction is correct at most half the time. The bound depends on this encoder. Another encoder could simply keep the first reading.
+
+\focus{Give the decoder all three states. The first entries now differ. How can a decoder choose which entries to read at each step?}
+
+\credit{Bishop and Bishop, Fig. 12.14 and section 12.2.6, pp. 381-382. Aggarwal, Fig. 8.10, p. 293. The equal-prior bound is for the two messages in this lesson.}
+
+\lesson{RECURRENCE  /  05}{Add the question to the key}
+
+Keep one record at each source step. Give record $j$ a key feature $x_j$ and a scalar value $v_j=h_j$. Let a decoder state supply the question $q_i$. How can a sum tell us which record suits a question?
+
+\topic{Score each pair}
+
+Use rows for tokens. Project each question and key into the same width $r$. The matrices $U$ and $R$ can accept different input widths. A final column $w$ turns the $r$ features into one score.
+
+\[
+S_{ij}=\tanh(q_i U+x_j R)w,\qquad
+A_{ij}=\frac{\exp S_{ij}}{\sum_{\ell=1}^M\exp S_{i\ell}}.
+\]
+
+This is additive attention. Multiplying a joined row $(q_i,x_j)$ by a matrix with blocks $U$ above $R$ gives the same sum. A decoder can join the weighted mean of the values to its state before predicting a symbol.
+
+\topic{Remove the nonlinearity}
+
+With the identity in place of $\tanh$, every score in a row contains the same term $q_i U w$. Its exponential cancels from the fraction. With a fixed set of allowed keys, every question would get the same weights.
+
+\topic{Recover the first read in Attention 01}
+
+Take a single projected feature. Set $b=(\ln 3)/2$, so $\tanh b=1/2$. Give the three records projected keys $(b,0,b)$ and take $w=2\ln 2$. A projected question of zero yields scores $(\ln 2,0,\ln 2)$, weights $(2,1,2)/5$ and a read of 4.
+
+Change the projected question to $b$. Now $\tanh(2b)=4/5$, so the outer scores exceed the middle score by $(3/5)\ln 2$. The weights have changed. The read is still 4 because the outer weights are equal and the outer values average to 4.
+
+\focus{Try the other sensor with the same keys. Only the first value changes. This time the two questions give different answers.}
+
+\credit{Aggarwal, Eqs. 12.4-12.7, pp. 444-445. The example uses the additive scoring rule with a current decoder state. The original Bahdanau model queries from the previous state.}
+
+\lesson{RECURRENCE  /  06}{Two questions, three records}
+
+Keep the same records and switch to scaled dot products. Suppose two decoder states project to $q_1=(1,0)$ and $q_2=(0,1)$. What determines whether a third output appears?
+
+\topic{Separate the two sequences}
+
+Give the three source records feature rows $(1,0)$, $(0,1)$ and $(1,1)$ in $X$. The first coordinate times $b$ gave our additive keys. Now let both features contribute. Keep $V$ equal to the column of encoder states $(2,4,6)^\top$.
+
+\[
+Q=(q_1^\top,q_2^\top)^\top,\quad K=(\sqrt{2}\ln 2)X,\quad
+S=QK^\top/\sqrt{2}.
+\]
+
+The two rows of $Q$ come from the target. The three rows of $K$ and $V$ come from the source. This makes the operation cross-attention even if the lengths happen to match. Here $S$ has shape $2\times3$. Each row normalizes over three keys.
+
+\topic{Compute both reads}
+
+The first question tests the first feature. The second tests the second. Exponentiation gives rows $(2,1,2)$ and $(1,2,2)$. Each has sum five.
+
+\[
+y_1=(2\cdot2+4+2\cdot6)/5=4,\quad
+y_2=(2+2\cdot4+2\cdot6)/5=4.4.
+\]
+
+There is one output per query. These are the first two reads in Attention 01. Replacing the sensor changes $V$ to $(4,4,6)^\top$. At fixed $Q,K$, the first read increases by $2(2/5)=0.8$, the second by $2(1/5)=0.4$. Either read now distinguishes the messages.
+
+\topic{Which mask belongs here?}
+
+With a complete source, even the first prediction may use the last source record. A triangular mask here would force the first read to be 2. Causality instead restricts access to future target symbols. For padded sources use a separate mask, with true for permitted records, and exclude padding before softmax.
+
+\credit{Bishop and Bishop, Eq. 12.14, p. 366, and section 12.3.4, p. 390. Prince, Figs. 12.13-12.14, pp. 226-227. We hold the two projected questions fixed for the comparison.}
+
+\lesson{RECURRENCE  /  07}{Which quantity did you change?}
+
+Raising only $v_1$ by one raises $y_1$ by 0.4. What if we raise the sensor input $u_1$ by one and run the encoder again?
+
+\topic{Three routes from the same reading}
+
+Hold queries and keys fixed. Increasing $u_1$ by one raises $h_1,h_2,h_3$ by $1,1/2,1/4$ respectively. Each state contributes to the read.
+
+\[
+\frac{\partial y_1}{\partial u_1}
+=\frac{2}{5}+\frac{1}{5}\cdot\frac{1}{2}+\frac{2}{5}\cdot\frac{1}{4}
+=\frac{3}{5}.
+\]
+
+The last state changed by just one quarter. Each stored value has a direct path to the readout, though a tiny weight can make its contribution small.
+
+\topic{When the scores move too}
+
+In one row let scores $s_j$ and scalar values $v_j$ vary smoothly with an input. Keep a fixed, nonempty set of keys. With weights $p_j=e^{s_j}/Z$,
+
+\[
+y=\frac{\sum_j e^{s_j}v_j}{Z},\quad Z=\sum_j e^{s_j}.
+\]
+
+The numerator contributes terms in $dv_j$ and $v_j\,ds_j$. The denominator subtracts $y\,dZ/Z$. Collecting terms gives
+
+\[
+dy=\sum_j p_j\,dv_j+\sum_j p_j(v_j-y)\,ds_j.
+\]
+
+A common score shift contributes zero because the deviations average to zero. In the first row the middle value equals $y=4$. Its score derivative vanishes even though its value derivative is $1/5$.
+
+\focus{Lab 02. Predict and check the slopes for $u_1$, $v_1$ and the first score.}
+
+\credit{Prince, problem 12.4, p. 239, on the softmax derivative. Aggarwal, Eq. 12.4, p. 444. The two-path differential and the sensor comparison are derived here.}

@@ -1,0 +1,30 @@
+# Single-head notation suppresses the batch axis.
+tokens: rows
+N: number of queries
+M: number of keys and values
+D: input feature dimension
+d_k: query and key dimension
+d_v: value dimension
+Q: [N, d_k]
+K: [M, d_k]
+V: [M, d_v]
+A: [N, M]
+Y: [N, d_v]
+softmax: normalize over keys
+mask: true permits access
+multihead:
+  B: batch size
+  H: query head count
+  G: key-value group count
+  L: number of decoder layers in the cache budget
+  T: number of cached positions
+  P: prefix length before an append
+  C: number of new tokens
+  cached_keys: [B, G, T, d_k]
+  cached_values: [B, G, T, d_v]
+  queries: [B, H, C, d_k]
+  output: [B, H, C, d_v]
+translations:
+  bishop: tokens are rows, normalize each row over columns
+  prince: transpose every projection and output, normalize each column over rows
+  bulte: token index labels a particle, time parameterizes depth

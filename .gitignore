@@ -1,0 +1,32 @@
+# Books and local extraction artifacts
+/sources/**
+!/sources/README.md
+*.pdf
+!/docs/book.pdf
+!/docs/review.pdf
+*.epub
+*.mobi
+*.djvu
+*.azw*
+/private/
+/packets/
+# Reproducible builds
+/build/
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+# Local environments and notebooks
+.venv/
+.env
+.env.*
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,27 @@
+\lesson{RECURRENCE  /  RECALL}{From state to readout}
+
+\focus{Cover each answer. Start with $h_0=0$, $h_t=h_{t-1}/2+u_t$ and messages $(2,3,4)$ and $(4,2,4)$. Write the two state sequences from memory.}
+
+\topic{What can the decoder distinguish?}
+
+The states are $(2,4,6)$ and $(4,4,6)$. A decoder given only 6 makes identical predictions for identical prefixes. With teacher forcing the previous symbol comes from the training example. In generation it comes from the decoder.
+
+\topic{Where does the gradient of 5 come from?}
+
+Set $h_t=a h_{t-1}+u_t$ and $L=(h_3-5)^2/2$. For the first message and $a=1/2$, the backward signals at steps 3, 2 and 1 are $1,1/2,1/4$. Multiply each by its previous state and add. The shared weight receives $4+1+0$. Detaching $h_2$ before the last step removes the contribution of 1.
+
+\topic{Which gate keeps old information?}
+
+On the direct LSTM cell path, two forget gates retain a factor $f_2 f_3$. The input gate controls writing and the output gate controls exposure. Other paths can change the full derivative. In our GRU, $z_t$ retains old state while the reset gate affects the candidate.
+
+\topic{Why does additive attention use a nonlinearity?}
+
+The score is $\tanh(q_i U+x_j R)w$. Remove $\tanh$ and the query adds the same constant to every score. It disappears under softmax over a fixed set of keys.
+
+\topic{Can you recover the rectangular readout?}
+
+Two target queries read three source records. Normalize each row of the $2\times3$ score matrix over keys. With weights $(2,1,2)/5$ and $(1,2,2)/5$ the first message gives $(4,4.4)$, the second $(4.8,4.8)$.
+
+A unit change in $v_1$ alone raises the first read by 0.4. A unit change in $u_1$ reaches every state and raises it by 0.6 at fixed weights. Changing only the first score gives slope $(2/5)(2-4)=-0.8$ for the first message.
+
+\credit{Volume II / Recurrence. Aggarwal, sections 8.2.2, 8.5, 8.6 and 12.2.4. Bishop and Bishop, section 12.3.4. Reproduce the numbers with Lab 02.}

@@ -1,0 +1,16 @@
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,graphicx,xcolor,hyperref}
+\usepackage[paperwidth=7.5in,paperheight=10in,margin=.7in]{geometry}
+\definecolor{tealbook}{HTML}{006D68}
+\definecolor{ink}{HTML}{162F45}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.55em}
+\raggedright
+\newcommand{\lesson}[2]{\clearpage\phantomsection\addcontentsline{toc}{section}{#2}%
+  {\sffamily\bfseries\color{tealbook}\small VOLUME II \quad / \quad #1\par}%
+  {\sffamily\bfseries\color{ink}\LARGE #2\par}}
+\newcommand{\topic}[1]{\par\medskip{\sffamily\bfseries\color{tealbook}\large #1\par}}
+\newcommand{\focus}[1]{\par\smallskip{\sffamily\color{tealbook}#1\par}\smallskip}
+\newcommand{\chart}[1]{\par\noindent\includegraphics[width=\linewidth]{build/#1.png}\par}
+\newcommand{\credit}[1]{\par\vfill{\footnotesize\sffamily\color{ink}#1\par}}

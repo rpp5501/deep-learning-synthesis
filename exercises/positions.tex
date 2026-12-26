@@ -1,0 +1,49 @@
+\lesson{PRACTICE  /  04}{Test a decoder on paper}
+
+\topic{1. A common shift}
+
+The pair $q=(1,0)$ at position 1 compares with $k=(0,1)$ at position 3. Use quarter turns. Compute the unscaled dot product. Explain why moving them both seven places preserves it. Would moving only the key one place preserve it?
+
+\topic{2. A broken prefix}
+
+Consider a bidirectional encoder without a causal mask. Start with two scalar values, 2 and 4, and all scores zero. Add a third value of 6, keeping all scores zero. Does the first output change? Explain the consequence for cached states in the following layer.
+
+\topic{3. A misleading success}
+
+A test compares cached outputs with full causal outputs only for a one-token prompt processed in one call. Name two independent indexing bugs that could pass. Design a single additional test that exercises both.
+
+\topic{4. A budget in bytes}
+
+Use 24 layers, eight key-value groups, key width 64, value width 96 and two bytes per element. Two equal-length sequences must share a 1 GiB cache budget. How many whole positions per sequence fit? Ignore overhead. Would doubling only the number of query heads change this bound?
+
+\topic{5. Challenge / repeating keys}
+
+A programmer represents four query heads and two key-value groups by repeating each group twice. When is the arithmetic equivalent to grouped attention? What happens to the storage calculation if the expanded keys and values are retained between steps?
+
+\focus{Lab 04. Before running the chunked decoder, predict the last read for the three records. Change the position offset and the mask origin separately.}
+
+\credit{Original exercises. See the next page for solutions.}
+
+\lesson{SOLUTIONS  /  04}{Follow the absolute index}
+
+\topic{1. A common shift}
+
+The query becomes $(0,1)$ and the key becomes $(1,0)$, so their dot product is zero. The extra seven turns apply the same orthogonal map to both vectors. Moving only the original key forward one step makes it $(0,1)$ at position 4, giving a dot product of one.
+
+\topic{2. A broken prefix}
+
+The old read is the uniform mean 3. The new mean is 4. The next layer can therefore receive a different first input and compute different keys and values for it. A previous-layer cache can be correct at one level and stale at the next.
+
+\topic{3. A misleading success}
+
+Resetting rotary positions on every call and aligning the mask at the upper left both pass at prefix length zero. Cache two records, then append the third in a separate call. Compare with a single full pass. A correct last read is $66/13$. Resetting the last position alone gives $60/13$. An upper-left triangle allows only the first key, so it gives 2.
+
+\topic{4. A budget in bytes}
+
+Each shared position across both sequences costs $2\cdot24\cdot8\cdot160\cdot2=122880$ bytes. Dividing $2^{30}$ by this quantity and rounding down gives 8,738 positions per sequence. Query count does not enter the payload if group count and both widths stay fixed.
+
+\topic{5. Repeating keys}
+
+Associate query heads 0 and 1 with group 0 and heads 2 and 3 with group 1. Repeating key and value heads in that order gives each query the same tensors and thus the same result, with matching masks and scaling. Saving the repeated tensors doubles the stored elements. The lab expands only for the reference calculation.
+
+\credit{The budget measures tensor payload. Always check actual shapes and element sizes before interpreting runtime memory.}

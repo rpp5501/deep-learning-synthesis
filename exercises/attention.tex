@@ -1,0 +1,55 @@
+\lesson{PRACTICE  /  01}{Predict before calculating}
+
+Close the lesson. For each prediction, write down the operation that justifies it. The worked solutions start on the next page.
+
+\topic{1. What can a score tell you?}
+
+A key has score zero. A second key has score $\ln 3$. Can the first key affect the answer? Would adding 100 to both scores change its influence? Explain why directly from the softmax formula.
+
+\topic{2. Which axis carries meaning?}
+
+A decoder asks two questions about five source tokens. Keys and queries have four features. Values have three. Give all projected shapes, the score shape and the output shape in both conventions. Which axis sums to one in each?
+
+\topic{3. Detect a misleading test}
+
+A developer accidentally replaces every attention row with a uniform distribution. Would the first output of the running example detect the error? Design a test using a one-unit perturbation of a single value that detects the mistake from the first output alone. Keep scores fixed.
+
+\topic{4. Move the mask}
+
+Reverse the order of our three records and retain a lower triangular mask. Compute all three outputs. Then reverse both axes of the mask as well. Which attention pattern have you created, and what outputs do you expect?
+
+\topic{5. Challenge / growth of the values}
+
+Take unscaled dot products and two orthogonal tokens $(r,0)$ and $(0,b(r))$, with $r$ positive. Find a necessary and sufficient condition on $b(r)$ for the absolute error of the first output to approach zero as $r$ grows.
+
+\focus{Notebook extension. Run the final experiment with identical initial tokens. Predict the common state after one unit of depth using eight Euler steps.}
+
+\credit{Original exercises for Attention 01. Lab companion: notebooks/01-attention.ipynb.}
+
+\lesson{SOLUTIONS  /  01}{Check the reasoning}
+
+\topic{1. Scores are relative}
+
+The first key has weight $1/(1+3)=1/4$. Adding 100 multiplies every term in the numerator and denominator by $e^{100}$, which cancels. Subtracting the row maximum uses the same identity to prevent exponential overflow.
+
+\topic{2. Orient each matrix}
+
+With row tokens, $Q$, $K$ and $V$ have shapes $2\times4$, $5\times4$ and $5\times3$. The scores are $2\times5$. Each row sums to one after softmax over its five columns. The output shape is $2\times3$.
+
+With column tokens, the projections are $4\times2$, $4\times5$ and $3\times5$. The scores are $5\times2$. Each column sums to one after softmax over its five rows. The output shape is $3\times2$.
+
+\topic{3. Make the two models disagree}
+
+Both first outputs equal 4. Raise the middle value from 4 to 5. The true head now reads $4+1/5=4.2$. The uniform head reads $4+1/3$. This test isolates the coefficient of the middle value.
+
+\topic{4. A mask is a relation}
+
+After reversal, the values are 6, 4 and 2. The first output is 6. For the next query the two allowed exponentiated scores are both 2, giving 5. The last query still sees everything and reads 4. The result is $(6,5,4)$.
+
+Reversing both mask axes gives an upper triangular pattern. Each query can see itself and all later positions. This preserves the original record pairs and gives the reversed old outputs $(4.5,10/3,2)$.
+
+\topic{5. A sharp condition}
+
+The error norm is $\sqrt{r^2+b(r)^2}/(1+e^{r^2})$. Its numerator lies between $|b(r)|$ and $r+|b(r)|$. Since $r/e^{r^2}$ vanishes, the error vanishes exactly when $|b(r)|/e^{r^2}$ tends to zero.
+
+\credit{Notebook extension. Equal tokens have velocity equal to their common state. Each step multiplies that state by 9/8. After eight steps the factor is $(9/8)^8$.}

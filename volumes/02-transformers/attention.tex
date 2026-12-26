@@ -1,0 +1,202 @@
+\lesson{ATTENTION  /  01}{What does one token read?}
+
+A translator has reached a word with two possible meanings. Somewhere in the source sentence is a clue. How can the decoder find it without squeezing every detail of the sentence into a single fixed summary?
+
+\topic{Let the question choose the summary}
+
+Keep a record at each source position. At each decoding step, form a query from the target state. Compare it with a key for each source record. Use the resulting weights to mix the values carried by the records. The next step can ask a different question of the same records.
+
+This is cross-attention. In self-attention the queries, keys and values come from the same sequence, usually through different learned projections. The operation that reads the records is the same.
+
+\chart{read}
+
+\topic{Try the smallest useful calculation}
+
+The first query gives three records scores of $\ln 2$, zero and $\ln 2$. Exponentiating gives relative weights of 2, 1 and 2. Their sum is 5. Each record contributes its fraction of the total times its value.
+
+\[
+y_1 = \frac{2}{5}(2) + \frac{1}{5}(4) + \frac{2}{5}(6) = 4.
+\]
+
+\focus{The answer equals the middle value. Did the head copy the middle record? Predict the effect of increasing only the last value by 10.}
+
+\credit{Aggarwal, 2nd ed., section 12.2.4 and Fig. 12.5, pp. 442-445. Prince, section 12.2, pp. 208-212. The three records are an original example.}
+
+\lesson{ATTENTION  /  02}{Build the whole head}
+
+The middle record supplied only one fifth of the mixture. With the keys and queries fixed, increasing the last value by 10 raises the first output by 4. A matching output alone cannot tell you which record supplied it.
+
+\topic{Choose the projections}
+
+Take three rows $x_1=(1,0)$, $x_2=(0,1)$ and $x_3=(1,1)$ in a matrix $X$. Let each row serve as its own query. Give the two input features values of 2 and 4. Scale the keys so that the arithmetic stays simple.
+
+\[
+Q=X,\qquad K=(\sqrt{2}\ln 2)X,\qquad V=X(2,4)^\top .
+\]
+
+Both $Q$ and $K$ have shape $3\times 2$. The value matrix has one column with entries 2, 4 and 6. A key describes how to find a record. Its value describes what to retrieve.
+
+\topic{Score, normalize, read}
+
+\[
+S=\frac{QK^\top}{\sqrt{2}}=(\ln 2)XX^\top,\quad A_{ij}=\frac{\exp S_{ij}}{\sum_{\ell=1}^3\exp S_{i\ell}},\quad Y=AV.
+\]
+
+\chart{weights}
+
+The third query matches both features of the last key. Its exponentiated scores are 2, 2 and 4. Its output is $2/4+4/4+6/2=4.5$. Every output is a convex combination of the projected values. Hence a scalar output must lie between 2 and 6 here.
+
+\credit{Bishop and Bishop, section 12.1.5, Eq. 12.14, p. 366. The bound concerns the value mixture before output projection or residual addition.}
+
+\lesson{ATTENTION  /  03}{Two ways to store tokens}
+
+Suppose an implementation of Prince gives a different answer from one based on Bishop. Before changing a weight, identify the index that runs over keys. It is the index whose probabilities must sum to one.
+
+\topic{Bishop places tokens in rows}
+
+For $N$ queries and $M$ records, $Q$ has shape $N\times d_k$, $K$ has shape $M\times d_k$ and $V$ has shape $M\times d_v$. Normalizing each row of the score matrix gives a distribution over its $M$ columns.
+
+\[
+Y=\mathrm{softmax}_{\mathrm{row}}(QK^\top/\sqrt{d_k})V .
+\]
+
+\topic{Prince places tokens in columns}
+
+Write $Q_c=Q^\top$, $K_c=K^\top$ and $V_c=V^\top$. Transposition swaps the score axes, so the normalization runs down each column.
+
+\[
+(K_c^\top Q_c)=(QK^\top)^\top,\qquad
+\mathrm{softmax}_{\mathrm{col}}(S^\top)=A^\top.
+\]
+
+Transposing the product reverses its order. This explains why the value matrix changes sides.
+
+\[
+Y_c=V_c A^\top=(AV)^\top=Y^\top .
+\]
+
+\topic{A bug that passes a shape check}
+
+Keep the column convention but normalize across each row. On our three tokens, the output becomes $(3.1,3.5,5.4)$ instead of $(4,4.4,4.5)$. Both computations return the expected shape. Check that the weights of each query sum to one, then test a case with unequal query and key counts.
+
+\focus{Lab 01, section 2. Switch the normalization axis. Which sums stop being one?}
+
+\credit{Prince, Eq. 12.9, p. 214. Bishop and Bishop, Eq. 12.14, p. 366. These equations use the same projected tensors, including any projection biases.}
+
+\lesson{ATTENTION  /  04}{Why a square root?}
+
+The scale chosen for the keys in our example made a small example convenient. A separate question is why attention divides scores by the square root of the key dimension in the first place.
+
+\topic{A model of a random score}
+
+Assume the $2d_k$ scalar entries of one query and one key are mutually independent, each with mean zero and variance one. A product $q_i k_i$ has mean zero. Its second moment is
+
+\[
+\mathrm{E}[q_i^2 k_i^2]=\mathrm{E}[q_i^2]\mathrm{E}[k_i^2]=1 .
+\]
+
+The products for distinct coordinates are independent. Their variances add, so the standard deviation of the sum grows as $\sqrt{d_k}$.
+
+\[
+\mathrm{Var}(q^\top k)=\sum_{i=1}^{d_k}\mathrm{Var}(q_i k_i)=d_k .
+\]
+
+Dividing the score by $\sqrt{d_k}$ gives variance one. Dividing by $d_k$ would give variance $1/d_k$, shrinking score differences as the width grows.
+
+\topic{The gradient sees differences}
+
+For two keys with score gap $g\geq 0$, the larger weight is $p=1/(1+e^{-g})$ and its derivative is $p(1-p)$. At a gap of zero this is $1/4$. At a gap of ten it is about $0.000045$. Adding ten to both scores leaves the gap and the derivative unchanged.
+
+\topic{Break the assumption}
+
+Let $k=q$ with independent, standardized entries across coordinates. Now $\mathrm{E}[q^\top k]=d_k$. The scaled mean grows as $\sqrt{d_k}$. A scale that controls variance under one model gives no universal bound on learned scores.
+
+\credit{Bishop and Bishop, section 12.1.5 and exercise 12.4, pp. 366 and 404. Prince, section 12.3.2 and problem 12.4, pp. 214 and 239.}
+
+\lesson{ATTENTION  /  05}{When order matters}
+
+A convolution invites a symmetry question. If we shift the input, does the output shift the same way? For attention without positional information, we can ask a stronger question. What happens under any reordering of tokens?
+
+\topic{Claim and hypotheses}
+
+Use identical projection rules at every position, with no position features, fixed mask or stochastic operations. Let $P$ permute the rows of $X$. Then the output rows follow the same permutation.
+
+\[
+Y(PX)=P Y(X).
+\]
+
+\topic{Proof}
+
+The shared projections produce $PQ$, $PK$ and $PV$. The new scores are $PSP^\top$. The left factor permutes the queries. The right factor reorders the keys. Reordering a row leaves the sum of its exponentials unchanged, so each probability follows its key. The new weights are therefore $PAP^\top$. Since $P^\top P=I$,
+
+\[
+Y(PX)=(PAP^\top)(PV)=PAV=P Y(X).
+\]
+
+\topic{A causal mask breaks this symmetry}
+
+Allow query $i$ to read only keys $j\leq i$. Replace forbidden scores by $-\infty$ before normalization. The first query now reads 2. The second reads $(2+2\cdot4)/3=10/3$. The third still reads 4.5.
+
+Reverse the records but keep the mask fixed. The new first query can read only 6. Reversing the old output would have given 4.5. The two operations differ. Equivariance returns if the allowed pairs move with the records, because the mask then also transforms by $P$ and $P^\top$.
+
+\focus{Equivariance moves the output with the input. Invariance leaves the output unchanged. Averaging all output rows turns the former into the latter here.}
+
+\credit{Berlyand and Jabin, section 11.6, pp. 129-131, on translation symmetry. Prince, problem 12.3, p. 239. The mask counterexample uses the running example.}
+
+\lesson{ATTENTION  /  06}{Does orthogonality imply copying?}
+
+Take two perpendicular unit vectors as tokens. Use raw dot products with $Q=K=V=X$ and no scaling. Each self-score is one. The cross-score is zero. Does zero similarity mean zero attention?
+
+\topic{The finite case}
+
+A zero score contributes $\exp(0)=1$ to the denominator. The first output is
+
+\[
+y_1=\frac{e}{e+1}x_1+\frac{1}{e+1}x_2 .
+\]
+
+The second token receives 26.9 percent of the weight. The July 2025 correction to Bishop exercise 12.3 adds a limit in which the norms diverge.
+
+\chart{norms}
+
+\topic{What actually converges?}
+
+For orthogonal vectors of common norm $r$, the error is $(x_2-x_1)/(e^{r^2}+1)$. Its norm is $\sqrt{2}r/(e^{r^2}+1)$, which tends to zero. The weights approach those of an exact copy as well.
+
+But let the rows be $(r,0)$ and $(0,e^{r^2})$. Both norms diverge. The second coordinate of the first output tends to one because it equals $e^{r^2}/(e^{r^2}+1)$. The off-diagonal weight vanishes while the absolute output error persists.
+
+\focus{Always name the quantity that converges. A small probability can multiply a very large value. The unequal-growth example is our own qualification.}
+
+\credit{Bishop and Bishop, Eqs. 12.2 and 12.5, pp. 362-363, exercise 12.3, p. 404. Official corrections dated July 12, 2025, p. 5.}
+
+\lesson{ATTENTION  /  07}{A readout becomes a velocity}
+
+Let each token be a point in a common feature space. Replace the scalar value projection with the identity so that a readout has the same dimension as a point. A residual step can now add that readout to the point.
+
+\[
+x_i(t+h)=x_i(t)+h\sum_j a_{ij}(t)x_j(t).
+\]
+
+Subtract $x_i(t)$ and divide by $h$. For a differentiable trajectory satisfying the update to first order, the resulting difference quotient tends to a derivative. Conversely, the displayed step is forward Euler for the model
+
+\[
+\frac{dx_i}{dt}=\sum_j a_{ij}(t)x_j(t),\qquad
+a_{ij}=\frac{e^{s_{ij}}}{\sum_{\ell} e^{s_{i\ell}}},\quad
+s_{ij}=\frac{x_i^\top x_j}{\sqrt{d_k}} .
+\]
+
+The other tokens influence each velocity. This is an interacting particle system. It is a simplified continuous-depth model. An arbitrary trained stack with unrelated parameters at each layer need not converge to it.
+
+\topic{Audit the denominator}
+
+In the printed Eq. 3.50, the summation index changes but the key subscript inside the denominator stays fixed. With $M$ tokens, a literal reading gives
+
+\[
+\frac{e^{s_{ij}}}{\sum_{\ell=1}^{M} e^{s_{ij}}}=\frac{1}{M}.
+\]
+
+The weights still sum to one. They ignore the scores. We use the varying index $\ell$ in the model above as an editorial interpretation of the intended softmax. We have no official correction for this equation.
+
+\focus{Return to the scalar values 2, 4 and 6. The first read and the uniform mean both equal 4. The second query exposes the bug, giving 4.4 versus 4.}
+
+\credit{Chemnitz, Engel, Kuehn and Kuntz in Bülte et al., section 3.4.3, Eq. 3.50, printed p. 98, PDF p. 111. The scaled identity projections here are a teaching choice.}

@@ -1,0 +1,11 @@
+lesson,idea,source,chapter,pdf_page,printed_page,locator,role,check
+1,Absolute and relative features,prince,12,227,213,Fig. 12.5,setup,Compare positions of repeated tokens
+1,Position as a linear shift,bishop,12,390,374,Discussion of Eq. 12.25,derivation,Apply the angle sum rule
+1,Sinusoidal code,vaswani,,6,6,Section 3.5,primary paper,Separate extrapolation of a function from quality at long lengths
+2,Rotary identity,su,,5,5,Eqs. 14-16,proof,Shift both positions and test an oscillatory example
+3,Causal mask,bishop,12,400,384,Decoder masking discussion,setup,Compare the first causal output with and without rotation
+3,Hand calculation,su,,5,5,Eq. 16,original example,Check quarter turns and three scalar reads
+4,Reuse after append,shazeer,,4,4,Incremental attention,derivation,Compare a cached step with a full forward pass
+5,Rectangular visibility,shazeer,,4,4,Incremental attention,extension,Append two records after a prefix of length two
+6,Shared keys and values,ainslie,,2,2,Figure 2,primary paper,Count stored groups separately from query heads
+6,Multi-query limit,shazeer,,5,5,Section 3,primary paper,Calculate the byte count for one group

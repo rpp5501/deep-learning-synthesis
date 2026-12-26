@@ -1,0 +1,51 @@
+\lesson{RECALL  /  01}{One head, three tokens}
+
+\focus{Cover the material below each question. Write the shapes, predict a number and give a reason before checking.}
+
+\topic{What is a head computing?}
+
+A query assigns a score to each key. Each row of normalized weights mixes the corresponding values. The output width comes from the values.
+
+\[
+S=QK^\top/\sqrt{d_k},\quad A_{ij}=\frac{e^{S_{ij}}}{\sum_{\ell=1}^M e^{S_{i\ell}}},\quad Y=AV .
+\]
+
+For $N$ queries and $M$ records, scores have shape $N\times M$. With row tokens normalize over columns. With column tokens use $K_c^\top Q_c/\sqrt{d_k}$ and normalize over rows, then left-multiply by $V_c$.
+
+\topic{Can you reproduce the running example?}
+
+Use rows $(1,0)$, $(0,1)$ and $(1,1)$ for $X$. Set $Q=X$, $K=(\sqrt{2}\ln 2)X$ and values to 2, 4 and 6. Reconstruct the first score row, then the whole readout.
+
+\chart{weights}
+
+\topic{Why does the score use a square root?}
+
+For mutually independent, centered entries of unit variance, each product has variance one. Variances of the $d_k$ independent products add. The score standard deviation is $\sqrt{d_k}$. Correlated queries and keys can violate the argument.
+
+\credit{Volume II / Attention 01. Prince, Eq. 12.9. Bishop and Bishop, Eq. 12.14. Verify the example in lab sections 1 and 2.}
+
+\lesson{RECALL  /  02}{Four ways to catch an error}
+
+\topic{1. The axis test}
+
+Two queries read five keys. Each query must normalize over five alternatives. Check that its weights sum to one. Changing only one value by one unit changes each scalar output by the corresponding attention coefficient.
+
+\topic{2. The order test}
+
+For shared, position-free projections and no mask, permuting rows by $P$ transforms the scores and weights by $A\mapsto PAP^\top$. The values become $PV$, so the result is $PAV$. A fixed causal mask can break this symmetry.
+
+Block future keys before softmax. The running outputs change from $(4,4.4,4.5)$ to $(2,10/3,4.5)$. Explicitly handle a query with no permitted key. Its normalizing sum would be zero.
+
+\topic{3. The limit test}
+
+Orthogonal vectors have zero cross-score, so the exponential contributes one. For two vectors of common norm $r$ and raw dot products, the cross-weight is $1/(1+e^{r^2})$. A vanishing weight need not imply a vanishing output error if the corresponding value grows fast enough.
+
+\topic{4. The denominator test}
+
+Repeating a fixed score in the denominator gives uniform weights of $1/M$. Row sums still pass. Test the second query. Its readout should be 4.4, whereas the uniform mean is 4.
+
+\focus{Final check. Turn a readout into a residual update. What dimension must the readout have? What changes if the time step halves but total depth stays fixed?}
+
+The width must match the state, directly or after projection. Halving the step doubles the number of updates. Each update recomputes attention from the current state.
+
+\credit{Bishop exercise 12.3 with the July 2025 errata. Prince problem 12.3. Chemnitz et al., Eq. 3.50, with an editorial qualification. Lab sections 3-6.}

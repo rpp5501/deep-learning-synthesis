@@ -1,0 +1,61 @@
+\lesson{RECURRENCE  /  PRACTICE}{Test the receiver}
+
+For all five questions use $h_t=a h_{t-1}+u_t$ with $h_0=0$ and $a=1/2$ unless a question changes the rule. The two messages are $(2,3,4)$ and $(4,2,4)$. Work the questions before turning the page.
+
+\topic{1. Can a wider decoder help?}
+
+A decoder sees only $h_3$. The first message now arrives three times as often as the second. For each message, it must predict whether $u_1$ exceeded 3. Find the best achievable accuracy and prove that a randomized decoder cannot beat it.
+
+\topic{2. Two losses share one parameter}
+
+For the first message, train with a penalty at step two as well as at step three.
+
+\[
+L=(h_2-3)^2/2+(h_3-5)^2/2.
+\]
+
+Find the total derivative of $L$ with respect to $h_2$, then the derivative with respect to $a$. Check your result by writing $L$ as a function of $a$ alone.
+
+\topic{3. Direct and indirect paths}
+
+A scalar LSTM has $h_1=\tanh(c_1)/2$ and $c_2=c_1/2+\tanh(h_1)/2$. At $c_1=0$, how much of $dc_2/dc_1$ comes from the direct path? How large is the full derivative? Explain the difference.
+
+\topic{4. Do changed weights change the read?}
+
+In the additive example, take the second message and the two projected questions 0 and $b=(\ln 3)/2$. Given projected keys $(b,0,b)$ and $w=2\ln 2$, compute each read. Why did the first message conceal the change in weights?
+
+\topic{5. Challenge / two moving parts}
+
+For the first scaled dot-product row, change $u_1$ by a small amount $\epsilon$ and also increase the first score by $\epsilon$. Hold the other scores fixed. Find the derivative of the read at zero. How could it be negative when all the value changes are positive?
+
+\credit{Original exercises for Recurrence. Lab 02 checks the direct and indirect paths and the simultaneous perturbation.}
+
+\lesson{RECURRENCE  /  SOLUTIONS}{Check each path}
+
+\topic{1. Use the prior}
+
+Both messages end at 6. Let $p$ be the probability that the decoder answers no on seeing 6. The first message requires no and the second yes. The accuracy is $3p/4+(1-p)/4=1/4+p/2$. Its maximum is $3/4$ at $p=1$. More decoder units cannot supply the missing information.
+
+\topic{2. Add the local error}
+
+The states are 2, 4 and 6. Step three sends $g_3=1$ back through a factor of $1/2$. Step two also has its own residual $4-3=1$. Thus $g_2=1+1/2=3/2$. The first use of $a$ multiplies zero, so
+
+\[
+dL/da=g_3 h_2+g_2 h_1=4+3=7.
+\]
+
+Directly, $2L=(2a)^2+(2a^2+3a-1)^2$. Differentiating gives $dL/da=4a+(2a^2+3a-1)(4a+3)$, also 7 at $a=1/2$.
+
+\topic{3. Hold the candidate fixed, then release it}
+
+The direct path contributes $1/2$. At zero the derivative of $\tanh$ is one. The path through $h_1$ contributes $(1/2)\cdot1\cdot(1/2)\cdot1=1/4$. The sum is $3/4$. Fixed forget gates alone do not make the candidate independent of the previous cell.
+
+\topic{4. Break the symmetry}
+
+The first question gives $(2,1,2)/5$, hence 4.8 on $(4,4,6)$. The second gives weights proportional to $(r,1,r)$ with $r=2^{3/5}$. Its read is $(10r+4)/(2r+1)$, about 4.752. For $(2,4,6)$ the equal outer weights always balance around 4.
+
+\topic{5. The score can reverse the sign}
+
+The value changes contribute $0.4+0.2/2+0.4/4=0.6$. The score change contributes $0.4(2-4)=-0.8$. The net derivative is $-0.2$. The added weight falls on a below-average value, more than offsetting the increases in the values themselves.
+
+\credit{Lab 02. The last result is a local slope. A finite change also alters the weights used to mix the new values.}

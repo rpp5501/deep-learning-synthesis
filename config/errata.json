@@ -1,0 +1,73 @@
+[
+  {
+    "id": "B12-output",
+    "source": "bishop",
+    "pdf_page": 383,
+    "printed_page": 367,
+    "location": "Algorithm 12.1, line 3",
+    "status": "official",
+    "reference": "bishop-errata",
+    "reference_page": 4,
+    "note": "The correction deletes the output list following the matrix shape."
+  },
+  {
+    "id": "B12-values",
+    "source": "bishop",
+    "pdf_page": 383,
+    "printed_page": 367,
+    "location": "Algorithm 12.1, value comment",
+    "status": "editorial conjecture",
+    "note": "X times the value projection yields N by d_v, which need not equal N by D."
+  },
+  {
+    "id": "B7-mean",
+    "source": "bishop",
+    "pdf_page": 246,
+    "printed_page": 229,
+    "location": "Equation 7.59",
+    "status": "editorial conjecture",
+    "note": "Use the mean for token n throughout the sum over features i, consistent with equations 7.58 and 7.60."
+  },
+  {
+    "id": "B12-heads",
+    "source": "bishop",
+    "pdf_page": 384,
+    "printed_page": 368,
+    "location": "Algorithm 12.2",
+    "status": "official",
+    "reference": "bishop-errata",
+    "reference_page": 4,
+    "note": "The output list ends with y_N. Concatenate through head H, not token N."
+  },
+  {
+    "id": "B12-projection",
+    "source": "bishop",
+    "pdf_page": 385,
+    "printed_page": 369,
+    "location": "Final paragraph",
+    "status": "official",
+    "reference": "bishop-errata",
+    "reference_page": 4,
+    "note": "Learned projections need not preserve the span of the original input vectors. Distinguish the projected values from the raw inputs."
+  },
+  {
+    "id": "B12-orthogonality",
+    "source": "bishop",
+    "pdf_page": 420,
+    "printed_page": 404,
+    "location": "Exercise 12.3",
+    "status": "official",
+    "reference": "bishop-errata",
+    "reference_page": 5,
+    "note": "The correction adds a diverging-norm limit. The lesson proves the equal-norm case and treats unequal growth separately."
+  },
+  {
+    "id": "T3-normalizer",
+    "source": "bulte",
+    "pdf_page": 111,
+    "printed_page": 98,
+    "location": "Chemnitz et al., equation 3.50",
+    "status": "editorial conjecture",
+    "note": "The printed denominator repeats the numerator score for every summand, giving weight 1/M. The attention interpretation suggests indexing the denominator key by the summation variable. This is not an official correction."
+  }
+]

@@ -1,0 +1,27 @@
+\lesson{BLOCKS  /  RECALL}{Rebuild a transformer block}
+
+\topic{Which dimension counts heads?}
+
+For $N$ row tokens and $H$ heads, concatenate the $N\times d_v$ reads along features. Multiply the $N\times H d_v$ result by a matrix of shape $H d_v\times D$. Now the update and the residual both have shape $N\times D$.
+
+\topic{What does the uniform head contribute?}
+
+One head reads $(4,4.4,4.5)^\top$ and the uniform one reads $(4,4,4)^\top$. Map $(u,v)$ to $(u-v,u+v)$. The first token gets $(0,8)$, or $(4,4)$ if the uniform head is deleted. Equal first reads do not justify deletion.
+
+\topic{When can you combine two heads?}
+
+With output row blocks $O_h$, write $B_h=W_h^V O_h$. If both maps equal $A$, the output is $AX(B_1+B_2)$. Factoring this sum through one width-$d_v$ head requires rank at most $d_v$. Rescaling a value matrix and inversely rescaling its output block preserves their product.
+
+\topic{Which operations mix tokens?}
+
+Attention mixes projected values across keys. Normalization computes statistics across one token's features. The shared feed-forward network processes each row separately.
+
+\topic{Where does the normalization go?}
+
+For either branch $G$, Post-LN uses $L(X+G(X))$ and Pre-LN uses $X+G(L(X))$. Apply attention first and the feed-forward branch second. Use a separate normalization for each branch.
+
+\focus{Add a constant to all features of one token. Pre-LN passes that shift unchanged through the stack until a final normalization. This gives no guarantee for other directions. Try $G(z)=-z/2$ at zero with unit gain, zero offset and $\epsilon=1/4$.}
+
+Along $(1,-1)$ the derivative of normalization doubles the perturbation. The branch then negates it, exactly cancelling the residual derivative.
+
+\credit{Volume II / Blocks. Bishop and Bishop, pp. 367-371 and exercise 12.5, with July 2025 corrections. Prince, pp. 214-216. Lab 03.}

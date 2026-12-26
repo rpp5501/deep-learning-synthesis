@@ -1,0 +1,90 @@
+source,chapter,title,pdf_first,pdf_last,primary_volume,status
+prince,1,Introduction,15,30,1,indexed
+prince,2,Supervised learning,31,38,1,indexed
+prince,3,Shallow neural networks,39,54,1,indexed
+prince,4,Deep neural networks,55,69,1,indexed
+prince,5,Loss functions,70,90,1,indexed
+prince,6,Fitting models,91,109,1,indexed
+prince,7,Gradients and initialization,110,131,1,indexed
+prince,8,Measuring performance,132,151,1,indexed
+prince,9,Regularization,152,174,1,indexed
+prince,10,Convolutional networks,175,199,1,indexed
+prince,11,Residual networks,200,220,1,indexed
+prince,12,Transformers,221,253,2,pilot excerpt
+prince,13,Graph neural networks,254,282,2,indexed
+prince,14,Unsupervised learning,283,289,3,indexed
+prince,15,Generative adversarial networks,290,317,3,indexed
+prince,16,Normalizing flows,318,340,3,indexed
+prince,17,Variational autoencoders,341,362,3,indexed
+prince,18,Diffusion models,363,387,3,indexed
+prince,19,Reinforcement learning,388,415,3,indexed
+prince,20,Why does deep learning work?,416,434,4,indexed
+prince,21,Deep learning and ethics,435,450,4,indexed
+bishop,1,The Deep Learning Revolution,21,42,1,indexed
+bishop,2,Probabilities,43,83,1,indexed
+bishop,3,Standard Distributions,84,129,1,indexed
+bishop,4,Single-layer Networks: Regression,130,149,1,indexed
+bishop,5,Single-layer Networks: Classification,150,188,1,indexed
+bishop,6,Deep Neural Networks,189,225,1,indexed
+bishop,7,Gradient Descent,226,249,1,pilot excerpt
+bishop,8,Backpropagation,250,269,1,indexed
+bishop,9,Regularization,270,302,1,indexed
+bishop,10,Convolutional Networks,303,340,1,indexed
+bishop,11,Structured Distributions,341,372,3,indexed
+bishop,12,Transformers,373,422,2,pilot excerpt
+bishop,13,Graph Neural Networks,423,443,2,indexed
+bishop,14,Sampling,444,473,3,indexed
+bishop,15,Discrete Latent Variables,474,508,3,indexed
+bishop,16,Continuous Latent Variables,509,545,3,indexed
+bishop,17,Generative Adversarial Networks,546,558,3,indexed
+bishop,18,Normalizing Flows,559,573,3,indexed
+bishop,19,Autoencoders,574,590,3,indexed
+bishop,20,Diffusion Models,591,617,3,indexed
+aggarwal,1,An Introduction to Neural Networks,22,48,1,indexed
+aggarwal,2,The Backpropagation Algorithm,49,91,1,indexed
+aggarwal,3,Machine Learning with Shallow Neural Networks,92,136,1,indexed
+aggarwal,4,Deep Learning: Principles and Training Algorithms,137,181,1,indexed
+aggarwal,5,Teaching Deep Learners to Generalize,182,230,1,indexed
+aggarwal,6,Radial Basis Function Networks,231,246,1,indexed
+aggarwal,7,Restricted Boltzmann Machines,247,280,3,indexed
+aggarwal,8,Recurrent Neural Networks,281,320,2,pilot excerpt
+aggarwal,9,Convolutional Neural Networks,321,376,1,indexed
+aggarwal,10,Graph Neural Networks,377,403,2,indexed
+aggarwal,11,Deep Reinforcement Learning,404,448,3,indexed
+aggarwal,12,Advanced Topics in Deep Learning,449,499,2,pilot excerpt
+berlyand-jabin,1,About this book,10,11,1,indexed
+berlyand-jabin,2,Introduction to machine learning: what and why?,12,13,1,indexed
+berlyand-jabin,3,Classification problem,14,15,1,indexed
+berlyand-jabin,4,The fundamentals of artificial neural networks (ANNs),16,30,1,indexed
+berlyand-jabin,5,"Supervised, unsupervised, and semi-supervised learning",31,35,1,indexed
+berlyand-jabin,6,The regression problem,36,51,1,indexed
+berlyand-jabin,7,Support vector machine,52,62,1,indexed
+berlyand-jabin,8,Kernel methods,63,79,1,indexed
+berlyand-jabin,9,Gradient descent method in the training of DNNs,80,94,1,indexed
+berlyand-jabin,10,Backpropagation,95,120,1,indexed
+berlyand-jabin,11,Convolutional neural networks (CNNs),121,151,1,pilot excerpt
+bulte,1,Constraining the Outputs of ReLU Neural Networks,16,55,4,indexed
+bulte,2,Implicit Bias for (Complex) Diagonal Linear Networks,56,73,4,indexed
+bulte,3,A Dynamical Systems Perspective on the Analysis of Neural Networks,74,124,2,pilot excerpt
+bulte,4,High-Dimensional Feedback Control with Deep Learning,125,159,3,indexed
+bulte,5,Meanfield Analysis for Interacting Particle Systems in Machine Learning Applications,160,189,4,indexed
+bulte,6,Reproducing Kernel Hilbert Spaces for Neural Networks,190,221,4,indexed
+bulte,7,On the Convergence of Variational Deep Learning to Entropy Sums,222,256,3,indexed
+bulte,8,Pontryagin Maximum Principles for Training Neural ODEs,257,285,4,indexed
+bulte,9,Theoretical Foundations of Representation Learning Using Unlabeled Data: Statistics and Optimization,286,318,4,indexed
+bulte,10,Deep Assignment Flows for Structured Prediction: Recent Results,319,336,4,indexed
+bulte,11,Multilevel Architectures and Algorithms in Deep Learning,337,364,4,indexed
+bulte,12,Connecting Parameter Magnitudes and Hessian Eigenspaces at Scale Using Sketched Methods,365,400,4,indexed
+bulte,13,A Unified Framework for Adversarial Generalization in Machine Learning,402,420,4,indexed
+bulte,14,Adversarially Robust Foundation Models,421,457,4,indexed
+bulte,15,Provable Robustness Certification of Graph Neural Networks,458,487,2,indexed
+bulte,16,Explainable Learning Based Regularization of Inverse Problems,488,525,4,indexed
+bulte,17,Provable Mixed-Noise Learning with Flow-Matching,526,553,3,indexed
+bulte,18,A Tight Approximability Analysis of Boosting,554,590,4,indexed
+bulte,19,End-to-End Neural Networks for Inverse Problems: Performance and Robustness Guarantees,592,619,4,indexed
+bulte,20,A Neural Operator View on U-Nets for Inverse Imaging Problems,620,656,4,indexed
+bulte,21,Structure Preserving Surrogate Models for the Boltzmann Equation,657,688,4,indexed
+bulte,22,Harmonic Artificial Intelligence Based on Linear Operators,689,721,4,indexed
+bulte,23,Curse of Dimensionality-Free Nonlinear Monte Carlo and Deep Neural Network Approximations for MDPs and Semilinear PDEs: Existence Results and Limitations,722,750,3,indexed
+bulte,24,Neural and Tensor Networks for High-Dimensional Parametric PDEs and Sampling,751,780,4,indexed
+bulte,25,Error Analysis for the Deep Kolmogorov Method,781,833,4,indexed

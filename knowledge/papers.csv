@@ -1,0 +1,5 @@
+id,authors,title,version,url,pages
+vaswani,Vaswani et al.,Attention Is All You Need,1706.03762v7,https://arxiv.org/abs/1706.03762v7,15
+su,Su et al.,RoFormer — Enhanced Transformer with Rotary Position Embedding,2104.09864v5,https://arxiv.org/abs/2104.09864v5,14
+shazeer,Noam Shazeer,Fast Transformer Decoding — One Write-Head is All You Need,1911.02150v1,https://arxiv.org/abs/1911.02150v1,9
+ainslie,Ainslie et al.,GQA — Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints,2305.13245v3,https://arxiv.org/abs/2305.13245v3,7

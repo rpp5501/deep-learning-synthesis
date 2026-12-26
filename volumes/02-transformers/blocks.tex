@@ -1,0 +1,220 @@
+\lesson{BLOCKS  /  01}{Two ways to get four}
+
+The original head reads 4 at the first token. A second head ignores the scores and averages the same values. It also reads 4. Can we throw one head away? Predict which query will settle the question.
+
+\topic{Keep one head and change one operation}
+
+Use the same rows $(1,0)$, $(0,1)$ and $(1,1)$ of $X$. Both heads use keys $(\sqrt{2}\ln 2)X$ and the value column $V=X(2,4)^\top=(2,4,6)^\top$. Give the first head queries $Q_1=X$ and the second $Q_2=0$. There is no mask, bias or dropout.
+
+\[
+A_h=\mathrm{softmax}_{\mathrm{row}}(Q_h K_h^\top/\sqrt{2}),\qquad Y_h=A_h V .
+\]
+
+Each query distributes one unit of weight over three keys. The first head starts with weights $(2,1,2)/5$. Every score in the second head is zero, so its weights are $(1,1,1)/3$ at every row. The two heads disagree about the keys even where they agree about the answer.
+
+\topic{Try the next query}
+
+The first head now assigns weights $(1,2,2)/5$. It reads $(2+8+12)/5=4.4$. The second head still reads 4. At the last query the first head uses $(1,1,2)/4$. The two columns are
+
+\[
+Y_1=(4,4.4,4.5)^\top,\qquad Y_2=(4,4,4)^\top .
+\]
+
+\focus{We can distinguish the heads. Whether both affect the layer depends on the next operation. Try designing an output that vanishes exactly where they agree.}
+
+\topic{Check the value width}
+
+With $X$ of shape $N\times D$ and $W_h^V$ of shape $D\times d_v$, their product has width $d_v$. Here $N=3$, $D=d_k=2$ and $d_v=1$. This dimension check resolves the printed width $D$ in the value comment of Algorithm 12.1.
+
+\credit{Bishop and Bishop, p. 367, Algorithm 12.1 and Eqs. 12.15-18. The official errata, p. 4, delete the output list on line 3. The value width is our separate editorial reading. Prince, p. 214, Eqs. 12.10-11.}
+
+\lesson{BLOCKS  /  02}{Where the heads meet}
+
+Write the two answers side by side at each token. A learned output projection can report both a difference and a sum. For this example give $W^O$ the rows $(1,1)$ and $(-1,1)$. A row $(u,v)$ becomes $(u-v,u+v)$.
+
+\[
+M(X)=[Y_1\;Y_2]W^O,\qquad M(X)_1=(4-4,4+4)=(0,8).
+\]
+
+The next two rows are $(0.4,8.4)$ and $(0.5,8.5)$. Those small first coordinates measure how far a selective read departs from a uniform mean. Deleting the second head, with its contribution set to zero, changes even the first row to $(4,4)$.
+
+\topic{Count heads along the feature axis}
+
+For $H$ heads of equal value width, concatenate $H$ matrices of shape $N\times d_v$. The result has shape $N\times H d_v$. A projection of shape $H d_v\times D$ returns $N$ rows of width $D$. This makes addition to $X$ possible even when $H d_v$ differs from $D$.
+
+With column tokens the operation transposes. Stack the $Y_h^\top$ vertically and multiply on the left by $(W^O)^\top$. For three tokens and two scalar heads that stack has two rows and three columns.
+
+\focus{The corrected Algorithm 12.2 ends the output list at token $N$ and the concatenation at head $H$. Setting both counts to two would hide this particular indexing mistake.}
+
+\topic{Which geometric bound survives?}
+
+Each scalar read lies between 2 and 6. The projected coordinates 0 and 8 both escape that interval. Even the span of the raw tokens can change. Take every input row to be $(1,0)$ and map it to the value $(0,1)$. Any normalized mixture returns $(0,1)$, perpendicular to every input.
+
+\credit{Bishop and Bishop, Eq. 12.19, Fig. 12.7 and Algorithm 12.2, pp. 367-369, with official corrections on p. 4. Prince, Fig. 12.6 and Eq. 12.12, p. 215. Aggarwal, section 12.2.5.5, p. 451.}
+
+\lesson{BLOCKS  /  03}{Can two heads become one?}
+
+A parameter can be changed without changing the function. Does that give us permission to delete a head? Separate three operations that often go by the name of redundancy.
+
+\topic{Change the coordinates inside a head}
+
+Split $W^O$ into row blocks $O_h$ of height $d_v$. For bias-free projections, block multiplication and associativity give
+
+\[
+M(X)=\sum_{h=1}^{H}Y_h O_h=\sum_{h=1}^{H} A_h X B_h,\qquad B_h=W_h^V O_h .
+\]
+
+For any invertible $d_v\times d_v$ matrix $R$, replace $W_h^V$ by $W_h^V R$ and $O_h$ by $R^{-1} O_h$. Their product stays fixed. Double the first head's values and halve its output row. The read 4 becomes 8 while its contribution stays $(4,4)$.
+
+\topic{Combine equal attention maps}
+
+If $A_1=A_2=A$ for every input under consideration, their combined output is $AX(B_1+B_2)$. To keep just one head of width $d_v$ with this map, it suffices to factor the sum through $d_v$ coordinates. Each product has rank at most $d_v$. The sum can have larger rank.
+
+For instance, take two scalar heads that keep the first and second feature respectively and write each back to its own coordinate. Their products sum to $I_2$. With $X=I_2$ and common score matrix $(\ln 2)I_2$, the two attention rows are $(2,1)/3$ and $(1,2)/3$. The output has rank two. A single bias-free scalar head always returns an outer product of rank at most one.
+
+\topic{Delete a head}
+
+With other weights fixed, deleting head $h$ preserves this layer exactly on a given input if and only if $Y_h O_h=0$ there. To judge an approximate deletion, measure the change in task loss on held-out examples. Equality on one row establishes neither result.
+
+\credit{Bishop and Bishop, p. 368 and exercise 12.5, p. 404. Aggarwal, p. 451, motivates the pruning question. The two-feature counterexample is original. No pruning rate is inferred.}
+
+\lesson{BLOCKS  /  04}{What does a token keep?}
+
+Add the input directly to the attention update. The residual sum $U=X+M(X)$ has rows $(1,8)$, $(0.4,9.4)$ and $(1.5,9.5)$. All three rows differ. How much of that difference survives layer normalization?
+
+\topic{Take statistics within a row}
+
+For a single token $u$ with $D$ features, define its mean and variance by
+
+\[
+\mu=\frac{1}{D}\sum_{j=1}^D u_j,\qquad s^2=\frac{1}{D}\sum_{j=1}^D (u_j-\mu)^2 .
+\]
+
+The learned gain $\gamma_j$ and offset $\beta_j$ belong to a feature and are shared across tokens. A positive $\epsilon$ keeps the denominator finite even for a constant row.
+
+\[
+L(u)_j=\gamma_j\frac{u_j-\mu}{\sqrt{s^2+\epsilon}}+\beta_j .
+\]
+
+Adding a constant to every feature shifts the mean by exactly that constant. The centered vector stays fixed. Changing a different token leaves these statistics untouched.
+
+\topic{A peculiarity of two features}
+
+Use unit gain and zero offset. For a pair $(a,b)$ with gap $g=b-a$, the centered row is $(-g/2,g/2)$. Choose $\epsilon=1/4$ to make its effect visible. Then
+
+\[
+L(a,b)=\frac{g}{\sqrt{g^2+1}}(-1,1).
+\]
+
+Our gaps are 7, 9 and 8. The normalized first coordinates are about $-0.990$, $-0.994$ and $-0.992$. As $\epsilon$ tends to zero, every positive gap gives the same pair $(-1,1)$. A constant row gives zero for every positive $\epsilon$.
+
+\focus{In a wider row, centering leaves a space of dimension $D-1$. Many directions survive there. The collapse to two possible directions is specific to width two.}
+
+\credit{Prince, p. 216, Fig. 12.7. Bishop and Bishop, p. 229, Eqs. 7.58-60. Eq. 7.59 prints $\mu_i$. We use the token mean $\mu_n$ from the adjacent equations. This is an editorial reading, absent from the July 2025 errata.}
+
+\lesson{BLOCKS  /  05}{One network at every token}
+
+The attention step let token one read the last record. Now freeze the resulting matrix $Z=L_1(X+M(X))$. If we edit just its last row, can the next feed-forward operation change the first?
+
+\topic{Identify the shared parameters}
+
+Apply a two-layer network to each row $z$ of $Z$. Take a hidden width $m$ and a rectifier that replaces negative entries by zero.
+
+\[
+F(z)=\mathrm{ReLU}(zW_1+b_1)W_2+b_2 .
+\]
+
+The matrices have shapes $D\times m$ and $m\times D$. Bias rows have lengths $m$ and $D$. The same weights serve all $N$ tokens. A change to $Z_3$ affects only $F(Z_3)$. A change to $X_3$ can reach every row through the preceding attention.
+
+\topic{Follow the first row through the block}
+
+Use one hidden unit. It reads the second coordinate and writes three times its positive part into the first. Choose $W_1=(0,1)^\top$, $W_2=(3,0)$ and zero biases. Set $t=7/\sqrt{50}$. The first normalized row is $(-t,t)$, so
+
+\[
+F(-t,t)=(3t,0),\qquad (-t,t)+F(-t,t)=(2t,t).
+\]
+
+The second residual sum has gap $-t$. The next normalization uses the same numerical settings as the first. Its output is
+
+\[
+L_2(2t,t)=\frac{t}{\sqrt{t^2+1}}(1,-1)=\frac{7}{\sqrt{99}}(1,-1).
+\]
+
+The feed-forward network has reversed which feature is larger. Its input already contains information from the other tokens. The entire block returns a matrix of shape $3\times 2$, ready for a new set of projections.
+
+\focus{This is Post-LN. Each branch first computes its update. Each residual addition is then followed by a normalization. The two normalizations may learn different gains and offsets.}
+
+\credit{Bishop and Bishop, Fig. 12.9 and Eq. 12.22, p. 370, Algorithm 12.3, p. 371. Prince, Eq. 12.13, p. 216. The one-unit network and normalization settings are teaching choices.}
+
+\lesson{BLOCKS  /  06}{Move the normalization}
+
+Keep every weight fixed. Does the hidden unit that just reversed the ordering still fire when we normalize before each branch?
+
+\topic{Two different computation paths}
+
+For Post-LN the residual sums enter the normalizations. Write $T$ for the block output.
+
+\[
+Z=L_1(X+M(X)),\qquad T=L_2(Z+F(Z)).
+\]
+
+For Pre-LN each branch reads a normalized state. Its update is added to the unnormalized state.
+
+\[
+Z=X+M(L_1(X)),\qquad T=Z+F(L_2(Z)).
+\]
+
+\topic{Recompute the attention}
+
+Let $r=1/\sqrt{2}$. The three rows of $L_1(X)$ are $(r,-r)$, $(-r,r)$ and $(0,0)$. The last row was constant. Our old value projection now gives $-2r$, $2r$ and 0. The uniform head therefore reads zero everywhere.
+
+The first row's dot products with the three rows are 1, $-1$ and 0. Multiplying by $\ln 2$ gives scores with relative weights $(4,1,2)$. The selective head reads
+
+\[
+u=\frac{4(-2r)+2r+2(0)}{7}=-\frac{6r}{7}.
+\]
+
+\topic{A shift the branch cannot see}
+
+The projection writes $(u,u)$ to row one. The residual sum is $(1+u,u)$. This has exactly the same gap as $(1,0)$, so $L_2(Z_1)=(r,-r)$. The hidden unit sees a negative second coordinate and returns zero. Pre-LN returns $(1+u,u)$ here, about $(0.394,-0.606)$.
+
+\focus{Post-LN returned about $(0.704,-0.704)$. Lab 03 compares both outputs before any final normalization of the stack.}
+
+\credit{Bishop and Bishop, Eqs. 12.20-23, pp. 369-370. All operations here use the same two heads and the same feed-forward weights in both orders.}
+
+\lesson{BLOCKS  /  07}{What can a skip path guarantee?}
+
+What becomes of an equal shift to both features after many Pre-LN steps? Does the answer control gradients in every direction?
+
+\topic{An exact identity}
+
+Let $C$ have a constant across each row, possibly different from row to row. Take a deterministic branch $G$ whose only input is $L(X)$. Since centering removes $C$, one Pre-LN residual step $P$ satisfies
+
+\[
+P(X+C)=X+C+G(L(X+C))=P(X)+C .
+\]
+
+By induction this holds through any stack of such steps, even when attention mixes tokens. A final layer normalization removes the shift.
+
+\topic{Differentiate one step}
+
+Flatten the state and use Jacobians acting on column perturbations. At differentiable points, the chain rule for Pre-LN and Post-LN gives
+
+\[
+J_P=I+J_G(L(X))J_L(X),\qquad
+J_{\mathrm{post}}=J_L(X+G(X))(I+J_G(X)).
+\]
+
+Thus $J_P C=C$ in the flattened notation. For Post-LN, even the zero branch leaves $L(X)$, which kills every such shift. For general $G$, a shift may also change the update before normalization.
+
+\topic{Can the identity term be cancelled?}
+
+Yes. Take unit gains, zero offsets, $\epsilon=1/4$ and $G(z)=-z/2$. At a zero row, perturb along $v=(1,-1)$. This direction is already centered. Normalizing $a v$ gives $a v/\sqrt{a^2+1/4}$, whose derivative at zero is $2v$. Therefore
+
+\[
+J_P v=v-(2v)/2=0 .
+\]
+
+\focus{One direction passes unchanged. Another vanishes to first order. A skip path alone cannot keep all singular values away from zero.}
+
+\credit{Original derivation from Bishop and Bishop, Eqs. 12.20-23, pp. 369-370. The example concerns a local Jacobian. It makes no prediction about which order trains faster.}

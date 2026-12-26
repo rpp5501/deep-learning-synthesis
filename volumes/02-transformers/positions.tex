@@ -1,0 +1,149 @@
+\lesson{POSITION  /  01}{How a token knows its place}
+
+Imagine two copies of a word with identical input features. In a position-free, unmasked head, they issue identical queries. Every key gives the same score to both queries. Their outputs must agree. How can we let the model distinguish them?
+
+\topic{Add an address}
+
+Give position $m$, starting at zero, a vector $p_m$ of width $D$. Replace each input $x_m$ by $x_m+p_m$. A learned table with $L$ positions has $LD$ free entries. A lookup beyond the last row needs a rule for extending the table.
+
+A sinusoidal pair can instead take the form $p_m=(\cos m\theta,\sin m\theta)$ for a fixed angular increment $\theta$. Different feature pairs can advance at different rates. A formula gives a vector at every integer position. Predictive accuracy at long lengths is a separate empirical question.
+
+\topic{What does a shift do?}
+
+View the pair as a column. Let $R(a)$ be counterclockwise rotation by $a$. The angle addition identities give $p_{m+t}=R(t\theta)p_m$. The same matrix shifts every pair of this frequency by $t$ positions.
+
+The positional dot product $p_m^\top p_n$ equals $\cos((n-m)\theta)$. Does the full score also depend on position only through the difference? Even with identity projections, the expansion contains two cross terms.
+
+\[
+(x_m+p_m)^\top(x_n+p_n)=x_m^\top x_n+x_m^\top p_n+p_m^\top x_n+p_m^\top p_n.
+\]
+
+\focus{Take both contents to be $(1,0)$ and a quarter turn per step. At positions 0 and 1 the dot product is 2. At 1 and 2 it is zero. The offset is still one.}
+
+\credit{Prince, section 12.3.1, pp. 213-214. Bishop and Bishop, pp. 372-374. Vaswani et al., Attention Is All You Need, section 3.5. We order each pair cosine first.}
+
+\lesson{POSITION  /  02}{Rotate the question and the key}
+
+Instead of adding an address, rotate the projected query and key. Use two coordinates for the moment. A quarter turn takes $(a,b)$ to $(-b,a)$. What if we apply the same extra turn to both vectors?
+
+\topic{A relative score from absolute positions}
+
+Use column vectors inside this derivation. Position $m$ rotates a query $q$ by $m\theta$. Position $n$ rotates a key $k$ by $n\theta$. Because rotations preserve inner products and their angles add,
+
+\[
+(R(m\theta)q)^\top R(n\theta)k=q^\top R(-m\theta)R(n\theta)k=q^\top R((n-m)\theta)k.
+\]
+
+For fixed content, adding the same integer to both positions has no effect. A head with several coordinate pairs sums these dot products at different frequencies. This is rotary position embedding, or RoPE. The values stay unchanged in this version.
+
+\chart{rotation}
+
+\topic{An offset is not a distance penalty}
+
+Use $q=k=(1,0)$ with a quarter turn per step. At offsets 0 through 4 the unscaled scores are $1,0,-1,0,1$. The score returns to its maximum. Relative dependence alone cannot guarantee that every score decreases with distance.
+
+\focus{The identity holds with query and key content fixed. A change to the prefix can change those vectors through earlier layers.}
+
+\credit{Su et al., RoFormer, sections 3.2.1-3.2.2, Eqs. 13-16. The single frequency and quarter turns are chosen for hand calculation.}
+
+\lesson{POSITION  /  03}{One head, now in order}
+
+Return to the feature rows $(1,0)$, $(0,1)$ and $(1,1)$ in $X$. Keep $Q=X$, $K=(\sqrt{2}\ln 2)X$ and values $(2,4,6)^\top$. Apply a causal mask and rotate positions 0, 1 and 2 by zero, one and two quarter turns.
+
+\topic{Do the last row by hand}
+
+The rotated queries are $(1,0)$, $(-1,0)$ and $(-1,-1)$. The rotated keys are the same rows multiplied by $\sqrt{2}\ln 2$. Divide the dot products by $\sqrt{2}$. The last query can see every key, so the scores in units of $\ln 2$ are $-1,1,2$.
+
+Exponentiating gives $(1/2,2,4)$. Multiply numerator and denominator by two to get integer weights.
+
+\[
+y_3=\frac{1\cdot 2+4\cdot4+8\cdot6}{1+4+8}=\frac{66}{13}.
+\]
+
+\topic{Check the shorter prefixes}
+
+The first query sees only itself. The second has scores $(-1,1)$ in the same units, giving weights $(1,4)/5$. Its output is $18/5$. Here the subscript on $y$ counts records from one, while angles count positions from zero.
+
+\[
+Y_{\mathrm{causal}}=(2,10/3,4.5)^\top,\qquad
+Y_{\mathrm{causal+rotary}}=(2,18/5,66/13)^\top.
+\]
+
+All values are unchanged. The first output cannot move under this rotation because only one key is permitted. The remaining changes come entirely from altered weights.
+
+\focus{Predict what happens if all three position numbers start at 17. Then predict what happens if only the last position is reset to zero.}
+
+\credit{Original example combining the causal decoder of Bishop and Bishop, p. 384, with Su et al., Eq. 16. Lab 04 checks both changes against direct computation.}
+
+\lesson{DECODING  /  01}{Which work can we keep?}
+
+A decoder has processed two records. The third arrives. Must it repeat both earlier calculations to compute the last output?
+
+\topic{The prefix argument}
+
+Assume fixed weights, deterministic inference, unchanged position assignments and a causal mask. At the embedding layer, each old input stays the same. If all old inputs to a layer agree, their projected queries, keys and values agree. The mask still forbids every later key. Thus each old attention row has the same allowed scores, denominator and readout.
+
+Tokenwise normalization, feed-forward operations and residual additions preserve this agreement. By induction through the layers, old keys and values can be reused at every layer. New queries still need to compare with those keys. Old queries have already done their work.
+
+\chart{cache}
+
+\topic{One off-by-two error}
+
+Store rotated keys for positions 0 and 1. If the next call rotates the last query and key as position 0 instead of 2, its scores in units of $\ln 2$ become $(1,-1,2)$. The output changes to $(4\cdot2+4+8\cdot6)/13=60/13$. Every tensor still has the correct shape.
+
+\focus{Cache either rotated keys or raw keys with their positions. Never rotate the same cached key twice. A genuine change to the prefix invalidates this argument.}
+
+\credit{Shazeer, Fast Transformer Decoding, p. 4, incremental self-attention. The inductive argument assumes no layer mixes future inputs into past states.}
+
+\lesson{DECODING  /  02}{A mask with a moving origin}
+
+After a prefix of length $P$, append $C$ tokens at once. The new queries have local indices $i=0,\ldots,C-1$. The combined keys have indices $j=0,\ldots,P+C-1$. Which key is the last allowed one for each query?
+
+\topic{Count positions in the same frame}
+
+The absolute position of query $i$ is $P+i$. The rectangular mask has shape $C\times(P+C)$ and permits precisely
+
+\[
+j\leq P+i .
+\]
+
+For $P=2$ and $C=2$, the first new query can read keys 0, 1 and 2. The second can read keys 0 through 3. A lower triangle beginning at the upper left would allow just key 0 for the first query and keys 0 and 1 for the second.
+
+For a single new query every stored key is legal, provided the stored entries are exactly the valid prefix plus that token. Padding, preallocated empty slots and sliding windows require additional checks.
+
+\topic{Count the work saved}
+
+Consider a simple implementation that recomputes every allowed pair for prefixes of lengths 1 through $T$. At length $t$, the count is $t(t+1)/2$. With caching, only the last query is new and the count is $t$.
+
+\[
+\sum_{t=1}^T\frac{t(t+1)}{2}=\frac{T(T+1)(T+2)}{6},\qquad
+\sum_{t=1}^T t=\frac{T(T+1)}{2}.
+\]
+
+For three steps the totals are 10 versus 6. These count permitted query-key pairs for one head. They exclude projections, cache traffic and masked entries that a dense kernel may still compute.
+
+\credit{Bishop and Bishop, decoder masking, pp. 384-385. Shazeer, p. 4. The counts assume every prefix is decoded separately with no prompt prefill.}
+
+\lesson{DECODING  /  03}{What fits in the cache?}
+
+Suppose a decoder has 32 layers, 32 query heads and 128 coordinates per head. At 4,096 tokens, would one sequence need more than a gigabyte for its stored keys and values?
+
+\topic{Start with the stored objects}
+
+Let $B$ count sequences, $L$ layers, $T$ stored tokens and $G$ distinct key-value heads per layer. Each key has width $d_k$, each value width $d_v$. Store each element in $b$ bytes. The dense payload in bytes is
+
+\[
+B L T G(d_k+d_v)b .
+\]
+
+With one key-value head for each query head, $B=1$, $G=32$, $d_k=d_v=128$ and $b=2$, this is $2^{31}$ bytes, exactly 2 GiB. Per token the cost is 512 KiB across all layers.
+
+\topic{Share keys and values}
+
+Grouped-query attention assigns each of $H$ query heads to one of $G$ groups. Each group stores one key head and one value head. With equal groups, $G$ divides $H$. Queries in a group can still give different weights to the same keys.
+
+\chart{memory}
+
+When $G=8$, four queries share each set and the payload drops to 512 MiB. At $G=1$ all queries share a set, giving multi-query attention and 64 MiB. This arithmetic does not predict model quality, throughput or total runtime memory.
+
+\credit{Ainslie et al., GQA, Fig. 2 and section 2, p. 2. Shazeer, section 3. Sizes exclude allocator overhead, temporary copies, weights and activations.}

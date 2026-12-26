@@ -1,0 +1,167 @@
+"""Assemble the LaTeX editions, with a small offline proof renderer for this chapter."""
+import argparse
+from functools import lru_cache
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+import matplotlib
+matplotlib.use("Agg")
+from matplotlib import image
+from matplotlib.backends.backend_pdf import PdfPages
+from matplotlib.figure import Figure
+from matplotlib.font_manager import FontProperties
+from matplotlib.patches import Rectangle
+from matplotlib.textpath import TextToPath
+import pymupdf
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from figures.attention import INK, TEAL, PALE, plot
+from figures.decoding import plot as plot_decoding
+
+OUT = ROOT / "build"
+W, H, LEFT, WIDTH = 540, 720, 47, 446
+matplotlib.rcParams.update({"pdf.fonttype": 42, "mathtext.fontset": "dejavuserif"})
+METRICS = TextToPath()
+
+
+def read_pages(edition):
+    master = (ROOT / f"{edition}.tex").read_text(encoding="utf-8")
+    body = master.split(r"\begin{document}")[1].split(r"\end{document}")[0]
+    for file in re.findall(r"\\input\{([^}]+)\}", body):
+        raw = (ROOT / (file + ".tex")).read_text(encoding="utf-8")
+        for page in re.split(r"(?m)(?=^\\lesson\{)", raw):
+            if page.strip():
+                yield re.split(r"\n\s*\n", page.strip())
+
+
+@lru_cache(maxsize=8192)
+def extent(s, size, bold, serif):
+    font = FontProperties(family="DejaVu Serif" if serif else "DejaVu Sans",
+                          size=size, weight="bold" if bold else "normal")
+    return METRICS.get_text_width_height_descent(s, font, ismath=("$" in s))[0]
+
+
+def lines(paragraph, width, size, serif):
+    words = re.findall(r"(?:[^$\s]|\$[^$]+\$)+", paragraph)
+    line = ""
+    for word in words:
+        candidate = (line + " " + word).strip()
+        if extent(candidate, size, False, serif) > width:
+            if line:
+                yield line
+            line = word
+        else:
+            line = candidate
+    if line:
+        yield line
+
+
+def render(page, number, edition):
+    tag, title = re.fullmatch(r"\\lesson\{(.+?)\}\{(.+?)\}", page[0]).groups()
+    fig = Figure(figsize=(W/72, H/72), dpi=72)
+
+    def label(x, top, s, size=11, color=INK, bold=False, serif=False, center=False):
+        span = extent(s, size, bold, serif)
+        start = x - span/2 if center else x
+        if start < LEFT-1 or start+span > LEFT+WIDTH+1:
+            raise ValueError(f"Overflow on {title}: {s}")
+        baseline = serif and not center
+        fig.text(x/W, 1-(top + (size if baseline else 0))/H, s, fontsize=size, color=color,
+                 weight="bold" if bold else "normal", va="baseline" if baseline else "top",
+                 ha="center" if center else "left",
+                 family="DejaVu Serif" if serif else "DejaVu Sans")
+
+    def bar(x, top, w, h, color):
+        fig.add_artist(Rectangle((x/W, 1-(top+h)/H), w/W, h/H,
+                                 transform=fig.transFigure, color=color, lw=0, zorder=-1))
+
+    label(LEFT, 29, "DEEP LEARNING     /     VOL. II", 8.6, TEAL, True)
+    label(LEFT+WIDTH-extent(tag,8.6,True,False), 29, tag, 8.6, TEAL, True)
+    bar(LEFT, 48, WIDTH, 1, TEAL)
+    label(LEFT, 66, title, 21, bold=True)
+    top = 107
+    credit = None
+    for block in page[1:]:
+        s = " ".join(block.split())
+        cmd = re.fullmatch(r"\\(topic|focus|chart|credit)\{(.+)\}", s)
+        if cmd:
+            kind, s = cmd.groups()
+        elif s.startswith(r"\[") and s.endswith(r"\]"):
+            kind, s = "equation", "$" + s[2:-2].strip() + "$"
+        elif s.startswith("\\") or s.count("$") % 2:
+            raise ValueError(f"Unsupported TeX in {title}: {s}")
+        else:
+            kind = "body"
+        if kind == "credit":
+            credit = s
+        elif kind == "topic":
+            label(LEFT, top+5, s, 12.2, TEAL, True)
+            top += 24
+        elif kind == "chart":
+            img = image.imread(OUT / f"{s}.png")
+            h = WIDTH * img.shape[0] / img.shape[1]
+            fig.add_axes([LEFT/W, 1-(top+h)/H, WIDTH/W, h/H]).imshow(img)
+            fig.axes[-1].axis("off")
+            top += h + 10
+        elif kind == "equation":
+            label(W/2, top+2, s, 13, center=True)
+            top += 49 if r"\sum" in s else (43 if r"\frac" in s else 34)
+        elif kind == "focus":
+            rows = list(lines(s, WIDTH-30, 10.4, False))
+            bar(LEFT, top, WIDTH, len(rows)*15+16, PALE)
+            bar(LEFT, top, 2.5, len(rows)*15+16, TEAL)
+            for row in rows:
+                label(LEFT+13, top+9, row, 10.4)
+                top += 15
+            top += 24
+        else:
+            for row in lines(s, WIDTH, 10.9, True):
+                label(LEFT, top, row, 10.9, serif=True)
+                top += 16
+            top += 8
+    if not credit:
+        raise ValueError("Missing source or exercise note: " + title)
+    notes = list(lines(credit, WIDTH, 8.5, False))
+    footer = H-50-12*len(notes)
+    if top > footer-3:
+        raise ValueError(f"Page overflow: {title} by {top-footer+3:.1f} pt")
+    for i, row in enumerate(notes):
+        label(LEFT, footer+12*i, row, 8.5, "#41576a")
+    bar(LEFT, H-40, WIDTH, .6, "#becfcd")
+    label(LEFT, H-29, "ATTENTION    /    " + ("REVIEW" if edition=="review" else "CHAPTER"), 8, TEAL, True)
+    label(LEFT+WIDTH-19, H-30, f"{number:02}", 9, bold=True)
+    return fig, title
+
+
+def offline(edition):
+    titles = []
+    draft = OUT / f"{edition}.draft.pdf"
+    with PdfPages(draft, metadata={"Title": "Deep Learning  /  Attention  /  " + edition}) as pdf:
+        for n, page in enumerate(read_pages(edition), 1):
+            figure, title = render(page, n, edition)
+            titles.append(title)
+            pdf.savefig(figure, dpi=240)
+    with pymupdf.open(draft) as doc:
+        doc.set_toc([[1, t, i+1] for i, t in enumerate(titles)])
+        doc.save(OUT / f"{edition}.pdf", deflate=True, garbage=3)
+    draft.unlink()
+    print(edition, len(titles), "pages")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--latex", action="store_true", help="Use Tectonic instead of local proofs")
+    args = parser.parse_args()
+    OUT.mkdir(exist_ok=True)
+    for chart in ("read", "weights", "norms"):
+        plot(chart, OUT / f"{chart}.png")
+    for chart in ("rotation", "cache", "memory"):
+        plot_decoding(chart, OUT / f"{chart}.png")
+    for edition in ("book", "review"):
+        if args.latex:
+            subprocess.run(["tectonic", "--outdir", "build", edition+".tex"], cwd=ROOT, check=True)
+        else:
+            offline(edition)

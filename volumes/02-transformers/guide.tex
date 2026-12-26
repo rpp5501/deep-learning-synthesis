@@ -1,0 +1,23 @@
+\lesson{READING GUIDE}{From memory to attention}
+
+Three numbers arrive one at a time. You can keep a running summary or save a record at every step. If you learn the question only after the last number arrives, which information will you wish you had kept?
+
+\topic{01. What does a token read?}
+
+Start with three records worth 2, 4 and 6. A head returns 4. Test whether it copied the middle record. Derive the scaling rule, transpose the calculation, and find a symmetry that a causal mask breaks.
+
+\topic{02. Where did the records come from?}
+
+Run a recurrent encoder on two different messages. Prove that one decoder cannot tell them apart. Give it a choice of earlier states and follow the gradient back to the first input.
+
+\topic{03. What do two heads buy?}
+
+Put the first head beside a second one that always takes the average. Follow both through a learned projection, a residual connection, normalization and a feed-forward network. Test what would survive deleting a head.
+
+\topic{04. What can a decoder reuse?}
+
+Give the records positions. Compute a rotary score by hand. Decode the third record with a cache, repeat with a deliberately wrong offset, and account for the memory across layers.
+
+\focus{Stop at the questions in each part. Write a prediction before running the matching CPU notebook. Return later to the five recall pages at the end. The PDF bookmarks follow the same sequence.}
+
+\credit{Volume II. A self-contained chapter from Deep Learning Synthesis. Assumed background includes dot products, matrix multiplication, basic probability and the chain rule.}
