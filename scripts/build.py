@@ -20,6 +20,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from figures.attention import INK, TEAL, PALE, plot
 from figures.decoding import plot as plot_decoding
+from scripts.references import BOOKS, index_links, link_document, reading_map
+from scripts.sources import verify
 
 OUT = ROOT / "build"
 W, H, LEFT, WIDTH = 540, 720, 47, 446
@@ -131,31 +133,58 @@ def render(page, number, edition):
     for i, row in enumerate(notes):
         label(LEFT, footer+12*i, row, 8.5, "#41576a")
     bar(LEFT, H-40, WIDTH, .6, "#becfcd")
-    label(LEFT, H-29, "ATTENTION    /    " + ("REVIEW" if edition=="review" else "CHAPTER"), 8, TEAL, True)
     label(LEFT+WIDTH-19, H-30, f"{number:02}", 9, bold=True)
     return fig, title
 
 
-def offline(edition):
-    titles = []
+def contents(edition):
+    result = {}
+    for i, page in enumerate(read_pages(edition), 1):
+        tag, title = re.fullmatch(r"\\lesson\{(.+?)\}\{(.+?)\}", page[0]).groups()
+        key = re.sub(r"\s*/\s*", "/", tag)
+        if key in result:
+            raise ValueError(f"Duplicate page tag {key}")
+        result[key] = (i, title)
+    return result
+
+
+def offline(edition, pages, lessons, available):
+    current = contents(edition)
     draft = OUT / f"{edition}.draft.pdf"
     with PdfPages(draft, metadata={"Title": "Deep Learning  /  Attention  /  " + edition}) as pdf:
         for n, page in enumerate(read_pages(edition), 1):
-            figure, title = render(page, n, edition)
-            titles.append(title)
+            figure, _ = render(page, n, edition)
             pdf.savefig(figure, dpi=240)
-    with pymupdf.open(draft) as doc:
-        doc.set_toc([[1, t, i+1] for i, t in enumerate(titles)])
-        doc.save(OUT / f"{edition}.pdf", deflate=True, garbage=3)
+    for suffix, copies in [("", set())] + ([("-local", available)] if available else []):
+        with pymupdf.open(draft) as doc:
+            doc.set_toc([[1, title, n] for n, title in current.values()])
+            link_document(doc, list(current), pages, lessons, copies)
+            doc.save(OUT / f"{edition}{suffix}.pdf", deflate=True, garbage=3)
     draft.unlink()
-    print(edition, len(titles), "pages")
+    print(edition, len(current), "pages")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--latex", action="store_true", help="Use Tectonic instead of local proofs")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--latex", action="store_true", help="Use Tectonic without PDF navigation")
+    mode.add_argument("--local-links", action="store_true", help="Also link to books in sources/")
     args = parser.parse_args()
     OUT.mkdir(exist_ok=True)
+    available = set()
+    if args.local_links:
+        for name, spec in BOOKS.items():
+            status = verify(ROOT / "sources", spec)
+            if status == "missing":
+                continue
+            if status not in ("verified", "page count only"):
+                parser.error(f"{name}: {status}")
+            print(name, status, flush=True)
+            available.add(name)
+        if not available:
+            parser.error("No books in sources/. Omit --local-links for public links.")
+    pages, lessons = contents("book"), reading_map()
+    index_links(lessons, pages, available, OUT)
     for chart in ("read", "weights", "norms"):
         plot(chart, OUT / f"{chart}.png")
     for chart in ("rotation", "cache", "memory"):
@@ -164,4 +193,4 @@ if __name__ == "__main__":
         if args.latex:
             subprocess.run(["tectonic", "--outdir", "build", edition+".tex"], cwd=ROOT, check=True)
         else:
-            offline(edition)
+            offline(edition, pages, lessons, available)

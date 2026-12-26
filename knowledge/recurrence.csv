@@ -1,22 +1,22 @@
 lesson,idea,source,chapter,pdf_page,printed_page,locator,role,check
-1,Shared transition,aggarwal,8,284,268,Fig. 8.2,mechanism,Unroll the loop without introducing new trainable weights
-1,State passed along a sequence,bishop,12,396,380,Fig. 12.13,linear specialization,Check the three-step state against the weighted sum
+1,Shared transition,aggarwal,8,284,268,Section 8.2 / Fig. 8.2,mechanism,Unroll the loop without introducing new trainable weights
+1,State passed along a sequence,bishop,12,396,380,Section 12.2.5 / Fig. 12.13,linear specialization,Check the three-step state against the weighted sum
 2,Loss terms at several steps,aggarwal,8,289,273,Section 8.2.2 Eq. 8.3,exercise extension,Add the local residual in exercise 2 with squared losses
 2,Shared weight gradient,aggarwal,8,290,274,Section 8.2.2 step iii,derivation,Compare the sum over uses with a finite difference
-2,Truncated BPTT,aggarwal,8,290,274,Truncated Backpropagation Through Time,boundary case,Detach the second state and compare forward value and slope
-2,Products of local derivatives,aggarwal,8,295,279,Eq. 8.6,scalar case,Compare one half with two for the linear update
+2,Truncated BPTT,aggarwal,8,290,274,Section 8.2.2 / Truncated Backpropagation Through Time,boundary case,Detach the second state and compare forward value and slope
+2,Products of local derivatives,aggarwal,8,295,279,Section 8.3 / Eq. 8.6,scalar case,Compare one half with two for the linear update
 3,LSTM gates and cell update,aggarwal,8,302,286,Section 8.5 gate and cell displays,mechanism,Distinguish the proposed increment from the stored state
-3,Direct cell derivative,aggarwal,8,303,287,Eq. 8.9,path qualification,Include the indirect candidate path in exercise 3
+3,Direct cell derivative,aggarwal,8,303,287,Section 8.5 / Eq. 8.9,path qualification,Include the indirect candidate path in exercise 3
 3,GRU reset and update gates,aggarwal,8,304,288,Section 8.6 display before Eq. 8.10,convention,Reset the candidate input while keeping the old-state path
-4,Autoregressive decoding,bishop,12,397,381,Fig. 12.14,mechanism,Follow the start symbol through the first prediction
+4,Autoregressive decoding,bishop,12,397,381,Section 12.2.5 / Fig. 12.14,mechanism,Follow the start symbol through the first prediction
 4,Single summary,bishop,12,398,382,Section 12.2.6 bottleneck discussion,original counterexample,Compare common prefixes after equal final states
-4,Training and generation inputs,aggarwal,8,309,293,Fig. 8.10 and following paragraph,contrast,Identify where the previous symbol originates
-5,Source states as records,aggarwal,12,457,443,Fig. 12.5,architecture,Expose all three records to the first query
-5,Combine state and context,aggarwal,12,458,444,Eqs. 12.4-12.5,mechanism,Separate the weighted sum from the output classifier
-5,Additive scoring and timing,aggarwal,12,459,445,Eqs. 12.6-12.7 and final paragraph,derivation,Remove the nonlinearity and check cancellation at fixed support
-6,Scaled dot products,bishop,12,382,366,Eq. 12.14,rectangular extension,Compare two by three probabilities against the CPU implementation
+4,Training and generation inputs,aggarwal,8,309,293,Section 8.7.3 / Fig. 8.10 and following paragraph,contrast,Identify where the previous symbol originates
+5,Source states as records,aggarwal,12,457,443,Section 12.2.4 / Fig. 12.5,architecture,Expose all three records to the first query
+5,Combine state and context,aggarwal,12,458,444,Section 12.2.4 / Eqs. 12.4-12.5,mechanism,Separate the weighted sum from the output classifier
+5,Additive scoring and timing,aggarwal,12,459,445,Section 12.2.4 / Eqs. 12.6-12.7 and final paragraph,derivation,Remove the nonlinearity and check cancellation at fixed support
+6,Scaled dot products,bishop,12,382,366,Section 12.1.5 / Eq. 12.14,rectangular extension,Compare two by three probabilities against the CPU implementation
 6,Source of projections,bishop,12,406,390,Section 12.3.4,architecture,Separate target queries from source keys and values
-6,Target mask,prince,12,240,226,Fig. 12.13,mask semantics,Keep all valid source positions visible at the first step
-6,Encoder and decoder projections,prince,12,241,227,Fig. 12.14,translation,Transpose the token convention and retain two output tokens
-7,Value path,aggarwal,12,458,444,Eq. 12.4,original derivation,Distinguish an input perturbation from a value perturbation
+6,Target mask,prince,12,240,226,Section 12.8 / Fig. 12.13,mask semantics,Keep all valid source positions visible at the first step
+6,Encoder and decoder projections,prince,12,241,227,Section 12.8 / Fig. 12.14,translation,Transpose the token convention and retain two output tokens
+7,Value path,aggarwal,12,458,444,Section 12.2.4 / Eq. 12.4,original derivation,Distinguish an input perturbation from a value perturbation
 7,Score path,prince,12,253,239,Problem 12.4,original extension,Check a shared shift and the derivative of a simultaneous perturbation

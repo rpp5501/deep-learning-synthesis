@@ -11,14 +11,16 @@ The [chapter inventory](chapters.csv) maps 89 numbered chapters from [five books
 
 ## Find a passage
 
+Open the [clickable passage index](../docs/references.md) to follow a citation. Its 70 entries come from the four tables below. Edit the tables and rebuild to refresh the links.
+
 Each row links an idea to a locator, its role in the argument and a way to check it. Read `pdf_page` as the physical page starting at 1 and `printed_page` as the label on the page. The `lesson` column counts teaching pages within the part. In the final part, lessons 1–3 correspond to Position 01–03 and lessons 4–6 to Decoding 01–03.
 
 | Evidence | Chapter pages | Anchors |
 | --- | --- | --- |
-| [Single-head attention](attention.csv) | 2–8 | 11 |
+| [Single-head attention](attention.csv) | 2–8 | 16 |
 | [Recurrence and cross-attention](recurrence.csv) | 11–17 | 21 |
 | [Transformer blocks](blocks.csv) | 20–26 | 22 |
-| [Positions and decoding](positions.csv) | 29–34 | 10 |
+| [Positions and decoding](positions.csv) | 29–34 | 11 |
 
 For a source without a chapter number, consult the [correction sheet](../config/sources.json) or the [versioned papers](papers.csv). See the [correction register](../config/errata.json) for the status of each proposed change.
 

@@ -6,7 +6,8 @@
     "url": "https://udlbook.github.io/udlbook/",
     "filename": "prince.pdf",
     "pages": 541,
-    "chapters": 21
+    "chapters": 21,
+    "pdf_url": "https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf"
   },
   "bishop": {
     "authors": "Christopher M. Bishop with Hugh Bishop",
@@ -15,7 +16,11 @@
     "url": "https://doi.org/10.1007/978-3-031-45468-4",
     "filename": "bishop.pdf",
     "pages": 656,
-    "chapters": 20
+    "chapters": 20,
+    "chapter_urls": {
+      "7": "https://doi.org/10.1007/978-3-031-45468-4_7",
+      "12": "https://doi.org/10.1007/978-3-031-45468-4_12"
+    }
   },
   "aggarwal": {
     "authors": "Charu C. Aggarwal",
@@ -24,7 +29,11 @@
     "url": "https://doi.org/10.1007/978-3-031-29642-0",
     "filename": "aggarwal.pdf",
     "pages": 542,
-    "chapters": 12
+    "chapters": 12,
+    "chapter_urls": {
+      "8": "https://doi.org/10.1007/978-3-031-29642-0_8",
+      "12": "https://doi.org/10.1007/978-3-031-29642-0_12"
+    }
   },
   "berlyand-jabin": {
     "authors": "Leonid Berlyand and Pierre-Emmanuel Jabin",
@@ -33,7 +42,10 @@
     "url": "https://doi.org/10.1515/9783112218211",
     "filename": "berlyand-jabin.pdf",
     "pages": 159,
-    "chapters": 11
+    "chapters": 11,
+    "chapter_urls": {
+      "11": "https://doi.org/10.1515/9783112218211-011"
+    }
   },
   "bulte": {
     "authors": "Christopher Bülte et al. (eds.)",
@@ -42,7 +54,10 @@
     "url": "https://doi.org/10.1007/978-3-032-19919-5",
     "filename": "bulte.pdf",
     "pages": 835,
-    "chapters": 25
+    "chapters": 25,
+    "chapter_urls": {
+      "3": "https://doi.org/10.1007/978-3-032-19919-5_3"
+    }
   },
   "bishop-errata": {
     "authors": "Christopher M. Bishop and Hugh Bishop",
@@ -51,6 +66,7 @@
     "url": "https://www.bishopbook.com/",
     "filename": "bishop-errata.pdf",
     "pages": 6,
-    "chapters": 0
+    "chapters": 0,
+    "pdf_url": "https://www.bishopbook.com/Concepts_in_Deep_Learning_errata_July_2025.pdf"
   }
 }

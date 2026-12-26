@@ -1,23 +1,23 @@
 lesson,idea,source,chapter,pdf_page,printed_page,locator,role,check
-1,Independent attention maps,prince,12,228,214,Eqs. 12.10-11,mechanism,Compare the first two queries under uniform and selective reads
-1,Projected value width,bishop,12,383,367,Algorithm 12.1 value comment and Eq. 12.18,editorial conjecture,Multiply X by the value matrix with d_v unequal to D
+1,Independent attention maps,prince,12,228,214,Section 12.3.3 / Eqs. 12.10-11,mechanism,Compare the first two queries under uniform and selective reads
+1,Projected value width,bishop,12,383,367,Section 12.1.5-12.1.6 / Algorithm 12.1 value comment and Eq. 12.18,editorial conjecture,Multiply X by the value matrix with d_v unequal to D
 1,Output notation,bishop-errata,,4,4,Page 367 Algorithm 12.1 line 3,official correction,Delete the output list and distinguish this from the width comment
-2,Concatenation and projection,bishop,12,383,367,Eq. 12.19,row tokens,Verify the sum and difference coordinates
-2,Token and head counts,bishop,12,384,368,Fig. 12.7 and Algorithm 12.2,correction,Use three tokens and only two heads
+2,Concatenation and projection,bishop,12,383,367,Section 12.1.6 / Eq. 12.19,row tokens,Verify the sum and difference coordinates
+2,Token and head counts,bishop,12,384,368,Section 12.1.6 / Fig. 12.7 and Algorithm 12.2,correction,Use three tokens and only two heads
 2,Head index,bishop-errata,,4,4,Page 368 both corrections to Algorithm 12.2,official correction,End the output list at token N and the concatenation at head H
-2,Column convention,prince,12,229,215,Fig. 12.6 and Eq. 12.12,translation,Transpose the output projection and stack heads vertically
+2,Column convention,prince,12,229,215,Section 12.3.3 / Fig. 12.6 and Eq. 12.12,translation,Transpose the output projection and stack heads vertically
 2,Unequal widths,aggarwal,12,465,451,Section 12.2.5.5 first paragraph,shape,Restore width eight from three heads of width two
-2,Input span,bishop,12,385,369,Last paragraph,correction,Map identical input rows onto a perpendicular direction
+2,Input span,bishop,12,385,369,Section 12.1.7 / Last paragraph,correction,Map identical input rows onto a perpendicular direction
 2,Span claim,bishop-errata,,4,4,Page 369 last paragraph,official correction,Distinguish projected values from raw input vectors
 3,Value and output products,bishop,12,384,368,Paragraph before section 12.1.7,derivation,Rescale a value projection and inversely rescale its output block
 3,Rank limit,bishop,12,420,404,Exercise 12.5,extension,Compare two scalar heads with a single rank-one product
 3,Head pruning,aggarwal,12,465,451,Section 12.2.5.5 paragraph citing reference 335,motivation,Separate exact deletion from validation loss after ablation
 4,Feature normalization,prince,12,230,216,Fig. 12.7 and section 12.4,axis,Shift one token and test other rows independently
-4,Token mean,bishop,7,246,229,Eqs. 7.58-60,editorial conjecture,Use the row mean mu_n in Eq. 7.59 and check constant rows with positive epsilon
-5,Shared network,bishop,12,386,370,Fig. 12.9 and Eq. 12.22,mechanism,Change only the last input of the feed-forward network
-5,Post-LN order,bishop,12,387,371,Algorithm 12.3,mechanism,Follow both residual additions on the first token
-5,Post-LN columns,prince,12,230,216,Eq. 12.13,translation,Check the shared network sees a single embedding
-6,Attention order,bishop,12,385,369,Eqs. 12.20-21,comparison,Recompute both heads using the normalized input
-6,Feed-forward order,bishop,12,386,370,Eqs. 12.22-23,comparison,Check whether the hidden unit activates in each order
-7,Shift symmetry,bishop,12,385,369,Eq. 12.21,original derivation,Add a separate constant to one row and compare before and after a final normalization
-7,Jacobian cancellation,bishop,12,386,370,Eq. 12.23,original derivation,Test a centered direction at zero under a negative half identity branch
+4,Token mean,bishop,7,246,229,Section 7.4.3 / Eqs. 7.58-60,editorial conjecture,Use the row mean mu_n in Eq. 7.59 and check constant rows with positive epsilon
+5,Shared network,bishop,12,386,370,Section 12.1.7 / Fig. 12.9 and Eq. 12.22,mechanism,Change only the last input of the feed-forward network
+5,Post-LN order,bishop,12,387,371,Section 12.1.7 / Algorithm 12.3,mechanism,Follow both residual additions on the first token
+5,Post-LN columns,prince,12,230,216,Section 12.4 / Eq. 12.13,translation,Check the shared network sees a single embedding
+6,Attention order,bishop,12,385,369,Section 12.1.7 / Eqs. 12.20-21,comparison,Recompute both heads using the normalized input
+6,Feed-forward order,bishop,12,386,370,Section 12.1.7 / Eqs. 12.22-23,comparison,Check whether the hidden unit activates in each order
+7,Shift symmetry,bishop,12,385,369,Section 12.1.7 / Eq. 12.21,original derivation,Add a separate constant to one row and compare before and after a final normalization
+7,Jacobian cancellation,bishop,12,386,370,Section 12.1.7 / Eq. 12.23,original derivation,Test a centered direction at zero under a negative half identity branch

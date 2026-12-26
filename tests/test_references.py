@@ -1,0 +1,73 @@
+"""Check the published PDFs without requiring any source books."""
+from pathlib import Path
+
+import pymupdf as pdf
+import pytest
+
+from scripts.build import contents
+from scripts.references import (BOOKS, RECALL, REPO, index_links, link_document, public_url,
+                                reading_map, section, target)
+
+ROOT = Path(__file__).resolve().parents[1]
+LESSONS = reading_map()
+PAGES = contents("book")
+
+
+def test_index_matches_sources(tmp_path):
+    index_links(LESSONS, PAGES, set(BOOKS), tmp_path)
+    assert (tmp_path / "references.md").read_bytes() == (ROOT / "docs/references.md").read_bytes()
+    html = (tmp_path / "references.html").read_text(encoding="utf-8")
+    for records in LESSONS.values():
+        for r in records:
+            dest = target(r, BOOKS)
+            assert target(r, set()) == public_url(r)
+            if r["source"] in BOOKS:
+                path, n = dest
+                assert path == "../sources/" + BOOKS[r["source"]]["filename"]
+                assert n == int(r["pdf_page"])
+                assert f'href="{path}#page={n}"' in html
+            else:
+                assert dest.endswith("#page=" + r["pdf_page"])
+
+
+def test_local_page_number_round_trip(tmp_path):
+    output = tmp_path / "local.pdf"
+    with pdf.open() as doc:
+        doc.new_page(width=540, height=720)
+        link_document(doc, ["ATTENTION/03"], PAGES, LESSONS, set(BOOKS))
+        doc.save(output)
+    with pdf.open(output) as doc:
+        links = [l for l in doc[0].get_links() if l["kind"] == pdf.LINK_GOTOR]
+        assert all("/Fit" in doc.xref_get_key(l["xref"], "A/D")[1] for l in links)
+        assert {(link["file"], link["page"]) for link in links} == {
+            ("../sources/prince.pdf", 227), ("../sources/bishop.pdf", 381)}
+
+
+@pytest.mark.parametrize("edition", ["book", "review"])
+def test_public_links(edition):
+    current = contents(edition)
+    with pdf.open(ROOT / "docs" / (edition + ".pdf")) as doc:
+        assert len(doc) == len(current)
+        for page, tag in zip(doc, current, strict=True):
+            links = page.get_links()
+            assert links, tag
+            for i, link in enumerate(links):
+                rect = link["from"]
+                assert page.rect.contains(rect)
+                assert not any(rect.intersects(other["from"]) for other in links[:i])
+                if link["kind"] == pdf.LINK_GOTO:
+                    assert 0 <= link["page"] < len(doc)
+                else:
+                    assert link["kind"] == pdf.LINK_URI
+                    assert link["uri"].startswith("https://")
+            urls = {link.get("uri") for link in links}
+            if tag in LESSONS:
+                assert REPO + "docs/references.md#" + section(tag) in urls
+                assert {public_url(r) for r in LESSONS[tag]} <= urls
+            if tag in RECALL:
+                for lesson in RECALL[tag]:
+                    n = PAGES[lesson][0]
+                    if edition == "book":
+                        assert n-1 in {link.get("page") for link in links}
+                    else:
+                        assert any(u and u.endswith(f"book.pdf#page={n}") for u in urls)

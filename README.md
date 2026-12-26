@@ -36,6 +36,14 @@ Each part ends with five questions. Write down your answers before turning to th
 
 Page 1 is a reading guide. Pages 37–41 also appear in the standalone review. Return to those prompts after a break and reconstruct the argument without the chapter.
 
+## Follow a reference
+
+Click the underlined author and page at the foot of a lesson. For example, on page 4, **Prince 214** and **Bishop 366** give the two conventions for storing tokens. [Passage notes](docs/references.md#attention-03) lists the section, equation, printed page, PDF page and a check to try. The reading guide and recall headings jump to the matching explanations. Exercise pages link to their solutions and labs.
+
+Download the PDFs if the preview ignores links. Public links lead to author releases, papers or publisher chapters. Some publishers require access. Some readers download the file or ignore page fragments.
+
+For direct jumps into your own books, follow the [local reading instructions](sources/README.md). No source books are needed for the public version.
+
 ## Run locally
 
 Use Python 3.11 or later in a virtual environment. A CPU is enough. From the repository root, run

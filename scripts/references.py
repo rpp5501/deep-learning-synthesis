@@ -1,0 +1,237 @@
+"""Turn the reading map into public and local PDF links and a passage index."""
+import csv
+import json
+from collections import defaultdict
+from html import escape
+from pathlib import Path
+
+import pymupdf as pdf
+
+ROOT = Path(__file__).resolve().parents[1]
+REPO = "https://github.com/rpp5501/deep-learning-synthesis/blob/main/"
+RAW = "https://raw.githubusercontent.com/rpp5501/deep-learning-synthesis/main/"
+BOOKS = json.loads((ROOT / "config/sources.json").read_text(encoding="utf-8"))
+NAMES = {"aggarwal": "Aggarwal", "bishop": "Bishop", "bishop-errata": "Errata",
+         "bulte": "Chemnitz et al.", "prince": "Prince", "berlyand-jabin": "Berlyand & Jabin",
+         "su": "RoFormer", "vaswani": "Vaswani et al.", "shazeer": "Shazeer", "ainslie": "GQA"}
+LABS = ["01-attention", "02-recurrence", "03-blocks", "04-decoding"]
+PARTS = ("attention", "recurrence", "blocks", "positions")
+# Logical tags follow the manuscript, never the PDF page offsets.
+STARTS = ["ATTENTION/01", "RECURRENCE/01", "BLOCKS/01", "POSITION/01"]
+RECALL = {
+    "RECALL/01": ["ATTENTION/02", "ATTENTION/01", "ATTENTION/04"],
+    "RECALL/02": ["ATTENTION/03", "ATTENTION/05", "ATTENTION/06", "ATTENTION/07"],
+    "RECURRENCE/RECALL": ["RECURRENCE/04", "RECURRENCE/02", "RECURRENCE/03",
+                          "RECURRENCE/05", "RECURRENCE/06"],
+    "BLOCKS/RECALL": ["BLOCKS/02", "BLOCKS/01", "BLOCKS/03", "BLOCKS/05", "BLOCKS/06"],
+    "RECALL/05": ["POSITION/02", "DECODING/01", "DECODING/02", "DECODING/03"],
+}
+EXERCISES = [
+    ("PRACTICE/01", "SOLUTIONS/01"), ("RECURRENCE/PRACTICE", "RECURRENCE/SOLUTIONS"),
+    ("BLOCKS/PRACTICE", "BLOCKS/SOLUTIONS"), ("PRACTICE/04", "SOLUTIONS/04"),
+]
+# Select the passages cited by the summaries, including the separate correction sheet.
+RECALL_SOURCES = {
+    "RECALL/01": ["prince:214", "bishop:366"],
+    "RECALL/02": ["bishop:404", "bishop-errata:5", "prince:239", "bulte:98"],
+    "RECURRENCE/RECALL": ["aggarwal:273", "aggarwal:286", "aggarwal:288",
+                          "aggarwal:443", "bishop:390"],
+    "BLOCKS/RECALL": ["bishop:367", "bishop:404", "bishop-errata:4", "prince:214"],
+    "RECALL/05": ["su:5", "shazeer:4", "ainslie:2"],
+}
+
+
+def rows(stem):
+    with (ROOT / "knowledge" / (stem + ".csv")).open(encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+PAPERS = {r["id"]: r for r in rows("papers")}
+
+
+def reading_map():
+    lessons = defaultdict(list)
+    for part in PARTS:
+        for r in rows(part):
+            n = int(r["lesson"])
+            prefix = part.upper()
+            if part == "positions":
+                prefix, n = ("POSITION", n) if n <= 3 else ("DECODING", n - 3)
+            lessons[f"{prefix}/{n:02}"].append(r)
+    return dict(lessons)
+
+
+def public_url(r):
+    source = r["source"]
+    page = r["pdf_page"]
+    if source in PAPERS:
+        return f"https://arxiv.org/pdf/{PAPERS[source]['version']}#page={page}"
+    book = BOOKS[source]
+    if "pdf_url" in book:
+        return book["pdf_url"] + "#page=" + page
+    return book["chapter_urls"][r["chapter"]]
+
+
+def target(r, available):
+    if r["source"] in available:
+        return "../sources/" + BOOKS[r["source"]]["filename"], int(r["pdf_page"])
+    return public_url(r)
+
+
+def action(destination):
+    """The public interface counts pages from 1. PDF destinations count from 0."""
+    if isinstance(destination, int):
+        return dict(kind=pdf.LINK_GOTO, page=destination-1, to=pdf.Point(0, 0))
+    if isinstance(destination, tuple):
+        name, page = destination
+        return dict(kind=pdf.LINK_GOTOR, file=name, page=page-1, to=pdf.Point(0, 0))
+    if not destination.startswith("https://"):
+        raise ValueError(destination)
+    return dict(kind=pdf.LINK_URI, uri=destination)
+
+
+def section(tag):
+    return tag.lower().replace("/", "-")
+
+
+def index_links(lessons, pages, available, folder):
+    """Build the public reading guide and an optional browser companion for local PDFs."""
+    md = ["# Find the source passage", "",
+          "Choose a lesson, then follow a source link. Numbers beside authors are printed "
+          "pages. The PDF column counts from the first page of the cited edition. "
+          "Some publishers require access or open at the chapter. Use the locator to "
+          "find the passage. [Editions](../config/sources.json) · [Papers](../knowledge/papers.csv)", ""]
+    html = ['<!doctype html><html lang="en"><meta charset="utf-8">',
+            '<meta name="viewport" content="width=device-width,initial-scale=1">',
+            '<title>From memory to attention · Source passages</title>',
+            '<style>body{font:17px/1.55 system-ui;color:#162f45;max-width:52rem;margin:auto;'
+            'padding:2rem}h1,h2{line-height:1.2}h2{margin-top:2.6rem}a{color:#006d68;'
+            'text-underline-offset:.15em}li{margin-bottom:1em}span{color:#44576a}'
+            'section:target{border-left:3px solid #006d68;padding-left:1rem}</style>',
+            '<h1>Find the source passage</h1><p>Open a chapter page or follow an author '
+            'link to the source. Book links use your local copies when available. '
+            'Paper links open online. The PDF count starts at the first page of the file.</p>']
+    for tag, records in lessons.items():
+        if tag in STARTS:
+            html.append('<nav>' + ' · '.join(
+                f'<a href="#{section(t)}">{escape(t.split("/")[0].title())}</a>'
+                for t in STARTS) + '</nav>')
+        number, title = pages[tag]
+        key = section(tag)
+        md.extend([f"## {key.replace('-', ' ').title()}", "", f"**{number} · {title}**", "",
+                   "| Source | PDF | Passage | What to check |", "| --- | ---: | --- | --- |"])
+        html.append(f'<section id="{key}"><h2><a href="book-local.pdf#page={number}">'
+                    f'{number} · {escape(title)}</a></h2><ul>')
+        for r in records:
+            name = NAMES[r["source"]] + " " + r["printed_page"]
+            locator = r["locator"]
+            check = r["check"]
+            page = r["pdf_page"]
+            idea = r["idea"]
+            md.append(f"| [{name}]({public_url(r)}) | {page} | {locator} | **{idea}** · {check} |")
+            href = target(r, available)
+            if isinstance(href, tuple):
+                href = f"{href[0]}#page={href[1]}"
+            html.append(f'<li><a href="{escape(href)}">{escape(name)}</a> · '
+                        f'{escape(locator)} <span>(PDF {page})</span><br>'
+                        f'<strong>{escape(idea)}</strong> · {escape(check)}</li>')
+        html.append('</ul></section>')
+        md.append("")
+    md.extend(["## Books and corrections", ""])
+    for book in BOOKS.values():
+        md.append(f"- {book['authors']}, [{book['title']}]({book['url']}) · {book['edition']}")
+    md.extend(["", "## Papers", ""])
+    for paper in PAPERS.values():
+        md.append(f"- {paper['authors']}, [{paper['title']}]({paper['url']}) · {paper['version']}")
+    (folder / "references.md").write_text("\n".join(md)+"\n", encoding="utf-8", newline="\n")
+    if available:
+        (folder / "references.html").write_text("\n".join(html)+"\n", encoding="utf-8")
+
+
+TEAL = (0, .39, .37)
+
+
+def footer(page, items):
+    x, y = 47, 698
+    for label, dest in items:
+        size = 9.3
+        width = pdf.get_text_length(label, fontname="hebo", fontsize=size)
+        if x+width > 468:
+            raise ValueError(f"Link overflow on {page.number+1}: {label}")
+        page.insert_text((x, y), label, fontsize=size, fontname="hebo", color=TEAL)
+        page.draw_line((x, y+2.3), (x+width, y+2.3), color=TEAL, width=.55)
+        page.insert_link(dict(action(dest), **{"from": pdf.Rect(x-3, y-13, x+width+3, y+6)}))
+        x += width+13
+
+
+def source_items(records, available):
+    groups = defaultdict(dict)
+    for r in records:
+        groups[r["source"]][int(r["printed_page"])] = target(r, available)
+    for name, group in groups.items():
+        # Separate targets for each local page. Group identical publisher URLs.
+        by_target = defaultdict(list)
+        for n in sorted(group):
+            by_target[group[n]].append(str(n))
+        for i, (dest, numbers) in enumerate(by_target.items()):
+            prefix = NAMES[name] + " " if i == 0 else ""
+            yield prefix + ", ".join(numbers), dest
+
+
+def link_document(doc, tags, pages, lessons, available):
+    """Use visible labels for every target, including exact pages in another PDF."""
+    local = bool(available)
+    index = {r["source"] + ":" + r["printed_page"]: r
+             for records in lessons.values() for r in records}
+    for page, tag in zip(doc, tags, strict=True):
+        items = []
+        if tag in lessons:
+            items.append(("Passage notes", REPO + "docs/references.md#" + section(tag)))
+            items.extend(source_items(lessons[tag], available))
+        elif tag == "READING GUIDE" or tag in RECALL:
+            guide = tag == "READING GUIDE"
+            topics = STARTS if guide else RECALL[tag]
+            headings = [s for b in page.get_text("dict", flags=pdf.TEXTFLAGS_TEXT)["blocks"]
+                        for line in b["lines"] for s in line["spans"]
+                        if abs(s["size"]-12.2) < .1 and "Bold" in s["font"]]
+            for span, lesson in zip(headings, topics, strict=True):
+                n = pages[lesson][0]
+                if len(doc) >= n and tags[n-1] == lesson:
+                    dest = n
+                elif local:
+                    dest = ("book-local.pdf", n)
+                else:
+                    dest = RAW + f"docs/book.pdf#page={n}"
+                box = pdf.Rect(span["bbox"])
+                label = f"p. {n}"
+                right = 493
+                left = right - pdf.get_text_length(label, fontname="helv", fontsize=9)
+                if box.x1+5 > left:
+                    raise ValueError(f"Heading overlaps page link on {tag}")
+                y = span["origin"][1]
+                page.insert_text((left, y), label, fontsize=9, color=TEAL)
+                page.draw_line((left, y+2), (right, y+2), color=TEAL, width=.55)
+                page.insert_link(dict(action(dest), **{"from": pdf.Rect(box.x0, box.y0, right, box.y1+2)}))
+            items = [("Source index", REPO+"docs/references.md")]
+            if guide:
+                items.append(("Recall sheets", pages["RECALL/01"][0]))
+            else:
+                items.extend(source_items([index[key] for key in RECALL_SOURCES[tag]], available))
+        else:
+            for i, pair in enumerate(EXERCISES):
+                if tag in pair:
+                    practice, answers = pair
+                    other = ("Worked solutions", answers) if tag == practice else ("Questions", practice)
+                    items = [("Revisit lesson", pages[STARTS[i]][0]), (other[0], pages[other[1]][0]),
+                             (f"Lab {i+1:02}", REPO+"notebooks/"+LABS[i]+".ipynb")]
+                    break
+        if not items:
+            raise ValueError(f"Missing navigation for {tag}")
+        footer(page, items)
+    if local:
+        # Remote /XYZ coordinates use the other book's bottom-left origin.
+        # Fit the whole destination page regardless of its size or crop box.
+        for page in doc:
+            for link in doc.reload_page(page).get_links():
+                if link["kind"] == pdf.LINK_GOTOR:
+                    doc.xref_set_key(link["xref"], "A/D", f"[{link['page']} /Fit]")
