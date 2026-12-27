@@ -1,0 +1,44 @@
+* {box-sizing:border-box}
+body {margin:0 auto; max-width:49rem; color:#15334a; background:#f2f6f5;
+      font:1.09rem/1.53 Georgia,serif}
+nav,article {background:white; padding:clamp(1rem,5vw,3rem); margin:1rem auto}
+nav,header,footer,summary,h1,h2,blockquote,p:last-of-type>em:only-child {
+  font-family:system-ui,sans-serif}
+nav,header,footer {color:#006a64; font-size:.86rem}
+nav {padding-block:1.45rem}
+header {font-weight:bold; letter-spacing:.06em; padding-bottom:.6em;
+        border-bottom:1.5px solid #006a64}
+header span {float:right}
+summary {cursor:pointer; font-weight:600; font-size:1.12rem; margin-top:.6rem}
+a,h2 {color:#006a64}
+a:hover,a:focus {color:#963e20}
+h1 {font-size:1.84rem; line-height:1.14; letter-spacing:-.025em}
+h2 {font-size:1.12rem; line-height:1.25; margin:1.5em 0 .35em}
+p {margin:.67em 0}
+blockquote {background:#ecf5f3; padding:.21em 1em; border-left:4px solid #00716b;
+            margin:1.3em 0; font-size:.95em}
+math {font-family:"Cambria Math","STIX Two Math","Latin Modern Math",math}
+math[display="block"] {display:block math; margin:1em auto; padding:.2em 0;
+                        font-size:1.12em; overflow:visible}
+img {display:block; width:100%; height:auto; margin:1em auto}
+article>p:last-of-type>em:only-child {color:#496072; font-size:.82em; font-style:normal}
+footer {padding-top:.65em; margin-top:1.5em; border-top:1px solid #bdcecc}
+@media (max-width:38rem) {
+  body {font-size:1rem}
+  article,nav {margin:.45rem auto}
+  h1 {font-size:1.52rem}
+  math[display="block"] {overflow-x:auto; padding-block:.45em}
+}
+@page {size:A4; margin:17mm}
+@media print {
+  body {background:white; font-size:11pt; line-height:1.35; max-width:none}
+  nav,footer {display:none}
+  article {margin:0; padding:0}
+  article+article {break-before:page}
+  h1,h2 {break-after:avoid}
+  h1 {font-size:20pt}
+  h2 {font-size:12pt; margin-top:1em}
+  math[display="block"],blockquote,img {break-inside:avoid}
+  img {max-width:15cm}
+  a {text-decoration:none}
+}

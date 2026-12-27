@@ -178,6 +178,7 @@ def offline(edition, pages, lessons, available):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--pandoc", action="store_true", help="Offline HTML with MathML via Pandoc")
     mode.add_argument("--latex", action="store_true", help="Use Tectonic without PDF navigation")
     mode.add_argument("--local-links", action="store_true", help="Also link to books in sources/")
     args = parser.parse_args()
@@ -201,7 +202,10 @@ if __name__ == "__main__":
         for chart in charts:
             plotters[group](chart, OUT / f"{chart}.png")
     for edition in ("book", "review"):
-        if args.latex:
+        if args.pandoc:
+            from scripts.pandoc_html import export
+            export(edition, read_pages(edition), contents(edition), pages, lessons, OUT)
+        elif args.latex:
             # Keep native drafts separate from reviewed, linked portable editions.
             native = OUT / "latex"
             native.mkdir(exist_ok=True)

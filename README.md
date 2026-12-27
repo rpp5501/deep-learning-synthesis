@@ -66,6 +66,12 @@ The runner executes each notebook's Python cells in order with a fresh namespace
 
 The build renders the [chapter](book.tex) and [review](review.tex) into `build/` using Matplotlib and PyMuPDF. Once the dependencies are installed, the build works offline. It regenerates the figures, checks page fit and adds PDF bookmarks. The two PDFs in `docs/` are reviewed snapshots. An optional native typesetting route, `python scripts/build.py --latex`, requires Tectonic and its support bundle. Native drafts go to `build/latex/` and have different pagination and navigation.
 
+## Read offline with Pandoc
+
+For a reflowable edition, run `python scripts/build.py --pandoc` with Pandoc 3.14. Open `build/book.html` or `build/review.html` in a browser with native MathML support. Each file embeds the diagrams and styles. Keep the two files together for jumps from review topics to the book. External source links require a connection.
+
+The exporter expands the lesson macros and checks the number of formulas, headings and figures. Use the browser print dialog for a paper copy. Choose A4, disable browser headers and footers, and enable backgrounds for the tinted boxes. Browser fonts and scaling can change pagination. The PDFs in `docs/` use the portable renderer for fixed page numbers and source navigation.
+
 ## Check the reasoning
 
 - The [review record](audits/attention.md) separates proofs, numerical tests and remaining questions.
