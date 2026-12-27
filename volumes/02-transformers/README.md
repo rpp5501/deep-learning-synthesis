@@ -2,7 +2,7 @@
 
 ## From memory to attention
 
-Read the [chapter](../../docs/book.pdf) or the [recall sheets](../../docs/review.pdf). The four parts share a three-record example. Each adds one way to distinguish mechanisms that can produce the same number.
+Read the [chapter](../../docs/book.pdf) or the [recall sheets](../../docs/review.pdf). The four parts and the chapter on tiling share a three-record example. Each adds one way to distinguish mechanisms that can produce the same number.
 
 | Part | Manuscript | Practice and solutions | Recall |
 | --- | --- | --- | --- |
@@ -13,9 +13,20 @@ Read the [chapter](../../docs/book.pdf) or the [recall sheets](../../docs/review
 
 The [labs](../../notebooks/) follow the same order. See the [reading map](../../knowledge/README.md) for page references and the [review record](../../audits/attention.md) for what has been checked.
 
-## Next chapter
+## Longer derivations
 
-Start with a single query whose scores arrive in chunks. Derive a stable running maximum, denominator and weighted sum. Use them to recover exact softmax attention without storing the entire score matrix. Compare against the dense calculation on uneven tiles, extreme scores and partially masked rows. Treat memory accounting separately from measured hardware performance.
+- [Scores and dynamics](attention-depth.tex) covers covariance, the softmax spectrum, independent permutations and a fixed-horizon Euler bound.
+- [Recurrence](recurrence-depth.tex) tracks vector gradients, reset placement and nonlinear score rankings.
+- [Blocks](blocks-depth.tex) follows head deletion through normalization and derives the Jacobian.
+- [Decoding](decoding-depth.tex) covers rotary frequencies, masked gradients and copying costs.
+
+## Exact attention in tiles
+
+Read [the chapter](tiles.tex) alongside [Lab 05](../../notebooks/05-tiles.ipynb). Derive a two-scalar and one-vector summary for each query, merge tiles, reconstruct gradients and compare with a changed kernel. Then try [the exercises](../../exercises/tiles.tex). The [extra recall pages](depth-recall.tex) cover the longer arguments and tile invariants.
+
+## Transfer
+
+Attempt the [fresh case](../../exercises/transfer.tex) after a day away. Record the predicted mask, derivatives and ablation before turning to the key.
 
 ## Later work
 

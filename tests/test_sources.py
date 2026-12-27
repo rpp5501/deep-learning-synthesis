@@ -35,7 +35,7 @@ def test_lesson_anchors_and_corrections():
     papers = {p["id"]: int(p["pages"]) for p in rows("papers.csv")}
     pages = {name: spec["pages"] for name, spec in MANIFEST.items()} | papers
     anchors = []
-    for lesson in ("attention", "recurrence", "blocks", "positions"):
+    for lesson in json.loads((ROOT / "config/lessons.json").read_text())["parts"]:
         evidence = rows(lesson + ".csv")
         assert evidence
         anchors.extend(evidence)

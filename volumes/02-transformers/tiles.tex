@@ -1,0 +1,159 @@
+\lesson{TILES  /  01}{A row too long to keep}
+
+The first query reads values 2, 4 and 6 with relative weights 2, 1 and 2. Suppose the first key arrives alone. Its read is 2. The next two arrive together. Their read is $16/3$. Should the final answer be the average of those two reads?
+
+\topic{Save the evidence for each read}
+
+Averaging gives $11/3$. The correct answer is 4. The first part carried mass 2 and the second mass 3. Multiply each part's read by its mass, add, then divide by the combined mass.
+
+\[
+y=\frac{2\cdot 2+3\cdot(16/3)}{2+3}=4.
+\]
+
+For scores $s_j$ and vector values $v_j$, it is enough to keep the denominator and the weighted sum. Neither requires retaining earlier scores. There is one complication. Adding 1000 to every score leaves the answer unchanged but overflows the exponentials in double precision.
+
+\topic{Choose a local origin}
+
+For any nonempty set $I$ of visible keys with finite scores, store
+
+\[
+m=\max_{j\in I}s_j,\quad d=\sum_{j\in I} e^{s_j-m},\quad z=\sum_{j\in I} e^{s_j-m} v_j .
+\]
+
+Every exponential lies in $(0,1]$ in real arithmetic and at least one is one. Hence $1\leq d\leq |I|$. The ratio $z/d$ is unchanged because both sums were scaled by $e^{-m}$. We store two scalars and one vector of width $d_v$ per query.
+
+\focus{Suppose a later key has twice the unshifted weight of the previous largest key. Before adding the newcomer, what should happen to the old $d$ and $z$?}
+
+\credit{Milakov and Gimelshein, pp. 2-3, Algorithms 2-3. Dao et al., p. 5, Algorithm 1. The first partition is reproduced in Lab 05.}
+
+\lesson{TILES  /  02}{Change the ruler, keep the read}
+
+A larger maximum changes the units of both stored sums. If the new maximum rises by $\ln 2$, each previous weight must be halved. Start with the middle record alone to force this change.
+
+\chart{merge}
+
+\topic{Derive the update}
+
+Let the next visible score be $s$ and its value $v$. The new origin is $m'=\max(m,s)$. For each old key, $e^{s_j-m'}=e^{s_j-m}e^{m-m'}$. The second factor is common to every old term. Write $a=e^{m-m'}$ and $b=e^{s-m'}$. Then
+
+\[
+d'=ad+b,\qquad z'=az+bv.
+\]
+
+With one key the state is $(s,1,v)$. The rescaling identity proves by induction that the three stored quantities equal the definitions in Tiles 01 after every step. No division is needed until the final key.
+
+\topic{Test a change of order}
+
+Start with value 4 and score zero. Add value 2 with score $\ln 2$. The new mass is $1/2+1=1.5$ and the numerator is $4/2+2=4$. Add the last value with the same maximum. The result is $10/2.5=4$.
+
+\focus{Try the second query. Its largest weight occurs twice too. Its numerator is 11 and its mass is 2.5. An algorithm returning 4 on both queries has lost information.}
+
+\credit{Milakov and Gimelshein, p. 3, Algorithm 3 and Theorem 1. We extend the running normalizer to a weighted vector.}
+
+\lesson{TILES  /  03}{Can two workers merge answers?}
+
+Two workers summarize disjoint halves of a row. Can they discard their keys before meeting?
+
+\topic{Convert to a common scale}
+
+Write $m=\max(m_A,m_B)$, $a=e^{m_A-m}$ and $b=e^{m_B-m}$. Converting both summaries to this origin gives
+
+\[
+(m,d,z)=(m,\; a d_A+b d_B,\; a z_A+b z_B).
+\]
+
+The two parts are disjoint, so these are exactly the sums for their union. The merged summary depends only on the union. By induction any binary tree of disjoint merges gives the same summary in exact arithmetic. Floating-point addition can change rounding with the tree order.
+
+\topic{Empty tiles are legal}
+
+A causal row may see no keys in one tile. Skip that part for that row. Algebraically the empty summary has mass zero and numerator zero with maximum $-\infty$. Two empty parts need an explicit rule. Subtracting their infinite maxima would produce an undefined value.
+
+Lab 05 uses zero as a temporary origin for a still-empty row. All its exponentials are then zero and its saved maximum remains $-\infty$. As soon as a finite score appears, the old scale factor becomes zero. Reject a row whose final mass is zero.
+
+\topic{Walk a rectangular example}
+
+In a $2\times5$ score matrix let row zero see only keys 3 and 4. With key tiles of width two the first tile contributes nothing, the second contributes key 3 and the last contributes key 4.
+
+\focus{Why does returning the zero vector for an entirely hidden row require a separate convention? No distribution on the empty set sums to one.}
+
+\credit{Milakov and Gimelshein, p. 4, parallel reduction. Dao et al., p. 5, Algorithm 1. Empty support handling is the policy of this implementation.}
+
+\lesson{TILES  /  04}{Which arrays have to exist?}
+
+Take 4,096 queries and keys. A single square score matrix in 32-bit floats occupies 64 MiB. Does the entire matrix have to exist at once?
+
+\chart{tiles}
+
+\topic{Work one rectangle at a time}
+
+Take $r$ query rows and $c$ keys. Form only the $r\times c$ scores. Apply the visibility rule before computing row maxima. Update one summary per row, then advance the key range. After the last range, divide each numerator by its mass and emit the output.
+
+At $r=64$ and $c=128$ one such score tile uses 32 KiB. Several arrays of this shape may coexist. The example compares one array in each layout, without claiming a peak memory measurement.
+
+\topic{Count operations and storage separately}
+
+For $N$ queries and $M$ records the dense dot products and weighted sums still require order $NM(d_k+d_v)$ arithmetic. With fixed tile sizes, the running summary for a query tile uses $r(d_v+2)$ elements. The lab retains all output rows and two scalars per row for backward. A supplied dense mask adds $NM$ booleans. A causal predicate can be generated locally.
+
+\focus{FlashAttention arranges computation around fast on-chip memory and data movement. Our Python implementation exposes the algebra. It allocates temporary tensors and makes no kernel speed claim.}
+
+\credit{Dao et al., pp. 5-6, Algorithm 1 and IO analysis. Aggarwal, p. 485, exercise 2. The diagram scales the traversal down to six queries and nine keys.}
+
+\lesson{TILES  /  05}{Rebuild a probability on demand}
+
+A loss arrives after the score tiles were discarded. Can we compute the gradient of an early key without replaying every other key first?
+
+\topic{Keep two row scalars}
+
+Save $m_i,d_i$ and the final output $y_i$ for each row. Given a tile of the original projected inputs, reconstruct its permitted probabilities as $p_{ij}=e^{s_{ij}-m_i}/d_i$. Use zero for forbidden entries. The maximum and denominator must come from the entire row.
+
+\topic{Differentiate one row}
+
+Use column values here. Write $g_i=\nabla_{y_i}L$. At fixed scores the value derivative is $p_{ij}g_i$. At fixed values, the softmax derivative gives $\partial y_i/\partial s_{ij}=p_{ij}(v_j-y_i)$. Contracting with $g_i$ gives a scalar.
+
+\[
+E_{ij}=\frac{\partial L}{\partial s_{ij}}
+=p_{ij}(g_i^\top v_j-g_i^\top y_i).
+\]
+
+The second inner product is shared by all keys. It replaced an apparent second sweep to sum the probability derivatives. For the first query and unit upstream derivative the three score gradients are $(-0.8,0,0.8)$. They sum to zero as a common shift must.
+
+\topic{Accumulate by tiles}
+
+Return to row matrices. With $S=QK^\top/\sqrt{d_k}$ and upstream matrix $G$, the chain rule gives
+
+\[
+\nabla_V L=A^\top G,\quad
+\nabla_Q L=EK/\sqrt{d_k},\quad
+\nabla_K L=E^\top Q/\sqrt{d_k}.
+\]
+
+Each tile contributes to its query rows and its key and value rows. Add contributions across tiles. The implementation computes first derivatives with a fixed mask and no dropout.
+
+\credit{Dao et al., Appendix B, pp. 20-21, Algorithms 3-4. See Recurrence 07 for the two differential paths and Lab 05 for a signed gradient check.}
+
+\lesson{TILES  /  06}{When does the kernel change?}
+
+One proposal divides softmax attention into tiles. Another replaces the exponential with a feature dot product. Can they both promise the same answers?
+
+\topic{Factor a different similarity}
+
+For each query and key use feature columns $a_i,b_j$ of width $r$. Assume $a_i^\top b_j\geq0$ and positive total mass for every query. With all keys visible, move the query outside the sums.
+
+\[
+y_i^\top=\frac{\sum_j(a_i^\top b_j)v_j^\top}{\sum_j a_i^\top b_j}
+=\frac{a_i^\top(\sum_j b_j v_j^\top)}{a_i^\top(\sum_j b_j)}.
+\]
+
+Keep an $r\times d_v$ matrix and one length-$r$ vector. Computing both summaries and all reads takes order $(N+M)r(d_v+1)$ operations, excluding feature construction. With a causal prefix the summaries can grow one key at a time. Arbitrary masks need not permit a shared summary.
+
+\topic{A two-key witness}
+
+Take a scalar query 1, keys 0 and 1, values 0 and 1. Softmax reads $e/(1+e)$. Choose the positive feature $g(x)=1+x$ on these inputs. The similarities are 2 and 4, so the factored read is $2/3$. Rearranging the sums is exact for the chosen kernel. Changing the kernel changed the prediction.
+
+\topic{Choose an experiment}
+
+Compare a factored calculation against its own explicit matrix first. Then compare with softmax. The first test checks implementation. The second measures a difference between models. For exact tiling the dense softmax itself is the reference.
+
+\focus{Lab 05. Use the running three tokens. Which comparison should agree to floating-point tolerance? Which discrepancy would survive in exact arithmetic?}
+
+\credit{Prince, p. 239, problem 12.10. Dao et al., p. 5, Theorem 1. The two-key example and work counts are derived here.}

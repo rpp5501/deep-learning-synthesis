@@ -88,3 +88,14 @@ def test_residual_jacobian_with_and_without_final_norm(lab):
     close(lab["jac"], zero.new_full((2, 2), .5))
     composite = torch.autograd.functional.jacobian(lambda x: lab["norm"](lab["step"](x)), zero)
     close(composite, zero.new_zeros(2, 2))
+
+
+def test_deletion_depends_on_observation_point(lab):
+    x, ablate, block = lab["X"], lab["ablate"], lab["block"]
+    assert lab["Y"][0].abs().min() > 0
+    close(ablate(x, 0), block(x, pre=False))
+    assert not torch.allclose(ablate(x, 1), block(x, pre=False))
+    close(ablate(x, 1, True), block(x, pre=True))
+    changed = x.new_tensor([[2., -1.], [3., 1.], [.1, .3], [.7, -.8]])
+    close(ablate(changed, 0), block(changed, pre=False))
+    assert not torch.allclose(ablate(changed, 1, True), block(changed, pre=True))

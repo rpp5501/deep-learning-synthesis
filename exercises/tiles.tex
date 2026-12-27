@@ -1,0 +1,51 @@
+\lesson{TILES  /  PRACTICE}{Reconstruct the missing row}
+
+Use finite scores and real arithmetic. A mask entry of true permits access. Solve the questions before turning the page.
+
+\topic{1. A misleading agreement}
+
+Take the first query with relative weights $(2,1,2)$ and values $(2,4,6)$. Split off the middle key. Why does averaging the two tile reads happen to work? Change only one value by one unit to expose the error.
+
+\topic{2. Merge in a new coordinate system}
+
+Two summaries are $(\ln 3,2,8)$ and $(\ln 6,1.5,12)$. Give the merged maximum, denominator, numerator and read. What changes if every original score increases by 1000?
+
+\topic{3. Empty at first}
+
+A query sees only the last two of five records, with scores $\ln 2$ and zero and values 8 and 5. Split the keys into widths 2, 2 and 1. Describe the state after each tile. What if padding removes the last two records too?
+
+\topic{4. Signs in the backward pass}
+
+Use the same two visible records as in question 3 and an upstream derivative of $-3$. Calculate both value derivatives and both score derivatives. Give a reason for each sum.
+
+\topic{5. Challenge / a memory claim}
+
+A developer tiles scores into rectangles of $64\times128$ but supplies an explicit boolean mask of shape $8192\times8192$. Count the bytes for one float32 score tile and for the mask at one byte per entry. Give an alternative for causal visibility after a prefix.
+
+\focus{Lab 05. Try the first three problems with the merge function. Add a branch for an empty summary before asking it to take a maximum.}
+
+\credit{Original exercises on online normalization, reconstruction and memory accounting.}
+
+\lesson{TILES  /  SOLUTIONS}{Check mass, signs and units}
+
+\topic{1. An accidental tie}
+
+The outside keys average to 4 and the middle key also gives 4. Raise the middle value to 5. Averaging the two reads now gives 4.5. Weighting them by their masses gives $(4\cdot4+1\cdot5)/5=4.2$.
+
+\topic{2. Change both old sums}
+
+The first scale factor is $3/6=1/2$ and the second is one. Thus $m=\ln 6$, $d=1+1.5=2.5$, $z=4+12=16$ and $y=6.4$. A common score increase adds 1000 to the maximum only. Never exponentiate that large maximum to compute the ratio.
+
+\topic{3. Recognize the empty state}
+
+Start with $(-\infty,0,0)$. The first tile leaves it unchanged. The second sees one record, giving $(\ln 2,1,8)$. The last adds half a unit of mass and 2.5 to the numerator, giving $(\ln 2,1.5,10.5)$. The read is 7. If the entire row is hidden the lab raises an error before dividing.
+
+\topic{4. Different conservation rules}
+
+The weights are $2/3$ and $1/3$, so the value derivatives are $-2$ and $-1$. Their sum $-3$ is the effect of shifting both values by one unit per unit of perturbation. The score derivatives are $-2(8-7)=-2$ and $-1(5-7)=2$. Their sum vanishes because a common score shift leaves the read unchanged.
+
+\topic{5. Include the mask}
+
+A tile requires $64\cdot128\cdot4=32768$ bytes, or 32 KiB. The mask requires $8192^2=67108864$ bytes, or 64 MiB. It is 2048 times as large as one score tile. For an append, compare key indices with $P+i$ inside each tile. Use indices relative to the full append, including the query tile offset.
+
+\credit{The byte count concerns the two named arrays. It excludes other live tensors and allocator overhead.}

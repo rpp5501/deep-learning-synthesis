@@ -74,7 +74,7 @@ For instance, take two scalar heads that keep the first and second feature respe
 
 \topic{Delete a head}
 
-With other weights fixed, deleting head $h$ preserves this layer exactly on a given input if and only if $Y_h O_h=0$ there. To judge an approximate deletion, measure the change in task loss on held-out examples. Equality on one row establishes neither result.
+With other weights fixed, deleting head $h$ preserves the projected update $M(X)$ exactly on a given input if and only if $Y_h O_h=0$ there. To judge an approximate deletion, measure the change in task loss on held-out examples. Equality on one row establishes neither result.
 
 \credit{Bishop and Bishop, p. 368 and exercise 12.5, p. 404. Aggarwal, p. 451, motivates the pruning question. The two-feature counterexample is original. No pruning rate is inferred.}
 

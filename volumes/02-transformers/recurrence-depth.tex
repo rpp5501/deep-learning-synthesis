@@ -1,0 +1,149 @@
+\lesson{RECURRENCE  /  08}{Which way do the arrows run?}
+
+The receiver reused one scalar three times. Replace the scalar by a matrix. Which matrix do you meet first on the way back?
+
+\chart{bptt}
+
+\topic{Use a column for each perturbation}
+
+For $h_t=\tanh(W h_{t-1}+Uu_t+b)$ of width $d$, put $D_t=\mathrm{diag}(1-h_t^2)$ with componentwise squares. A change in state is first multiplied by $W$ and then by $D_t$, so $J_t=D_t W$ has shape $d\times d$.
+
+A perturbation of $h_1$ reaches $h_3$ as $J_3 J_2\,dh_1$. For a final loss, $dL=g_3^\top dh_3$. Move the matrices to the gradient side.
+
+\[
+g_1=J_2^\top J_3^\top g_3 .
+\]
+
+For a sum of local losses $\ell_t(h_t)$, initialize $g_T=\nabla\ell_T$. Each earlier state receives a direct signal and the signal from its successor.
+
+\[
+g_t=\nabla\ell_t+J_{t+1}^\top g_{t+1},\qquad
+\nabla_W L=\sum_t (D_t g_t)h_{t-1}^\top .
+\]
+
+The outer product follows because changing $W_{ij}$ changes preactivation $i$ by $h_{t-1,j}$ per unit. The sum counts every use of the shared parameter. The diagram uses the earlier linear receiver, with $D_t=1$.
+
+\credit{Berlyand and Jabin, Appendix A, p. 144, Eq. A.8. Aggarwal, pp. 273-274 and 279. Lab 02 swaps two noncommuting transitions.}
+
+\continued{Can eigenvalues predict memory?}
+
+Suppose each state Jacobian has largest singular value at most $\rho$. Each multiplication stretches a vector by at most this factor. The same is true for its transpose. With only a final loss,
+
+\[
+\|g_j\|_2\leq \rho^{T-j}\|g_T\|_2 .
+\]
+
+A bound below one guarantees decay. A bound above one permits growth. It cannot tell us that the signal points along an expanding direction.
+
+\topic{A shear with two unit eigenvalues}
+
+Consider a linear transition $J(a,b)=(a+2b,b)$. Its matrix is upper triangular with ones on both diagonal entries. Repeated application adds $2b$ each time, so
+
+\[
+J^n(0,1)=(2n,1),\qquad \|J^n(0,1)\|_2=\sqrt{4n^2+1}.
+\]
+
+At ten steps a unit vector grows more than twentyfold. The direction $(1,0)$ stays fixed. Powers of the transpose produce the same growth on the opposite coordinate. Eigenvalues alone missed this finite-time effect.
+
+\topic{A gate can reverse the prediction}
+
+Give a two-unit recurrent layer the same weight 3.5 on every hidden connection. Along the common direction its linear part multiplies by 7. At zero preactivation a sigmoid has slope $1/4$, giving a local gain of 1.75. At preactivation 5 the gain is about 0.047. The difference direction is killed by the weight matrix.
+
+\focus{Lab 02. Compare $J_3 J_2$ with $J_2 J_3$. A shared weight can still produce different Jacobians at different steps because the activation slopes change.}
+
+\credit{Aggarwal, p. 279, Eq. 8.6 and p. 304, exercise 4. The local gains assume equal preactivations in the two units.}
+
+\lesson{RECURRENCE  /  09}{Where does a gate act?}
+
+A reset gate suppresses one coordinate. Does it matter which side of a matrix receives the gate? First locate the two recurrent states in an LSTM.
+
+\chart{cell}
+
+\topic{Four projections in one multiplication}
+
+Use columns of input width $p$ and hidden width $d$. Stack $u_t$ above $h_{t-1}$ into $x$. Compute $W x+b$ with $W$ of shape $4d\times(p+d)$ and $4d$ biases. Split the result into consecutive length-$d$ pieces $a_f,a_i,a_o,a_b$.
+
+\[
+f=\sigma(a_f),\quad i=\sigma(a_i),\quad o=\sigma(a_o),\quad b_t=\tanh(a_b).
+\]
+
+\[
+c_t=f\odot c_{t-1}+i\odot b_t,\qquad h_t=o\odot\tanh(c_t).
+\]
+
+At fixed previous hidden state and input the cell derivative is $\mathrm{diag}(f)$. Release that restriction. Changes to $h_{t-1}$ can now affect all three gates and the proposed content. The top path alone cannot give the total derivative.
+
+\focus{Count the parameters for $p=3,d=2$ with one bias per output. There are eight rows with five weights and one bias each, or 48 scalars.}
+
+\credit{Aggarwal, pp. 286-287, section 8.5. The diagram omits peephole connections. The bundled matrix uses the gate order printed above.}
+
+\continued{Reset before or after mixing?}
+
+A GRU carries one state. Use the same joined column $x$ as on the preceding page. Let $h=h_{t-1}$. For $R,Z$ of shape $d\times(p+d)$, compute
+
+\[
+r=\sigma(Rx+b_r),\qquad z=\sigma(Zx+b_z).
+\]
+
+Our convention uses $z$ for retention. With $U$ of shape $d\times p$ and $W$ of shape $d\times d$, the candidate and update are
+
+\[
+b_t=\tanh(Uu_t+W(r\odot h)+b),\qquad
+h_t=z\odot h+(1-z)\odot b_t .
+\]
+
+\topic{One change in parentheses}
+
+Keep all biases and the input projection fixed. Compare the two hidden terms $W D_r h$ and $D_r W h$, where $D_r=\mathrm{diag}(r)$. Let $W$ swap two features. Take $h=(2,3)$ and $r=(1/4,3/4)$ as columns.
+
+Resetting before the swap yields $(9/4,1/2)$. Resetting after it yields $(3/4,3/2)$. Componentwise $\tanh$ is strictly increasing, so unequal entries remain unequal.
+
+\topic{When are both implementations equivalent?}
+
+For every $h$ at a fixed reset vector, equality requires $W D_r=D_r W$. Comparing entry $(i,j)$ gives $W_{ij}(r_j-r_i)=0$. Features with different reset factors cannot mix. A scalar reset or a diagonal matrix passes this test.
+
+\focus{Lab 02. Try equal gates, then a diagonal matrix. A single matching input cannot establish the matrix identity.}
+
+\credit{Aggarwal, p. 288, section 8.6. This comparison places one shared bias outside the reset operation in both variants.}
+
+\lesson{RECURRENCE  /  10}{Which path carries the change?}
+
+Can a decoder see the first reading after both messages have reached state 6? A single final state hides the difference. Give a query access to every state and trace the first message instead.
+
+\chart{paths}
+
+\topic{Compare local slopes}
+
+A small rise in $u_1$ reaches the three stored values with multipliers $1,1/2,1/4$. The first read therefore rises at rate $3/5$ with scores fixed. Raising just the first score moves probability toward the value 2, below the current answer 4. Its contribution is $-4/5$ per unit. Vary both together and the net slope is $-1/5$.
+
+\topic{Which scores can reverse a preference?}
+
+At fixed keys, a bilinear score $q^\top W k_j$ gives a pairwise gap $q^\top W(k_1-k_2)$. Negating the query reverses every strict preference. If the bias-free additive rule loses its nonlinearity, the query cancels from each gap. With a nonlinearity the behavior depends on the hidden width.
+
+For one scalar hidden unit and positive output weight, $\tanh(q+b_1)>\tanh(q+b_2)$ whenever $b_1>b_2$. The probabilities can vary even though the winning key never changes.
+
+\focus{Try two hidden units with opposite output signs. Can you make one key win at $q=1$ and the other at $q=-1$? Turn the page for a construction.}
+
+\credit{Aggarwal, pp. 444-445, Eqs. 12.4-12.7. The two sensitivities come from Recurrence 07. The ordering argument assumes a fixed visible set.}
+
+\continued{Two windows on the same records}
+
+Use two hidden units. Let both receive the same scalar query, with output weights $+1$ and $-1$. Give a key with center $c$ the projected offsets $(1-c,-1-c)$. Its score is
+
+\[
+s_c(q)=\tanh(q-c+1)-\tanh(q-c-1).
+\]
+
+\chart{windows}
+
+\topic{Prove the reversal}
+
+At $q=c$ the score is $2\tanh(1)$, about 1.523. At a distance of two it is $\tanh(3)-\tanh(1)$, about 0.233. These values are equal on either side because $\tanh$ is odd. Thus centers $-1$ and $1$ trade places as the query moves between them.
+
+\topic{Connect a score to a prediction}
+
+Use the two outside values 2 and 6. At $q=1$ the right key wins by about 1.290. Its weight is $1/(1+e^{-1.290})$, about 0.784. The read is approximately $2+4(0.784)=5.14$. At $q=-1$ the read is about 2.86.
+
+\focus{At zero the two scores tie. Predict the read if the middle record returns with value 4 and an arbitrary finite score. Equal outside weights keep the answer at 4.}
+
+\credit{Original width-two construction using the additive score of Aggarwal, p. 445. All numbers here use unscaled logits.}

@@ -1,0 +1,226 @@
+{
+  "parts": {
+    "attention": {
+      "tags": [
+        "ATTENTION/01",
+        "ATTENTION/02",
+        "ATTENTION/03",
+        "ATTENTION/04",
+        "ATTENTION/05",
+        "ATTENTION/06",
+        "ATTENTION/07",
+        "ATTENTION/08",
+        "ATTENTION/09",
+        "ATTENTION/10",
+        "ATTENTION/11"
+      ],
+      "lab": "01-attention",
+      "practice": [
+        "PRACTICE/01",
+        "SOLUTIONS/01"
+      ]
+    },
+    "recurrence": {
+      "tags": [
+        "RECURRENCE/01",
+        "RECURRENCE/02",
+        "RECURRENCE/03",
+        "RECURRENCE/04",
+        "RECURRENCE/05",
+        "RECURRENCE/06",
+        "RECURRENCE/07",
+        "RECURRENCE/08",
+        "RECURRENCE/09",
+        "RECURRENCE/10"
+      ],
+      "lab": "02-recurrence",
+      "practice": [
+        "RECURRENCE/PRACTICE",
+        "RECURRENCE/SOLUTIONS"
+      ]
+    },
+    "blocks": {
+      "tags": [
+        "BLOCKS/01",
+        "BLOCKS/02",
+        "BLOCKS/03",
+        "BLOCKS/04",
+        "BLOCKS/05",
+        "BLOCKS/06",
+        "BLOCKS/07",
+        "BLOCKS/08",
+        "BLOCKS/09",
+        "BLOCKS/10"
+      ],
+      "lab": "03-blocks",
+      "practice": [
+        "BLOCKS/PRACTICE",
+        "BLOCKS/SOLUTIONS"
+      ]
+    },
+    "positions": {
+      "tags": [
+        "POSITION/01",
+        "POSITION/02",
+        "POSITION/03",
+        "DECODING/01",
+        "DECODING/02",
+        "DECODING/03",
+        "DECODING/04",
+        "DECODING/05",
+        "DECODING/06"
+      ],
+      "lab": "04-decoding",
+      "practice": [
+        "PRACTICE/04",
+        "SOLUTIONS/04"
+      ]
+    },
+    "tiles": {
+      "tags": [
+        "TILES/01",
+        "TILES/02",
+        "TILES/03",
+        "TILES/04",
+        "TILES/05",
+        "TILES/06"
+      ],
+      "lab": "05-tiles",
+      "practice": [
+        "TILES/PRACTICE",
+        "TILES/SOLUTIONS"
+      ]
+    }
+  },
+  "review": {
+    "RECALL/01": {
+      "topics": [
+        "ATTENTION/03",
+        "ATTENTION/02",
+        "ATTENTION/04"
+      ],
+      "sources": [
+        "prince:214",
+        "bishop:366"
+      ]
+    },
+    "RECALL/02": {
+      "topics": [
+        "ATTENTION/03",
+        "ATTENTION/05",
+        "ATTENTION/06",
+        "ATTENTION/07"
+      ],
+      "sources": [
+        "bishop:404",
+        "bishop-errata:5",
+        "prince:239",
+        "bulte:98"
+      ]
+    },
+    "RECURRENCE/RECALL": {
+      "topics": [
+        "RECURRENCE/04",
+        "RECURRENCE/02",
+        "RECURRENCE/03",
+        "RECURRENCE/05",
+        "RECURRENCE/06"
+      ],
+      "sources": [
+        "aggarwal:273",
+        "aggarwal:286",
+        "aggarwal:288",
+        "aggarwal:443",
+        "bishop:390"
+      ]
+    },
+    "BLOCKS/RECALL": {
+      "topics": [
+        "BLOCKS/02",
+        "BLOCKS/01",
+        "BLOCKS/03",
+        "BLOCKS/05",
+        "BLOCKS/06"
+      ],
+      "sources": [
+        "bishop:367",
+        "bishop:404",
+        "bishop-errata:4",
+        "prince:214"
+      ]
+    },
+    "RECALL/05": {
+      "topics": [
+        "POSITION/02",
+        "DECODING/01",
+        "DECODING/02",
+        "DECODING/03"
+      ],
+      "sources": [
+        "su:5",
+        "shazeer:4",
+        "ainslie:2"
+      ]
+    },
+    "RECALL/06": {
+      "topics": [
+        "ATTENTION/08",
+        "ATTENTION/09",
+        "ATTENTION/11-2",
+        "RECURRENCE/08",
+        "BLOCKS/08",
+        "BLOCKS/09"
+      ],
+      "sources": [
+        "prince:239",
+        "bishop:404",
+        "bulte:69"
+      ]
+    },
+    "RECALL/07": {
+      "topics": [
+        "TILES/01",
+        "TILES/02",
+        "TILES/03",
+        "TILES/04",
+        "TILES/05",
+        "TILES/06"
+      ],
+      "sources": [
+        "online:3",
+        "dao:5",
+        "dao:21",
+        "prince:239"
+      ]
+    }
+  },
+  "assessment": [
+    "TRANSFER/PRACTICE",
+    "TRANSFER/SOLUTIONS"
+  ],
+  "figures": {
+    "attention": [
+      "weights",
+      "norms",
+      "read"
+    ],
+    "decoding": [
+      "rotation",
+      "memory",
+      "cache"
+    ],
+    "lessons": [
+      "merge",
+      "tiles",
+      "mask",
+      "heads",
+      "orders",
+      "center",
+      "windows",
+      "cell",
+      "bptt",
+      "bottleneck",
+      "paths"
+    ]
+  }
+}

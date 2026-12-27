@@ -20,3 +20,12 @@ lesson,idea,source,chapter,pdf_page,printed_page,locator,role,check
 6,Encoder and decoder projections,prince,12,241,227,Section 12.8 / Fig. 12.14,translation,Transpose the token convention and retain two output tokens
 7,Value path,aggarwal,12,458,444,Section 12.2.4 / Eq. 12.4,original derivation,Distinguish an input perturbation from a value perturbation
 7,Score path,prince,12,253,239,Problem 12.4,original extension,Check a shared shift and the derivative of a simultaneous perturbation
+8,Matrix chain rule,berlyand-jabin,,153,144,Appendix A / Eq. A.8,derivation,Reverse the order of two distinct state transitions
+8,Shared gradients,aggarwal,8,290,274,Section 8.2.2 step iii,derivation,Sum outer products across steps
+8,Jacobian products,aggarwal,8,295,279,Eq. 8.6,bound,Separate a norm bound from the realized gradient
+8,State dependent gain,aggarwal,8,320,304,Section 8.10 exercise 4,extension,Compare zero and saturated preactivations
+9,LSTM gate bundle,aggarwal,8,302,286,Section 8.5,implementation,Count weights and biases for two units
+9,Direct derivative,aggarwal,8,303,287,Eq. 8.9,qualification,Hold the previous hidden state fixed
+9,Reset convention,aggarwal,8,304,288,Section 8.6 before Eq. 8.10,extension,Test the commutator with a swap
+10,Read paths,aggarwal,12,458,444,Eq. 12.4,derivation,Separate score and value perturbations
+10,Ranking with two features,aggarwal,12,459,445,Eqs. 12.6-7,original extension,Reverse the preference with two shifted tanh features

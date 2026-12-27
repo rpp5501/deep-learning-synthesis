@@ -1,23 +1,31 @@
 \lesson{READING GUIDE}{From memory to attention}
 
-Three numbers arrive one at a time. You can keep a running summary or save a record at every step. If you learn the question only after the last number arrives, which information will you wish you had kept?
+Three numbers arrive in sequence. Only then do you learn the question. Which information will you wish you had kept?
 
 \topic{01. What does a token read?}
 
-Start with three records worth 2, 4 and 6. A head returns 4. Test whether it copied the middle record. Derive the scaling rule, transpose the calculation, and find a symmetry that a causal mask breaks.
+A head reads 2, 4 and 6 and returns 4. Did it copy the middle record? Test the claim. Follow a row from scaling to symmetry and dynamics.
 
 \topic{02. Where did the records come from?}
 
-Run a recurrent encoder on two different messages. Prove that one decoder cannot tell them apart. Give it a choice of earlier states and follow the gradient back to the first input.
+Find two messages with the same final state. Give a decoder access to earlier states and trace the gradient to the first input.
 
 \topic{03. What do two heads buy?}
 
-Put the first head beside a second one that always takes the average. Follow both through a learned projection, a residual connection, normalization and a feed-forward network. Test what would survive deleting a head.
+Compare a selective head with a uniform one. Delete each in turn and follow the change through a complete block.
 
 \topic{04. What can a decoder reuse?}
 
-Give the records positions. Compute a rotary score by hand. Decode the third record with a cache, repeat with a deliberately wrong offset, and account for the memory across layers.
+Rotate a query by hand. Decode with a cache, break the position offset and count the bytes moved.
 
-\focus{Stop at the questions in each part. Write a prediction before running the matching CPU notebook. Return later to the five recall pages at the end. The PDF bookmarks follow the same sequence.}
+\topic{05. What if the scores arrive in pieces?}
 
-\credit{Volume II. A self-contained chapter from Deep Learning Synthesis. Assumed background includes dot products, matrix multiplication, basic probability and the chain rule.}
+Change the scale without losing the read. Merge two tiles, recover a gradient and test a different kernel.
+
+\topic{06. Can you transfer the method?}
+
+Save this assessment for a later sitting. The numbers, support and projection have changed.
+
+\focus{Stop at the questions in each part. Write a prediction before running the matching CPU notebook. Return later to the seven recall pages at the end.}
+
+\credit{Volume II. Assumed background includes dot products, matrix multiplication, basic probability and the chain rule.}

@@ -1,6 +1,6 @@
 # Deep Learning Synthesis
 
-[Read the chapter · 41 pages](docs/book.pdf) · [Review from memory · 5 pages](docs/review.pdf) · [Open the four PyTorch labs](notebooks/)
+[Read the book · 72 pages](docs/book.pdf) · [Review from memory · 7 pages](docs/review.pdf) · [Open the five PyTorch labs](notebooks/)
 
 An attention head reads three values, 2, 4 and 6. It returns 4. Did it copy the middle value? Change only the 6 to a 9 and predict the new answer. Two heads can agree on the original input and disagree on the change.
 
@@ -21,7 +21,7 @@ Both heads originally return 4. Increasing the last value by 3 raises the first 
 
 </details>
 
-**From memory to attention** is the first self-contained chapter of a planned [four-volume study text](knowledge/README.md). It follows this example from a hand calculation to a working decoder cache. You'll need dot products, matrix multiplication, basic probability and the chain rule.
+**From memory to attention** opens Volume II of a planned [four-volume study text](knowledge/README.md). Follow the same example from a hand calculation to a working decoder cache. **Exact attention in tiles** then recovers the answer and its gradients without saving the score matrix. You'll need dot products, matrix multiplication, basic probability and the chain rule.
 
 ## Read, predict, then run
 
@@ -29,12 +29,18 @@ Each part ends with five questions. Write down your answers before turning to th
 
 | Chapter pages | What to work out | Questions | CPU notebook |
 | --- | --- | --- | --- |
-| 2–10 | What can a single head read? When does order matter? | p. 9 | [01 · Attention](notebooks/01-attention.ipynb) |
-| 11–19 | Can two messages leave the same final state? Can cross-attention tell them apart? | p. 18 | [02 · Recurrence](notebooks/02-recurrence.ipynb) |
-| 20–28 | What survives mixing two heads, adding a residual and normalizing? | p. 27 | [03 · Transformer blocks](notebooks/03-blocks.ipynb) |
-| 29–36 | Why does reusing the right keys at the wrong positions give the wrong answer? | p. 35 | [04 · Positions and decoding](notebooks/04-decoding.ipynb) |
+| 2-16 | What can a single head read? When does order matter? | p. 15 | [01 · Attention](notebooks/01-attention.ipynb) |
+| 17-31 | Can two messages leave the same final state? Can cross-attention tell them apart? | p. 30 | [02 · Recurrence](notebooks/02-recurrence.ipynb) |
+| 32-44 | What survives mixing two heads, adding a residual and normalizing? | p. 43 | [03 · Transformer blocks](notebooks/03-blocks.ipynb) |
+| 45-55 | Why does reusing the right keys at the wrong positions give the wrong answer? | p. 54 | [04 · Positions and decoding](notebooks/04-decoding.ipynb) |
+| 56-63 | How can we merge two partial reads and recover a gradient? | p. 62 | [05 - Tiled attention](notebooks/05-tiles.ipynb) |
 
-Page 1 is a reading guide. Pages 37–41 also appear in the standalone review. Return to those prompts after a break and reconstruct the argument without the chapter.
+Pages 64-65 are a delayed assessment and its key. Allow 15 minutes after a day away. Pages 66-72 also appear in the standalone review. Cover each answer and reconstruct the argument.
+
+### Two experiments worth trying
+
+- **Page 39**. Drop the head with nonuniform weights. Its contribution to the projected update is nonzero, but the entire Post-LN block gives the same answer. Change one entry of the projection in Lab 03 to break the cancellation.
+- **Page 60**. Recover the score gradient after discarding the probabilities. Lab 05 compares a [tiled forward and backward implementation](scripts/tiled.py) with dense autograd. The Python loops teach the algebra of first derivatives. They do not measure GPU performance.
 
 ## Follow a reference
 
@@ -52,18 +58,20 @@ Use Python 3.11 or later in a virtual environment. A CPU is enough. From the rep
 python -m pip install -r requirements.txt
 python -m pytest -q
 python scripts/run_lab.py
+python -m scripts.audit --gaps
 python scripts/build.py
 ```
 
-The runner executes each notebook's Python cells in order with a fresh namespace. For interactive use, open a notebook in Jupyter with the same environment. The labs need no downloaded data or model weights.
+The runner executes each notebook's Python cells in order with a fresh namespace. Open Jupyter at the repository root or in the notebooks directory with the same environment. Lab 05 imports the local scripts package. The labs need no downloaded data or model weights.
 
-The build renders the [chapter](book.tex) and [review](review.tex) into `build/` using Matplotlib and PyMuPDF. Once the dependencies are installed, the build works offline. It regenerates the figures, checks page fit and adds PDF bookmarks. The two PDFs in `docs/` are reviewed snapshots. An optional native typesetting route, `python scripts/build.py --latex`, requires Tectonic and its support bundle. Recheck pagination if you use it.
+The build renders the [chapter](book.tex) and [review](review.tex) into `build/` using Matplotlib and PyMuPDF. Once the dependencies are installed, the build works offline. It regenerates the figures, checks page fit and adds PDF bookmarks. The two PDFs in `docs/` are reviewed snapshots. An optional native typesetting route, `python scripts/build.py --latex`, requires Tectonic and its support bundle. Native drafts go to `build/latex/` and have different pagination and navigation.
 
 ## Check the reasoning
 
 - The [review record](audits/attention.md) separates proofs, numerical tests and remaining questions.
-- The [reading map](knowledge/README.md) connects the chapter to five books, a correction sheet and four papers. The [source inventory](config/sources.json) identifies the editions, and the [paper list](knowledge/papers.csv) links to specific versions.
+- The [reading map](knowledge/README.md) connects the chapter to five books, a correction sheet and six papers. The [source inventory](config/sources.json) identifies the editions, and the [paper list](knowledge/papers.csv) links to specific versions.
 - The [notation guide](config/notation.yaml) records the two token conventions. The [correction register](config/errata.json) distinguishes published corrections from editorial conjectures.
+- The [source-first inventory](knowledge/coverage.csv) records 95 decisions, including gaps. The audit checks identifiers, destinations and required fields.
 - The [Volume II outline](volumes/02-transformers/README.md) lists the next topics. The other volumes are at the planning stage.
 
 The original source books and private annotations stay outside this repository. Reading the chapter, running the labs, testing and rebuilding require no copies of those books.

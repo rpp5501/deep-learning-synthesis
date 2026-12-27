@@ -1,0 +1,93 @@
+\lesson{BLOCKS  /  08}{Which head can the block see?}
+
+Delete the selective head. At token one the projected attention update changes from $(0,8)$ to $(-4,4)$. How much does the complete Post-LN output change?
+
+\chart{heads}
+
+\topic{Choose the observation point}
+
+Let a residual row be $x$. The selective head writes $(u,u)$, the uniform head $(-v,v)$. The first normalization sees
+
+\[
+L(x+(u,u)+(-v,v))=L(x+(-v,v)).
+\]
+
+Centering removes a common shift, including one that varies from row to row. At the first token the two residual sums are $(1,8)$ and $(-3,4)$. Both gaps equal 7. The feed-forward stage receives exactly the same input. The rest of the deterministic block therefore returns the same answer.
+
+\topic{How general is the cancellation?}
+
+At any width, the next layer normalization removes a shift shared across features within a row. This holds for arbitrary gains, offsets and positive $\epsilon$.
+
+A rank-one output alone does not imply cancellation. The uniform head also writes along one direction, but its two coordinates have opposite signs. Removing it changes the first residual gap from 7 to $-1$.
+
+\focus{Lab 03. Keep both attention maps fixed and change the first output row from $(1,1)$ to $(1,1.5)$. Which equality breaks?}
+
+\credit{Bishop and Bishop, pp. 368-370, Algorithm 12.2 (corrected) and Eqs. 12.20-23.}
+
+\continued{Why the other head disappears}
+
+Move the normalization in front of attention. The selective head now writes into the residual stream. Does deleting it change the block output before any final normalization?
+
+\chart{orders}
+
+\topic{Follow the uniform head first}
+
+With $r=1/\sqrt{2}$ the normalized values are $-2r,2r,0$. Their mean vanishes, so deleting the uniform head has no effect here. Change the second row of $X$ from $(0,1)$ to $(0,2)$. Its normalized value is now $4/\sqrt{5}$. The three values no longer cancel. This deletion depended on the input.
+
+\topic{Follow the selective head}
+
+Removing its first-row contribution $(u,u)$ changes the raw Pre-LN residual by $(-u,-u)$. The next normalized branch cannot see this shift. The final raw output retains the change. With the original three rows, the largest absolute change is $6/(7\sqrt{2})$, about 0.606.
+
+A final layer normalization erases that difference. The same conclusion holds through any intervening stack satisfying the shift identity in Blocks 07. A readout of the unnormalized stream could still detect it.
+
+\focus{Ablate a head at a named location. Compare its projected contribution, the residual stream, the normalized output and the prediction. A zero effect at one location does not certify a zero effect at every location.}
+
+\credit{Bishop and Bishop, pp. 369-370. Original two-order ablation with fixed projections and no dropout. Lab 03 tests the changed second row.}
+
+\lesson{BLOCKS  /  09}{Three ways a row can move}
+
+Move a token in feature space. Which motions change its normalized direction? Use unit gain, zero offset and positive $\epsilon$. Represent one token as a column $x$ of width $D$.
+
+\chart{center}
+
+\topic{Center, then change length}
+
+Let $\mathbf{1}$ denote the all-ones column. The mean subtraction matrix $C=I-\mathbf{1}\mathbf{1}^\top/D$ projects onto the space of centered rows. Set $z=Cx$ and $r=\sqrt{z^\top z/D+\epsilon}$. Now $L(x)=z/r$.
+
+For a perturbation $v$, the change in $z$ is $Cv$. Differentiating $r^2$ gives $2r\,dr=2z^\top Cv/D$. Since $C$ is symmetric and $Cz=z$, the derivative is
+
+\[
+Jv=\frac{Cv}{r}-\frac{z(z^\top v)}{D r^3}.
+\]
+
+The constant direction is killed. On the radial direction $v=z\ne0$, substitute $z^\top z/D=r^2-\epsilon$ to obtain $Jz=(\epsilon/r^3)z$. Any vector perpendicular to both $\mathbf{1}$ and $z$ is multiplied by $1/r$.
+
+\focus{At a constant row there is no distinguished radial direction. The derivative is $C/\sqrt{\epsilon}$. Learned gains left-multiply the Jacobian by a diagonal matrix and can change its eigenvectors.}
+
+\credit{Bishop and Bishop, p. 229, Eqs. 7.58-60, with the token mean from the correction register. Lab 03 checks all three eigenvalues on a width-three row.}
+
+\lesson{BLOCKS  /  10}{Can coordinates be identified?}
+
+A model exposes its full score matrix. Can we recover the query and key coordinates from it? Try stretching the first query feature while shrinking the corresponding key feature.
+
+\topic{A paired change of basis}
+
+For row tokens and any invertible $d_k\times d_k$ matrix $R$, choose $Q'=QR$ and $K'=KR^{-\top}$. Then
+
+\[
+Q'K'^\top=QR R^{-1}K^\top=QK^\top.
+\]
+
+The scale, mask and probabilities remain fixed. For the running head take diagonal entries 2 and 1. Query one doubles along the first axis. The matching key component halves. This applies to already constructed dot products. A later rotation of the features can break the identity if the matrices do not commute.
+
+\topic{Counting the learned coordinates}
+
+For width $D$, three biased projections of width $D$ require $3D(D+1)$ scalars regardless of length $N$. The scores contain $N^2$ numbers generated from the input. A dense affine map from $ND$ numbers to $ND$ numbers uses $ND(ND+1)$ learned scalars.
+
+For $H$ heads of width $D/H$, the combined width stays $D$. The output projection adds $D(D+1)$ parameters with bias. Computing the scores takes $HN^2(D/H)=N^2D$ scalar multiplications. Giving each head width $D$ instead multiplies that count by $H$.
+
+\topic{A fixed map or a changing map?}
+
+With one bias-free head and a frozen attention matrix, the block from input row $j$ to output row $i$ is $A_{ij}W^V O$ in row notation. A mask can zero it. In self-attention the coefficients usually change with the input. A single fixed linear operator generally cannot describe the whole function.
+
+\credit{Prince, p. 239, problems 12.1 and 12.5. Bishop and Bishop, p. 404, exercises 12.5-6. We distinguish frozen attention from the learned shared projections.}

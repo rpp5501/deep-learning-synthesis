@@ -5,24 +5,38 @@ The [chapter inventory](chapters.csv) maps 89 numbered chapters from [five books
 | Volume | Learning path | State |
 | --- | --- | --- |
 | [I](../volumes/01-foundations/README.md) | Probability, linear models, kernels, optimization and symmetry | Planned |
-| [II](../volumes/02-transformers/README.md) | Recurrence, attention, transformer systems and graphs | [First chapter](../docs/book.pdf) available |
+| [II](../volumes/02-transformers/README.md) | Recurrence, attention, transformer systems and graphs | [First two chapters](../docs/book.pdf) available |
 | [III](../volumes/03-generative-models/README.md) | Latent variables, generative models and control | Planned |
 | [IV](../volumes/04-advanced-theory/README.md) | Learning theory, scientific ML, reliability and ethics | Planned |
 
-## Find a passage
+## Start with the sources
 
-Open the [clickable passage index](../docs/references.md) to follow a citation. Its 70 entries come from the four tables below. Edit the tables and rebuild to refresh the links.
+The [coverage inventory](coverage.csv) works from source item to destination. Each record names a printed page, a physical page and the decision about that specific learning objective. Chapter and edition identify the original in the [source manifest](../config/sources.json). Exercise, equation and figure numbers are local to the indicated chapter unless the full number is given.
 
-Each row links an idea to a locator, its role in the argument and a way to check it. Read `pdf_page` as the physical page starting at 1 and `printed_page` as the label on the page. The `lesson` column counts teaching pages within the part. In the final part, lessons 1–3 correspond to Position 01–03 and lessons 4–6 to Decoding 01–03.
+| Status | Items | Meaning |
+| --- | ---: | --- |
+| Complete | 12 | The identified operation or argument is taught |
+| Extended | 18 | A derivation, test or qualification goes beyond it |
+| Consolidated | 9 | A shared treatment carries the idea |
+| Partial | 23 | A named part remains |
+| Deferred | 33 | The topic is still outside these lessons |
+| Excluded | 0 | Requires an explicit reason for removal |
 
-| Evidence | Chapter pages | Anchors |
-| --- | --- | --- |
-| [Single-head attention](attention.csv) | 2–8 | 16 |
-| [Recurrence and cross-attention](recurrence.csv) | 11–17 | 21 |
-| [Transformer blocks](blocks.csv) | 20–26 | 22 |
-| [Positions and decoding](positions.csv) | 29–34 | 11 |
+Run `python -m scripts.audit --gaps` to print open items and current book pages. The [scope](../scripts/audit.py) lists six counted sets and five individual items separately from the CSV. These checks cannot certify the mathematical explanations. The remaining chapters, unnumbered examples and most figures and proofs still need inventory.
 
-For a source without a chapter number, consult the [correction sheet](../config/sources.json) or the [versioned papers](papers.csv). See the [correction register](../config/errata.json) for the status of each proposed change.
+## Start with a lesson
+
+The [passage index](../docs/references.md) works back from lessons to 112 source entries. Edit the tables and rebuild to refresh links. Each row records a locator, a role and a check. Physical PDF pages start at 1. Printed pages follow the source labels. The lesson numbers index the ordered tags in [lessons.json](../config/lessons.json). A continuation shares its opening page's references.
+
+| Evidence | Book pages | Entries |
+| --- | --- | ---: |
+| [Single-head attention](attention.csv) | 2-14 | 24 |
+| [Recurrence and cross-attention](recurrence.csv) | 17-29 | 30 |
+| [Transformer blocks](blocks.csv) | 32-42 | 28 |
+| [Positions and decoding](positions.csv) | 45-53 | 19 |
+| [Exact attention in tiles](tiles.csv) | 56-61 | 11 |
+
+For entries without a numbered chapter consult Appendix A of Berlyand and Jabin, the correction sheet or the [versioned papers](papers.csv). The [correction register](../config/errata.json) distinguishes official errata from editorial conjectures.
 
 ## Limits of the map
 

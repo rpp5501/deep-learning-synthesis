@@ -67,9 +67,45 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 | --- | ---: | --- | --- |
 | [Chemnitz et al. 98](https://doi.org/10.1007/978-3-032-19919-5_3) | 111 | Section 3.4.3 / Eq. 3.50 | **Continuous depth** · Use unequal scores to expose a constant denominator |
 
+## Attention 08
+
+**9 · Which directions carry variance?**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Bishop 404](https://doi.org/10.1007/978-3-031-45468-4_12) | 420 | Exercise 12.4 | **Independent anisotropic projections** · Compare trace predictions before and after reversing key axes |
+
+## Attention 09
+
+**10 · All the slopes of one row**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Prince 239](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=253) | 253 | Problem 12.4 | **Full Jacobian and rounding** · Recover the winning diagonal from four off-diagonal entries |
+| [Aggarwal 485](https://doi.org/10.1007/978-3-031-29642-0_12) | 499 | Section 12.10 exercise 11 | **Temperature and ties** · Contrast a unique maximum with an exact tie |
+
+## Attention 10
+
+**12 · Two independent permutations**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Prince 239](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=253) | 253 | Problem 12.3 | **Independent source and query shuffles** · Move the two mask axes independently |
+| [Bishop 404](https://doi.org/10.1007/978-3-031-45468-4_12) | 420 | Exercise 12.7 | **Combining equivariant heads** · Commute row permutations through concatenation |
+| [Aggarwal 485](https://doi.org/10.1007/978-3-031-29642-0_12) | 499 | Section 12.10 exercise 13 | **Set aggregation** · Distinguish per-item outputs from invariant pooling |
+
+## Attention 11
+
+**13 · Do the particles stay finite?**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Chemnitz et al. 69](https://doi.org/10.1007/978-3-032-19919-5_3) | 82 | Section 3.2.2 / Eq. 3.6 | **Neural ODE discretization** · Bound the discrete and continuous paths on one ball |
+| [Chemnitz et al. 98](https://doi.org/10.1007/978-3-032-19919-5_3) | 111 | Section 3.4.3 / Eq. 3.50 | **Identity read velocity** · Separate uniform drift from relaxation |
+
 ## Recurrence 01
 
-**11 · What survives the last step?**
+**17 · What survives the last step?**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -78,7 +114,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Recurrence 02
 
-**12 · Count every use of a weight**
+**18 · Count every use of a weight**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -89,7 +125,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Recurrence 03
 
-**13 · Can the receiver choose to keep?**
+**19 · Can the receiver choose to keep?**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -99,7 +135,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Recurrence 04
 
-**14 · A decoder with one clue**
+**20 · A decoder with one clue**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -109,7 +145,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Recurrence 05
 
-**15 · Add the question to the key**
+**21 · Add the question to the key**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -119,7 +155,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Recurrence 06
 
-**16 · Two questions, three records**
+**22 · Two questions, three records**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -130,16 +166,46 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Recurrence 07
 
-**17 · Which quantity did you change?**
+**23 · Which quantity did you change?**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
 | [Aggarwal 444](https://doi.org/10.1007/978-3-031-29642-0_12) | 458 | Section 12.2.4 / Eq. 12.4 | **Value path** · Distinguish an input perturbation from a value perturbation |
 | [Prince 239](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=253) | 253 | Problem 12.4 | **Score path** · Check a shared shift and the derivative of a simultaneous perturbation |
 
+## Recurrence 08
+
+**24 · Which way do the arrows run?**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Berlyand & Jabin 144](https://doi.org/10.1515/9783112218211-012) | 153 | Appendix A / Eq. A.8 | **Matrix chain rule** · Reverse the order of two distinct state transitions |
+| [Aggarwal 274](https://doi.org/10.1007/978-3-031-29642-0_8) | 290 | Section 8.2.2 step iii | **Shared gradients** · Sum outer products across steps |
+| [Aggarwal 279](https://doi.org/10.1007/978-3-031-29642-0_8) | 295 | Eq. 8.6 | **Jacobian products** · Separate a norm bound from the realized gradient |
+| [Aggarwal 304](https://doi.org/10.1007/978-3-031-29642-0_8) | 320 | Section 8.10 exercise 4 | **State dependent gain** · Compare zero and saturated preactivations |
+
+## Recurrence 09
+
+**26 · Where does a gate act?**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Aggarwal 286](https://doi.org/10.1007/978-3-031-29642-0_8) | 302 | Section 8.5 | **LSTM gate bundle** · Count weights and biases for two units |
+| [Aggarwal 287](https://doi.org/10.1007/978-3-031-29642-0_8) | 303 | Eq. 8.9 | **Direct derivative** · Hold the previous hidden state fixed |
+| [Aggarwal 288](https://doi.org/10.1007/978-3-031-29642-0_8) | 304 | Section 8.6 before Eq. 8.10 | **Reset convention** · Test the commutator with a swap |
+
+## Recurrence 10
+
+**28 · Which path carries the change?**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Aggarwal 444](https://doi.org/10.1007/978-3-031-29642-0_12) | 458 | Eq. 12.4 | **Read paths** · Separate score and value perturbations |
+| [Aggarwal 445](https://doi.org/10.1007/978-3-031-29642-0_12) | 459 | Eqs. 12.6-7 | **Ranking with two features** · Reverse the preference with two shifted tanh features |
+
 ## Blocks 01
 
-**20 · Two ways to get four**
+**32 · Two ways to get four**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -149,7 +215,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Blocks 02
 
-**21 · Where the heads meet**
+**33 · Where the heads meet**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -163,7 +229,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Blocks 03
 
-**22 · Can two heads become one?**
+**34 · Can two heads become one?**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -173,7 +239,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Blocks 04
 
-**23 · What does a token keep?**
+**35 · What does a token keep?**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -182,7 +248,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Blocks 05
 
-**24 · One network at every token**
+**36 · One network at every token**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -192,7 +258,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Blocks 06
 
-**25 · Move the normalization**
+**37 · Move the normalization**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -201,16 +267,43 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Blocks 07
 
-**26 · What can a skip path guarantee?**
+**38 · What can a skip path guarantee?**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
 | [Bishop 369](https://doi.org/10.1007/978-3-031-45468-4_12) | 385 | Section 12.1.7 / Eq. 12.21 | **Shift symmetry** · Add a separate constant to one row and compare before and after a final normalization |
 | [Bishop 370](https://doi.org/10.1007/978-3-031-45468-4_12) | 386 | Section 12.1.7 / Eq. 12.23 | **Jacobian cancellation** · Test a centered direction at zero under a negative half identity branch |
 
+## Blocks 08
+
+**39 · Which head can the block see?**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Bishop 368](https://doi.org/10.1007/978-3-031-45468-4_12) | 384 | Algorithm 12.2 with correction | **Projected head deletion** · Decide whether the projected contribution is a constant row |
+| [Bishop 369](https://doi.org/10.1007/978-3-031-45468-4_12) | 385 | Eqs. 12.20-21 | **Post-normalization visibility** · Ablate each head at a named point |
+| [Bishop 370](https://doi.org/10.1007/978-3-031-45468-4_12) | 386 | Eqs. 12.22-23 | **Pre-normalization visibility** · Change the second input and repeat both ablations |
+
+## Blocks 09
+
+**41 · Three ways a row can move**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Bishop 229](https://doi.org/10.1007/978-3-031-45468-4_7) | 246 | Eqs. 7.58-60 with token mean | **Layer norm Jacobian** · Check three distinct eigendirections |
+
+## Blocks 10
+
+**42 · Can coordinates be identified?**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Prince 239](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=253) | 253 | Problems 12.1 and 12.5 | **Parameter count** · Count scores separately from learned weights |
+| [Bishop 404](https://doi.org/10.1007/978-3-031-45468-4_12) | 420 | Exercises 12.5 and 12.6 | **Factorization and freezing** · Distinguish a frozen map from input-dependent attention |
+
 ## Position 01
 
-**29 · How a token knows its place**
+**45 · How a token knows its place**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -220,7 +313,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Position 02
 
-**30 · Rotate the question and the key**
+**46 · Rotate the question and the key**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -228,7 +321,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Position 03
 
-**31 · One head, now in order**
+**47 · One head, now in order**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -237,15 +330,16 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Decoding 01
 
-**32 · Which work can we keep?**
+**48 · Which work can we keep?**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
 | [Shazeer 4](https://arxiv.org/pdf/1911.02150v1#page=4) | 4 | Incremental attention | **Reuse after append** · Compare a cached step with a full forward pass |
+| [Prince 239](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=253) | 253 | Problem 12.7 | **Incremental masked attention** · Identify one new query at each depth |
 
 ## Decoding 02
 
-**33 · A mask with a moving origin**
+**49 · A mask with a moving origin**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -254,12 +348,94 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Decoding 03
 
-**34 · What fits in the cache?**
+**50 · What fits in the cache?**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
 | [GQA 2](https://arxiv.org/pdf/2305.13245v3#page=2) | 2 | Figure 2 | **Shared keys and values** · Count stored groups separately from query heads |
 | [Shazeer 5](https://arxiv.org/pdf/1911.02150v1#page=5) | 5 | Section 3 | **Multi-query limit** · Calculate the byte count for one group |
+
+## Decoding 04
+
+**51 · One clock per feature pair**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [RoFormer 4](https://arxiv.org/pdf/2104.09864v5#page=4) | 4 | Section 3.2.1 | **Complex representation** · Convert one rotated inner product to a real part |
+| [RoFormer 5](https://arxiv.org/pdf/2104.09864v5#page=5) | 5 | Section 3.2.2 | **Frequency schedule** · Compare the periods of two pairs |
+| [Bishop 405](https://doi.org/10.1007/978-3-031-45468-4_12) | 421 | Exercises 12.9-10 | **Positional shifts** · Test the zero sine vector |
+
+## Decoding 05
+
+**52 · Read a mask as a derivative**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Shazeer 4](https://arxiv.org/pdf/1911.02150v1#page=4) | 4 | Incremental self-attention | **Visibility derivative** · Track a loss through a rectangular mask |
+| [Prince 239](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=253) | 253 | Problem 12.7 | **Two-layer state** · Check the updated input at the second layer |
+
+## Decoding 06
+
+**53 · How often do the bytes move?**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Shazeer 4](https://arxiv.org/pdf/1911.02150v1#page=4) | 4 | Incremental attention | **Append costs** · Sum the destination lengths of concatenations |
+| [Shazeer 5](https://arxiv.org/pdf/1911.02150v1#page=5) | 5 | Section 3 | **Sharing and data movement** · Separate payload from measured traffic |
+
+## Tiles 01
+
+**56 · A row too long to keep**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Online 2](https://arxiv.org/pdf/1805.02867v2#page=2) | 2 | Algorithm 2 | **Safe exponentiation** · Add 1000 to every score |
+| [Dao et al. 5](https://arxiv.org/pdf/2205.14135v2#page=5) | 5 | Algorithm 1 | **Weighted sum** · Split a row after the first key |
+
+## Tiles 02
+
+**57 · Change the ruler, keep the read**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Online 3](https://arxiv.org/pdf/1805.02867v2#page=3) | 3 | Algorithm 3 and Theorem 1 | **Online normalizer** · Halve the previous mass and numerator |
+
+## Tiles 03
+
+**58 · Can two workers merge answers?**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Online 4](https://arxiv.org/pdf/1805.02867v2#page=4) | 4 | Equation 3 | **Associative reduction** · Merge disjoint summaries in two orders |
+| [Dao et al. 5](https://arxiv.org/pdf/2205.14135v2#page=5) | 5 | Algorithm 1 | **Masked tiles** · Delay the first visible key |
+
+## Tiles 04
+
+**59 · Which arrays have to exist?**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Dao et al. 5](https://arxiv.org/pdf/2205.14135v2#page=5) | 5 | Algorithm 1 and Theorem 1 | **Work and workspace** · Count tile elements and retained statistics |
+| [Dao et al. 6](https://arxiv.org/pdf/2205.14135v2#page=6) | 6 | Section 3.2 | **Memory movement** · Distinguish capacity from traffic |
+| [Aggarwal 485](https://doi.org/10.1007/978-3-031-29642-0_12) | 499 | Section 12.10 exercise 2 | **Cost of attention** · Count all rectangular pair products |
+
+## Tiles 05
+
+**60 · Rebuild a probability on demand**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Dao et al. 20](https://arxiv.org/pdf/2205.14135v2#page=20) | 20 | Appendix B Algorithm 3 | **Dense backward** · Derive the score gradient from the row differential |
+| [Dao et al. 21](https://arxiv.org/pdf/2205.14135v2#page=21) | 21 | Appendix B Algorithm 4 | **Tiled backward** · Compare all three derivatives against dense autograd |
+
+## Tiles 06
+
+**61 · When does the kernel change?**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Prince 239](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=253) | 253 | Problem 12.10 | **Feature similarity** · Compare both evaluation orders of a positive kernel |
+| [Dao et al. 5](https://arxiv.org/pdf/2205.14135v2#page=5) | 5 | Theorem 1 | **Exactness** · Construct two keys with different softmax and kernel reads |
 
 ## Books and corrections
 
@@ -276,3 +452,5 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 - Su et al., [RoFormer — Enhanced Transformer with Rotary Position Embedding](https://arxiv.org/abs/2104.09864v5) · 2104.09864v5
 - Noam Shazeer, [Fast Transformer Decoding — One Write-Head is All You Need](https://arxiv.org/abs/1911.02150v1) · 1911.02150v1
 - Ainslie et al., [GQA — Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints](https://arxiv.org/abs/2305.13245v3) · 2305.13245v3
+- Milakov and Gimelshein, [Online normalizer calculation for softmax](https://arxiv.org/abs/1805.02867v2) · 1805.02867v2
+- Dao et al., [FlashAttention - Fast and Memory-Efficient Exact Attention with IO-Awareness](https://arxiv.org/abs/2205.14135v2) · 2205.14135v2

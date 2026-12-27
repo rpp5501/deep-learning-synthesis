@@ -41,3 +41,22 @@ def test_bad_inputs(lab):
         lab["append"](lab["Q"][:,:3], lab["K"], lab["V"])
     with pytest.raises(ValueError, match="cache"):
         lab["append"](lab["Q"], lab["K"], lab["V"], lab["final_cache"])
+
+
+def test_prefix_convention(lab):
+    args = [lab[k][:,:,2:] for k in ("q", "k", "v")]
+    read, saved = lab["append"](*args, cache=lab["cache"])
+    torch.testing.assert_close(read, lab["last"])
+    assert saved.rate == lab["cache"].rate
+    with pytest.raises(ValueError, match="rate"):
+        lab["append"](*args, cache=lab["cache"], rate=1.)
+
+
+def test_deep_reuse(lab):
+    tokens = lab["tokens"]
+    stack = lab["stack"]
+    full, _ = stack(tokens, dense=True)
+    states = None
+    for i in range(tokens.size(2)):
+        out, states = stack(tokens[:,:,i:i+1], states)
+        torch.testing.assert_close(out, full[:,:,i:i+1])

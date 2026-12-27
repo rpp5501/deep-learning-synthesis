@@ -1,0 +1,55 @@
+\lesson{RECALL  /  06}{Recover the assumptions}
+
+\topic{Which covariance matters?}
+
+Independent centered columns give $\mathrm{Var}(q^\top k)=\mathrm{tr}(\Sigma_k\Sigma_q)$. For aligned diagonal variances $(4,1)$ the answer is 17. Reversing one gives 8. If the projections share an input, check independence again.
+
+\topic{Which score direction vanishes?}
+
+$J=(\mathrm{diag}(p)-pp^\top)/\tau$. Its quadratic form times $\tau$ is a weighted variance. At positive temperature and finite visible scores the only null direction on that support is a common shift.
+
+\topic{How does local error accumulate?}
+
+On a bounded trajectory with a fixed Lipschitz field, one Euler step incurs a defect of order $h^2$. Each earlier error grows by at most a factor $1+hL$ per step. At fixed horizon, the total error is of order $h$.
+
+\topic{Which matrix acts first?}
+
+Forward perturbations follow $J_3J_2$. The final gradient travels by $J_2^\top J_3^\top$. Norm bounds give worst-case amplification. A shear with unit eigenvalues can still amplify a perturbation.
+
+\topic{Which head disappears?}
+
+In the example the selective contribution $(u,u)$ vanishes at the first Post-LN normalization. In Pre-LN it survives in the raw residual. The uniform read vanishes in the Pre-LN example only because its projected values sum to zero.
+
+\topic{What can a normalized row reveal?}
+
+Unit gain gives zero derivative on a shift, $\epsilon/r^3$ on a nonzero centered radial direction and $1/r$ on orthogonal centered directions, where $r$ is the regularized standard deviation.
+
+\credit{Reconstruct the arguments in Labs 01-03. Keep the layer output and the normalized prediction distinct.}
+
+\lesson{RECALL  /  07}{Rebuild a tile from memory}
+
+\topic{What must a worker retain?}
+
+For one row keep a maximum $m$, a shifted mass $d$ and a shifted value sum $z$. The read is $z/d$. If only that ratio survives, the next worker cannot weight it correctly.
+
+\topic{What changes under a new maximum?}
+
+For an old origin $m$ and a new one $M$, multiply both old sums by $e^{m-M}$. Apply the same conversion to the incoming group before adding. Maxima never decrease when visible keys are added.
+
+\topic{What if the tile is empty?}
+
+Skip it for that row. Treat the empty state as an identity. Avoid subtracting two negative infinities. If the whole row is empty, the implementation rejects it.
+
+\topic{What did tiling save?}
+
+One score tile uses $rc$ elements. Every query still compares with every visible key. A dense user-supplied mask may itself require quadratic storage. Generate the causal predicate in the tile when possible.
+
+\topic{How does the gradient return?}
+
+Reconstruct $p_{ij}=e^{s_{ij}-m_i}/d_i$ on permitted pairs. A score receives $p_{ij}g_i^\top(v_j-y_i)$. A value receives a sum of weighted upstream gradients. Accumulate every tile touching the same input.
+
+\topic{When has the model changed?}
+
+Reassociating a feature dot product preserves that kernel. Replacing an exponential with the dot product need not preserve softmax. Test these two claims against different dense references.
+
+\credit{Lab 05. Milakov and Gimelshein, Algorithm 3. Dao et al., Algorithms 1 and 4. Prince, problem 12.10.}

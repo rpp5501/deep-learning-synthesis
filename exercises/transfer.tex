@@ -1,0 +1,51 @@
+\lesson{TRANSFER  /  PRACTICE}{A fresh case without hints}
+
+Return after a day away. Allow 15 minutes without the notebooks or the recall sheets. Record your confidence beside each answer. All indices start at zero. A correct number needs a reason.
+
+\topic{1. A different receiver}
+
+A scalar receiver starts at zero and updates by $h_t=-h_{t-1}/2+u_t$. Find a different two-symbol message with the same last state as $(4,5)$. Would a uniform read of the two states reveal the change?
+
+\topic{2. Four visible slots and one pad}
+
+Two queries of width 3 follow a prefix of three slots. Slot 1 is padding. Both queries append a key and a value. The values in slot order are $(0,1),(8,8),(2,1),(4,4),(6,2)$. All permitted scores tie. Write the rectangular mask, its shape and the output matrix.
+
+\topic{3. Follow one loss}
+
+Take the loss to be the second coordinate of the first new read in question 2. Which values receive a gradient? What is the derivative with respect to the score of slot 3? Hold the value path fixed for that derivative.
+
+\topic{4. A new projection}
+
+One head writes $u(2,2,2)$ and another writes $v(1,0,-1)$. A residual addition is followed immediately by layer normalization with unit gains, no bias and positive $\epsilon$. Which head can you always drop here? Give an input that rules out dropping the other in general.
+
+\topic{5. A late maximum}
+
+Values 1, 9 and 3 have scores $1000,1000,1000+\ln 4$. Process the first two together and the last alone. Find the stable merged summary and read. Explain the error of averaging the two local answers.
+
+\credit{Original delayed assessment. Award one point for each answer and one for its justification. Keep the first attempt separate from any retry.}
+
+\lesson{TRANSFER  /  SOLUTIONS}{Diagnose the first disagreement}
+
+\topic{1. Match the last state}
+
+The original states are 4 and 3. The message $(6,6)$ gives 6 and 3. Increasing the first input by 2 subtracts one from the final state, which the second change restores. The means are 3.5 and 4.5. More generally $(4+2a,5+a)$ works for any nonzero $a$.
+
+\topic{2. Align first, then remove padding}
+
+The $2\times5$ mask has rows $(1,0,1,1,0)$ and $(1,0,1,1,1)$, where one means visible. The rows of the $2\times2$ output are $(2,2)$ and $(3,2)$. Each is the mean of its visible records. The query width affects the scores, not the output width.
+
+\topic{3. Keep the two paths separate}
+
+Only slots 0, 2 and 3 receive value gradients. Each gets $(0,1/3)$. The slot 3 score derivative is $(4-2)/3=2/3$. The other two visible score derivatives are each $-1/3$. The sum is zero, as required by shift invariance.
+
+\topic{4. Identify the observation point}
+
+The first head writes a constant shift. Centering cancels it for every row. With zero residual input and $v=1$, the second head alone leaves a centered nonzero row. Its normalization remains nonzero. Removing it would yield zero.
+
+\topic{5. Put both summaries on one scale}
+
+The first summary is $(1000,2,10)$ and the second is $(1000+\ln 4,1,3)$. Scale the first mass and numerator by $1/4$. The merged mass is 1.5 and the numerator 5.5, giving $11/3$. Averaging 5 and 3 gives 4 and ignores the unequal masses.
+
+\focus{For a retry, move the padding to slot 2 and swap the last two scores in question 5. Recompute from the masks and summaries before using the lab.}
+
+\credit{Use errors to choose a lesson. Revisit Recurrence 01, Decoding 05, Recurrence 07, Blocks 08 or Tiles 02 in question order.}

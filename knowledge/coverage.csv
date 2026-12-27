@@ -1,0 +1,96 @@
+source,chapter,kind,number,printed_page,pdf_page,status,destination,assessment
+prince,12,exercise,1,239,253,complete,BLOCKS/10,Count all three biased projections and compare a dense affine map
+prince,12,exercise,2,239,253,complete,BLOCKS/02,Recover the residual width after concatenation
+prince,12,exercise,3,239,253,extended,ATTENTION/10,Prove independent permutations then specialize to shared rows
+prince,12,exercise,4,239,253,extended,ATTENTION/09-2,Compute all entries by index and recover the rounded diagonal
+prince,12,exercise,5,239,253,complete,BLOCKS/10,Compare full-width heads with fixed total width
+prince,12,exercise,6,239,253,deferred,,Classify pretraining tasks and design alternatives in the encoder chapter
+prince,12,exercise,7,239,253,extended,DECODING/05,Trace one appended token through multiple layers and a visibility derivative
+prince,12,exercise,8,239,253,deferred,,Relate sparse image attention patterns to the patch budget
+prince,12,exercise,9,239,253,deferred,,Compare patch and channel complexity in vision
+prince,12,exercise,10,239,253,extended,TILES/06,Reassociate the feature kernel and challenge equivalence with softmax
+bishop,12,exercise,1,403,419,partial,ATTENTION/02,Bound from convexity present but multiplier argument outstanding
+bishop,12,exercise,2,404,420,complete,ATTENTION/02,Check positivity and unit mass directly from normalized exponentials
+bishop,12,exercise,3,404,420,extended,ATTENTION/06,Incorporate the correction and exhibit unequal norm growth
+bishop,12,exercise,4,404,420,extended,ATTENTION/08,Recover identity covariance as a special case
+bishop,12,exercise,5,404,420,extended,BLOCKS/03,Factor through output blocks and show the rank obstruction
+bishop,12,exercise,6,404,420,partial,BLOCKS/10,Distinguish frozen linear map from data-dependent weights. Full block sketch pending
+bishop,12,exercise,7,404,420,complete,ATTENTION/10,Commute a permutation through concatenation and projection
+bishop,12,exercise,8,404,420,deferred,,Prove spherical concentration and state independence explicitly
+bishop,12,exercise,9,405,421,complete,DECODING/04,Split a linear projection of concatenated content and position
+bishop,12,exercise,10,405,421,extended,DECODING/04,Pair the rotation derivation in Position 01 with the sine-only obstruction
+bishop,12,exercise,11,405,421,deferred,,Estimate a bag of words by maximum likelihood
+bishop,12,exercise,12,405,421,deferred,,Count unrestricted autoregressive tables
+bishop,12,exercise,13,405,421,deferred,,Check n-gram normalization at sentence endings
+bishop,12,exercise,14,405,421,partial,RECURRENCE/04,Autoregressive update present. Full sampling pseudocode outstanding
+bishop,12,exercise,15,405,421,deferred,,Compare greedy and joint decoding after checking errata on page 406
+bishop,12,exercise,16,406,422,partial,BLOCKS/10,Projection counts only. Complete encoder budget outstanding
+aggarwal,8,exercise,1,303,319,deferred,,Train and compare sequence samples at multiple times
+aggarwal,8,exercise,2,303,319,deferred,,Compare independent reservoirs with grouped state transitions
+aggarwal,8,exercise,3,304,320,deferred,,Design and evaluate a temporal recommender
+aggarwal,8,exercise,4,304,320,extended,RECURRENCE/08-2,Compare local gains at two activation levels and distinguish directions
+aggarwal,8,exercise,5,304,320,deferred,,Sequence anomaly example outside this mathematical pilot
+aggarwal,8,exercise,6,304,320,deferred,,Supervised sequence labeling outside this mathematical pilot
+aggarwal,8,exercise,7,304,320,deferred,,Compare pretraining strategies for translation
+aggarwal,8,exercise,8,304,320,deferred,,Study an incremental recommendation task
+aggarwal,8,exercise,9,304,320,partial,BLOCKS/09,Feature shifts and scales addressed. Retraining under rescaled datasets outstanding
+aggarwal,8,exercise,10,304,320,deferred,,Study multilingual latent representations
+aggarwal,8,exercise,11,304,320,partial,RECURRENCE/04,Teacher forcing covered. Training data conversion outstanding
+aggarwal,8,exercise,12,304,320,deferred,,Define a two-dimensional recurrence for images
+aggarwal,12,exercise,1,485,499,deferred,,Compare training rules for stochastic hard and soft reads
+aggarwal,12,exercise,2,485,499,extended,TILES/04,Count arithmetic and memory for rectangular attention
+aggarwal,12,exercise,3,485,499,deferred,,Competitive learning and clustering
+aggarwal,12,exercise,4,485,499,deferred,,Self-organizing maps on two lattices
+aggarwal,12,exercise,5,485,499,deferred,,Saddle point conditions in game objectives
+aggarwal,12,exercise,6,485,499,deferred,,Analyze alternating descent and ascent
+aggarwal,12,exercise,7,485,499,partial,RECURRENCE/10,Bilinear scoring covered. Autoregressive application outstanding
+aggarwal,12,exercise,8,485,499,deferred,,Constrain a spatial transformation family
+aggarwal,12,exercise,9,485,499,deferred,,Derive a particular affine sampling grid
+aggarwal,12,exercise,10,485,499,partial,TILES/06,Feature kernels covered. RBF connection outstanding
+aggarwal,12,exercise,11,485,499,partial,ATTENTION/09-2,Scaling and saturation covered. Learned temperatures outstanding
+aggarwal,12,exercise,12,485,499,deferred,,Combine spatial and channel attention
+aggarwal,12,exercise,13,485,499,extended,ATTENTION/10,Distinguish equivariant elements from invariant sets
+prince,12,equation,1,208,222,consolidated,BLOCKS/05,Shared affine and rectification in the token network
+prince,12,equation,2,208,222,partial,ATTENTION/02,Bias-free value projection and the role of output width
+prince,12,equation,3,208,222,complete,ATTENTION/02,Normalize a row and weight the values
+prince,12,equation,4,210,224,partial,ATTENTION/03,Transposition of projected inputs. Explicit query biases outstanding
+prince,12,equation,5,210,224,complete,ATTENTION/06,Unscaled weights in the orthogonal case
+prince,12,equation,6,212,226,partial,ATTENTION/03,Column convention covered. Broadcast bias formula pending
+prince,12,equation,7,212,226,consolidated,ATTENTION/03,Recover the unscaled product by dropping the scalar division
+prince,12,equation,8,213,227,consolidated,ATTENTION/03,Same matrix rule with suppressed input dependence
+prince,12,equation,9,214,228,complete,ATTENTION/03,Translate the scaled column expression
+prince,12,equation,10,214,228,partial,BLOCKS/01,Two distinct query maps with shared keys and values
+prince,12,equation,11,214,228,complete,BLOCKS/01,Calculate the two readouts
+prince,12,equation,12,215,229,consolidated,BLOCKS/02,Output projection and transpose with zero bias
+prince,12,equation,13,216,230,complete,BLOCKS/05,Shared positionwise network with bias
+prince,12,equation,14,222,236,consolidated,RECURRENCE/04,Apply the chain rule to a short generated sequence
+prince,12,equation,15,223,237,complete,RECURRENCE/04,Apply the chain rule to variable length outputs
+prince,12,equation,16,236,250,consolidated,ATTENTION/03,Relate to the earlier scaled expression
+prince,12,equation,17,236,250,partial,POSITION/02,Separate position from values. Explicit additive query-only variant pending
+prince,12,equation,18,239,253,extended,ATTENTION/10,Different row permutations for queries and sources
+prince,12,equation,19,239,253,extended,ATTENTION/09-2,Compute the five-key Jacobian
+prince,12,equation,20,239,253,extended,TILES/06,Compare exponential and feature similarities
+prince,12,figure,1,209,223,consolidated,ATTENTION/01,Visualize the contributions of one read
+prince,12,figure,2,210,224,partial,ATTENTION/02,Three-record weights shown. Routing sparsity comparison pending
+prince,12,figure,3,211,225,consolidated,ATTENTION/02,Show weights and numerical reads together
+prince,12,figure,4,212,226,partial,ATTENTION/03,Matrix translation proved. Full shape diagram outstanding
+prince,12,figure,5,213,227,partial,POSITION/01,Pairs derived. Encoding grid not yet shown
+prince,12,figure,6,215,229,partial,BLOCKS/08,Head contributions shown. General projection wiring pending
+prince,12,figure,7,216,230,partial,BLOCKS/08-2,Normalization paths shown. Full two-branch stack diagram pending
+prince,12,figure,8,217,231,deferred,,Subword vocabulary and tokenization
+prince,12,figure,9,219,233,deferred,,Embedding lookup and language model stack
+prince,12,figure,10,220,234,deferred,,Masked encoder pretraining
+prince,12,figure,11,221,235,deferred,,Transfer with encoder features
+prince,12,figure,12,224,238,partial,DECODING/05,Visibility shown. Next-token training layout pending
+prince,12,figure,13,226,240,partial,RECURRENCE/04,Final state and selective reads compared. Full encoder decoder schematic pending
+prince,12,figure,14,227,241,partial,RECURRENCE/06,Cross-attention derived. Separate flow diagram pending
+prince,12,figure,15,228,242,deferred,,Sparse interaction patterns differ from exact tiling
+prince,12,figure,16,230,244,deferred,,Autoregressive image models
+prince,12,figure,17,231,245,deferred,,Vision transformer patch embeddings
+prince,12,figure,18,231,245,deferred,,Shifted local windows
+prince,12,figure,19,233,247,consolidated,RECURRENCE/08,Unrolled states and gradients
+berlyand-jabin,11,definition,11.6.1,130,139,partial,ATTENTION/05,Shift analogy used. Boundary treatment pending
+berlyand-jabin,,equation,A.8,144,153,extended,RECURRENCE/08,Apply the matrix chain rule to noncommuting recurrent steps
+bulte,3,equation,3.6,69,82,extended,ATTENTION/11-2,Prove the fixed-field bound and distinguish changing depth from changing horizon
+bulte,3,equation,3.50,98,111,extended,ATTENTION/07,Show the literal uniform weights and label the proposed repair
+bishop,7,equation,7.59,229,246,extended,BLOCKS/09,Check token mean and derive the normalized derivatives

@@ -1,0 +1,76 @@
+\lesson{DECODING  /  04}{One clock per feature pair}
+
+A quarter turn returns to the same phase every four positions. Does the entire score have to repeat? Give a second pair a slower clock.
+
+\topic{Represent a pair by one complex number}
+
+Associate $(a,b)$ with $a+ib$. Rotation by angle $\alpha$ multiplies it by $e^{i\alpha}$. The dot product is the real part of the conjugated first number times the second. A query at $m$ and key at $n$ therefore contribute
+
+\[
+\mathrm{Re}(\overline{q e^{im\theta}}\, k e^{in\theta})
+=\mathrm{Re}(\bar q k e^{i(n-m)\theta}).
+\]
+
+For an even width $d_k$, sum these real parts over adjacent pairs $j=0,\ldots,d_k/2-1$. Lab 04 uses $\theta_j=\omega\,10000^{-2j/d_k}$. The base rate $\omega$ sets the first angular increment. The denominator spreads the remaining increments across scales.
+
+\topic{Count the frequencies before predicting}
+
+Use $d_k=4$, $\omega=\pi/2$ and $q=k=(1,0,1,0)$. At offset zero the unscaled score is 2. At offset four the first pair has returned but the second has advanced by $2\pi/100$. The score is $1+\cos(2\pi/100)$, slightly below 2. At offset 400 both pairs return.
+
+\topic{Why the sine needs a partner}
+
+For additive positions, concatenating $x,p$ and applying a block matrix gives $xW_x+pW_p$. Each sine-cosine pair translates by a fixed rotation. If only sine features are kept, the vector at zero vanishes. No linear map sends it to a nonzero shifted encoding.
+
+\focus{Changing $\omega$ after caching keys changes the meaning of their stored coordinates. Lab 04 inherits the rate by default and rejects an explicit mismatch.}
+
+\credit{Su et al., RoFormer, pp. 4-5, sections 3.2.1-2. Bishop and Bishop, p. 405, exercises 12.9-10. The four-coordinate example uses a custom base rate.}
+
+\lesson{DECODING  /  05}{Read a mask as a derivative}
+
+Two target queries arrive after a prefix of length two. Can the loss on the first new output reach the value of the second new token?
+
+\chart{mask}
+
+\topic{Differentiate a single row}
+
+At fixed queries and keys, each permitted value contributes its attention weight times the identity to the output derivative. Forbidden values contribute zero. If $g_i$ is the upstream gradient of output $i$, the gradient reaching value $j$ is
+
+\[
+\nabla_{v_j} L=\sum_{i:\,j\leq P+i} A_{ij} g_i .
+\]
+
+A loss on the first new output alone has $g_1=0$ with zero-based indices. The fourth key receives no value gradient. The first three can receive gradients. A mask aligned at the upper left would silently remove two of these paths.
+
+\topic{Repeat at every depth}
+
+For a new token, layer one reads its own cached keys plus the new projection. The residual output becomes the new input at layer two. Layer two must project that updated state and consult its own cache. Two layers can use the same positions while storing different vectors.
+
+\focus{Lab 04. Process seven tokens in chunks of 2, 1 and 4. Compare all final outputs with a full two-layer causal pass. Then change an old token. Which later states may now be stale?}
+
+\credit{Shazeer, p. 4, incremental attention. Prince, p. 239, problem 12.7. The derivative treats projected values as independent variables.}
+
+\lesson{DECODING  /  06}{How often do the bytes move?}
+
+A cache ends at 2 GiB. Could filling it have copied a thousand times that much data? Distinguish the stored payload from the work of growing a contiguous tensor.
+
+\topic{A cost hidden by concatenation}
+
+Suppose all layers together store $c$ bytes per token. At step $t$ a fresh concatenation copies the previous $t-1$ tokens and writes the new one. For $T$ one-token calls the bytes written to the growing tensors total
+
+\[
+c\sum_{t=1}^T t=cT(T+1)/2 .
+\]
+
+At $c=512$ KiB and $T=4096$ this is 4097 GiB of logical writes for a final 2 GiB payload. This counts destinations only. It excludes reading the old buffers and attention itself. The ratio is $(T+1)/2$.
+
+\topic{What preallocation changes}
+
+Allocate $T$ slots once. At each step write the new key and value directly into their slot. Updating the cache now writes $cT$ bytes. Unfilled slots must remain invisible. A separate live length per sequence is needed if their prefixes differ.
+
+\topic{What preallocation leaves untouched}
+
+Dense causal attention still compares each new query with its prefix. A simple traversal consumes $ct$ bytes of key and value elements at step $t$ if each distinct group is read once. Actual memory traffic depends on reuse, tiling and the memory hierarchy. Measuring it requires a specific implementation and device.
+
+\focus{Lab 04 deliberately uses concatenation. Count only writes for chunk endpoints 2, 3 and 7. They total $12c$, compared with $28c$ for single-token calls and $7c$ for filling slots once.}
+
+\credit{Shazeer, pp. 4-5. Original accounting for the teaching cache, without prompt prefill. The next chapter studies a separate cost, storing scores.}

@@ -1,6 +1,6 @@
 # Working on this book
 
-Read README.md, knowledge/README.md and the current volume's outline first. Volume II opens with the four-part chapter From memory to attention. The next topic is tiled exact attention. Develop one coherent lesson at a time. Keep the original four-volume goal and the two reading formats.
+Read README.md, knowledge/README.md and the current volume's outline first. Volume II opens with the four-part chapter From memory to attention. The second chapter develops tiled exact attention. Keep lesson tags and figure registrations in config/lessons.json. Develop one coherent lesson at a time. Keep the original four-volume goal and the two reading formats.
 
 ## Editorial method
 
@@ -12,6 +12,6 @@ Read README.md, knowledge/README.md and the current volume's outline first. Volu
 
 ## Build and review
 
-Use blank lines between LaTeX blocks. The portable route supports lesson, topic, focus, chart, credit, plain paragraphs and display equations. Add each lesson to book.tex and include the shared recall text in review.tex. Check equations, axes, figures and pagination visually after edits.
+Use blank lines between LaTeX blocks. The portable route supports lesson, continued, topic, focus, chart, credit, plain paragraphs and display equations. Add each lesson to book.tex and include the shared recall text in review.tex. Check equations, axes, figures and pagination visually after edits.
 
 Run the source verifier when private books are present. Run the pytest suite, notebook runner and build commands documented in README.md. Record remaining gaps in audits. Keep source PDFs and extracted material out of commits. Inspect the staged diff. Only the reviewed chapter and recall PDFs in docs/ belong in the public tree. Keep local history containing private file pins off public branches.

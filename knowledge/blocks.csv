@@ -21,3 +21,9 @@ lesson,idea,source,chapter,pdf_page,printed_page,locator,role,check
 6,Feed-forward order,bishop,12,386,370,Section 12.1.7 / Eqs. 12.22-23,comparison,Check whether the hidden unit activates in each order
 7,Shift symmetry,bishop,12,385,369,Section 12.1.7 / Eq. 12.21,original derivation,Add a separate constant to one row and compare before and after a final normalization
 7,Jacobian cancellation,bishop,12,386,370,Section 12.1.7 / Eq. 12.23,original derivation,Test a centered direction at zero under a negative half identity branch
+8,Projected head deletion,bishop,12,384,368,Algorithm 12.2 with correction,application,Decide whether the projected contribution is a constant row
+8,Post-normalization visibility,bishop,12,385,369,Eqs. 12.20-21,original proof,Ablate each head at a named point
+8,Pre-normalization visibility,bishop,12,386,370,Eqs. 12.22-23,original proof,Change the second input and repeat both ablations
+9,Layer norm Jacobian,bishop,7,246,229,Eqs. 7.58-60 with token mean,original proof,Check three distinct eigendirections
+10,Parameter count,prince,12,253,239,Problems 12.1 and 12.5,derivation,Count scores separately from learned weights
+10,Factorization and freezing,bishop,12,420,404,Exercises 12.5 and 12.6,qualification,Distinguish a frozen map from input-dependent attention

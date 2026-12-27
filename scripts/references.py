@@ -8,37 +8,21 @@ from pathlib import Path
 import pymupdf as pdf
 
 ROOT = Path(__file__).resolve().parents[1]
-REPO = "https://github.com/rpp5501/deep-learning-synthesis/blob/main/"
-RAW = "https://raw.githubusercontent.com/rpp5501/deep-learning-synthesis/main/"
+# Keep edition links valid while the main branch still serves the previous book.
+EDITION = "attention-second-edition"
+REPO = f"https://github.com/rpp5501/deep-learning-synthesis/blob/{EDITION}/"
+RAW = f"https://raw.githubusercontent.com/rpp5501/deep-learning-synthesis/{EDITION}/"
 BOOKS = json.loads((ROOT / "config/sources.json").read_text(encoding="utf-8"))
-NAMES = {"aggarwal": "Aggarwal", "bishop": "Bishop", "bishop-errata": "Errata",
+NAMES = {"online": "Online", "dao": "Dao et al.", "aggarwal": "Aggarwal", "bishop": "Bishop", "bishop-errata": "Errata",
          "bulte": "Chemnitz et al.", "prince": "Prince", "berlyand-jabin": "Berlyand & Jabin",
          "su": "RoFormer", "vaswani": "Vaswani et al.", "shazeer": "Shazeer", "ainslie": "GQA"}
-LABS = ["01-attention", "02-recurrence", "03-blocks", "04-decoding"]
-PARTS = ("attention", "recurrence", "blocks", "positions")
-# Logical tags follow the manuscript, never the PDF page offsets.
-STARTS = ["ATTENTION/01", "RECURRENCE/01", "BLOCKS/01", "POSITION/01"]
-RECALL = {
-    "RECALL/01": ["ATTENTION/02", "ATTENTION/01", "ATTENTION/04"],
-    "RECALL/02": ["ATTENTION/03", "ATTENTION/05", "ATTENTION/06", "ATTENTION/07"],
-    "RECURRENCE/RECALL": ["RECURRENCE/04", "RECURRENCE/02", "RECURRENCE/03",
-                          "RECURRENCE/05", "RECURRENCE/06"],
-    "BLOCKS/RECALL": ["BLOCKS/02", "BLOCKS/01", "BLOCKS/03", "BLOCKS/05", "BLOCKS/06"],
-    "RECALL/05": ["POSITION/02", "DECODING/01", "DECODING/02", "DECODING/03"],
-}
-EXERCISES = [
-    ("PRACTICE/01", "SOLUTIONS/01"), ("RECURRENCE/PRACTICE", "RECURRENCE/SOLUTIONS"),
-    ("BLOCKS/PRACTICE", "BLOCKS/SOLUTIONS"), ("PRACTICE/04", "SOLUTIONS/04"),
-]
-# Select the passages cited by the summaries, including the separate correction sheet.
-RECALL_SOURCES = {
-    "RECALL/01": ["prince:214", "bishop:366"],
-    "RECALL/02": ["bishop:404", "bishop-errata:5", "prince:239", "bulte:98"],
-    "RECURRENCE/RECALL": ["aggarwal:273", "aggarwal:286", "aggarwal:288",
-                          "aggarwal:443", "bishop:390"],
-    "BLOCKS/RECALL": ["bishop:367", "bishop:404", "bishop-errata:4", "prince:214"],
-    "RECALL/05": ["su:5", "shazeer:4", "ainslie:2"],
-}
+MANIFEST = json.loads((ROOT / "config/lessons.json").read_text(encoding="utf-8"))
+PARTS = MANIFEST["parts"]
+STARTS = [p["tags"][0] for p in PARTS.values()] + [MANIFEST["assessment"][0]]
+EXERCISES = [p["practice"] for p in PARTS.values()] + [MANIFEST["assessment"]]
+LABS = [p["lab"] for p in PARTS.values()]
+RECALL = {k: v["topics"] for k, v in MANIFEST["review"].items()}
+RECALL_SOURCES = {k: v["sources"] for k, v in MANIFEST["review"].items()}
 
 
 def rows(stem):
@@ -54,11 +38,13 @@ def reading_map():
     for part in PARTS:
         for r in rows(part):
             n = int(r["lesson"])
-            prefix = part.upper()
-            if part == "positions":
-                prefix, n = ("POSITION", n) if n <= 3 else ("DECODING", n - 3)
-            lessons[f"{prefix}/{n:02}"].append(r)
-    return dict(lessons)
+            if not 1 <= n <= len(PARTS[part]["tags"]):
+                raise ValueError(f"Unknown lesson {part} {n}")
+            lessons[PARTS[part]["tags"][n-1]].append(r)
+    expected = [tag for part in PARTS.values() for tag in part["tags"]]
+    if len(set(expected)) != len(expected) or set(expected) != set(lessons):
+        raise ValueError("Every teaching page needs a unique tag and evidence")
+    return {tag: lessons[tag] for tag in expected}
 
 
 def public_url(r):
@@ -115,7 +101,7 @@ def index_links(lessons, pages, available, folder):
         if tag in STARTS:
             html.append('<nav>' + ' · '.join(
                 f'<a href="#{section(t)}">{escape(t.split("/")[0].title())}</a>'
-                for t in STARTS) + '</nav>')
+                for t in STARTS[:-1]) + '</nav>')
         number, title = pages[tag]
         key = section(tag)
         md.extend([f"## {key.replace('-', ' ').title()}", "", f"**{number} · {title}**", "",
@@ -185,6 +171,8 @@ def link_document(doc, tags, pages, lessons, available):
              for records in lessons.values() for r in records}
     for page, tag in zip(doc, tags, strict=True):
         items = []
+        # Continuations share the evidence of their opening page.
+        tag = tag.partition("-")[0]
         if tag in lessons:
             items.append(("Passage notes", REPO + "docs/references.md#" + section(tag)))
             items.extend(source_items(lessons[tag], available))
@@ -222,8 +210,12 @@ def link_document(doc, tags, pages, lessons, available):
                 if tag in pair:
                     practice, answers = pair
                     other = ("Worked solutions", answers) if tag == practice else ("Questions", practice)
-                    items = [("Revisit lesson", pages[STARTS[i]][0]), (other[0], pages[other[1]][0]),
-                             (f"Lab {i+1:02}", REPO+"notebooks/"+LABS[i]+".ipynb")]
+                    items = [(other[0], pages[other[1]][0])]
+                    if i < len(LABS):
+                        items.insert(0, ("Revisit lesson", pages[STARTS[i]][0]))
+                        items.append((f"Lab {i+1:02}", REPO+"notebooks/"+LABS[i]+".ipynb"))
+                    else:
+                        items.append(("Reading guide", 1))
                     break
         if not items:
             raise ValueError(f"Missing navigation for {tag}")

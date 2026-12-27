@@ -18,9 +18,9 @@ import pymupdf
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from figures.attention import INK, TEAL, PALE, plot
-from figures.decoding import plot as plot_decoding
-from scripts.references import BOOKS, index_links, link_document, reading_map
+from figures.attention import INK, TEAL, PALE
+from figures import attention, decoding, lessons as diagrams
+from scripts.references import BOOKS, MANIFEST, index_links, link_document, reading_map
 from scripts.sources import verify
 
 OUT = ROOT / "build"
@@ -36,7 +36,18 @@ def read_pages(edition):
         raw = (ROOT / (file + ".tex")).read_text(encoding="utf-8")
         for page in re.split(r"(?m)(?=^\\lesson\{)", raw):
             if page.strip():
-                yield re.split(r"\n\s*\n", page.strip())
+                blocks = re.split(r"\n\s*\n", page.strip())
+                tag = re.fullmatch(r"\\lesson\{(.+?)\}\{(.+?)\}", blocks[0]).group(1)
+                part, current = 1, []
+                for block in blocks:
+                    continuation = re.fullmatch(r"\\continued\{(.+)\}", block)
+                    if continuation:
+                        yield current
+                        part += 1
+                        current = [rf"\lesson{{{tag}-{part}}}{{{continuation.group(1)}}}"]
+                    else:
+                        current.append(block)
+                yield current
 
 
 @lru_cache(maxsize=8192)
@@ -185,12 +196,15 @@ if __name__ == "__main__":
             parser.error("No books in sources/. Omit --local-links for public links.")
     pages, lessons = contents("book"), reading_map()
     index_links(lessons, pages, available, OUT)
-    for chart in ("read", "weights", "norms"):
-        plot(chart, OUT / f"{chart}.png")
-    for chart in ("rotation", "cache", "memory"):
-        plot_decoding(chart, OUT / f"{chart}.png")
+    plotters = {"attention": attention.plot, "decoding": decoding.plot, "lessons": diagrams.plot}
+    for group, charts in MANIFEST["figures"].items():
+        for chart in charts:
+            plotters[group](chart, OUT / f"{chart}.png")
     for edition in ("book", "review"):
         if args.latex:
-            subprocess.run(["tectonic", "--outdir", "build", edition+".tex"], cwd=ROOT, check=True)
+            # Keep native drafts separate from reviewed, linked portable editions.
+            native = OUT / "latex"
+            native.mkdir(exist_ok=True)
+            subprocess.run(["tectonic", "--outdir", str(native), edition+".tex"], cwd=ROOT, check=True)
         else:
             offline(edition, pages, lessons, available)

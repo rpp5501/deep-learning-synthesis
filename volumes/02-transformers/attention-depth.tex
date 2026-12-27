@@ -1,0 +1,176 @@
+\lesson{ATTENTION  /  08}{Which directions carry variance?}
+
+The query variances are 4 and 1. Give the key the same two variances. Will reversing their order change the spread of the dot product?
+
+\topic{Condition on the query}
+
+Let $q,k$ be independent centered column vectors with finite second moments. Define $\Sigma_q=\mathrm{E}[qq^\top]$ and likewise for $k$. Coordinates inside a vector may be dependent. The dot product has mean zero. Freeze $q$ first.
+
+\[
+\mathrm{E}[(q^\top k)^2\mid q]=q^\top\Sigma_k q.
+\]
+
+A scalar equals its trace. Move the first factor around the trace to get $\mathrm{tr}(\Sigma_k qq^\top)$. Expectation is linear, so
+
+\[
+\mathrm{Var}(q^\top k)=\mathrm{tr}(\Sigma_k\Sigma_q).
+\]
+
+For diagonal covariances the trace is a sum of products. Aligned axes give $4\cdot4+1\cdot1=17$. Swapping the key axes gives $4\cdot1+1\cdot4=8$. Dividing both scores by $\sqrt{2}$ leaves variances 8.5 and 4.
+
+\topic{Which assumption did the toy head break?}
+
+With two identity covariances we recover $d_k$. With $q=W_q x$ and $k=W_k x$ from the same centered random input, the conditional second moment above need no longer hold. Even the mean can change.
+
+\[
+\mathrm{E}[q^\top k]=\mathrm{tr}(W_q^\top W_k\Sigma_x).
+\]
+
+This follows by tracing $x^\top W_q^\top W_k x$. Our three-record example ties each key to its query by a fixed multiplier. Its diagonal scores reflect the lengths of the records.
+
+\focus{Lab 01. Reverse the long axis of the keys. Predict the variance before sampling.}
+
+\credit{Bishop and Bishop, p. 404, exercise 12.4. The covariance extension and the two-axis experiment are derived here.}
+
+\lesson{ATTENTION  /  09}{All the slopes of one row}
+
+A row has three scores. Changing the first one affects all three probabilities. Which perturbation leaves every probability exactly fixed?
+
+\topic{Differentiate the denominator}
+
+Use a fixed nonempty support, finite scores and temperature $\tau>0$. Put $u_i=\exp(s_i/\tau)$, $Z=\sum_i u_i$ and $p_i=u_i/Z$. The derivative of $u_i$ with respect to $s_j$ is $\delta_{ij}u_i/\tau$, where the delta is one for equal indices and zero otherwise. The derivative of $Z$ is $u_j/\tau$.
+
+\[
+J_{ij}=\frac{\partial p_i}{\partial s_j}=\frac{p_i}{\tau}(\delta_{ij}-p_j),\qquad
+J=\frac{\mathrm{diag}(p)-pp^\top}{\tau}.
+\]
+
+For $p=(2,1,2)^\top/5$ and unit temperature, the rows of $25J$ are $(6,-2,-4)$, $(-2,4,-2)$ and $(-4,-2,6)$. Every row sums to zero. The uniform shift disappears.
+
+\topic{What survives?}
+
+Multiplication gives eigenvectors $(1,0,-1)$ and $(1,-2,1)$ with eigenvalues $10/25$ and $6/25$. Separating the outer scores has a larger effect per unit perturbation than lifting both against the middle.
+
+For any column $a$, write $\bar a=\sum_i p_i a_i$. Expanding the square gives
+
+\[
+\tau a^\top J a=\sum_i p_i a_i^2-\bar a^2=\sum_i p_i(a_i-\bar a)^2.
+\]
+
+Every term is nonnegative. All weights on the support are positive, so equality holds exactly for constant $a$ there. With $m$ allowed keys the restricted Jacobian has rank $m-1$. Excluded scores have zero derivative.
+
+\credit{Prince, p. 239, problem 12.4. Aggarwal, p. 485, exercise 11. The spectrum and variance proof are original extensions.}
+
+\continued{What saturation hides}
+
+The probability of one key rounds to one. Does that make every derivative exactly zero? Work first in real arithmetic, then consider what floating point can retain.
+
+\topic{Five scores, twenty-five answers}
+
+For the five scores in Prince problem 12.4, subtract the largest score before exponentiating. At unit temperature the relative weights are
+
+\[
+w=(e^{-103},e^{-99},1,e^{-95},e^{-101})^\top,\qquad Z=\sum_i w_i .
+\]
+
+Each off-diagonal entry is $-w_i w_j/Z^2$. Each diagonal is $w_i(Z-w_i)/Z^2$. These two rules specify all 25 entries. The largest off-diagonal magnitude is about $e^{-95}$, or $5.52\times10^{-42}$. The derivative of the winning probability with respect to its own score is about $5.64\times10^{-42}$.
+
+\topic{Why two equivalent formulas disagree}
+
+In double precision, adding those four tiny weights to one rounds the sum to one. The winning probability rounds to one as well. Computing $p_3(1-p_3)$ now returns zero. Computing $p_3(p_1+p_2+p_4+p_5)$ can still recover the small slope.
+
+Subtracting a maximum protects the exponentials from overflow. It cannot make arbitrarily small changes to one representable.
+
+\topic{Temperature changes two things}
+
+At a unique maximum separated by a fixed positive gap $g$, each losing weight is at most $e^{-g/\tau}$. Even after multiplication by $1/\tau$, the slopes vanish as $\tau$ decreases to zero. At an exact two-way tie with no other keys the diagonal slope is $1/(4\tau)$. It grows without bound.
+
+\focus{Lab 01. Restore the winning diagonal by summing the other four entries of its row and changing the sign. Then replace the largest score by a tie.}
+
+\credit{Continuation of the Jacobian derivation. Prince, p. 239, problem 12.4. Estimates use the four gaps shown above.}
+
+\lesson{ATTENTION  /  10}{Two independent permutations}
+
+Shuffle the source records without moving a single target query. Then shuffle the target queries independently. Which shuffle should appear in the output?
+
+\topic{Keep keys and values together}
+
+Use $N$ query rows and $M$ source rows. Let $P$ and $R$ be permutation matrices of sizes $N$ and $M$. Take shared projections with no position dependence. Move any visibility mask $B$ with the pairs, using $PBR^\top$. Every query must have an allowed key.
+
+\[
+S'=(PQ)(RK)^\top/\sqrt{d_k}=PSR^\top.
+\]
+
+Reindexing the denominator within a row leaves its sum unchanged. Hence $A'=PAR^\top$. The source permutation then cancels.
+
+\[
+Y'=(PAR^\top)(RV)=PAV=PY .
+\]
+
+For the first two questions of our running example, reverse the three source records. The reads stay 4 and 4.4. Swap the questions and the reads become 4.4 and 4.
+
+\topic{A test that fails if the records come apart}
+
+Reverse just the values to $(6,4,2)$. The first read remains 4 by symmetry. The second falls to $(6+8+4)/5=3.6$. An implementation can pass a one-query check even with mismatched keys and values.
+
+\topic{From sequences to sets}
+
+In self-attention take $P=R$. Concatenating equivariant head outputs along features preserves the common row permutation. Right multiplication, shared tokenwise functions and residual addition commute with it too. A mean over rows then gives an invariant summary. A fixed causal order generally destroys this property.
+
+\credit{Prince, p. 239, problem 12.3. Bishop and Bishop, p. 404, exercise 12.7. Aggarwal, p. 485, exercise 13. Independent permutations extend the self-attention argument.}
+
+\lesson{ATTENTION  /  11}{Do the particles stay finite?}
+
+All positions start at the same nonzero point. Do they stay there? Each row reads their common position. In the continuous model of Attention 07 the common velocity is therefore the point itself. The solution is $x(t)=e^t x(0)$.
+
+\topic{Bound every trajectory}
+
+Fix a finite number of tokens and dimensions. Use the scaled identity scores from Attention 07. Write $F_i(X)=\sum_j a_{ij}(X)x_j$ and use the maximum row norm $R(X)=\max_i\|x_i\|_2$. By positivity and unit row sums, $R(F(X))\leq R(X)$.
+
+The vector field is smooth because its denominators are strictly positive. The local existence and uniqueness theorem for locally Lipschitz vector fields gives a unique solution on a short interval. Integrating the equation and applying the triangle inequality gives
+
+\[
+R(X(t))\leq R(X(0))+\int_0^t R(X(s))\,ds.
+\]
+
+Call the right side $b(t)$. Then $b'(t)\leq b(t)$, so $e^{-t}b(t)$ is nonincreasing. Thus $R(X(t))\leq e^t R(X(0))$. On any finite time interval both the states and their velocities stay bounded. At a finite endpoint they have a limiting state from which the local solution can restart.
+
+\topic{Separate growth from agreement}
+
+For uniform weights every token moves with the mean $\bar x$. The mean grows exponentially and all pair differences are constant. Replace the velocity by $\bar x-x_i$ and the mean stays fixed while differences decay as $e^{-t}$. The subtraction changes the model.
+
+\focus{Lab 01. Start with distinct points. Track both the mean and a pair difference. Equal velocities alone do not bring particles together.}
+
+\credit{Chemnitz et al., pp. 69 and 98, Eqs. 3.6 and 3.50. Growth, continuation and the uniform comparison are derived for the simplified field here.}
+
+\continued{How much error can a step add?}
+
+The lab halves the step and compares endpoints. Can we bound the error against the actual solution without knowing that endpoint?
+
+\topic{Keep time fixed}
+
+Take $n$ steps of length $h=T/n$ from the exact initial state. The Euler rule gives $R(X_{k+1})\leq(1+h)R(X_k)$. Since $(1+h)^n\leq e^T$, the discrete and exact states lie in the same closed ball of radius $B=e^T R(X_0)$.
+
+On this compact convex ball the smooth field has a finite derivative bound. Choose a positive Lipschitz bound $L$ in the maximum row norm. Two exact trajectories in the ball whose initial separation is $\delta$ stay within $e^{Lt}\delta$ by the preceding integral argument applied to their difference.
+
+\topic{Estimate one local defect}
+
+During an interval of length $s$ the exact state moves by at most $Bs$. Its velocity changes by at most $LBs$. Integrating over a step bounds the error from freezing the velocity by $LBh^2/2$.
+
+Let $e_k=R(X(kh)-X_k)$. The previous error propagates through the identity and the field. Add the new defect.
+
+\[
+e_{k+1}\leq (1+hL)e_k+LBh^2/2,\qquad e_0=0.
+\]
+
+Summing the geometric progression yields
+
+\[
+e_n\leq \frac{Bh}{2}((1+hL)^n-1)\leq\frac{Bh}{2}(e^{LT}-1).
+\]
+
+For fixed $T$ the bound shrinks linearly in $h$. Its constant can be large. Increasing depth with a fixed step changes $T$ and invalidates that comparison.
+
+\focus{Equal tokens give an exact check. Compare $(1+1/n)^n$ with $e$ at depths 8 and 16. Distinguish the error at each depth from the difference of the approximations.}
+
+\credit{Chemnitz et al., p. 69, section 3.2.2. This Euler bound uses a fixed smooth field in finite dimensions. No claim is made for unrelated learned layers.}

@@ -89,7 +89,7 @@ Here $B$ applies an affine map and then $\tanh$. Even if the reset gate approach
 
 \lesson{RECURRENCE  /  04}{A decoder with one clue}
 
-A decoder sees only the final state. Can it report whether the first reading exceeded 3, then emit a stop symbol?
+Can the final state tell us whether the first reading exceeded 3?
 
 \topic{Specify the interface}
 
@@ -106,17 +106,17 @@ For $C$ symbols and state width $d$, $W$ has shape $C\times d$. Softmax runs ove
 p(w_1,\ldots,w_N\mid u)=\prod_{i=1}^N p(w_i\mid w_{<i},u).
 \]
 
-\topic{Which symbol comes next?}
+\chart{bottleneck}
 
-Teacher forcing supplies the recorded previous symbol during training. At generation time the decoder receives its own previous choice.
+Left, both messages end at 6. Right, weights $(2,1,2)/5$ reveal a difference. Teacher forcing uses the recorded previous symbol. Generation uses the model output.
 
 \topic{Prove the obstruction}
 
-Both messages end at $h_3=6$. The initial decoder states agree. For any common target prefix, repeated applications of the same deterministic $D$ give the same next state and distribution. Thus the two messages induce the same distribution over complete outputs.
+Given only 6, the initial decoder states agree. For any common target prefix, repeated applications of the same deterministic $D$ give the same next state and distribution. Thus the two messages induce the same distribution over complete outputs.
 
-The two messages require different answers. If they are equally likely, any common prediction is correct at most half the time. The bound depends on this encoder. Another encoder could simply keep the first reading.
+The correct answers differ. With equal priors, accuracy cannot exceed one half. Another encoder could keep the first reading.
 
-\focus{Give the decoder all three states. The first entries now differ. How can a decoder choose which entries to read at each step?}
+\focus{How can the decoder choose its own weights at each step?}
 
 \credit{Bishop and Bishop, Fig. 12.14 and section 12.2.6, pp. 381-382. Aggarwal, Fig. 8.10, p. 293. The equal-prior bound is for the two messages in this lesson.}
 

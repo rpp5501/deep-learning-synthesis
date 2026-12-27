@@ -27,4 +27,17 @@ These CPU examples use double precision. They do not measure accelerator speed, 
 
 ## Open work
 
-A full accounting of each source chapter, independent mathematical review and delayed transfer testing remain open. A useful transfer problem would supply unfamiliar source and target lengths and ask the reader to derive the mask and its gradient consequences before running code.
+Pages 64-65 now provide a delayed test with fresh dimensions, a masked gradient and a shifted maximum. Record a first attempt before the key. No learner outcomes have been collected. A full source audit and independent mathematical review remain open.
+
+## Second edition
+
+| Result | Evidence | Scope |
+| --- | --- | --- |
+| Softmax and covariance | pp. 9-12, Lab 01, [example tests](../tests/test_derivations.py) | Centered independent vectors for the trace formula. Finite scores on a fixed visible set for the Jacobian. |
+| Euler error | pp. 13-14 and common-state closed form | Smooth identity-projection field at a fixed horizon. Existence uses the local ODE theorem. |
+| Recurrent paths | pp. 24-29, Lab 02 | Matrix order, shear, reset counterexample and a two-unit rank reversal. |
+| Deletion | pp. 39-41, Lab 03, [ablation tests](../tests/test_blocks.py) | Selective output lies in the shift direction. The zero Pre-LN uniform read depends on the input. |
+| Cache | pp. 51-53, Lab 04 | Rate is inherited or checked. Cache identity, layer and input history remain caller responsibilities. The two-layer example omits normalization and MLPs. |
+| Exact tiles | pp. 56-63, Lab 05, [tests](../tests/test_tiled.py) | Two-dimensional float32/64 head, fixed support, finite representable intermediates. First-order gradients only. Empty final rows raise. No GPU benchmark or claim about peak memory. |
+
+The [source-first audit](../knowledge/coverage.csv) includes all 51 numbered exercises from Prince 12, Bishop 12 and Aggarwal 8 and 12. It also covers the 19 numbered figures and 20 numbered equations of Prince 12 plus five selected items. Run `python -m scripts.audit --gaps`. The validator can detect a missing member of a declared set or a stale destination. Editorial judgments still require comparing the passages in both directions. The inventory does not count unique concepts or measure total five-book coverage.

@@ -15,3 +15,11 @@ lesson,idea,source,chapter,pdf_page,printed_page,locator,role,check
 6,Value mixture,bishop,12,378,362,Section 12.1.2 / Eq. 12.2,setup,Separate convergence of weights from convergence of the vectors
 6,Normalized scores,bishop,12,379,363,Section 12.1.3 / Eq. 12.5,setup,Inspect the weight on the other orthogonal input
 7,Continuous depth,bulte,3,111,98,Section 3.4.3 / Eq. 3.50,editorial conjecture,Use unequal scores to expose a constant denominator
+8,Independent anisotropic projections,bishop,12,420,404,Exercise 12.4,original extension,Compare trace predictions before and after reversing key axes
+9,Full Jacobian and rounding,prince,12,253,239,Problem 12.4,worked extension,Recover the winning diagonal from four off-diagonal entries
+9,Temperature and ties,aggarwal,12,499,485,Section 12.10 exercise 11,extension,Contrast a unique maximum with an exact tie
+10,Independent source and query shuffles,prince,12,253,239,Problem 12.3,extension,Move the two mask axes independently
+10,Combining equivariant heads,bishop,12,420,404,Exercise 12.7,proof,Commute row permutations through concatenation
+10,Set aggregation,aggarwal,12,499,485,Section 12.10 exercise 13,application,Distinguish per-item outputs from invariant pooling
+11,Neural ODE discretization,bulte,3,82,69,Section 3.2.2 / Eq. 3.6,original proof,Bound the discrete and continuous paths on one ball
+11,Identity read velocity,bulte,3,111,98,Section 3.4.3 / Eq. 3.50,qualified extension,Separate uniform drift from relaxation

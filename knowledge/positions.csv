@@ -10,3 +10,11 @@ lesson,idea,source,chapter,pdf_page,printed_page,locator,role,check
 5,Visibility after a prefix,bishop,12,400,384,Section 12.3.1,extension,Write the allowed key indices after two cached tokens
 6,Shared keys and values,ainslie,,2,2,Figure 2,primary paper,Count stored groups separately from query heads
 6,Multi-query limit,shazeer,,5,5,Section 3,primary paper,Calculate the byte count for one group
+4,Incremental masked attention,prince,12,253,239,Problem 12.7,worked extension,Identify one new query at each depth
+7,Complex representation,su,,4,4,Section 3.2.1,derivation,Convert one rotated inner product to a real part
+7,Frequency schedule,su,,5,5,Section 3.2.2,extension,Compare the periods of two pairs
+7,Positional shifts,bishop,12,421,405,Exercises 12.9-10,extension,Test the zero sine vector
+8,Visibility derivative,shazeer,,4,4,Incremental self-attention,original extension,Track a loss through a rectangular mask
+8,Two-layer state,prince,12,253,239,Problem 12.7,original extension,Check the updated input at the second layer
+9,Append costs,shazeer,,4,4,Incremental attention,original accounting,Sum the destination lengths of concatenations
+9,Sharing and data movement,shazeer,,5,5,Section 3,qualification,Separate payload from measured traffic
