@@ -4,7 +4,7 @@
 
 \topic{What is a head computing?}
 
-A query assigns a score to each key. Each row of normalized weights mixes the corresponding values. The output width comes from the values.
+• Score each key against the query. Normalize over visible keys. Mix the values. Their width determines the output width.
 
 \[
 S=QK^\top/\sqrt{d_k},\quad A_{ij}=\frac{e^{S_{ij}}}{\sum_{\ell=1}^M e^{S_{i\ell}}},\quad Y=AV .
@@ -20,7 +20,7 @@ Use rows $(1,0)$, $(0,1)$ and $(1,1)$ for $X$. Set $Q=X$, $K=(\sqrt{2}\ln 2)X$ a
 
 \topic{Which bias uses the row sum?}
 
-A shared value shift passes through because $A\mathbf{1}_M=\mathbf{1}_N$. A key shift cancels in score gaps. A query shift can change them.
+• A value shift passes through because $A\mathbf{1}_M=\mathbf{1}_N$. A key shift cancels in score gaps. A query shift can change them.
 
 \topic{Why does the score use a square root?}
 
@@ -32,7 +32,9 @@ For mutually independent, centered entries of unit variance, each product has va
 
 \topic{1. The axis test}
 
-Two queries read five keys. Each query must normalize over five alternatives. Check that its weights sum to one. Changing only one value by one unit changes each scalar output by the corresponding attention coefficient.
+• Two queries read five keys. Each row must sum to one over five alternatives.
+
+• Raise one value by one unit at fixed scores. The change in each read gives its weight on that value.
 
 \topic{2. The order test}
 

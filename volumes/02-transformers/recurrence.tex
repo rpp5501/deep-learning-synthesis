@@ -10,7 +10,11 @@ Write $u_t$ for a reading and $h_t$ for the state just after it arrives. A recur
 h_t=F_\theta(h_{t-1},u_t)=a h_{t-1}+u_t,\quad h_0=0,\quad a=1/2.
 \]
 
-For the first sensor, the receiver holds 2, then $1+3=4$, then $2+4=6$. For the second it holds 4, then $2+2=4$, then 6. The states already agree at step two. From there the two receivers see identical inputs.
+• First sensor. The totals are 2, then $1+3=4$, then $2+4=6$.
+
+• Second sensor. The totals are 4, then $2+2=4$, then 6.
+
+The states already agree at step two. From there both receivers see the same input.
 
 \topic{Unroll the computation}
 

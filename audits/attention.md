@@ -67,3 +67,11 @@ Local branch based on the file tree of main at a41d504. The original shared-key 
 Page 1 now opens with a lost measurement log and a translator choosing a word for a crane. Both examples are original. For editorial context I read the prefaces in [Prince, February 2026](https://astro.caltech.edu/~george/ay119/UnderstandingDeepLearning_02_09_26_C.pdf#page=11) and [Aggarwal, second edition](https://www.charuaggarwal.net/TOC-neuralii.pdf). No new lesson claims or coverage decisions. Private source copies were unavailable.
 
 The PDF outline and HTML Contents retain all lessons. Only pages 1, 68 and 69 changed in extracted PDF text, the latter two in their return links. Checked the grayscale opening, both return footers, PDF outline, first lesson and recall destinations and the HTML opening at 390 px in Edge. Both public builds passed (76 and 7 pages or sections), as did 83 tests, five CPU labs, the 95-item audit and navigation checks (309 HTML links). External availability and native LaTeX remain unchecked. Next, derive the alternative multiplier argument for Bishop Exercise 12.1 and relate it to temperature in Aggarwal Exercise 12.11.
+
+## Compact textbook and interactive study edition, 27 December 2026
+
+Restored the introduction at e516508. Its first page rendered identically to the original in the standard PDF. Shortened lesson setup and grouped comparisons in all five parts and shared recall. The opening value change stays at 10. The slider also tests 6 to 9 as a separate case. The new margin questions and checks are original. The passage map and 95 coverage decisions are unchanged.
+
+- Local checks passed for 86 tests and five CPU labs. The standard book and recall builds have 76 and 7 pages or sections. The navigation check covered 309 HTML links.
+- Edge on Windows printed 58 compact pages with 76 bookmarks. Checked 336 PDF links and 511 HTML links for valid destinations or URL form. Inspected the page layouts, grayscale standard pages, narrow HTML at 390 px, all 36 recall toggles and slider outputs at 9 and 16. Wide formulas scroll within their lines. The separate solutions still follow the question sets.
+- Publisher access, native TeX, other browsers and learner outcomes remain unverified. Next, connect the alternative multiplier argument for Bishop Exercise 12.1 with learned temperature in Aggarwal Exercise 12.11.

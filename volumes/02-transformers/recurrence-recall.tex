@@ -4,7 +4,11 @@
 
 \topic{What can the decoder distinguish?}
 
-The states are $(2,4,6)$ and $(4,4,6)$. A decoder given only 6 makes identical predictions for identical prefixes. With teacher forcing the previous symbol comes from the training example. In generation it comes from the decoder.
+The states are $(2,4,6)$ and $(4,4,6)$. Given only 6 and identical prefixes, the decoder makes identical predictions.
+
+• Teacher forcing supplies the previous symbol from the training example.
+
+• Generation uses the decoder's own previous symbol.
 
 \topic{Where does the gradient of 5 come from?}
 

@@ -1,40 +1,48 @@
 \lesson{ATTENTION  /  01}{What does one token read?}
 
-A translator has reached a word with two possible meanings. Somewhere in the source sentence is a clue. How can the decoder find it without squeezing every detail of the sentence into a single fixed summary?
+Give the machine the three measurements, 2, 4 and 6. It returns 4. Which measurement would you change to find out whether it copied the middle one?
 
 \topic{Let the question choose the summary}
 
-Keep a record at each source position. At each decoding step, form a query from the target state. Compare it with a key for each source record. Use the resulting weights to mix the values carried by the records. The next step can ask a different question of the same records.
+When the translator comes to “crane,” the clue is still there in the last word. We can give a decoder the same freedom by keeping a record at each source position.
 
-This is cross-attention. In self-attention the queries, keys and values come from the same sequence, usually through different learned projections. The operation that reads the records is the same.
+• The query asks a question about the next word.
+
+• A key determines how well its record matches the query.
+
+• A value is what the record contributes to the answer, weighted by the match.
+
+In cross-attention the decoder queries the source. In self-attention one sequence supplies all three sets of vectors, usually through different projections.
 
 \chart{read}
 
 \topic{Try the smallest useful calculation}
 
-The first query gives three records scores of $\ln 2$, zero and $\ln 2$. Exponentiating gives relative weights of 2, 1 and 2. Their sum is 5. Each record contributes its fraction of the total times its value.
+The scores are $\ln 2$, zero and $\ln 2$. Exponentiating gives $2,1,2$. Divide by their sum to get the share of each value.
 
 \[
 y_1 = \frac{2}{5}(2) + \frac{1}{5}(4) + \frac{2}{5}(6) = 4.
 \]
 
-\focus{The answer equals the middle value. Did the head copy the middle record? Predict the effect of increasing only the last value by 10.}
+\focus{Keep the scores fixed. Raise the last measurement by 10. What would a copier return? What will this head return?}
 
 \credit{Aggarwal, 2nd ed., section 12.2.4 and Fig. 12.5, pp. 442-445. Prince, section 12.2, pp. 208-212. The three records are an original example.}
 
 \lesson{ATTENTION  /  02}{Build the whole head}
 
-The middle record supplied only one fifth of the mixture. With the keys and queries fixed, increasing the last value by 10 raises the first output by 4. A matching output alone cannot tell you which record supplied it.
+A copier would still return 4. Our head returns $4+(2/5)10=8$. The middle record supplied only a fifth of the weight. Why did it look as though the head had copied it?
 
 \topic{Choose the projections}
 
-Take three rows $x_1=(1,0)$, $x_2=(0,1)$ and $x_3=(1,1)$ in a matrix $X$. Let each row serve as its own query. Give the two input features values of 2 and 4. Scale the keys so that the arithmetic stays simple.
+Take the rows of $X$ to be $(1,0)$, $(0,1)$ and $(1,1)$. Use each as its own query. Scale the keys to make the exponentials easy to compute.
 
 \[
 Q=X,\qquad K=(\sqrt{2}\ln 2)X,\qquad V=X(2,4)^\top .
 \]
 
-Both $Q$ and $K$ have shape $3\times 2$. The value matrix has one column with entries 2, 4 and 6. A key describes how to find a record. Its value describes what to retrieve.
+• Queries and keys. Both $Q$ and $K$ have shape $3\times 2$. Comparing every pair gives nine scores.
+
+• Values. The column $V$ has shape $3\times 1$. Its entries are 2, 4 and 6. The two outer values lie equally far from 4, so equal weights on them cancel their deviations.
 
 \topic{Score, normalize, read}
 
@@ -44,7 +52,7 @@ S=\frac{QK^\top}{\sqrt{2}}=(\ln 2)XX^\top,\quad A_{ij}=\frac{\exp S_{ij}}{\sum_{
 
 \chart{weights}
 
-The third query matches both features of the last key. Its exponentiated scores are 2, 2 and 4. Its output is $2/4+4/4+6/2=4.5$. Every output is a convex combination of the projected values. Hence a scalar output must lie between 2 and 6 here.
+The third query matches both features of the last key. Its relative weights are $2,2,4$, so it reads $2/4+4/4+6/2=4.5$. Each row of $A$ sums to one and has nonnegative entries. Hence every read lies between 2 and 6.
 
 \credit{Bishop and Bishop, section 12.1.5, Eq. 12.14, p. 366. The bound concerns the value mixture before output projection or residual addition.}
 
@@ -157,7 +165,7 @@ Transpose the mask too. Normalize down visible rows of each column to get $A_c=A
 
 \lesson{ATTENTION  /  04}{Why a square root?}
 
-The scale chosen for the keys in our example made a small example convenient. A separate question is why attention divides scores by the square root of the key dimension in the first place.
+If we double the number of coordinates in a dot product, should we halve the result to keep a typical score the same size?
 
 \topic{A model of a random score}
 
@@ -173,7 +181,9 @@ The products for distinct coordinates are independent. Their variances add, so t
 \mathrm{Var}(q^\top k)=\sum_{i=1}^{d_k}\mathrm{Var}(q_i k_i)=d_k .
 \]
 
-Dividing the score by $\sqrt{d_k}$ gives variance one. Dividing by $d_k$ would give variance $1/d_k$, shrinking score differences as the width grows.
+• Divide by $\sqrt{d_k}$ and the variance is one.
+
+• Divide by $d_k$ and the variance is $1/d_k$. Score differences shrink as the width grows.
 
 \topic{The gradient sees differences}
 

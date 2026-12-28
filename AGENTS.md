@@ -14,10 +14,12 @@ Use short, substantive bullets in main lessons and shared recall. Keep proofs co
 
 Update affected practice, shared recall, CPU labs, tests, passage rows, coverage and page references together. Check each source objective against its original edition before promoting a partial decision. Distinguish proof, numerical checks, reader evidence and hardware measurements.
 
+Keep the approved introduction intact unless the user requests an edit to it. Compact the full teaching text by trimming repeated setup and letting related sections share a page. Preserve complete arguments, examples, figures and practice. Keep the short recall edition separate. In the annotated edition give the reader a prediction, a check and room to write in a coverable margin. Match each lesson tag to an original prompt in knowledge/compact-notes.txt. Keep the interactive checks and lesson links usable on narrow screens.
+
 ## Build and review
 
 Use blank lines between LaTeX blocks. The portable route supports lesson, continued, topic, focus, chart, credit, plain paragraphs and display equations. Add each lesson to book.tex and include the shared recall text in review.tex. Check equations, axes, figures and pagination visually after edits.
 
 Run the source verifier when private books are present. Run the pytest suite, notebook runner and build commands documented in README.md. Record remaining gaps in audits. Keep source PDFs and extracted material out of commits. Inspect the staged diff. Only the reviewed chapter and recall PDFs in docs/ belong in the public tree. Keep local history containing private file pins off public branches.
 
-Run the coverage audit, both public builds and `python scripts/check_navigation.py`. Inspect changed pages in grayscale and narrow HTML, follow the links and record evidence, limitations and the next task in the audit. Keep commits local unless the user explicitly requests publishing or merging.
+Run the coverage audit, both public builds and `python scripts/check_navigation.py`. After both builds, run `python -m scripts.compact` when a Chromium browser is available. Inspect changed pages in grayscale and narrow HTML, follow the links and record evidence, limitations and the next task in the audit. After each completed project change, commit the verified project files and push to main unless the user asks otherwise. Check the remote tip first, preserve newer work and verify the resulting commit on GitHub. Keep private files and unrelated changes out of the commit.

@@ -1,12 +1,14 @@
 \lesson{POSITION  /  01}{How a token knows its place}
 
-Imagine two copies of a word with identical input features. In a position-free, unmasked head, they issue identical queries. Every key gives the same score to both queries. Their outputs must agree. How can we let the model distinguish them?
+Two copies of a word have identical features. In an unmasked head without position information, their queries coincide, so their reads agree. How can we tell the two occurrences apart?
 
 \topic{Add an address}
 
-Give position $m$, starting at zero, a vector $p_m$ of width $D$. Replace each input $x_m$ by $x_m+p_m$. A learned table with $L$ positions has $LD$ free entries. A lookup beyond the last row needs a rule for extending the table.
+At position $m$, starting at zero, replace $x_m$ by $x_m+p_m$. How shall we choose the address $p_m$?
 
-A sinusoidal pair can instead take the form $p_m=(\cos m\theta,\sin m\theta)$ for a fixed angular increment $\theta$. Different feature pairs can advance at different rates. A formula gives a vector at every integer position. Predictive accuracy at long lengths is a separate empirical question.
+• Learn a table. Storing $L$ rows of width $D$ costs $LD$ parameters. A lookup beyond the table needs a new rule.
+
+• Use a formula. Set a pair of entries to $(\cos m\theta,\sin m\theta)$ and vary $\theta$ across pairs. We can evaluate it at any integer position. Accuracy at longer lengths still needs testing.
 
 \topic{What does a shift do?}
 

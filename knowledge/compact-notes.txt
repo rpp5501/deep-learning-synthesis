@@ -1,0 +1,76 @@
+INTRODUCTION|The missing slip|Which fact about the three measurements survives every rearrangement?|The sum stays at 12. The final entry can change places with either of the others.
+ATTENTION/01|An answer of four|Raise the middle measurement by one. What would a copier and this head each return?|The copier gives 5. The head gives 4.2. A unit change reveals the weight on the edited value.
+ATTENTION/02|One more row|What makes the last score in row three twice the first score?|The dot product counts two matching features. Exponentiation turns twice the log of 2 into a weight of 4.
+ATTENTION/03|Follow one question|If the tokens become columns, where do the five weights of one query go?|Down one column. A rectangle with two queries and five keys makes the change of axis visible.
+ATTENTION/03-2|A hidden change|Can the first read stay at 4 even when the middle weight falls?|Yes. Move the lost mass equally to 2 and 6. Their average is still 4.
+ATTENTION/03-3|Two score gaps|Subtract the score of key two from that of key one. Which shared bias disappears?|A common key bias contributes the same term twice. A query bias meets two different keys.
+ATTENTION/04|Double the width|Under the stated assumptions, what happens to the standard deviation if the width goes from 4 to 16?|The variance quadruples. Its square root doubles, just like the divisor.
+ATTENTION/05|Move the mask|If a token moves from first to last, can a fixed causal mask preserve its visible set?|The first row has one slot. The last has all of them. Moving both mask axes transports the original relation.
+ATTENTION/06|A zero score|What would a score of zero have to contribute for a key to be invisible?|It would have to add zero mass. Exponentiating zero adds one. A finite score alone cannot remove the key.
+ATTENTION/07|Repeat the update|If all states start equal, does one residual step leave them fixed under identity projections?|Every read equals the common state. Adding the step times that read multiplies the state by one plus the step size.
+ATTENTION/08|Same total variance|Align variances 4 and 1 with a second pair. Does reversing one pair change the trace?|The products add to 17 in the same order and 8 in reverse. The high variance directions matter.
+ATTENTION/09|The invisible direction|Increase all visible scores together. What should every row of the Jacobian sum to?|Zero. The derivative along a common shift vanishes because all score gaps stay fixed.
+ATTENTION/09-2|Two effects of heat|Can you predict the gradient by looking only at the factor one over temperature?|The probabilities change too. Near a unique winner the losing probabilities can fall faster than that factor grows.
+ATTENTION/10|Keep the pairs|May we sort the keys and leave the values behind?|Only a joint permutation preserves which value each score selects. Try two unequal weights and swap only the values.
+ATTENTION/11|A moving boundary|Why can the largest state norm bound the norm of a read?|A convex mixture stays in the same norm ball. This bounds the instantaneous velocity in the stated model.
+ATTENTION/11-2|Keep time fixed|If the step size halves, how many local errors must we now accumulate?|Twice as many. A quadratic local error leaves a first-order global bound over fixed time.
+PRACTICE/01|Before you compute|Which of your tests could a uniform head pass by accident?|Write a prediction for a second input beside each prediction for the first. Compare with the solutions only after the attempt.
+SOLUTIONS/01|Test the method|If you changed the middle value by two units, how would you recover its weight?|Divide the change in the output by two. This works only while the scores stay fixed.
+RECURRENCE/01|Two messages|At which step does the receiver first lose the distinction?|Both totals are 4 after step two. The last reading is the same, so the final totals must coincide.
+RECURRENCE/02|A reused scalar|Which use of the parameter receives no direct contribution from its previous state?|The first one multiplies the initial state, zero. Later uses multiply states 2 and 4.
+RECURRENCE/03|Two gates in a row|If both forget gates are one half, what fraction travels along the direct cell path?|A quarter. This counts one path. Derivatives through gates and candidate updates may add others.
+RECURRENCE/04|Same input twice|Could a more elaborate deterministic decoder separate two identical states given the same prefix?|Every operation sees the same inputs. Changing the width alone leaves the collision intact.
+RECURRENCE/05|Remove the bend|What happens to a query term added equally to every key score?|It cancels in normalization. A nonlinear interaction lets the query change the ranking.
+RECURRENCE/06|Two lengths|How many probabilities are needed for two queries and three source records?|Six. Each row gives one distribution over the three records, even if some entries are masked out.
+RECURRENCE/07|Edit or rerun?|If the first reading rises by one, how much reaches the third stored total?|The receiver halves the change twice, leaving a quarter. Editing only the stored first value leaves the third alone.
+RECURRENCE/08|Reverse the path|Why is the last forward operation the first one used in backpropagation?|The loss supplies a gradient at the output. The transpose of the last local map takes that gradient back one step.
+RECURRENCE/08-2|A shear|Can repeated applications stretch a vector when both eigenvalues are one?|A unit shear adds the second coordinate to the first at every step. Starting at (0,1) gives (n,1) after n steps.
+RECURRENCE/09|Count the gates|What is the height of a matrix that produces four vectors of width d at once?|Four times d. Stacking the projections changes their storage while preserving the four distinct outputs.
+RECURRENCE/09-2|Order matters|Does swapping two features commute with applying one shared scalar gate?|Yes. Two unequal gates generally fail because the swap changes which feature gets which multiplier.
+RECURRENCE/10|A negative slope|How can every stored value rise while the read falls?|A shift of weight toward a below-average value pulls down the read. Compare that effect with the rise of the values.
+RECURRENCE/10-2|One crossing|How do you prove that two query settings reverse a preference?|Compare the same two scores at each setting. Opposite signs of the gap suffice.
+RECURRENCE/PRACTICE|Hold one path fixed|Which quantities are being held fixed in each of your derivatives?|Mark them before computing. An input reading can enter both a value and a score.
+RECURRENCE/SOLUTIONS|Trace the loss|If a loss is attached to an intermediate state, where does it join the backward calculation?|Add its local gradient to the signal from later steps at that state, then propagate the sum.
+BLOCKS/01|A second witness|If both heads give 4 on the first token, which other token detects the difference?|Token two already gives 4.4 and 4. A single disagreement suffices.
+BLOCKS/02|Which axis grows?|Join three heads of width two on five tokens. What shape reaches the output projection?|Five rows and six features. Each token keeps its own row.
+BLOCKS/03|A rank test|If two heads share the same attention matrix, can a width-one head always replace them?|Their combined value map may have rank two. A width-one factorization cannot carry both directions.
+BLOCKS/04|A common shift|Add 7 to both features before layer normalization. What survives centering?|The mean also increases by 7. The centered row and its variance stay fixed.
+BLOCKS/05|Share the weights|Double the number of tokens. How many new feed-forward parameters are required?|None. Each row uses the same two projections and biases.
+BLOCKS/06|Locate the shortcut|Does the residual path pass through normalization in this step?|In Post-LN the sum is normalized. In Pre-LN the branch reads a normalized input and the shortcut bypasses that normalization.
+BLOCKS/07|Cancel a shortcut|Can adding the identity still leave a zero derivative?|Take a branch that returns the negative of its input. The residual sum vanishes everywhere.
+BLOCKS/08|Where to measure|Could a nonzero head be invisible after normalization?|A contribution equal across features shifts the mean by the same amount. Centering removes it.
+BLOCKS/08-2|Inspect the branch|Would that common shift disappear immediately in a Pre-LN residual sum?|It survives in the raw sum. A later normalization may remove it.
+BLOCKS/09|Three directions|Which direction is removed even with positive epsilon?|The shared shift. A centered radial perturbation still has a small effect for positive epsilon.
+BLOCKS/10|Coordinates|If the query coordinates are rescaled, how can you preserve every dot product?|Apply the inverse scaling on the matching key coordinates. The internal coordinates have changed while the scores agree.
+BLOCKS/11|The blind query|Why can a change to a key go undetected by the first token?|A query orthogonal to the change contributes zero to the score difference. Try the second query.
+BLOCKS/12|Count objects|If two matrices start with the same entries, have we saved any parameters?|Two trainable copies can diverge. Only tying their storage removes the duplicate parameters here.
+BLOCKS/PRACTICE|Label the output|Where exactly do you compare the two networks?|Write down the output before and after each normalization. These checkpoints can give different verdicts.
+BLOCKS/SOLUTIONS|Change the test|What perturbation makes a common shift visible to centering?|Change just one coordinate. Its difference from the others now changes.
+POSITION/01|Same offset|Why can two neighboring pairs receive different scores even when their contents match?|Adding position mixes content with absolute position. Holding the offset fixed leaves those cross terms free.
+POSITION/02|An extra turn|Rotate both vectors by one more quarter turn. Does the dot product change?|The common rotation preserves inner products. Rotating only one vector changes the relative angle.
+POSITION/03|The first row|How many keys compete at the first step of causal self-attention?|One. Its normalized weight is one regardless of its finite score.
+DECODING/01|Keep a prefix|Which assumption lets an old hidden state stay cached when a new token arrives?|The old row cannot see the new token. With fixed positions and deterministic row operations this remains true at every layer.
+DECODING/02|Count visible slots|With a prefix of five and two new tokens, how many keys can each new row see without padding?|Six and seven. Start the causal diagonal at the end of the prefix.
+DECODING/03|Count bytes|Store a key and a value of width 64 in two-byte precision. What does one token cost per layer and KV head?|Two vectors times 64 entries times two bytes gives 256 bytes, excluding allocation overhead.
+DECODING/04|Pairs of coordinates|How many angular frequencies fit into a rotary width of eight?|Four coordinate pairs carry four rotations. A common position shift cancels separately in each pair.
+DECODING/05|A missing path|Can a masked score change the current read under fixed visibility?|Its derivative is zero. Other visible paths from the same input may still matter.
+DECODING/06|Write traffic|For three single-token appends, how many slots get written by rebuilding the whole array each time?|One plus two plus three gives six writes. Filling a reserved slot each time takes three.
+PRACTICE/04|Find the first failure|Which test would distinguish a bad offset from a bad mask?|Change just one setting per run. Save positions and visible key counts alongside the outputs.
+SOLUTIONS/04|Check units|Why can query head count differ from the head count in the cache budget?|A group of queries may share one stored key and value. Count the stored vectors.
+TILES/01|An unequal vote|Which quantity did the two local averages discard?|The mass of each group. Here the correct shares are two fifths and three fifths.
+TILES/02|A change of origin|If the largest exponential doubles, what happens to both old sums in the new units?|Both halve. Rescaling just one changes their ratio.
+TILES/03|Empty for one row|Can an empty tile be followed by a valid result?|Yes. Skip that contribution. The whole row must eventually contain a visible key.
+TILES/04|Storage and work|If tile width halves, do we evaluate half as many query and key pairs?|All permitted pairs still contribute. The largest temporary score array can shrink.
+TILES/05|A sign check|What happens to a scalar read if you raise the score of a value below the mean?|The read falls at fixed values. The score derivative is its weight times its deviation from the read.
+TILES/06|Which reference?|How can a fast calculation agree with its dense version yet disagree with attention?|Reordering products preserves the chosen kernel. Replacing the kernel changes the operator being tested.
+TILES/PRACTICE|Track both sums|What must be converted before two summaries can be added?|Write each maximum beside its sums. Check that both groups use the same units before adding.
+TILES/SOLUTIONS|A diagnostic|What should the score gradients sum to on one visible row?|Zero, since a common score shift changes no probability. Value gradients obey a different sum rule.
+TRANSFER/PRACTICE|First attempt|Which answer are you least certain of?|Record your confidence now. Keep the original work when you check the next page.
+TRANSFER/SOLUTIONS|After the test|Which result did you predict correctly for the wrong reason?|Change one assumption in that question. Write a new prediction and justify it before recalculating.
+RECALL/01|Recover the head|Which width can change without changing the score matrix if queries and keys stay fixed?|The value width changes the readout width. It does not enter the scores.
+RECALL/02|A false positive|Does a unit row sum prove the implementation correct?|A uniform row also sums to one. Check a query where the intended read differs from the uniform mean.
+RECURRENCE/RECALL|Recover the past|Which operation makes the two sensor messages distinguishable again?|Read an earlier state with a positive weight while holding the weights fixed. The first states differ.
+BLOCKS/RECALL|Recover the branch|Where does the output projection return the width to the residual width?|After concatenation. Its input width is the sum of the head widths.
+RECALL/05|Cache or rerun?|If a word near the beginning changes, which cached positions are still safe in a causal model?|The strictly earlier prefix remains valid with fixed positions. Recompute from the changed word onward.
+RECALL/06|Recover a hypothesis|When can you replace the expectation of a product by a product of expectations?|Independence is sufficient when the expectations exist. Shared inputs deserve a separate check.
+RECALL/07|Recover a tile|Can one stored read tell you how to combine it with the next read?|No. Two groups with the same local read can carry different mass. Save the scale and the two shifted sums.

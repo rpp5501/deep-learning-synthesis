@@ -95,9 +95,10 @@ def render(page, number, edition):
     label(LEFT+WIDTH-extent(tag,8.6,True,False), 29, tag, 8.6, TEAL, True)
     bar(LEFT, 48, WIDTH, 1, TEAL)
     label(LEFT, 66, title, 21, bold=True)
-    compact = tag.replace(" ", "") in {"ATTENTION/03-2", "ATTENTION/03-3", "RECALL/01",
-                                       "PRACTICE/01", "SOLUTIONS/01", "BLOCKS/11", "BLOCKS/12",
-                                       "BLOCKS/PRACTICE", "BLOCKS/SOLUTIONS", "BLOCKS/RECALL"}
+    compact = any(b.startswith("• ") for b in page) or tag.replace(" ", "") in {
+        "ATTENTION/03-2", "ATTENTION/03-3", "RECALL/01", "PRACTICE/01", "SOLUTIONS/01",
+        "BLOCKS/11", "BLOCKS/12", "BLOCKS/PRACTICE", "BLOCKS/SOLUTIONS", "BLOCKS/RECALL"
+    }
     size, leading = (10.5, 14) if compact else (10.9, 16)
     top = 99 if compact else 107
     credit = None
@@ -134,6 +135,12 @@ def render(page, number, edition):
                 label(LEFT+13, top+9, row, 10.4)
                 top += 15
             top += 24
+        elif s.startswith("• "):
+            label(LEFT, top, "•", size, TEAL, serif=True)
+            for row in lines(s[2:], WIDTH-13, size, True):
+                label(LEFT+13, top, row, size, serif=True)
+                top += leading
+            top += 4
         else:
             for row in lines(s, WIDTH, size, True):
                 label(LEFT, top, row, size, serif=True)

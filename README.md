@@ -77,6 +77,15 @@ For a reflowable edition, run `python scripts/build.py --pandoc` with Pandoc 3.1
 
 The exporter expands the lesson macros and checks the number of formulas, headings and figures. Use the browser print dialog for a paper copy. Choose A4, disable browser headers and footers, and enable backgrounds for the tinted boxes. Browser fonts and scaling can change pagination. The PDFs in `docs/` use the portable renderer for fixed page numbers and source navigation.
 
+## Compact annotated textbook
+
+After both public builds, run `python -m scripts.compact` from the root. This optional step uses a local Chromium browser for print layout. Set `BOOK_BROWSER` to its executable if detection fails. The checked build used Edge on Windows with Times New Roman, Arial and Cambria Math. Fonts and browser versions can change page breaks.
+
+- Open `build/Attention-annotated.pdf` to study the full lessons with shorter spacing. Cover the right margin to predict, then uncover the check. The margin has room for handwriting and a PDF comment for each prompt. Use the bookmarks and internal links. The linked passage index uses the standard edition's page numbers.
+- Open `build/Attention-interactive.html` offline. In the first lesson, move the last measurement from 6 to 9, then to 16. Compare copying, uniform averaging and the attention read. Reveal a check or a recall answer when ready. External references and notebooks require a connection.
+
+Both editions use the lesson order in `book.tex`. Edit the original study prompts in `knowledge/compact-notes.txt` in that order. Each line contains a tag, title, question and answer separated by vertical bars. Keep personal annotations outside the repository.
+
 ## Check the reasoning
 
 - The [review record](audits/attention.md) separates proofs, numerical tests and remaining questions.

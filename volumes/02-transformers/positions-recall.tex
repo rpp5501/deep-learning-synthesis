@@ -2,7 +2,9 @@
 
 \topic{Where does the offset enter?}
 
-Adding a position vector to the input creates content-position cross terms. Rotating projected queries and keys by their absolute angles gives a relative rotation in the dot product.
+• Adding position to content introduces cross terms.
+
+• Rotating the query and key gives a relative rotation in the dot product.
 
 \[
 (R(m\theta)q)^\top R(n\theta)k=q^\top R((n-m)\theta)k .

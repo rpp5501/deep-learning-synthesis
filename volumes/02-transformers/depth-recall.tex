@@ -38,7 +38,9 @@ For an old origin $m$ and a new one $M$, multiply both old sums by $e^{m-M}$. Ap
 
 \topic{What if the tile is empty?}
 
-Skip it for that row. Treat the empty state as an identity. Avoid subtracting two negative infinities. If the whole row is empty, the implementation rejects it.
+• Empty tile. Skip it for this row to avoid subtracting two negative infinities.
+
+• Empty row. Reject it. There is no mass to normalize.
 
 \topic{What did tiling save?}
 
