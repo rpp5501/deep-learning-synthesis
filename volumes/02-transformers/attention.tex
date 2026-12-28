@@ -30,19 +30,19 @@ y_1 = \frac{2}{5}(2) + \frac{1}{5}(4) + \frac{2}{5}(6) = 4.
 
 \lesson{ATTENTION  /  02}{Build the whole head}
 
-A copier would still return 4. Our head returns $4+(2/5)10=8$. The middle record supplied only a fifth of the weight. Why did it look as though the head had copied it?
+A copier returns 4. Our head returns $4+(2/5)10=8$. Why did they agree before?
 
 \topic{Choose the projections}
 
-Take the rows of $X$ to be $(1,0)$, $(0,1)$ and $(1,1)$. Use each as its own query. Scale the keys to make the exponentials easy to compute.
+Take rows $(1,0),(0,1),(1,1)$ for $X$. Scale the keys to simplify the exponentials.
 
 \[
 Q=X,\qquad K=(\sqrt{2}\ln 2)X,\qquad V=X(2,4)^\top .
 \]
 
-• Queries and keys. Both $Q$ and $K$ have shape $3\times 2$. Comparing every pair gives nine scores.
+• $Q$ and $K$ are $3\times2$. The nine pairs give nine scores.
 
-• Values. The column $V$ has shape $3\times 1$. Its entries are 2, 4 and 6. The two outer values lie equally far from 4, so equal weights on them cancel their deviations.
+• The $3\times1$ column $V$ holds 2, 4 and 6. With equal weights on 2 and 6, their deviations from 4 cancel.
 
 \topic{Score, normalize, read}
 
@@ -52,9 +52,19 @@ S=\frac{QK^\top}{\sqrt{2}}=(\ln 2)XX^\top,\quad A_{ij}=\frac{\exp S_{ij}}{\sum_{
 
 \chart{weights}
 
-The third query matches both features of the last key. Its relative weights are $2,2,4$, so it reads $2/4+4/4+6/2=4.5$. Each row of $A$ sums to one and has nonnegative entries. Hence every read lies between 2 and 6.
+The third row gives $2/4+4/4+6/2=4.5$. Every read lies between 2 and 6.
 
-\credit{Bishop and Bishop, section 12.1.5, Eq. 12.14, p. 366. The bound concerns the value mixture before output projection or residual addition.}
+\topic{How much can a single key claim?}
+
+In any probability row $p$, $p_1=1-(p_2+\cdots+p_M)\leq1$. For a second proof, write $p_j=x_j^2$. Zero weights are allowed. Maximize on the compact unit sphere using a multiplier $\lambda$.
+
+\[
+L=x_1^2-\lambda(\|x\|^2-1),\qquad (1-\lambda)x_1=0,\qquad \lambda x_j=0\quad(j>1).
+\]
+
+Differentiate in each coordinate to get these conditions. The first axis attains one, so $x_1\ne0$ at a maximum. Thus $\lambda=1$ and the other coordinates vanish. With two or more finite visible scores, softmax can only approach this boundary.
+
+\credit{Bishop and Bishop, pp. 366 and 403-404, Eq. 12.14 and Exercise 12.1. The bound applies before output projection.}
 
 \lesson{ATTENTION  /  03}{Two ways to store tokens}
 

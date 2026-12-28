@@ -66,3 +66,40 @@ def test_delayed_assessment():
     y = tiled(s.new_ones(1, 1), s.new_tensor([[1000], [1000], [1000+log(4)]]),
               s.new_tensor([[1], [9], [3]]), cols=2)
     assert y.item() == pytest.approx(11/3)
+
+
+@pytest.mark.parametrize("values, warm, cold, slope", [
+    ([2., 4., 6.], 4., 4., 0.),
+    ([2., 4., 9.], 26/5, 16/3, 4*log(2)/125),
+    ([2., 7., 6.], 23/5, 13/3, None),
+])
+def test_log_temperature(values, warm, cold, slope):
+    q, k, _ = example()
+    column = q.new_tensor(values)[:, None]
+
+    def read(theta):
+        weights, result = head(q[:1] / theta.exp(), k, column)
+        assert weights.shape == (1, 3) and result.shape == (1, 1)
+        return result.squeeze()
+
+    theta = q.new_zeros((), requires_grad=True)
+    close(read(theta), q.new_tensor(warm))
+    close(read(theta - log(2)), q.new_tensor(cold))
+    if slope is not None:
+        def loss(t):
+            return (read(t) - 16/3).square()/2
+
+        actual, = torch.autograd.grad(loss(theta), theta)
+        close(actual, q.new_tensor(slope), atol=1e-14, rtol=1e-12)
+        step = 1e-5
+        difference = (loss(theta+step) - loss(theta-step))/(2*step)
+        close(actual, difference, atol=1e-9, rtol=0.)
+
+
+def test_weight_boundary_requires_single_visible_key():
+    q, k, v = example()
+    p, _ = head(q[:1], k, v)
+    assert ((0 < p) & (p < 1)).all()
+    p, y = head(q[:1], k, v, torch.tensor([[False, True, False]]))
+    close(p, q.new_tensor([[0., 1., 0.]]))
+    close(y, v[1:2])

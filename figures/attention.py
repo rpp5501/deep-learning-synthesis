@@ -76,6 +76,25 @@ def plot(name, path):
                 label(x,h,f"{val:.2f}", "white" if val>.32 else INK,13,"bold")
             label(5.43,h,"→",TEAL,15)
             label(6.25,h,f"{y[i,0]:.1f}",GOLD,14,"bold")
+    elif name == "temperature":
+        fig.set_size_inches(7.2, 1.35)
+        # Compute both rows from the same scores. Bars share a probability scale.
+        label(.06, 1.91, "TEMPERATURE", TEAL, 10, "bold", "left")
+        label(2.98, 1.91, "WEIGHTS BY RECORD", TEAL, 10, "bold")
+        label(5.97, 1.91, "READ WITH LAST VALUE", TEAL, 10, "bold")
+        for x, title in zip((2.0, 2.98, 3.96, 5.4, 6.54), ("1", "2", "3", "6", "9")):
+            label(x, 1.53, title, INK, 10, "bold")
+        changed = v.clone()
+        changed[-1] = 9
+        for tau, height in [(1, 1.08), (.5, .47)]:
+            weights, read = head(q[:1]/tau, k, v)
+            label(.72, height, str(tau), INK, 12)
+            for j, mass in enumerate(weights[0].tolist()):
+                x = 2 + .98*j
+                label(x, height, f"{mass:.3f}", INK, 10)
+                ax.add_patch(Rectangle((x-.37,height-.29),1.65*mass,.10,fc=TEAL))
+            label(5.4, height, f"{read.item():.2f}", INK, 12)
+            label(6.54, height, f"{(weights @ changed).item():.2f}", GOLD, 12, "bold")
     elif name == "norms":
         ax.set_position([.12,.23,.83,.65])
         ax.axis("on")

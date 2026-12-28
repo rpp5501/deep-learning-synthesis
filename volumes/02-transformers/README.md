@@ -17,7 +17,7 @@ The [labs](../../notebooks/) follow the same order. See the [reading map](../../
 
 - [Which biases change a read?](attention.tex) continues Attention 03 on pages 5–6. Lab 01 tests the key axis with two queries and three records.
 
-- [Scores and dynamics](attention-depth.tex) covers covariance, the softmax spectrum, independent permutations and a fixed-horizon Euler bound.
+- [Scores and dynamics](attention-depth.tex) covers covariance, the softmax spectrum, learned temperature with a zero-gradient control, independent permutations and a fixed-horizon Euler bound.
 - [Recurrence](recurrence-depth.tex) tracks vector gradients, reset placement and nonlinear score rankings.
 - [Blocks](blocks-depth.tex) follows head deletion through normalization and derives the Jacobian. Pages 45–46 trace two independent heads through both Post-LN branches. [Lab 03](../../notebooks/03-blocks.ipynb) compares copying and tying projections in a 49-parameter encoder.
 - [Decoding](decoding-depth.tex) covers rotary frequencies, masked gradients and copying costs.

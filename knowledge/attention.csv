@@ -1,6 +1,7 @@
 lesson,idea,source,chapter,pdf_page,printed_page,locator,role,check
 1,Reading source records,aggarwal,12,457,443,Section 12.2.4 / Fig. 12.5,motivation,Compare the encoder states accessible to the two decoders
 1,Query key value distinction,prince,12,225,211,Section 12.2 / Fig. 12.3,mechanism,Recover the first output by hand
+2,Maximum weight,bishop,12,419,403,Exercise 12.1 (continues on 404 / PDF 420),multiplier proof,Maximize a squared coordinate on the unit sphere and check when equality is attainable
 2,Scaled scores,bishop,12,382,366,Section 12.1.5 / Eq. 12.14,row tokens,Match PyTorch forward pass and gradients
 3,Column tokens,prince,12,228,214,Section 12.3.2 / Eq. 12.9,translation,Transpose all three affine projections and test a rectangular mask
 3,Row convention,bishop,12,382,366,Section 12.1.5 / Eq. 12.14,translation,Track the key axis and compare score gaps under shared shifts
@@ -17,7 +18,7 @@ lesson,idea,source,chapter,pdf_page,printed_page,locator,role,check
 7,Continuous depth,bulte,3,111,98,Section 3.4.3 / Eq. 3.50,editorial conjecture,Use unequal scores to expose a constant denominator
 8,Independent anisotropic projections,bishop,12,420,404,Exercise 12.4,original extension,Compare trace predictions before and after reversing key axes
 9,Full Jacobian and rounding,prince,12,253,239,Problem 12.4,worked extension,Recover the winning diagonal from four off-diagonal entries
-9,Temperature and ties,aggarwal,12,499,485,Section 12.10 exercise 11,extension,Contrast a unique maximum with an exact tie
+9,Temperature and ties,aggarwal,12,499,485,Section 12.10 exercise 11,extension,Contrast a unique maximum with a tie and predict the log-temperature gradient for both value columns
 10,Independent source and query shuffles,prince,12,253,239,Problem 12.3,extension,Move the two mask axes independently
 10,Combining equivariant heads,bishop,12,420,404,Exercise 12.7,proof,Commute row permutations through concatenation
 10,Set aggregation,aggarwal,12,499,485,Section 12.10 exercise 13,application,Distinguish per-item outputs from invariant pooling

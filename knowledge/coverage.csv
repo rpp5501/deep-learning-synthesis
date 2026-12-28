@@ -9,12 +9,12 @@ prince,12,exercise,7,239,253,extended,DECODING/05,Trace one appended token throu
 prince,12,exercise,8,239,253,deferred,,Relate sparse image attention patterns to the patch budget
 prince,12,exercise,9,239,253,deferred,,Compare patch and channel complexity in vision
 prince,12,exercise,10,239,253,extended,TILES/06,Reassociate the feature kernel and challenge equivalence with softmax
-bishop,12,exercise,1,403,419,partial,ATTENTION/02,Bound from convexity present but multiplier argument outstanding
+bishop,12,exercise,1,403,419,extended,ATTENTION/02,Direct and multiplier proofs with the distinction between a boundary maximum and finite softmax weights
 bishop,12,exercise,2,404,420,complete,ATTENTION/02,Check positivity and unit mass directly from normalized exponentials
 bishop,12,exercise,3,404,420,extended,ATTENTION/06,Incorporate the correction and exhibit unequal norm growth
 bishop,12,exercise,4,404,420,extended,ATTENTION/08,Recover identity covariance as a special case
 bishop,12,exercise,5,404,420,extended,BLOCKS/03,Factor through output blocks and show the rank obstruction
-bishop,12,exercise,6,404,420,partial,BLOCKS/12,Frozen multihead residual blocks derived. Check original exercise scope
+bishop,12,exercise,6,404,420,partial,BLOCKS/12,Frozen multihead residual blocks derived. Draw the shared block map and distinguish input-dependent mixing
 bishop,12,exercise,7,404,420,complete,ATTENTION/10,Commute a permutation through concatenation and projection
 bishop,12,exercise,8,404,420,deferred,,Prove spherical concentration and state independence explicitly
 bishop,12,exercise,9,405,421,complete,DECODING/04,Split a linear projection of concatenated content and position
@@ -24,7 +24,7 @@ bishop,12,exercise,12,405,421,deferred,,Count unrestricted autoregressive tables
 bishop,12,exercise,13,405,421,deferred,,Check n-gram normalization at sentence endings
 bishop,12,exercise,14,405,421,partial,RECURRENCE/04,Autoregressive update present. Full sampling pseudocode outstanding
 bishop,12,exercise,15,405,421,deferred,,Compare greedy and joint decoding after checking errata on page 406
-bishop,12,exercise,16,406,422,partial,BLOCKS/12,Tiny encoder and tying counted. Verify source assumptions
+bishop,12,exercise,16,406,422,partial,BLOCKS/12,Tiny encoder and tying counted. Reconcile the 24-layer model with the rounded 340M estimate
 aggarwal,8,exercise,1,303,319,deferred,,Train and compare sequence samples at multiple times
 aggarwal,8,exercise,2,303,319,deferred,,Compare independent reservoirs with grouped state transitions
 aggarwal,8,exercise,3,304,320,deferred,,Design and evaluate a temporal recommender
@@ -47,7 +47,7 @@ aggarwal,12,exercise,7,485,499,partial,RECURRENCE/10,Bilinear scoring covered. A
 aggarwal,12,exercise,8,485,499,deferred,,Constrain a spatial transformation family
 aggarwal,12,exercise,9,485,499,deferred,,Derive a particular affine sampling grid
 aggarwal,12,exercise,10,485,499,partial,TILES/06,Feature kernels covered. RBF connection outstanding
-aggarwal,12,exercise,11,485,499,partial,ATTENTION/09-2,Scaling and saturation covered. Learned temperatures outstanding
+aggarwal,12,exercise,11,485,499,extended,ATTENTION/09-2,Scaling on p. 7 and ties on p. 12 lead to a learned log-temperature and a zero-gradient control in Lab 01
 aggarwal,12,exercise,12,485,499,deferred,,Combine spatial and channel attention
 aggarwal,12,exercise,13,485,499,extended,ATTENTION/10,Distinguish equivariant elements from invariant sets
 prince,12,equation,1,208,222,consolidated,BLOCKS/05,Shared affine and rectification in the token network

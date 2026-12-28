@@ -171,6 +171,7 @@
       "topics": [
         "ATTENTION/08",
         "ATTENTION/09",
+        "ATTENTION/09-2",
         "ATTENTION/11-2",
         "RECURRENCE/08",
         "BLOCKS/08",
@@ -179,6 +180,7 @@
       "sources": [
         "prince:239",
         "bishop:404",
+        "aggarwal:485",
         "bulte:69"
       ]
     },
@@ -206,6 +208,7 @@
   "figures": {
     "attention": [
       "weights",
+      "temperature",
       "norms",
       "read",
       "bias"

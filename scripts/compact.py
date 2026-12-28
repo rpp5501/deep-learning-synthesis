@@ -31,6 +31,26 @@ updateRead();
 </script></details>"""
 
 
+COOLING = """<details class="experiment"><summary>Try it · Cool the same head twice</summary>
+<p>Which read will move as the temperature falls? Compare the two value columns.</p>
+<label for="tau">Temperature <strong id="heat">1.00</strong></label>
+<input id="tau" type="range" min="0.25" max="2" step="0.05" value="1">
+<output for="tau" id="effect" aria-live="polite"></output>
+<script>
+const tau = document.getElementById('tau');
+function compareReads() {
+  const t = Number(tau.value);
+  const a = 1 / (2 + 2 ** (-1/t));
+  document.getElementById('heat').textContent = t.toFixed(2);
+  document.getElementById('effect').textContent =
+    'Each outer weight ' + a.toFixed(3) + ' · Last value 6 gives 4.000 · Last value 9 gives ' +
+    (4 + 3*a).toFixed(3);
+}
+tau.addEventListener('input', compareReads);
+compareReads();
+</script></details>"""
+
+
 def note(r):
     return (f'{NAMES[r["source"]]} {r["printed_page"]} (PDF {r["pdf_page"]})'
             f' · {r["locator"]}')
@@ -68,6 +88,8 @@ def edition():
             links.extend(source_items(rows, set()))
         if tag == STARTS[0]:
             extra = EXPERIMENT + extra
+        if tag == "ATTENTION/09-2":
+            extra = COOLING + extra
         for i, pair in enumerate(EXERCISES[:-1]):
             if tag in pair:
                 links.append((f'Lab {i+1:02}', REPO+'notebooks/'+LABS[i]+'.ipynb'))

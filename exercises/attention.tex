@@ -12,7 +12,7 @@ A decoder asks two questions about five source tokens. Keys and queries have fou
 
 \topic{3. Detect a misleading test}
 
-A developer accidentally replaces every attention row with a uniform distribution. Would the first output of the running example detect the error? Design a test using a one-unit perturbation of a single value that detects the mistake from the first output alone. Keep scores fixed. Then use values $(2,4,9)$. Predict the first read before and after adding $(1,0)$ to both queries.
+A developer accidentally replaces every attention row with a uniform distribution. Would the first output of the running example detect the error? Design a test using a one-unit perturbation of a single value that detects the mistake from the first output alone. Keep scores fixed. Then use values $(2,4,9)$. Predict the first read before and after adding $(1,0)$ to the first two queries.
 
 \topic{4. Move the mask}
 
@@ -21,6 +21,10 @@ Reverse the order of our three records and retain a lower triangular mask. Compu
 \topic{5. Challenge / growth of the values}
 
 Take unscaled dot products and two orthogonal tokens $(r,0)$ and $(0,b(r))$, with $r$ positive. Find a necessary and sufficient condition on $b(r)$ for the absolute error of the first output to approach zero as $r$ grows.
+
+\topic{6. Can cooling raise the read?}
+
+Keep the first scores $(\ln 2,0,\ln 2)$ but use values $(2,7,6)$. Predict the direction first. Then compare temperatures 1 and $1/2$. Can cooling ever bring the read below 4?
 
 \focus{Notebook extension. Run the final experiment with identical initial tokens. Predict the common state after one unit of depth using eight Euler steps.}
 
@@ -51,5 +55,9 @@ Reversing both mask axes gives an upper triangular pattern. Each query can see i
 \topic{5. A sharp condition}
 
 The error norm is $\sqrt{r^2+b(r)^2}/(1+e^{r^2})$. Its numerator lies between $|b(r)|$ and $r+|b(r)|$. Since $r/e^{r^2}$ vanishes, the error vanishes exactly when $|b(r)|/e^{r^2}$ tends to zero.
+
+\topic{6. Follow the middle weight}
+
+The outside pair averages 4. Cooling shrinks the middle weight from $1/5$ to $1/9$. The read falls from $4+3/5$ to $4+3/9$. It stays above 4 at every positive temperature.
 
 \credit{Notebook extension. Equal tokens have velocity equal to their common state. Each step multiplies that state by 9/8. After eight steps the factor is $(9/8)^8$.}

@@ -1,6 +1,6 @@
 INTRODUCTION|The missing slip|Which fact about the three measurements survives every rearrangement?|The sum stays at 12. The final entry can change places with either of the others.
 ATTENTION/01|An answer of four|Raise the middle measurement by one. What would a copier and this head each return?|The copier gives 5. The head gives 4.2. A unit change reveals the weight on the edited value.
-ATTENTION/02|One more row|What makes the last score in row three twice the first score?|The dot product counts two matching features. Exponentiation turns twice the log of 2 into a weight of 4.
+ATTENTION/02|One more row|What makes the last score in row three twice the first score?|The dot product counts two matching features. Exponentiation gives a mass of 4. Divide by 8 to get a weight of one half.
 ATTENTION/03|Follow one question|If the tokens become columns, where do the five weights of one query go?|Down one column. A rectangle with two queries and five keys makes the change of axis visible.
 ATTENTION/03-2|A hidden change|Can the first read stay at 4 even when the middle weight falls?|Yes. Move the lost mass equally to 2 and 6. Their average is still 4.
 ATTENTION/03-3|Two score gaps|Subtract the score of key two from that of key one. Which shared bias disappears?|A common key bias contributes the same term twice. A query bias meets two different keys.
@@ -10,7 +10,7 @@ ATTENTION/06|A zero score|What would a score of zero have to contribute for a ke
 ATTENTION/07|Repeat the update|If all states start equal, does one residual step leave them fixed under identity projections?|Every read equals the common state. Adding the step times that read multiplies the state by one plus the step size.
 ATTENTION/08|Same total variance|Align variances 4 and 1 with a second pair. Does reversing one pair change the trace?|The products add to 17 in the same order and 8 in reverse. The high variance directions matter.
 ATTENTION/09|The invisible direction|Increase all visible scores together. What should every row of the Jacobian sum to?|Zero. The derivative along a common shift vanishes because all score gaps stay fixed.
-ATTENTION/09-2|Two effects of heat|Can you predict the gradient by looking only at the factor one over temperature?|The probabilities change too. Near a unique winner the losing probabilities can fall faster than that factor grows.
+ATTENTION/09-2|A silent loss|If the target differs from 4, why can the temperature gradient still vanish?|With 2, 4 and 6 the outer weights change together. Their effects cancel. Change the last value to 9 and try again.
 ATTENTION/10|Keep the pairs|May we sort the keys and leave the values behind?|Only a joint permutation preserves which value each score selects. Try two unequal weights and swap only the values.
 ATTENTION/11|A moving boundary|Why can the largest state norm bound the norm of a read?|A convex mixture stays in the same norm ball. This bounds the instantaneous velocity in the stated model.
 ATTENTION/11-2|Keep time fixed|If the step size halves, how many local errors must we now accumulate?|Twice as many. A quadratic local error leaves a first-order global bound over fixed time.

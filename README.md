@@ -37,10 +37,11 @@ Each part ends with a question set. Write down your answers before turning to th
 
 Pages 68-69 are a delayed assessment and its key. Allow 15 minutes after a day away. Pages 70-76 also appear in the standalone review. Cover each answer and reconstruct the argument.
 
-### Four experiments worth trying
+### Five experiments worth trying
 
 - **Pages 5–6**. Add the same vector to both queries. Compare their weights before checking the reads. Lab 01 repeats the test with a rectangular mask.
 
+- **Page 13**. Can the model learn its temperature when the read is wrong? Halve the temperature with 6 last, then repeat with 9. Compare the loss gradients in Lab 01, section 7a.
 - **Page 41**. Drop the head with nonuniform weights. Its contribution to the projected update is nonzero, but the entire Post-LN block gives the same answer. Change one entry of the projection in Lab 03 to break the cancellation.
 - **Pages 45–46**. Tie the key projections. Token one misses the change. Use token two to detect it and explain why copying the keys saves no parameters.
 - **Page 64**. Recover the score gradient after discarding the probabilities. Lab 05 compares a [tiled forward and backward implementation](scripts/tiled.py) with dense autograd. The Python loops teach the algebra of first derivatives. They do not measure GPU performance.
@@ -82,7 +83,7 @@ The exporter expands the lesson macros and checks the number of formulas, headin
 After both public builds, run `python -m scripts.compact` from the root. This optional step uses a local Chromium browser for print layout. Set `BOOK_BROWSER` to its executable if detection fails. The checked build used Edge on Windows with Times New Roman, Arial and Cambria Math. Fonts and browser versions can change page breaks.
 
 - Open `build/Attention-annotated.pdf` to study the full lessons with shorter spacing. Cover the right margin to predict, then uncover the check. The margin has room for handwriting and a PDF comment for each prompt. Use the bookmarks and internal links. The linked passage index uses the standard edition's page numbers.
-- Open `build/Attention-interactive.html` offline. In the first lesson, move the last measurement from 6 to 9, then to 16. Compare copying, uniform averaging and the attention read. Reveal a check or a recall answer when ready. External references and notebooks require a connection.
+- Open `build/Attention-interactive.html` offline. In the first lesson, move the last measurement from 6 to 9, then to 16. Compare copying, uniform averaging and the attention read. On page 13, vary the temperature for both value columns. Reveal a check or a recall answer when ready. External references and notebooks require a connection.
 
 Both editions use the lesson order in `book.tex`. Edit the original study prompts in `knowledge/compact-notes.txt` in that order. Each line contains a tag, title, question and answer separated by vertical bars. Keep personal annotations outside the repository.
 

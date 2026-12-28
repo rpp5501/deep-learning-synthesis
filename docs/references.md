@@ -17,6 +17,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
+| [Bishop 403](https://doi.org/10.1007/978-3-031-45468-4_12) | 419 | Exercise 12.1 (continues on 404 / PDF 420) | **Maximum weight** · Maximize a squared coordinate on the unit sphere and check when equality is attainable |
 | [Bishop 366](https://doi.org/10.1007/978-3-031-45468-4_12) | 382 | Section 12.1.5 / Eq. 12.14 | **Scaled scores** · Match PyTorch forward pass and gradients |
 
 ## Attention 03
@@ -82,7 +83,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
 | [Prince 239](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=253) | 253 | Problem 12.4 | **Full Jacobian and rounding** · Recover the winning diagonal from four off-diagonal entries |
-| [Aggarwal 485](https://doi.org/10.1007/978-3-031-29642-0_12) | 499 | Section 12.10 exercise 11 | **Temperature and ties** · Contrast a unique maximum with an exact tie |
+| [Aggarwal 485](https://doi.org/10.1007/978-3-031-29642-0_12) | 499 | Section 12.10 exercise 11 | **Temperature and ties** · Contrast a unique maximum with a tie and predict the log-temperature gradient for both value columns |
 
 ## Attention 10
 

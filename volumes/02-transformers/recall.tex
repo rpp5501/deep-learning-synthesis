@@ -4,7 +4,7 @@
 
 \topic{What is a head computing?}
 
-• Score each key against the query. Normalize over visible keys. Mix the values. Their width determines the output width.
+• Normalize over visible keys. No weight exceeds one. Mix the values to get an output of their width.
 
 \[
 S=QK^\top/\sqrt{d_k},\quad A_{ij}=\frac{e^{S_{ij}}}{\sum_{\ell=1}^M e^{S_{i\ell}}},\quad Y=AV .

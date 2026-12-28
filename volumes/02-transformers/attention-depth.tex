@@ -38,7 +38,7 @@ A row has three scores. Changing the first one affects all three probabilities. 
 
 \topic{Differentiate the denominator}
 
-Use a fixed nonempty support, finite scores and temperature $\tau>0$. Put $u_i=\exp(s_i/\tau)$, $Z=\sum_i u_i$ and $p_i=u_i/Z$. The derivative of $u_i$ with respect to $s_j$ is $\delta_{ij}u_i/\tau$, where the delta is one for equal indices and zero otherwise. The derivative of $Z$ is $u_j/\tau$.
+Use a fixed set of $m\geq1$ visible keys, finite scores and temperature $\tau>0$. Put $u_i=\exp(s_i/\tau)$, $Z=u_1+\cdots+u_m$ and $p_i=u_i/Z$. The derivative of $u_i$ with respect to $s_j$ is $\delta_{ij}u_i/\tau$, where the delta is one for equal indices and zero otherwise. The derivative of $Z$ is $u_j/\tau$.
 
 \[
 J_{ij}=\frac{\partial p_i}{\partial s_j}=\frac{p_i}{\tau}(\delta_{ij}-p_j),\qquad
@@ -51,7 +51,7 @@ For $p=(2,1,2)^\top/5$ and unit temperature, the rows of $25J$ are $(6,-2,-4)$, 
 
 Multiplication gives eigenvectors $(1,0,-1)$ and $(1,-2,1)$ with eigenvalues $10/25$ and $6/25$. Separating the outer scores has a larger effect per unit perturbation than lifting both against the middle.
 
-For any column $a$, write $\bar a=\sum_i p_i a_i$. Expanding the square gives
+For any column $a$, write $\bar a=p^\top a$. Expanding the square gives
 
 \[
 \tau a^\top J a=\sum_i p_i a_i^2-\bar a^2=\sum_i p_i(a_i-\bar a)^2.
@@ -59,35 +59,48 @@ For any column $a$, write $\bar a=\sum_i p_i a_i$. Expanding the square gives
 
 Every term is nonnegative. All weights on the support are positive, so equality holds exactly for constant $a$ there. With $m$ allowed keys the restricted Jacobian has rank $m-1$. Excluded scores have zero derivative.
 
+\topic{Does cooling always flatten the slopes?}
+
+• With a unique winner and fixed gap $g>0$ to the runner-up, each loser has $p_i\leq e^{-g/\tau}$. Even divided by $\tau$, these terms vanish as $\tau$ falls to zero. The winning diagonal vanishes too, since $1-p_{\mathrm{win}}$ is the sum of the losers.
+
+• With just two equal scores, both weights stay at $1/2$. The diagonal slope $1/(4\tau)$ grows without bound. The gap matters more than the size of either score.
+
 \credit{Prince, p. 239, problem 12.4. Aggarwal, p. 485, exercise 11. The spectrum and variance proof are original extensions.}
 
-\continued{What saturation hides}
+\continued{Can the head learn its temperature?}
 
-The probability of one key rounds to one. Does that make every derivative exactly zero? Work first in real arithmetic, then consider what floating point can retain.
+The first query reads 4. Halve the temperature. Will the answer move? Try again after changing the last value from 6 to 9. Leave the scores at $(\ln 2,0,\ln 2)$.
 
-\topic{Five scores, twenty-five answers}
+\topic{A training example that teaches nothing}
 
-For the five scores in Prince problem 12.4, subtract the largest score before exponentiating. At unit temperature the relative weights are
+Put $\tau=e^\theta$ so any real parameter $\theta$ gives a positive temperature. Write $r=2^{1/\tau}$ and let $a$ be the weight on either outside record.
 
 \[
-w=(e^{-103},e^{-99},1,e^{-95},e^{-101})^\top,\qquad Z=\sum_i w_i .
+p=(a,1-2a,a),\qquad a=\frac{r}{1+2r},\qquad y=4+(v_3-6)a .
 \]
 
-Each off-diagonal entry is $-w_i w_j/Z^2$. Each diagonal is $w_i(Z-w_i)/Z^2$. These two rules specify all 25 entries. The largest off-diagonal magnitude is about $e^{-95}$, or $5.52\times10^{-42}$. The derivative of the winning probability with respect to its own score is about $5.64\times10^{-42}$.
+\chart{temperature}
 
-\topic{Why two equivalent formulas disagree}
+• With 6 last, the outside values balance about 4. Every temperature gives the same read. A loss that sees only this read gives no signal for $\theta$.
 
-In double precision, adding those four tiny weights to one rounds the sum to one. The winning probability rounds to one as well. Computing $p_3(1-p_3)$ now returns zero. Computing $p_3(p_1+p_2+p_4+p_5)$ can still recover the small slope.
+• With 9 last, cooling from 1 to $1/2$ changes $r$ from 2 to 4. The read rises from $26/5$ to $16/3$. Give the head that second number as its target $t$.
 
-Subtracting a maximum protects the exponentials from overflow. It cannot make arbitrarily small changes to one representable.
+\topic{Which way will one step move?}
 
-\topic{Temperature changes two things}
+For $L=(y-t)^2/2$, follow the change from $\theta$ through $r$ and $a$ to the loss.
 
-At a unique maximum separated by a fixed positive gap $g$, each losing weight is at most $e^{-g/\tau}$. Even after multiplication by $1/\tau$, the slopes vanish as $\tau$ decreases to zero. At an exact two-way tie with no other keys the diagonal slope is $1/(4\tau)$. It grows without bound.
+\[
+\frac{dr}{d\theta}=-\frac{r\ln 2}{\tau},\quad \frac{da}{dr}=\frac{1}{(1+2r)^2},\quad
+\frac{dL}{d\theta}=3(y-t)\,\frac{da}{dr}\,\frac{dr}{d\theta}.
+\]
 
-\focus{Lab 01. Restore the winning diagonal by summing the other four entries of its row and changing the sign. Then replace the largest score by a tie.}
+At $\theta=0$ the slope is $3(-2/15)(-2\ln 2)/25=4\ln 2/125$. A small descent step lowers $\theta$ and cools the head. Lab 01 checks both inputs.
 
-\credit{Continuation of the Jacobian derivation. Prince, p. 239, problem 12.4. Estimates use the four gaps shown above.}
+\topic{When a probability rounds to one}
+
+For Prince's five scores, subtract the maximum. At unit temperature the masses are $w=(e^{-103},e^{-99},1,e^{-95},e^{-101})$. Write $Z$ for their sum. Off-diagonals are $-w_iw_j/Z^2$. Each diagonal is minus the sum of its row's other entries. The largest off-diagonal magnitude is $5.52\times10^{-42}$. In double precision $p_3(1-p_3)$ gives zero, yet summing the four small terms recovers $5.64\times10^{-42}$. Subtracting the maximum prevents overflow but cannot keep $Z$ from rounding to one.
+
+\credit{Aggarwal, p. 485, exercise 11. Prince, p. 239, problem 12.4. Original temperature experiment and rounding analysis.}
 
 \lesson{ATTENTION  /  10}{Two independent permutations}
 

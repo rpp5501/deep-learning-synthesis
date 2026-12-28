@@ -28,7 +28,9 @@ def as_latex(block):
 def embed(match):
     name = match.group(1)
     data = base64.b64encode((ROOT / "build" / (name+".png")).read_bytes()).decode("ascii")
-    alt = ("Two queries read three records. Adding a query bias changes the first "
+    alt = ("Cooling from 1 to 0.5 changes weights from (2,1,2)/5 to (4,1,4)/9. "
+           "The read stays at 4 with 6 last, but rises from 5.20 to 5.33 with 9 last."
+           if name == "temperature" else "Two queries read three records. Adding a query bias changes the first "
            "probability row from (2,1,2)/5 to (4,1,4)/9 while both means equal four."
            if name == "bias" else name + " diagram")
     return f'<img alt="{escape(alt)}" src="data:image/png;base64,{data}">'
