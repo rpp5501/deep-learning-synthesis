@@ -14,7 +14,7 @@ bishop,12,exercise,2,404,420,complete,ATTENTION/02,Check positivity and unit mas
 bishop,12,exercise,3,404,420,extended,ATTENTION/06,Incorporate the correction and exhibit unequal norm growth
 bishop,12,exercise,4,404,420,extended,ATTENTION/08,Recover identity covariance as a special case
 bishop,12,exercise,5,404,420,extended,BLOCKS/03,Factor through output blocks and show the rank obstruction
-bishop,12,exercise,6,404,420,partial,BLOCKS/12,Frozen multihead residual blocks derived. Draw the shared block map and distinguish input-dependent mixing
+bishop,12,exercise,6,404,420,extended,BLOCKS/12-2,Separate the shared diagonal projection from generally dense mixing and test homogeneity after recomputation
 bishop,12,exercise,7,404,420,complete,ATTENTION/10,Commute a permutation through concatenation and projection
 bishop,12,exercise,8,404,420,deferred,,Prove spherical concentration and state independence explicitly
 bishop,12,exercise,9,405,421,complete,DECODING/04,Split a linear projection of concatenated content and position
@@ -24,7 +24,7 @@ bishop,12,exercise,12,405,421,deferred,,Count unrestricted autoregressive tables
 bishop,12,exercise,13,405,421,deferred,,Check n-gram normalization at sentence endings
 bishop,12,exercise,14,405,421,partial,RECURRENCE/04,Autoregressive update present. Full sampling pseudocode outstanding
 bishop,12,exercise,15,405,421,deferred,,Compare greedy and joint decoding after checking errata on page 406
-bishop,12,exercise,16,406,422,partial,BLOCKS/12,Tiny encoder and tying counted. Reconcile the 24-layer model with the rounded 340M estimate
+bishop,12,exercise,16,406,422,extended,BLOCKS/12-3,Reconcile the 24-layer count with the published estimate under explicit encoder and tied pretraining conventions
 aggarwal,8,exercise,1,303,319,deferred,,Train and compare sequence samples at multiple times
 aggarwal,8,exercise,2,303,319,deferred,,Compare independent reservoirs with grouped state transitions
 aggarwal,8,exercise,3,304,320,deferred,,Design and evaluate a temporal recommender
@@ -51,15 +51,15 @@ aggarwal,12,exercise,11,485,499,extended,ATTENTION/09-2,Scaling on p. 7 and ties
 aggarwal,12,exercise,12,485,499,deferred,,Combine spatial and channel attention
 aggarwal,12,exercise,13,485,499,extended,ATTENTION/10,Distinguish equivariant elements from invariant sets
 prince,12,equation,1,208,222,consolidated,BLOCKS/05,Shared affine and rectification in the token network
-prince,12,equation,2,208,222,partial,ATTENTION/02,Value shift derived in ATTENTION/03-3. Check affine projection against original
+prince,12,equation,2,208,222,extended,ATTENTION/03-3,Transpose the value projection and prove how a shared bias shifts every read
 prince,12,equation,3,208,222,complete,ATTENTION/02,Normalize a row and weight the values
-prince,12,equation,4,210,224,partial,ATTENTION/03,Query bias and score gaps derived. Source comparison pending
+prince,12,equation,4,210,224,extended,ATTENTION/03-3,Derive when a shared query shift preserves odds and why a key shift cancels
 prince,12,equation,5,210,224,complete,ATTENTION/06,Unscaled weights in the orthogonal case
-prince,12,equation,6,212,226,partial,ATTENTION/03,Both broadcast directions derived. Source comparison pending
+prince,12,equation,6,212,226,extended,ATTENTION/03-3,Translate all three column broadcasts to unequal query and record counts
 prince,12,equation,7,212,226,consolidated,ATTENTION/03,Recover the unscaled product by dropping the scalar division
 prince,12,equation,8,213,227,consolidated,ATTENTION/03,Same matrix rule with suppressed input dependence
 prince,12,equation,9,214,228,complete,ATTENTION/03,Translate the scaled column expression
-prince,12,equation,10,214,228,partial,BLOCKS/11,Distinct Q K V projections traced. Compare original equation
+prince,12,equation,10,214,228,extended,BLOCKS/11,Transpose the head-specific affine maps and intervene on one key projection in the bias-free case
 prince,12,equation,11,214,228,complete,BLOCKS/01,Calculate the two readouts
 prince,12,equation,12,215,229,consolidated,BLOCKS/02,Output projection and transpose with zero bias
 prince,12,equation,13,216,230,complete,BLOCKS/05,Shared positionwise network with bias
@@ -71,12 +71,12 @@ prince,12,equation,18,239,253,extended,ATTENTION/10,Different row permutations f
 prince,12,equation,19,239,253,extended,ATTENTION/09-2,Compute the five-key Jacobian
 prince,12,equation,20,239,253,extended,TILES/06,Compare exponential and feature similarities
 prince,12,figure,1,209,223,consolidated,ATTENTION/01,Visualize the contributions of one read
-prince,12,figure,2,210,224,partial,ATTENTION/02,Three-record weights shown. Routing sparsity comparison pending
+prince,12,figure,2,210,224,extended,BLOCKS/12-2,Compare diagonal value blocks and featurewise scalar mixing with the assembled map
 prince,12,figure,3,211,225,consolidated,ATTENTION/02,Show weights and numerical reads together
-prince,12,figure,4,212,226,partial,ATTENTION/03,Rectangular projection diagram added. Check figure scope against original
+prince,12,figure,4,212,226,consolidated,ATTENTION/03,Trace the three projections through column softmax and the right value product with unequal token counts
 prince,12,figure,5,213,227,partial,POSITION/01,Pairs derived. Encoding grid not yet shown
-prince,12,figure,6,215,229,partial,BLOCKS/11,Independent lanes drawn. Compare figure conventions
-prince,12,figure,7,216,230,partial,BLOCKS/11,Both residual additions traced. Compare original figure
+prince,12,figure,6,215,229,extended,BLOCKS/11,Transpose vertical concatenation and the combining matrix and trace independent projected reads
+prince,12,figure,7,216,230,extended,BLOCKS/11,Follow both residual additions and rowwise normalizations through an exact Post-LN example
 prince,12,figure,8,217,231,deferred,,Subword vocabulary and tokenization
 prince,12,figure,9,219,233,deferred,,Embedding lookup and language model stack
 prince,12,figure,10,220,234,deferred,,Masked encoder pretraining

@@ -1,6 +1,6 @@
 # Deep Learning Synthesis
 
-[Read the book · 76 pages](docs/book.pdf) · [Review from memory · 7 pages](docs/review.pdf) · [Open the five PyTorch labs](notebooks/)
+[Read the book · 78 pages](docs/book.pdf) · [Review from memory · 7 pages](docs/review.pdf) · [Open the five PyTorch labs](notebooks/)
 
 An attention head reads three values, 2, 4 and 6. It returns 4. Did it copy the middle value? Change only the 6 to a 9 and predict the new answer. Two heads can agree on the original input and disagree on the change.
 
@@ -31,20 +31,21 @@ Each part ends with a question set. Write down your answers before turning to th
 | --- | --- | --- | --- |
 | 2-18 | What can a single head read? When does order matter? | p. 17 | [01 · Attention](notebooks/01-attention.ipynb) |
 | 19-33 | Can two messages leave the same final state? Can cross-attention tell them apart? | p. 32 | [02 · Recurrence](notebooks/02-recurrence.ipynb) |
-| 34-48 | What survives mixing two heads, adding a residual and normalizing? | p. 47 | [03 · Transformer blocks](notebooks/03-blocks.ipynb) |
-| 49-59 | Why does reusing the right keys at the wrong positions give the wrong answer? | p. 58 | [04 · Positions and decoding](notebooks/04-decoding.ipynb) |
-| 60-67 | How can we merge two partial reads and recover a gradient? | p. 66 | [05 - Tiled attention](notebooks/05-tiles.ipynb) |
+| 34-50 | What survives mixing two heads, adding a residual and normalizing? | p. 49 | [03 · Transformer blocks](notebooks/03-blocks.ipynb) |
+| 51-61 | Why does reusing the right keys at the wrong positions give the wrong answer? | p. 60 | [04 · Positions and decoding](notebooks/04-decoding.ipynb) |
+| 62-69 | How can we merge two partial reads and recover a gradient? | p. 68 | [05 - Tiled attention](notebooks/05-tiles.ipynb) |
 
-Pages 68-69 are a delayed assessment and its key. Allow 15 minutes after a day away. Pages 70-76 also appear in the standalone review. Cover each answer and reconstruct the argument.
+Pages 70-71 are a delayed assessment and its key. Allow 15 minutes after a day away. Pages 72-78 also appear in the standalone review. Cover each answer and reconstruct the argument.
 
-### Five experiments worth trying
+### Six experiments worth trying
 
 - **Pages 5–6**. Add the same vector to both queries. Compare their weights before checking the reads. Lab 01 repeats the test with a rectangular mask.
 
 - **Page 13**. Can the model learn its temperature when the read is wrong? Halve the temperature with 6 last, then repeat with 9. Compare the loss gradients in Lab 01, section 7a.
 - **Page 41**. Drop the head with nonuniform weights. Its contribution to the projected update is nonzero, but the entire Post-LN block gives the same answer. Change one entry of the projection in Lab 03 to break the cancellation.
 - **Pages 45–46**. Tie the key projections. Token one misses the change. Use token two to detect it and explain why copying the keys saves no parameters.
-- **Page 64**. Recover the score gradient after discarding the probabilities. Lab 05 compares a [tiled forward and backward implementation](scripts/tiled.py) with dense autograd. The Python loops teach the algebra of first derivatives. They do not measure GPU performance.
+- **Pages 46–48**. Double the input, then freeze the attention weights and repeat. Compare the block matrices and reconstruct the BERT-Large budget in Lab 03 without allocating a large model.
+- **Page 66**. Recover the score gradient after discarding the probabilities. Lab 05 compares a [tiled forward and backward implementation](scripts/tiled.py) with dense autograd. The Python loops teach the algebra of first derivatives. They do not measure GPU performance.
 
 ## Follow a reference
 
@@ -83,14 +84,14 @@ The exporter expands the lesson macros and checks the number of formulas, headin
 After both public builds, run `python -m scripts.compact` from the root. This optional step uses a local Chromium browser for print layout. Set `BOOK_BROWSER` to its executable if detection fails. The checked build used Edge on Windows with Times New Roman, Arial and Cambria Math. Fonts and browser versions can change page breaks.
 
 - Open `build/Attention-annotated.pdf` to study the full lessons with shorter spacing. Cover the right margin to predict, then uncover the check. The margin has room for handwriting and a PDF comment for each prompt. Use the bookmarks and internal links. The linked passage index uses the standard edition's page numbers.
-- Open `build/Attention-interactive.html` offline. In the first lesson, move the last measurement from 6 to 9, then to 16. Compare copying, uniform averaging and the attention read. On page 13, vary the temperature for both value columns. Reveal a check or a recall answer when ready. External references and notebooks require a connection.
+- Open `build/Attention-interactive.html` offline. In the first lesson, move the last measurement from 6 to 9, then to 16. Compare copying, uniform averaging and the attention read. On page 13, vary the temperature for both value columns. On page 47, scale the input and compare frozen and recomputed attention. Reveal a check or a recall answer when ready. External references and notebooks require a connection.
 
 Both editions use the lesson order in `book.tex`. Edit the original study prompts in `knowledge/compact-notes.txt` in that order. Each line contains a tag, title, question and answer separated by vertical bars. Keep personal annotations outside the repository.
 
 ## Check the reasoning
 
 - The [review record](audits/attention.md) separates proofs, numerical tests and remaining questions.
-- The [reading map](knowledge/README.md) connects the chapter to five books, a correction sheet and six papers. The [source inventory](config/sources.json) identifies the editions, and the [paper list](knowledge/papers.csv) links to specific versions.
+- The [reading map](knowledge/README.md) connects the chapter to five books, a correction sheet and seven papers. The [source inventory](config/sources.json) identifies the editions, and the [paper list](knowledge/papers.csv) links to specific versions.
 - The [notation guide](config/notation.yaml) records the two token conventions. The [correction register](config/errata.json) distinguishes published corrections from editorial conjectures.
 - The [source-first inventory](knowledge/coverage.csv) records 95 decisions, including gaps. The audit checks identifiers, destinations and required fields.
 - The [Volume II outline](volumes/02-transformers/README.md) lists the next topics. The other volumes are at the planning stage.

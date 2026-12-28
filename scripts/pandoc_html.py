@@ -28,7 +28,9 @@ def as_latex(block):
 def embed(match):
     name = match.group(1)
     data = base64.b64encode((ROOT / "build" / (name+".png")).read_bytes()).decode("ascii")
-    alt = ("Cooling from 1 to 0.5 changes weights from (2,1,2)/5 to (4,1,4)/9. "
+    alt = ("A shared square value matrix W occurs on the three diagonal blocks, with zeros elsewhere. "
+           "After mixing, the first block column is 2W/5, W/5, 2W/5. All nine blocks now contribute."
+           if name == "frozen" else "Cooling from 1 to 0.5 changes weights from (2,1,2)/5 to (4,1,4)/9. "
            "The read stays at 4 with 6 last, but rises from 5.20 to 5.33 with 9 last."
            if name == "temperature" else "Two queries read three records. Adding a query bias changes the first "
            "probability row from (2,1,2)/5 to (4,1,4)/9 while both means equal four."

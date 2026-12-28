@@ -30,17 +30,23 @@ def test_index_matches_sources(tmp_path):
                 assert dest.endswith("#page=" + r["pdf_page"])
 
 
-def test_local_page_number_round_trip(tmp_path):
+@pytest.mark.parametrize("tag, expected", [
+    ("ATTENTION/03", {"prince": [222, 224, 226, 228], "bishop": [382]}),
+    ("BLOCKS/12-2", {"prince": [224], "bishop": [382, 420, 422]}),
+    ("BLOCKS/12-3", {"prince": [224], "bishop": [382, 420, 422]}),
+])
+def test_local_page_number_round_trip(tmp_path, tag, expected):
     output = tmp_path / "local.pdf"
     with pdf.open() as doc:
         doc.new_page(width=540, height=720)
-        link_document(doc, ["ATTENTION/03"], PAGES, LESSONS, set(BOOKS))
+        link_document(doc, [tag], PAGES, LESSONS, set(BOOKS))
         doc.save(output)
     with pdf.open(output) as doc:
         links = [l for l in doc[0].get_links() if l["kind"] == pdf.LINK_GOTOR]
         assert all("/Fit" in doc.xref_get_key(l["xref"], "A/D")[1] for l in links)
         assert {(link["file"], link["page"]) for link in links} == {
-            ("../sources/prince.pdf", 227), ("../sources/bishop.pdf", 381)}
+            (f"../sources/{book}.pdf", page - 1)
+            for book, pages in expected.items() for page in pages}
 
 
 @pytest.mark.parametrize("edition", ["book", "review"])

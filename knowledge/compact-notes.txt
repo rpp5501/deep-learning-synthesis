@@ -44,6 +44,8 @@ BLOCKS/09|Three directions|Which direction is removed even with positive epsilon
 BLOCKS/10|Coordinates|If the query coordinates are rescaled, how can you preserve every dot product?|Apply the inverse scaling on the matching key coordinates. The internal coordinates have changed while the scores agree.
 BLOCKS/11|The blind query|Why can a change to a key go undetected by the first token?|A query orthogonal to the change contributes zero to the score difference. Try the second query.
 BLOCKS/12|Count objects|If two matrices start with the same entries, have we saved any parameters?|Two trainable copies can diverge. Only tying their storage removes the duplicate parameters here.
+BLOCKS/12-2|A missing connection|If the second input cannot directly change the first value, can it change the first output?|Yes. Projection works token by token. Mixing then sends the second value to every query that can see it.
+BLOCKS/12-3|One more position|What does one extra position cost when the table is already full?|One new row costs 1,024 scalars. Using a free row within the existing table costs none.
 BLOCKS/PRACTICE|Label the output|Where exactly do you compare the two networks?|Write down the output before and after each normalization. These checkpoints can give different verdicts.
 BLOCKS/SOLUTIONS|Change the test|What perturbation makes a common shift visible to centering?|Change just one coordinate. Its difference from the others now changes.
 POSITION/01|Same offset|Why can two neighboring pairs receive different scores even when their contents match?|Adding position mixes content with absolute position. Holding the offset fixed leaves those cross terms free.

@@ -31,5 +31,9 @@ lesson,idea,source,chapter,pdf_page,printed_page,locator,role,check
 11,Joining the heads,prince,12,229,215,Fig. 12.6 and Eq. 12.12,diagram comparison,Transpose the joined reads and the output projection
 11,Residual paths,prince,12,230,216,Fig. 12.7 and Eq. 12.13,diagram comparison,Follow both additions at width two
 11,Two Post-LN branches,bishop,12,387,371,Algorithm 12.3,application,Rebuild the normalized first token
-12,Frozen row blocks,bishop,12,420,404,Exercise 12.6,original derivation,Locate the skip in each diagonal block
-12,Encoder parameter sharing,bishop,12,422,406,Exercise 12.16,original variant,Compare 49 independent parameters with 43 after tying keys and values
+12,Value projection and mixing,prince,12,224,210,Fig. 12.2,block comparison,Separate the repeated diagonal value matrix from the scalar times identity in each mixing block
+12,Scaled self-attention,bishop,12,382,366,Eq. 12.14,frozen coefficients,Compare the concatenated map with a direct value product
+12,Frozen row blocks,bishop,12,420,404,Exercise 12.6,original derivation,Trace each zero block and double the input with frozen and recomputed weights
+12,Encoder parameter sharing,bishop,12,422,406,Exercise 12.16,parameter budget,Scale from 49 parameters to 24 independent layers and state which prediction arrays are included
+12,BERT-Large,bert,,3,3,Section 3 and footnote 3,reported size,Explain why sixteen projections of width 64 span one 1024-wide matrix
+12,BERT input and objectives,bert,,4,4,Sections 3 and 3.1,explicit counting convention,Separate the encoder from the pooler and tied prediction heads in Lab 03

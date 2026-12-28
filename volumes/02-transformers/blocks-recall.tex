@@ -10,25 +10,33 @@
 
 \topic{When can you combine two heads?}
 
-With output row blocks $O_h$, write $B_h=W_h^V O_h$. If both maps equal $A$, the output is $AX(B_1+B_2)$. Factoring this sum through one width-$d_v$ head requires rank at most $d_v$. Rescaling a value matrix and inversely rescaling its output block preserves their product.
+For shared $A$, write $AX(B_1+B_2)$ with $B_h=W_h^V O_h$. One width-$d_v$ head suffices if the sum has rank at most $d_v$. Inverse rescalings of the factors preserve $B_h$.
 
 \topic{Which operations mix tokens?}
 
-• Attention mixes rows. Normalization mixes features within a row. The same network acts separately on each row.
+• Attention mixes tokens. Normalization and the shared network act row by row.
 
 \topic{Where does the normalization go?}
 
-• Compare Post-LN $L(X+G(X))$ with Pre-LN $X+G(L(X))$. Use attention then the feed-forward map, each with its own normalization.
+• For each branch compare Post-LN $L(X+G(X))$ with Pre-LN $X+G(L(X))$.
 
 \topic{Which query detects the tied keys?}
 
-• Predict which row sees a doubled first key coordinate. The swapped queries start with $(0,1)$ and $(1,0)$. Only the second of these detects it.
+• Only $(1,0)$ among the first two queries sees a doubled first coordinate.
 
-• Recover the path from $(4,3)$ to $(1,7)$, then $(2,7)$ after the skip. Center, normalize, add $(3t,0)$ and normalize again. Here $t=5/\sqrt{26}$.
+• Join $(4,3)$, project to $(1,7)$, add the skip to get $(2,7)$. Normalize, add $(3t,0)$ with $t=5/\sqrt{26}$ and normalize again.
 
 \topic{What counts as one parameter?}
 
-• Rebuild $49=10+24+7+8$ from the table, attention, network and norms. Sharing the key matrix saves four. Equal initial entries alone save none.
+• Rebuild $49=10+24+7+8$. Tying keys saves four. Copying saves zero.
+
+\topic{Which blocks vanish?}
+
+• Only diagonal blocks project values. Mixing fills block $(j,i)$ with $A_{ij}W^V$. Freeze $A$ to keep the map linear in the input.
+
+\topic{How many matrices do sixteen heads buy?}
+
+• At width $64$ each, the heads join to width $D=1024$. Count $4D^2+2Dm$ weights per layer before biases and norms. Count a shared word table once.
 
 \focus{Pre-LN passes a constant feature shift until final normalization. Can other directions vanish? At zero with unit gain, zero offset and $\epsilon=1/4$, $L$ doubles $(1,-1)$ to first order. The branch $-L/2$ cancels the skip.}
 

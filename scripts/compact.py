@@ -51,6 +51,29 @@ compareReads();
 </script></details>"""
 
 
+SCALING = """<details class="experiment"><summary>Try it · Double the input</summary>
+<p>Will both residual coordinates scale together? Watch the weight on the first record in head two.</p>
+<label for="scale-x">Input multiplier <strong id="multiple">1.00</strong></label>
+<input id="scale-x" type="range" min="0" max="2" step="0.05" value="1">
+<output id="residuals" for="scale-x" aria-live="polite"></output>
+<script>
+const scaleX = document.getElementById('scale-x');
+function compareResiduals() {
+  const s = Number(scaleX.value);
+  const mass = 2 ** (s*s);
+  const weight = 1 / (1+2*mass);
+  const second = s * (1+7*mass) * weight;
+  const pair = (a,b) => '(' + a.toFixed(3) + ', ' + b.toFixed(3) + ')';
+  document.getElementById('multiple').textContent = s.toFixed(2);
+  document.getElementById('residuals').textContent =
+    'Frozen ' + pair(2*s,7*s) + ' · Recomputed ' + pair(5*s-second,4*s+second) +
+    ' · First weight ' + weight.toFixed(3);
+}
+scaleX.addEventListener('input', compareResiduals);
+compareResiduals();
+</script></details>"""
+
+
 def note(r):
     return (f'{NAMES[r["source"]]} {r["printed_page"]} (PDF {r["pdf_page"]})'
             f' · {r["locator"]}')
@@ -90,6 +113,8 @@ def edition():
             extra = EXPERIMENT + extra
         if tag == "ATTENTION/09-2":
             extra = COOLING + extra
+        if tag == "BLOCKS/12-2":
+            extra = SCALING + extra
         for i, pair in enumerate(EXERCISES[:-1]):
             if tag in pair:
                 links.append((f'Lab {i+1:02}', REPO+'notebooks/'+LABS[i]+'.ipynb'))
@@ -100,7 +125,8 @@ def edition():
         new = block.replace('<footer>', extra+'<footer>')
         new = new.replace('</footer>', ''.join(
             f' · <a href="{escape(url)}">{escape(label)}</a>' for label, url in links)+'</footer>')
-        if tag in STARTS or tag == 'BLOCKS/12' or any(tag == pair[1] for pair in EXERCISES) or tag == next(iter(RECALL)):
+        if (tag in STARTS or tag in {'BLOCKS/11', 'BLOCKS/12', 'BLOCKS/12-2', 'BLOCKS/12-3'}
+                or any(tag == pair[1] for pair in EXERCISES) or tag == next(iter(RECALL))):
             new = new.replace('<article ', '<article class="separate" ')
         source = source.replace(block, new)
     controls = (ROOT/'config/compact.js').read_text('utf8')

@@ -96,6 +96,8 @@ With one bias-free head and a frozen attention matrix, the block from input row 
 
 Replace $K_2$ by $K_1$. Will token one reveal the change? What about token two?
 
+Prince stacks the heads vertically. Transpose each affine map as in Attention 03. His heads have separate weights and biases. Its tokens now run down the rows, so we join the heads horizontally and transpose the final projection too.
+
 • Use the rows $(1,0),(0,1),(1,1)$ of $X$. Set $c=\sqrt{2}\ln 2$. Both heads see every key. Use no biases in attention and no dropout.
 
 • Head one keeps $Q_1=X$, $K_1=cX$ and $V_1=X(2,4)^\top$. Its first read is 4.
@@ -120,13 +122,13 @@ With unit gains, zero offsets and $\epsilon=1/4$, centering gives $(-5,5)/2$ and
 z+F(z)=(2t,t),\qquad L_2(2t,t)=\frac{5}{\sqrt{51}}(1,-1).
 \]
 
-\focus{Query one ignores the first coordinate. Query two reads it. Its weights change from $(4,1,4)/9$ to $(2,1,2)/5$ when we tie keys. Its read rises from $23/9$ to $13/5$.}
+\focus{In head two only the second of these queries detects tying. Its weights change from $(4,1,4)/9$ to $(2,1,2)/5$. Its read rises from $23/9$ to $13/5$.}
 
 \credit{Prince, pp. 214–216. Bishop and Bishop, pp. 367–371. Original trace and diagram. Lab 03.}
 
 \lesson{BLOCKS  /  12}{What does sharing actually save?}
 
-Double the number of tokens. Which trainable arrays grow? First count one encoder with a five-word vocabulary. Then run Lab 03 and count the scalars that PyTorch exposes to the optimizer.
+Double the number of tokens. Which trainable arrays grow? Try a vocabulary of five words. Lab 03 counts the parameters independently.
 
 • Look up width-two rows in one $5\times2$ table. Use one Post-LN block, no position parameters, no final normalization and no classifier.
 
@@ -134,7 +136,7 @@ Double the number of tokens. Which trainable arrays grow? First count one encode
 
 \topic{Read each term off the wiring}
 
-Each head uses two $2\times2$ matrices and one $2\times1$ column. The joined read has width two, so one $2\times2$ matrix projects it back to the residual stream.
+Each head uses two $2\times2$ matrices and one $2\times1$ column. One $2\times2$ projection returns the joined read to the residual stream.
 
 \[
 P_{\mathrm{att}}=H(2Dd_k+Dd_v)+(Hd_v)D=2(4+4+2)+4=24.
@@ -152,14 +154,84 @@ P=5D+P_{\mathrm{att}}+P_F+P_L=10+24+7+8=49.
 
 Sharing one key projection removes four scalars. Sharing the value column too removes two more, leaving 43. Copying equal numbers into separate arrays still costs 49. More tokens enlarge the score arrays, never these weights.
 
-\topic{Where does the linear picture stop?}
+\topic{What if we double every entry of the input?}
 
-Freeze both attention maps. Let $O_h$ be the rows of $W^O$ assigned to head $h$. Collect the terms multiplying input row $x_j$ in the first residual sum $r_i$.
+Will $(2,7)$ become $(4,14)$? Keep the learned matrices fixed. Head one reads 8. Equal outside weights still cancel the deviations about 8.
+
+• The second head used scores $(0,1,1)\ln 2$. Doubling both queries and keys quadruples their dot products. The new masses are $1,16,16$ and the doubled values are $2,6,8$. The read becomes $(2+96+128)/33=226/33$.
+
+• Add the doubled skip to the difference and sum. The result is $(2+8-226/33,8+226/33)=(104,490)/33$. The failure of linearity comes before either normalization or the rectifier.
+
+Which two arrays from the first pass would have given us $(4,14)$ exactly?
+
+\credit{Original encoder and scaling test. Lab 03 compares copied and shared parameters. Bishop and Bishop, p. 404, Exercise 12.6.}
+
+\continued{Where are the zeros?}
+
+Freeze both attention matrices. Now both reads and the skip double. To see why, start with one bias-free head and value width $D$.
+
+Lay the token rows end to end, $x=(x_1,\ldots,x_N)$. A general linear map from $ND$ coordinates to $ND$ needs $N^2D^2$ weights. The value map needs just $D^2$ because every token uses the same $W^V$.
+
+\chart{frozen}
+
+Read down column one. Only $x_1$ supplies $v_1$, yet all three inputs supply $y_1$. Mixing alone uses blocks $A_{ij}I_D$ since every feature gets the same weight. After projection the block from input $j$ to output $i$ is $A_{ij}W^V$.
 
 \[
-r_i=\sum_j x_j B_{ji},\qquad B_{ji}=\delta_{ij}I+\sum_h A_{h,ij}W_h^V O_h .
+y_i=\sum_j A_{ij}(x_j W^V)=\sum_j x_j(A_{ij}W^V).
 \]
 
-The diagonal identity carries the skip. The other blocks carry the reads. In the actual encoder, changing a token can change $A_h$ itself. Even with frozen maps, doubling $(2,7)$ does not double its normalized row. The denominator changes with the gap. The rectifier also changes slope at zero.
+• Give both value columns to head one. It reads $(2(2,1)+(4,3)+2(6,4))/5=(4,13/5)$. Head two read 3 using its own weights.
 
-\credit{Original encoder budget and block expansion. Compare Bishop and Bishop, Exercises 12.6 and 12.16, pp. 404 and 406. Lab 03 checks parameter identity.}
+• Finite unmasked scores give positive weights. Every block on the right survives if $W^V\ne0$. Masking key $j$ for query $i$ zeros block $(j,i)$.
+
+\topic{Put the two heads and the skip back}
+
+Write $O_h$ for the rows of $W^O$ belonging to head $h$. Group terms by input.
+
+\[
+r_i=\sum_j x_j B_{ji},\qquad B_{ji}=\delta_{ij}I_D+\sum_h A_{h,ij} W_h^V O_h.
+\]
+
+Only diagonal blocks receive the identity. Recomputing the weights changes the matrix itself. That is where the prediction $(4,14)$ went wrong.
+
+\credit{Bishop and Bishop, pp. 366, 404, Eq. 12.14 and Exercise 12.6. Prince, p. 210, Fig. 12.2. Original block diagram and numerical test.}
+
+\continued{Where are the 340 million?}
+
+BERT-Large has 16 heads per layer. Do we pay for 16 square query matrices? Line them up. Each has $D=1024$ rows and 64 columns. Together they have $16\times64=D$ columns.
+
+\topic{Count the large arrays first}
+
+Keys and values have the same widths. The output projection takes all 1024 coordinates back to 1024. The feed-forward network expands to $m=4096$ and contracts again. Each of the 24 layers has its own weights.
+
+\[
+4D^2+2Dm=12D^2=12{,}582{,}912.
+\]
+
+With one table of 30,000 word pieces, the running total is
+
+\[
+30{,}000D+24(12D^2)=30{,}720{,}000+301{,}989{,}888=332{,}709{,}888.
+\]
+
+Two thirds of the matrix weights in each layer belong to the feed-forward network. Where could another seven million be hiding?
+
+\topic{Decide where the encoder ends}
+
+• Each layer has four attention biases of length $D$, two network biases of lengths $m,D$ and two normalizations with a gain and offset per feature. This adds $4D+(m+D)+4D=13D$ per layer.
+
+• Add 512 learned position rows, two segment rows and one embedding normalization. A shorter sentence looks up fewer rows in the same table.
+
+\[
+332{,}709{,}888+24(13D)+(512+2+2)D=333{,}557{,}760.
+\]
+
+That is the encoder under these assumptions. Devlin and colleagues report about 340 million for BERT-Large. At the nearest ten million our encoder rounds to 330 million. What changes if we count the machinery used to train it?
+
+• A dense map of the first token into $D$ features adds $D^2+D$. The two-way sentence classifier adds $2D+2$.
+
+• For masked words, a dense map and normalization add $D^2+3D$. Scoring words reuses the input table and adds 30,000 biases.
+
+The total is now 335,691,058, which rounds to 340 million. This is one explicit counting convention. How many extra parameters would an untied word scorer need?
+
+\credit{Bishop and Bishop, p. 406, Exercise 12.16. Devlin et al., Sections 3-3.1. Original count using the exercise dimensions and a tied word scorer. Lab 03.}

@@ -26,6 +26,9 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
+| [Prince 208](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=222) | 222 | Eq. 12.2 | **Affine values** · Derive the common shift in every read from unit row sums |
+| [Prince 210](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=224) | 224 | Eq. 12.4 | **Affine scores** · Test shared key shifts and the perpendicular query condition |
+| [Prince 212](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=226) | 226 | Eq. 12.6 and Fig. 12.4 | **Column broadcasts** · Transpose the bias broadcasts and trace a three-by-two column softmax through the value product |
 | [Prince 214](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=228) | 228 | Section 12.3.2 / Eq. 12.9 | **Column tokens** · Transpose all three affine projections and test a rectangular mask |
 | [Bishop 366](https://doi.org/10.1007/978-3-031-45468-4_12) | 382 | Section 12.1.5 / Eq. 12.14 | **Row convention** · Track the key axis and compare score gaps under shared shifts |
 
@@ -319,12 +322,16 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
-| [Bishop 404](https://doi.org/10.1007/978-3-031-45468-4_12) | 420 | Exercise 12.6 | **Frozen row blocks** · Locate the skip in each diagonal block |
-| [Bishop 406](https://doi.org/10.1007/978-3-031-45468-4_12) | 422 | Exercise 12.16 | **Encoder parameter sharing** · Compare 49 independent parameters with 43 after tying keys and values |
+| [Prince 210](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=224) | 224 | Fig. 12.2 | **Value projection and mixing** · Separate the repeated diagonal value matrix from the scalar times identity in each mixing block |
+| [Bishop 366](https://doi.org/10.1007/978-3-031-45468-4_12) | 382 | Eq. 12.14 | **Scaled self-attention** · Compare the concatenated map with a direct value product |
+| [Bishop 404](https://doi.org/10.1007/978-3-031-45468-4_12) | 420 | Exercise 12.6 | **Frozen row blocks** · Trace each zero block and double the input with frozen and recomputed weights |
+| [Bishop 406](https://doi.org/10.1007/978-3-031-45468-4_12) | 422 | Exercise 12.16 | **Encoder parameter sharing** · Scale from 49 parameters to 24 independent layers and state which prediction arrays are included |
+| [Devlin et al. 3](https://arxiv.org/pdf/1810.04805v2#page=3) | 3 | Section 3 and footnote 3 | **BERT-Large** · Explain why sixteen projections of width 64 span one 1024-wide matrix |
+| [Devlin et al. 4](https://arxiv.org/pdf/1810.04805v2#page=4) | 4 | Sections 3 and 3.1 | **BERT input and objectives** · Separate the encoder from the pooler and tied prediction heads in Lab 03 |
 
 ## Position 01
 
-**49 · How a token knows its place**
+**51 · How a token knows its place**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -334,7 +341,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Position 02
 
-**50 · Rotate the question and the key**
+**52 · Rotate the question and the key**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -342,7 +349,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Position 03
 
-**51 · One head, now in order**
+**53 · One head, now in order**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -351,7 +358,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Decoding 01
 
-**52 · Which work can we keep?**
+**54 · Which work can we keep?**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -360,7 +367,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Decoding 02
 
-**53 · A mask with a moving origin**
+**55 · A mask with a moving origin**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -369,7 +376,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Decoding 03
 
-**54 · What fits in the cache?**
+**56 · What fits in the cache?**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -378,7 +385,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Decoding 04
 
-**55 · One clock per feature pair**
+**57 · One clock per feature pair**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -388,7 +395,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Decoding 05
 
-**56 · Read a mask as a derivative**
+**58 · Read a mask as a derivative**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -397,7 +404,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Decoding 06
 
-**57 · How often do the bytes move?**
+**59 · How often do the bytes move?**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -406,7 +413,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Tiles 01
 
-**60 · A row too long to keep**
+**62 · A row too long to keep**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -415,7 +422,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Tiles 02
 
-**61 · Change the ruler, keep the read**
+**63 · Change the ruler, keep the read**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -423,7 +430,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Tiles 03
 
-**62 · Can two workers merge answers?**
+**64 · Can two workers merge answers?**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -432,7 +439,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Tiles 04
 
-**63 · Which arrays have to exist?**
+**65 · Which arrays have to exist?**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -442,7 +449,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Tiles 05
 
-**64 · Rebuild a probability on demand**
+**66 · Rebuild a probability on demand**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -451,7 +458,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Tiles 06
 
-**65 · When does the kernel change?**
+**67 · When does the kernel change?**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -475,3 +482,4 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 - Ainslie et al., [GQA — Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints](https://arxiv.org/abs/2305.13245v3) · 2305.13245v3
 - Milakov and Gimelshein, [Online normalizer calculation for softmax](https://arxiv.org/abs/1805.02867v2) · 1805.02867v2
 - Dao et al., [FlashAttention - Fast and Memory-Efficient Exact Attention with IO-Awareness](https://arxiv.org/abs/2205.14135v2) · 2205.14135v2
+- Devlin et al., [BERT - Pre-training of Deep Bidirectional Transformers for Language Understanding](https://arxiv.org/abs/1810.04805v2) · 1810.04805v2

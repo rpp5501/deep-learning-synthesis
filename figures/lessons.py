@@ -45,6 +45,42 @@ def plot(name, path):
             arrow(a, .41, b, .41)
         text(4.84, .096, "Z   3×2", TEAL, 9, True)
         text(.85, .096, "Output   3×2", TEAL, 9, True)
+    elif name == "frozen":
+        fig.set_size_inches(7.2, 2.45)
+        ax.set_ylim(0, 2.45)
+        box(1.12, 2.22, r"$X$", 1.45, size=13)
+        arrow(1.91, 2.22, 2.72, 2.22)
+        box(3.60, 2.22, r"$V=XW^V$", 1.64, size=13)
+        arrow(4.48, 2.22, 5.29, 2.22)
+        box(6.08, 2.22, r"$Y=AV$", 1.45, size=13)
+
+        text(1.77, 1.82, "Project each token", TEAL, 11, True)
+        text(5.43, 1.82, "Project and mix", TEAL, 11, True)
+        ax.plot([3.60, 3.60], [.36, 1.91], color="#b2c8c9", lw=.8)
+        ratios_by_input = (
+            ((2, 5), (1, 5), (1, 4)),
+            ((1, 5), (2, 5), (1, 4)),
+            ((2, 5), (2, 5), (1, 2)),
+        )
+        for offset, destination in [(0, "v"), (3.66, "y")]:
+            for i in range(3):
+                text(1.03 + .98*i + offset, 1.56, rf"${destination}_{i+1}$", TEAL, 12)
+            for j, ratios in enumerate(ratios_by_input):
+                y = 1.29 - .39*j
+                text(.31 + offset, y, rf"$x_{j+1}$", TEAL, 12)
+                for i, (n, d) in enumerate(ratios):
+                    x = 1.03 + .98*i + offset
+                    active = destination == "y" or i == j
+                    ax.add_patch(Rectangle((x-.45, y-.17), .90, .34,
+                                           facecolor=PALE if active else "white",
+                                           edgecolor="#b2c8c9", lw=.6))
+                    if destination == "y":
+                        label = rf"$\frac{{{n}}}{{{d}}}W^V$"
+                    else:
+                        label = r"$W^V$" if active else r"$0$"
+                    text(x, y, label, size=12)
+        text(3.60, .16, r"Input rows $j$  ·  Destination columns $i$  ·  $D\times D$ blocks  ·  Shared $W^V$",
+             size=10)
     elif name == "bptt":
         for i, x in enumerate((2.05, 4.15, 6.25)):
             text(x, 1.84, f"Input  {i+2}", TEAL, 10, True)

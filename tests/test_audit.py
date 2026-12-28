@@ -38,6 +38,8 @@ def test_manuscript_and_manifest_agree():
 def test_reading_map_counts():
     text = (ROOT / "knowledge/README.md").read_text(encoding="utf8")
     check_reading_map(text)
+    with pytest.raises(ValueError, match="coverage count for partial"):
+        check_reading_map(text.replace("| Partial | ", "| Partial | 999"))
     with pytest.raises(ValueError, match="passage total"):
         check_reading_map(text.replace("source entries", "extra source entries"))
     with pytest.raises(ValueError, match="passage table"):

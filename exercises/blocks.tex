@@ -1,14 +1,14 @@
 \lesson{BLOCKS  /  PRACTICE}{Test the two branches}
 
-Predict first. Check your reasoning on the next page.
+Make each prediction before calculating.
 
 \topic{1. Same map, different information}
 
-Two scalar heads both use the same attention matrix $A$. One reads feature one and writes to coordinate one. The other reads feature two and writes to coordinate two. What would go missing if you deleted head two? Under what condition could a single wider head reproduce the result?
+Two heads share $A$. Head one copies feature one into its value and writes to coordinate one. Head two does the same for feature two. What vanishes if we delete head two? How could one wider head recover both features?
 
 \topic{2. Find the axis error}
 
-Five tokens have width 8. Three heads each produce a value of width 2 per token. A colleague stacks the results into a $15\times 2$ matrix. Explain why an output projection acting on the right cannot restore the desired residual shape. Give the correct shapes, including the projection.
+For five width-eight tokens, stack three width-two reads to get $15\times2$. Why can no right projection restore the residual shape? Give the correct shapes.
 
 \topic{3. One changed record}
 
@@ -20,25 +20,29 @@ Let $F(a,b)=(c\max(b,0),0)$ and $z=(-t,t)$ with $t>0$. Which $c$ makes $L(z+F(z)
 
 \topic{5. Challenge / a gradient check}
 
-At a zero row consider $P(x)=x-L(x)/2$ with the same normalization settings. Find both eigenvalues of the Jacobian. Does applying a final normalization preserve either direction to first order?
+Find both eigenvalues of the Jacobian of $P(x)=x-L(x)/2$ at zero with the same settings. Which directions survive a final normalization to first order?
 
 \topic{6. Transfer / a longer sensor strip}
 
-A second sensor doubles the number of rows. Keep the five-entry table and block of Blocks 12. Tie the two key maps and widen the hidden layer to three. Predict which arrays grow. How many parameters remain? With frozen attention, does doubling the first residual sum double the first normalized output?
+Double the rows in Blocks 12, keep the vocabulary, tie keys and widen the hidden layer to three. Which arrays grow? Count the parameters. If $(2,7)$ doubles, does its normalized row double?
+
+\topic{7. A longer document}
+
+Double the input from 256 tokens to 512. Then extend the 512-row position table to 1024 rows. Compare both costs with untying the BERT word scorer.
 
 \focus{Lab 03 extension. Add 10 to both features of token three only. Predict which rows of the Pre-LN output will change. Repeat after one final layer normalization.}
 
-\credit{Original exercises for Blocks. Use the two heads and the output projection from the first two lesson pages.}
+\credit{Original exercises for Blocks. Question 3 uses the two heads from Blocks 01.}
 
 \lesson{BLOCKS  /  SOLUTIONS}{Trace the changes}
 
 \topic{1. Inspect the values}
 
-Deleting head two zeroes the second column of $AX$, losing any nonzero averages of feature two. One width-two head recovers $AX$ with the same map $A$ and identity value and output projections.
+Deleting head two zeros the second column of $AX$. One width-two head recovers $AX$ using $A$ and identity value and output projections.
 
 \topic{2. Keep one row per token}
 
-Right multiplication preserves the number of rows. Fifteen rows cannot become five that way. Place three $5\times 2$ matrices side by side to get $5\times 6$. A $6\times 8$ projection produces $5\times 8$, which matches the input.
+Right multiplication preserves all 15 rows. Join three $5\times2$ arrays to get $5\times6$. A $6\times8$ projection gives the required $5\times8$.
 
 \topic{3. Follow the last value}
 
@@ -52,11 +56,15 @@ Since $t>0$, the sum is $((c-1)t,t)$, with gap $(2-c)t$. Only at $c=2$ are the f
 
 For $w=(1,1)$ every multiple of $w$ normalizes to zero. Hence $P(aw)=aw$. For $v=(1,-1)$ the normalized vector is $av/\sqrt{a^2+1/4}$. Its derivative at zero is $2v$. The residual derivative sends $v$ to $v-v=0$.
 
-The eigenvalues are 1 and 0. Final normalization kills $w$, so the composite derivative vanishes.
+The eigenvalues are 1 and 0. Final normalization kills $w$, leaving zero.
 
 \topic{6. Separate storage from activations}
 
-Twice as many rows quadruple each score array. The table stays at 10 and tying keys leaves 20 attention parameters. The wider network needs $3(2+1)+2(3+1)=17$. With eight normalization parameters the total is 55. The gap grows from 5 to 10, so the positive coordinate becomes $10/\sqrt{101}$, well below twice $5/\sqrt{26}$.
+The scores quadruple in number. Count 10 table entries, 20 attention weights, $3(2+1)+2(3+1)=17$ network parameters and 8 for normalization, giving 55. Doubling the gap to 10 gives $10/\sqrt{101}$, less than twice $5/\sqrt{26}$.
+
+\topic{7. One table or two?}
+
+The score count quadruples. Using all 512 rows costs no new weights. Extending the table adds $512(1024)=524{,}288$. Untying adds $30{,}000(1024)=30{,}720{,}000$.
 
 \focus{Only row three shifts by $(10,10)$. Pre-LN branches see the old inputs. Final normalization removes the shift.}
 

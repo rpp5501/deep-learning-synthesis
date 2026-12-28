@@ -16,9 +16,9 @@ The [coverage inventory](coverage.csv) works from source item to destination. Ea
 | Status | Items | Meaning |
 | --- | ---: | --- |
 | Complete | 12 | The identified operation or argument is taught |
-| Extended | 20 | A derivation, test or qualification goes beyond it |
-| Consolidated | 9 | A shared treatment carries the idea |
-| Partial | 21 | A named part remains |
+| Extended | 29 | A derivation, test or qualification goes beyond it |
+| Consolidated | 10 | A shared treatment carries the idea |
+| Partial | 11 | A named part remains |
 | Deferred | 33 | The topic is still outside these lessons |
 | Excluded | 0 | Requires an explicit reason for removal |
 
@@ -26,15 +26,15 @@ Run `python -m scripts.audit --gaps` to print open items and current book pages.
 
 ## Start with a lesson
 
-The [passage index](../docs/references.md) works back from lessons to 120 source entries. Edit the tables and rebuild to refresh links. Each row records a locator, a role and a check. Physical PDF pages start at 1. Printed pages follow the source labels. The lesson numbers index the ordered tags in [lessons.json](../config/lessons.json). A continuation shares its opening page's references.
+The [passage index](../docs/references.md) works back from lessons to 127 source entries. Edit the tables and rebuild to refresh links. Each row records a locator, a role and a check. Physical PDF pages start at 1. Printed pages follow the source labels. The lesson numbers index the ordered tags in [lessons.json](../config/lessons.json). A continuation shares its opening page's references.
 
 | Evidence | Book pages | Entries |
 | --- | --- | ---: |
-| [Single-head attention](attention.csv) | 2-16 | 25 |
+| [Single-head attention](attention.csv) | 2-16 | 28 |
 | [Recurrence and cross-attention](recurrence.csv) | 19-31 | 30 |
-| [Transformer blocks](blocks.csv) | 34-46 | 34 |
-| [Positions and decoding](positions.csv) | 49-57 | 19 |
-| [Exact attention in tiles](tiles.csv) | 60-65 | 12 |
+| [Transformer blocks](blocks.csv) | 34-48 | 38 |
+| [Positions and decoding](positions.csv) | 51-59 | 19 |
+| [Exact attention in tiles](tiles.csv) | 62-67 | 12 |
 
 For entries without a numbered chapter consult Appendix A of Berlyand and Jabin, the correction sheet or the [versioned papers](papers.csv). The [correction register](../config/errata.json) distinguishes official errata from editorial conjectures.
 

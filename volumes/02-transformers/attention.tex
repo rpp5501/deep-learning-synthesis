@@ -97,9 +97,11 @@ Y_c=V_c A^\top=(AV)^\top=Y^\top .
 
 Keep the column convention but normalize across each row. On our three tokens, the output becomes $(3.1,3.5,5.4)$ instead of $(4,4.4,4.5)$. Both computations return the expected shape. Check that the weights of each query sum to one, then test a case with unequal query and key counts.
 
+Take two queries and three records. In the column convention $K_c^\top Q_c$ is $3\times2$. Each of its two columns lists three competing scores. Multiplying $V_c$ by the normalized columns gives one read per query.
+
 \focus{Lab 01, section 2. Switch the normalization axis. Which sums stop being one?}
 
-\credit{Prince, Eq. 12.9, p. 214. Bishop and Bishop, Eq. 12.14, p. 366. These equations use the same projected tensors, including any projection biases.}
+\credit{Prince, Fig. 12.4 and Eq. 12.9, pp. 212, 214. Bishop and Bishop, Eq. 12.14, p. 366. These equations use the same projected tensors, including any projection biases.}
 
 \continued{Which biases change a read?}
 
@@ -171,7 +173,7 @@ Transpose the mask too. Normalize down visible rows of each column to get $A_c=A
 
 \focus{Break the proof. Start with two zero keys. After adding $(1,0)$, rotate only the second by a quarter turn. Query $(1,0)$ now sees scores $1/\sqrt{2}$ and zero. The shift reaching the dot product depends on position.}
 
-\credit{Original derivation using the conventions on the preceding pages. Lab 01 checks the transposed mask and the gradients.}
+\credit{Prince, Eqs. 12.2, 12.4 and 12.6, pp. 208, 210 and 212. Original gap argument. Lab 01 checks the transposed mask and the gradients.}
 
 \lesson{ATTENTION  /  04}{Why a square root?}
 

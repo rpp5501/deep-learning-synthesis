@@ -58,6 +58,10 @@ def validate(records, pages):
 
 
 def check_reading_map(text):
+    decisions = Counter(r["status"] for r in rows("coverage"))
+    for status in STATUSES:
+        if f"| {status.title()} | {decisions[status]} |" not in text:
+            raise ValueError(f"Stale coverage count for {status}")
     counts = {part: len(rows(part)) for part in PARTS}
     listed = re.findall(r"\]\(([\w-]+)\.csv\) \| [^|]+ \| (\d+) \|", text)
     if [(name, int(n)) for name, n in listed] != list(counts.items()):

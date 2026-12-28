@@ -3,6 +3,9 @@ lesson,idea,source,chapter,pdf_page,printed_page,locator,role,check
 1,Query key value distinction,prince,12,225,211,Section 12.2 / Fig. 12.3,mechanism,Recover the first output by hand
 2,Maximum weight,bishop,12,419,403,Exercise 12.1 (continues on 404 / PDF 420),multiplier proof,Maximize a squared coordinate on the unit sphere and check when equality is attainable
 2,Scaled scores,bishop,12,382,366,Section 12.1.5 / Eq. 12.14,row tokens,Match PyTorch forward pass and gradients
+3,Affine values,prince,12,222,208,Eq. 12.2,bias intervention,Derive the common shift in every read from unit row sums
+3,Affine scores,prince,12,224,210,Eq. 12.4,score gaps,Test shared key shifts and the perpendicular query condition
+3,Column broadcasts,prince,12,226,212,Eq. 12.6 and Fig. 12.4,rectangular generalization,Transpose the bias broadcasts and trace a three-by-two column softmax through the value product
 3,Column tokens,prince,12,228,214,Section 12.3.2 / Eq. 12.9,translation,Transpose all three affine projections and test a rectangular mask
 3,Row convention,bishop,12,382,366,Section 12.1.5 / Eq. 12.14,translation,Track the key axis and compare score gaps under shared shifts
 4,Variance of the score,bishop,12,420,404,Exercise 12.4,derivation,Identify which independence hypotheses delete the cross terms

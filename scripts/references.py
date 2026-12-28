@@ -12,7 +12,7 @@ EDITION = "main"
 REPO = f"https://github.com/rpp5501/deep-learning-synthesis/blob/{EDITION}/"
 RAW = f"https://raw.githubusercontent.com/rpp5501/deep-learning-synthesis/{EDITION}/"
 BOOKS = json.loads((ROOT / "config/sources.json").read_text(encoding="utf-8"))
-NAMES = {"online": "Online", "dao": "Dao et al.", "aggarwal": "Aggarwal", "bishop": "Bishop", "bishop-errata": "Errata",
+NAMES = {"bert": "Devlin et al.", "online": "Online", "dao": "Dao et al.", "aggarwal": "Aggarwal", "bishop": "Bishop", "bishop-errata": "Errata",
          "bulte": "Chemnitz et al.", "prince": "Prince", "berlyand-jabin": "Berlyand & Jabin",
          "su": "RoFormer", "vaswani": "Vaswani et al.", "shazeer": "Shazeer", "ainslie": "GQA"}
 MANIFEST = json.loads((ROOT / "config/lessons.json").read_text(encoding="utf-8"))

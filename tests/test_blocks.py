@@ -116,12 +116,33 @@ def test_independent_heads_and_post_ln(lab):
     assert not torch.allclose(shared["output"][1], trace["output"][1])
 
 
+def test_single_frozen_head_with_shared_value_map(lab):
+    x, weights, values = lab["X"], lab["single_weights"], lab["single_value"]
+    n, width = x.shape
+    transform = lab["single_assembled"]
+    assert transform.shape == (n * width, n * width)
+    close(values, x.new_tensor([[2., 1.], [4., 3.]]))
+    for j in range(n):
+        for i in range(n):
+            block = transform[j * width:(j + 1) * width, i * width:(i + 1) * width]
+            close(block, weights[i, j] * values)
+    close(lab["single_reads"][0], x.new_tensor([4., 13/5]))
+
+
 def test_frozen_residual_blocks(lab):
     model, x, trace = lab["tiny"], lab["X"], lab["trace"]
-    products = torch.stack([model.v1 @ model.out[:1], model.v2 @ model.out[1:]])
-    blocks = torch.einsum("hij,hde->jide", trace["weights"], products)
-    blocks += torch.eye(3, dtype=x.dtype)[:, :, None, None] * torch.eye(2, dtype=x.dtype)
+    blocks = lab["residual_blocks"]
+    assert blocks.shape == (3, 3, 2, 2)
+    close(blocks[0, 0], x.new_tensor([[8., 5.], [5., 16.]]) / 5)
+    close(blocks[1, 0], x.new_tensor([[0., 4.], [-2., 10.]]) / 5)
     close(torch.einsum("jd,jide->ie", x, blocks), trace["first"])
+    close(lab["frozen_twice"], 2 * trace["first"])
+
+    doubled = lab["doubled_trace"]
+    relative = trace["weights"].pow(4)
+    close(doubled["weights"], relative / relative.sum(dim=-1, keepdim=True))
+    close(lab["recomputed_twice"][0] - lab["frozen_twice"][0],
+          x.new_tensor([-28., 28.]) / 33)
     assert not torch.allclose(model.l1(2 * trace["first"]), 2 * trace["normalized"])
 
 
@@ -135,3 +156,27 @@ def test_shared_parameters_and_length(lab):
     model = lab["tiny"]
     model(ids)["output"][:, 0].sum().backward()
     assert all(p.grad is not None and p.grad.isfinite().all() for p in model.parameters())
+
+
+def test_encoder_and_tied_pretraining_budget(lab):
+    encoder = lab["bert_encoder"]
+    blocks = encoder["blocks"]
+    attention = blocks[0]["projections"][0]
+    assert len(blocks) == 24
+    assert (attention.num_heads, attention.head_dim) == (16, 64)
+    assert all(p.is_meta for p in lab["pretrained"].parameters())
+    assert lab["bert_budget"] == {
+        "word_embeddings": 30_720_000,
+        "block_matrices": 301_989_888,
+        "block_biases": 221_184,
+        "block_norms": 98_304,
+        "position_embeddings": 524_288,
+        "type_embeddings": 2_048,
+        "embedding_norm": 2_048,
+    }
+    assert lab["encoder_count"] == 333_557_760
+    assert lab["pooler_count"] == 1_049_600
+    assert lab["longer_encoder_count"] == 334_082_048
+    assert lab["pretraining_count"] == 1_083_698
+    assert lab["pretrained_count"] == 335_691_058
+    assert lab["decoder"].weight is encoder["word_embeddings"].weight
