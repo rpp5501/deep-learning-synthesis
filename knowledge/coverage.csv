@@ -4,7 +4,7 @@ prince,12,exercise,2,239,253,complete,BLOCKS/02,Recover the residual width after
 prince,12,exercise,3,239,253,extended,ATTENTION/10,Prove independent permutations then specialize to shared rows
 prince,12,exercise,4,239,253,extended,ATTENTION/09-2,Compute all entries by index and recover the rounded diagonal
 prince,12,exercise,5,239,253,complete,BLOCKS/10,Compare full-width heads with fixed total width
-prince,12,exercise,6,239,253,deferred,,Classify pretraining tasks and design alternatives in the encoder chapter
+prince,12,exercise,6,239,253,complete,PREDICTIONS/05-2,Classify reconstruction and discrimination and design two contrastive pretraining tasks
 prince,12,exercise,7,239,253,extended,DECODING/05,Trace one appended token through multiple layers and a visibility derivative
 prince,12,exercise,8,239,253,deferred,,Relate sparse image attention patterns to the patch budget
 prince,12,exercise,9,239,253,deferred,,Compare patch and channel complexity in vision
@@ -19,11 +19,11 @@ bishop,12,exercise,7,404,420,complete,ATTENTION/10,Commute a permutation through
 bishop,12,exercise,8,404,420,deferred,,Prove spherical concentration and state independence explicitly
 bishop,12,exercise,9,405,421,complete,DECODING/04,Split a linear projection of concatenated content and position
 bishop,12,exercise,10,405,421,extended,DECODING/04,Pair the rotation derivation in Position 01 with the sine-only obstruction
-bishop,12,exercise,11,405,421,deferred,,Estimate a bag of words by maximum likelihood
-bishop,12,exercise,12,405,421,deferred,,Count unrestricted autoregressive tables
-bishop,12,exercise,13,405,421,deferred,,Check n-gram normalization at sentence endings
-bishop,12,exercise,14,405,421,partial,RECURRENCE/04,Autoregressive update present. Full sampling pseudocode outstanding
-bishop,12,exercise,15,405,421,deferred,,Compare greedy and joint decoding after checking errata on page 406
+bishop,12,exercise,11,405,421,complete,PREDICTIONS/02,Maximize categorical likelihood on the observed support and account for unseen words
+bishop,12,exercise,12,405,421,extended,PREDICTIONS/02-2,Count full conditional tables and telescope the free coordinates over all positions
+bishop,12,exercise,13,405,421,extended,PREDICTIONS/02-2,Derive eligible history counts and contrast row normalization with eventual termination
+bishop,12,exercise,14,405,421,extended,PREDICTIONS/04,Carry the RNN state and previous symbol through sampling with a separate truncation flag
+bishop,12,exercise,15,405,421,extended,PREDICTIONS/04-2,Use a normalized original tree to recover marginals and conditionals and derive the greedy failure interval. See the official correction
 bishop,12,exercise,16,406,422,extended,BLOCKS/12-3,Reconcile the 24-layer count with the published estimate under explicit encoder and tied pretraining conventions
 aggarwal,8,exercise,1,303,319,deferred,,Train and compare sequence samples at multiple times
 aggarwal,8,exercise,2,303,319,deferred,,Compare independent reservoirs with grouped state transitions
@@ -31,11 +31,11 @@ aggarwal,8,exercise,3,304,320,deferred,,Design and evaluate a temporal recommend
 aggarwal,8,exercise,4,304,320,extended,RECURRENCE/08-2,Compare local gains at two activation levels and distinguish directions
 aggarwal,8,exercise,5,304,320,deferred,,Sequence anomaly example outside this mathematical pilot
 aggarwal,8,exercise,6,304,320,deferred,,Supervised sequence labeling outside this mathematical pilot
-aggarwal,8,exercise,7,304,320,deferred,,Compare pretraining strategies for translation
+aggarwal,8,exercise,7,304,320,complete,PREDICTIONS/05-2,Initialize input and output rows from monolingual models and state the need for paired supervision
 aggarwal,8,exercise,8,304,320,deferred,,Study an incremental recommendation task
 aggarwal,8,exercise,9,304,320,partial,BLOCKS/09,Feature shifts and scales addressed. Retraining under rescaled datasets outstanding
 aggarwal,8,exercise,10,304,320,deferred,,Study multilingual latent representations
-aggarwal,8,exercise,11,304,320,partial,RECURRENCE/04,Teacher forcing covered. Training data conversion outstanding
+aggarwal,8,exercise,11,304,320,extended,PREDICTIONS/05-2,Turn a language model into a translator by concatenating the pair and scoring only the target
 aggarwal,8,exercise,12,304,320,deferred,,Define a two-dimensional recurrence for images
 aggarwal,12,exercise,1,485,499,deferred,,Compare training rules for stochastic hard and soft reads
 aggarwal,12,exercise,2,485,499,extended,TILES/04,Count arithmetic and memory for rectangular attention
@@ -77,13 +77,13 @@ prince,12,figure,4,212,226,consolidated,ATTENTION/03,Trace the three projections
 prince,12,figure,5,213,227,partial,POSITION/01,Pairs derived. Encoding grid not yet shown
 prince,12,figure,6,215,229,extended,BLOCKS/11,Transpose vertical concatenation and the combining matrix and trace independent projected reads
 prince,12,figure,7,216,230,extended,BLOCKS/11,Follow both residual additions and rowwise normalizations through an exact Post-LN example
-prince,12,figure,8,217,231,deferred,,Subword vocabulary and tokenization
-prince,12,figure,9,219,233,deferred,,Embedding lookup and language model stack
-prince,12,figure,10,220,234,deferred,,Masked encoder pretraining
-prince,12,figure,11,221,235,deferred,,Transfer with encoder features
-prince,12,figure,12,224,238,partial,DECODING/05,Visibility shown. Next-token training layout pending
-prince,12,figure,13,226,240,partial,RECURRENCE/04,Final state and selective reads compared. Full encoder decoder schematic pending
-prince,12,figure,14,227,241,partial,RECURRENCE/06,Cross-attention derived. Separate flow diagram pending
+prince,12,figure,8,217,231,extended,PREDICTIONS/01,Merge a frequent pair and compare word and character reversibility and table costs
+prince,12,figure,9,219,233,extended,PREDICTIONS/01,Translate the one-hot lookup to row tokens and trace repeated IDs into contextual states
+prince,12,figure,10,220,234,extended,PREDICTIONS/05,Use a masked slot and change a hidden label to detect leakage through a skip
+prince,12,figure,11,221,235,complete,PREDICTIONS/05-2,Choose a message classifier or a shared row classifier for transfer
+prince,12,figure,12,224,238,extended,PREDICTIONS/03,Distinguish shifted inputs and labels from key visibility and the loss mask
+prince,12,figure,13,226,240,extended,PREDICTIONS/05,Trace full source and causal target paths and compare a concatenated stream
+prince,12,figure,14,227,241,extended,PREDICTIONS/05,Locate target queries and source keys and values and diagnose triangular cross-attention
 prince,12,figure,15,228,242,deferred,,Sparse interaction patterns differ from exact tiling
 prince,12,figure,16,230,244,deferred,,Autoregressive image models
 prince,12,figure,17,231,245,deferred,,Vision transformer patch embeddings

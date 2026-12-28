@@ -28,13 +28,24 @@ def as_latex(block):
 def embed(match):
     name = match.group(1)
     data = base64.b64encode((ROOT / "build" / (name+".png")).read_bytes()).decode("ascii")
-    alt = ("A shared square value matrix W occurs on the three diagonal blocks, with zeros elsewhere. "
-           "After mixing, the first block column is 2W/5, W/5, 2W/5. All nine blocks now contribute."
-           if name == "frozen" else "Cooling from 1 to 0.5 changes weights from (2,1,2)/5 to (4,1,4)/9. "
-           "The read stays at 4 with 6 last, but rises from 5.20 to 5.33 with 9 last."
-           if name == "temperature" else "Two queries read three records. Adding a query bias changes the first "
-           "probability row from (2,1,2)/5 to (4,1,4)/9 while both means equal four."
-           if name == "bias" else name + " diagram")
+    alt = {
+        "frozen": ("A shared square value matrix W occurs on the three diagonal blocks, with zeros elsewhere. "
+                   "After mixing, the first block column is 2W/5, W/5, 2W/5. All nine blocks now contribute."),
+        "temperature": ("Cooling from 1 to 0.5 changes weights from (2,1,2)/5 to (4,1,4)/9. "
+                        "The read stays at 4 with 6 last, but rises from 5.20 to 5.33 with 9 last."),
+        "bias": ("Two queries read three records. Adding a query bias changes the first "
+                 "probability row from (2,1,2)/5 to (4,1,4)/9 while both means equal four."),
+        "segments": ("Go home takes seven characters including the space or two words, IDs 3 and 4. "
+                     "The tables have ten and six rows respectively, each eight features wide."),
+        "counts": ("After START, go and home, the counts over go, home and STOP are "
+                   "(3,0,0), (1,1,2) and (0,0,1). Divide each row by its own total."),
+        "shifted": ("Inputs begin with START and targets end with STOP. The three messages have 3, 2 and "
+                    "3 scored positions. Each real query can read only its prefix including itself."),
+        "paths2": ("The first fork favors A at 0.60. The four leaves AA, AB, BA and BB have "
+                   "probabilities 0.33, 0.27, 0.36 and 0.04. Greedy AA loses to BA."),
+        "contexts": ("Predict home from the prefix, from a masked slot with both neighbors, or from the "
+                     "target prefix and a source message. Cross-attention reads source keys and values."),
+    }.get(name, name + " diagram")
     return f'<img alt="{escape(alt)}" src="data:image/png;base64,{data}">'
 
 

@@ -74,6 +74,28 @@ compareResiduals();
 </script></details>"""
 
 
+FORK = """<details class="experiment"><summary>Try it · Move the first fork</summary>
+<p>Keep the second choices fixed. Where do AA and BA exchange places?</p>
+<label for="fork">Probability of A first <strong id="first-a">0.60</strong></label>
+<input id="fork" type="range" min="0" max="100" value="60" step="1">
+<output id="leaves" for="fork" aria-live="polite"></output>
+<script>
+const fork = document.getElementById('fork');
+function moveFork() {
+  const n = Number(fork.value);
+  const paths = {AA:55*n, AB:45*n, BA:90*(100-n), BB:10*(100-n)};
+  const greedy = n >= 50 ? 'AA' : 'BA';
+  const best = paths.AA > paths.BA ? 'AA' : 'BA';
+  document.getElementById('first-a').textContent = (n/100).toFixed(2);
+  document.getElementById('leaves').textContent =
+    Object.entries(paths).map(([key,v]) => key+' '+(v/10000).toFixed(4)).join(' · ') +
+    ' — Greedy ' + greedy + (n === 50 ? ' (tie broken toward A)' : '') + ' · Best ' + best;
+}
+fork.addEventListener('input', moveFork);
+moveFork();
+</script></details>"""
+
+
 def note(r):
     return (f'{NAMES[r["source"]]} {r["printed_page"]} (PDF {r["pdf_page"]})'
             f' · {r["locator"]}')
@@ -115,6 +137,8 @@ def edition():
             extra = COOLING + extra
         if tag == "BLOCKS/12-2":
             extra = SCALING + extra
+        if tag == "PREDICTIONS/04-2":
+            extra = FORK + extra
         for i, pair in enumerate(EXERCISES[:-1]):
             if tag in pair:
                 links.append((f'Lab {i+1:02}', REPO+'notebooks/'+LABS[i]+'.ipynb'))
@@ -125,7 +149,8 @@ def edition():
         new = block.replace('<footer>', extra+'<footer>')
         new = new.replace('</footer>', ''.join(
             f' · <a href="{escape(url)}">{escape(label)}</a>' for label, url in links)+'</footer>')
-        if (tag in STARTS or tag in {'BLOCKS/11', 'BLOCKS/12', 'BLOCKS/12-2', 'BLOCKS/12-3'}
+        if (tag in STARTS or tag.startswith('PREDICTIONS/0')
+                or tag in {'BLOCKS/11', 'BLOCKS/12', 'BLOCKS/12-2', 'BLOCKS/12-3'}
                 or any(tag == pair[1] for pair in EXERCISES) or tag == next(iter(RECALL))):
             new = new.replace('<article ', '<article class="separate" ')
         source = source.replace(block, new)

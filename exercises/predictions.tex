@@ -1,0 +1,63 @@
+\lesson{PREDICTIONS  /  PRACTICE}{Can you trust the score?}
+
+Predict first. Use the three training messages unless told otherwise.
+
+\topic{1. A reversible mistake}
+
+“go west” and “go east” give identical IDs. Could doubling the embedding width recover the distinction? Change the tokenizer to recover both strings.
+
+\topic{2. A lower loss for free}
+
+A decoder without message IDs reaches $0.20$ nats per token. Why is that suspicious? Distinguish a wrong target shift from a missing causal mask.
+
+\topic{3. The fourth message arrives}
+
+Add “go go home” to the training set. Refit the bigram. What happens to the probability of that complete message? Compare the answer with the probability assigned by a table that remembers the entire prefix.
+
+\topic{4. Two ways of averaging}
+
+The original messages cost 3, 1 and 2 bits. Find the mean of the three per-message rates in bits per token. Compare it with the pooled rate. Would doing the calculation in nats settle the disagreement?
+
+\topic{5. A stubborn transmitter}
+
+After its first “go” a transmitter repeats “go” with probability $r$ and stops otherwise, with $0\leq r\leq1$. Find the chance it is still transmitting after $k$ more draws. For which $r$ do the probabilities of the finite messages sum to one?
+
+\topic{6. Transfer to a repair log}
+
+Each repair has a two-symbol code. With probability $0.7$ it starts with X, then chooses uniformly among four endings. Otherwise it starts with Y and always ends with 4. Find a greedy answer and the most probable code. If the first probability becomes $q$, determine the range where greedy strictly loses, excluding ties at the first step.
+
+\focus{Lab 06. Change the answer before masking it. Then try changing a visible neighbor. Which logits must agree?}
+
+\credit{Original exercises. The transmitter and repair log have different sample spaces. Count a STOP only when it belongs to the model.}
+
+\lesson{PREDICTIONS  /  SOLUTIONS}{Which evidence changed?}
+
+\topic{1. The same address}
+
+Both words fetch row 2. Any deterministic function of the same IDs gives the same output, whatever its width. Give the words distinct IDs or keep their letters with a character vocabulary covering both words.
+
+\topic{2. An impossible fit}
+
+The three targets after START “go” cost at least $3\ln 3$ nats, about $0.412$ per token across the batch. First check the arrays. The inputs START “go home” must face the targets “go home” STOP. A diagonal copy can exploit a wrong shift even with a causal mask.
+
+Now change the final input alone. Earlier logits must agree. A difference reveals a forbidden path. Agreement on one example is inconclusive, so remove the mask deliberately and check that the test can detect the change.
+
+\topic{3. An apparent improvement}
+
+The new message adds one “go” to “go” transition and one “go” to “home”. The counts after “go” are now $(2,2,2)$. The probability rises from $1/16$ to $1(1/3)(1/3)1=1/9$.
+
+With full histories two of four messages continue from “go” to “go”. Of these, one continues to “home”. Its complete probability is $(2/4)(1/2)=1/4$. We have just fitted the test case. Neither increase measures generalization.
+
+\topic{4. The unit of averaging}
+
+The mean of the rates is $(3/3+1/2+2/3)/3=13/18$ bits per token. Pooling gives $6/8=3/4$. The shorter, cheaper message gets more influence in the first calculation. Multiplying both rates by $\ln 2$ preserves the difference.
+
+\topic{5. The mass left over}
+
+Survival requires $k$ repeats and has probability $r^k$. The chance of stopping within $k$ draws is $1-r^k$. This tends to one for $r<1$. At $r=1$ no finite message receives any mass.
+
+\topic{6. A split vote}
+
+Greedy can choose X1. Each X code gets $0.7/4=0.175$, while Y4 gets $0.3$. Greedy chooses X for $q>1/2$, yet $q/4<1-q$ when $q<4/5$. Thus it loses throughout $(1/2,4/5)$.
+
+\credit{Lab 06. Masking both possible answers produces identical inputs. Changing a visible neighbor permits a change in the logits without requiring one.}

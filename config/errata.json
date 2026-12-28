@@ -69,5 +69,27 @@
     "location": "Chemnitz et al., equation 3.50",
     "status": "editorial conjecture",
     "note": "The printed denominator repeats the numerator score for every summand, giving weight 1/M. The attention interpretation suggests indexing the denominator key by the summation variable. This is not an official correction."
+  },
+  {
+    "id": "B12-history",
+    "source": "bishop",
+    "pdf_page": 395,
+    "printed_page": 379,
+    "location": "After Eq. 12.32",
+    "status": "official",
+    "reference": "bishop-errata",
+    "reference_page": 4,
+    "note": "The trigram conditional uses the two preceding tokens. The history is one token shorter than the n-gram."
+  },
+  {
+    "id": "B12-pair",
+    "source": "bishop",
+    "pdf_page": 422,
+    "printed_page": 406,
+    "location": "Exercise 12.15 continuation / first line",
+    "status": "official",
+    "reference": "bishop-errata",
+    "reference_page": 5,
+    "note": "The winning pair is BA. The manuscript uses an independent normalized probability tree to compare greedy and joint decoding."
   }
 ]

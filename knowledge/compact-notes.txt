@@ -67,6 +67,18 @@ TILES/05|A sign check|What happens to a scalar read if you raise the score of a 
 TILES/06|Which reference?|How can a fast calculation agree with its dense version yet disagree with attention?|Reordering products preserves the chosen kernel. Replacing the kernel changes the operator being tested.
 TILES/PRACTICE|Track both sums|What must be converted before two summaries can be added?|Write each maximum beside its sums. Check that both groups use the same units before adding.
 TILES/SOLUTIONS|A diagnostic|What should the score gradients sum to on one visible row?|Zero, since a common score shift changes no probability. Value gradients obey a different sum rule.
+PREDICTIONS/01|A missing space|Which representation could preserve two consecutive spaces?|Characters retain each space. The word decoder inserts exactly one between neighbors.
+PREDICTIONS/02|The last word|If we draw one word uniformly from the five, what is the chance it is home?|One fifth. Choosing a message uniformly first would give a different law.
+PREDICTIONS/02-2|Where did the mass go?|Why does a row of total mass one fail to guarantee a finite message?|A loop can keep passing all the mass to the next step. Look for an exit from every reachable cycle.
+PREDICTIONS/03|A legal copy|Could a triangular mask still let a model copy the target?|Yes. If the input contains its own target, the diagonal and the skip both expose it.
+PREDICTIONS/03-2|The ninth cell|What happens to the total cost if the padded logits change?|Nothing. Exclude that cell from the sum and count only eight targets.
+PREDICTIONS/03-3|A familiar pair|Which word exposes the longer memory of the decoder?|Home after two copies of go. The bigram has seen go followed by home. The longer context always ended.
+PREDICTIONS/04|A stopped prefix|If the limit ends a run, should we charge the model for STOP?|No. We never drew STOP. The result is a prefix and must be marked truncated.
+PREDICTIONS/04-2|One more choice|What if the first branch has probability 0.65?|AA gets 0.3575 and BA gets 0.315. Greedy now finds the best path.
+PREDICTIONS/05|Which stream?|May the first decoder query read the last source token?|Yes. Every real source token is already available. Future targets remain hidden.
+PREDICTIONS/05-2|A hidden shortcut|Can we hide a target simply by blocking its self-attention edge?|The skip still carries the answer. Replace the input embedding and test by changing the original word.
+PREDICTIONS/PRACTICE|Check the event|Does the repair code include a third choice for STOP?|No. Each code is exactly two symbols long. The transmitter instead needs a stopping event.
+PREDICTIONS/SOLUTIONS|A new split|What happens to the held-out score after we refit on the fourth message?|It is a training score now. Reserve another message before claiming improvement.
 TRANSFER/PRACTICE|First attempt|Which answer are you least certain of?|Record your confidence now. Keep the original work when you check the next page.
 TRANSFER/SOLUTIONS|After the test|Which result did you predict correctly for the wrong reason?|Change one assumption in that question. Write a new prediction and justify it before recalculating.
 RECALL/01|Recover the head|Which width can change without changing the score matrix if queries and keys stay fixed?|The value width changes the readout width. It does not enter the scores.
@@ -76,3 +88,4 @@ BLOCKS/RECALL|Recover the branch|Where does the output projection return the wid
 RECALL/05|Cache or rerun?|If a word near the beginning changes, which cached positions are still safe in a causal model?|The strictly earlier prefix remains valid with fixed positions. Recompute from the changed word onward.
 RECALL/06|Recover a hypothesis|When can you replace the expectation of a product by a product of expectations?|Independence is sufficient when the expectations exist. Shared inputs deserve a separate check.
 RECALL/07|Recover a tile|Can one stored read tell you how to combine it with the next read?|No. Two groups with the same local read can carry different mass. Save the scale and the two shifted sums.
+PREDICTIONS/RECALL|One more draw|Which convention must match before two perplexities can be compared?|Use the same examples, tokenization, boundary symbols and denominator. Count the same targets.

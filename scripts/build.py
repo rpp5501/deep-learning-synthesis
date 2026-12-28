@@ -19,7 +19,7 @@ import pymupdf
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from figures.attention import INK, TEAL, PALE
-from figures import attention, decoding, lessons as diagrams
+from figures import attention, decoding, lessons as diagrams, predictions
 from scripts.references import BOOKS, MANIFEST, index_links, link_document, reading_map
 from scripts.sources import verify
 
@@ -95,7 +95,7 @@ def render(page, number, edition):
     label(LEFT+WIDTH-extent(tag,8.6,True,False), 29, tag, 8.6, TEAL, True)
     bar(LEFT, 48, WIDTH, 1, TEAL)
     label(LEFT, 66, title, 21, bold=True)
-    compact = any(b.startswith("• ") for b in page) or tag.replace(" ", "") in {
+    compact = tag.startswith("PREDICTIONS") or any(b.startswith("• ") for b in page) or tag.replace(" ", "") in {
         "ATTENTION/03-2", "ATTENTION/03-3", "RECALL/01", "PRACTICE/01", "SOLUTIONS/01",
         "BLOCKS/11", "BLOCKS/12", "BLOCKS/PRACTICE", "BLOCKS/SOLUTIONS", "BLOCKS/RECALL"
     }
@@ -126,7 +126,11 @@ def render(page, number, edition):
             top += h + 10
         elif kind == "equation":
             label(W/2, top+2, s, 13, center=True)
-            top += 49 if r"\sum" in s else (43 if r"\frac" in s else 34)
+            # Large operators put their bounds above and below the baseline.
+            if r"\sum" in s or r"\prod" in s:
+                top += 49 if r"\sum" in s else 48
+            else:
+                top += 43 if r"\frac" in s else 34
         elif kind == "focus":
             rows = list(lines(s, WIDTH-30, 10.4, False))
             bar(LEFT, top, WIDTH, len(rows)*15+16, PALE)
@@ -208,7 +212,8 @@ if __name__ == "__main__":
             parser.error("No books in sources/. Omit --local-links for public links.")
     pages, lessons = contents("book"), reading_map()
     index_links(lessons, pages, available, OUT)
-    plotters = {"attention": attention.plot, "decoding": decoding.plot, "lessons": diagrams.plot}
+    plotters = {"attention": attention.plot, "decoding": decoding.plot, "lessons": diagrams.plot,
+                "predictions": predictions.plot}
     for group, charts in MANIFEST["figures"].items():
         for chart in charts:
             plotters[group](chart, OUT / f"{chart}.png")

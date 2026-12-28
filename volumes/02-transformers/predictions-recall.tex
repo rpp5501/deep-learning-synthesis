@@ -1,0 +1,39 @@
+\lesson{PREDICTIONS  /  RECALL}{From a word to a wager}
+
+\topic{When can we recover the spelling?}
+
+• Distinct words need distinct encodings. A shared unknown ID loses the spelling. A one-hot row selects one embedding by $X=UE$.
+
+\topic{What follows “go”?}
+
+• Count “go”, “home”, STOP as $(1,1,2)$. Normalize to $(1,1,2)/4$. A bag instead fits four occurrences of “go” among five words.
+
+\topic{Can normalized rows run forever?}
+
+• A certain self-loop never ends. If every reachable context has stop probability at least $\epsilon>0$, survival through $k$ draws is at most $(1-\epsilon)^k$.
+
+\topic{Which cells see the answer?}
+
+• Shift targets one place. Each real query sees real keys up to itself. Score words and STOP. Exclude padding from both the sum and the divisor.
+
+\topic{How expensive is one prediction?}
+
+• Multiply conditionals including STOP. Sum negative logs and divide by the number of scored targets. The bigram costs $6/8$ bits per token. Its perplexity is $2^{3/4}$.
+
+\topic{Why can a better fit predict worse?}
+
+• The full prefix “go go” always ended in training. The bigram keeps the alternative “home” alive. Test both on the same unseen text.
+
+\topic{What ends a sample?}
+
+• Draw from the next conditional row and feed the token back. STOP completes a message. Exhausting the budget truncates a prefix.
+
+\topic{Which path wins?}
+
+• Compare the products, $0.60(0.55)=0.33$ and $0.40(0.90)=0.36$. The larger first branch can split into smaller leaves.
+
+\topic{Where do the keys come from?}
+
+• Causal self-attention reads the prefix. Masked prediction sees the corrupted sentence. Cross-attention takes queries from target states and keys and values from the source.
+
+\credit{Prince, pp. 217–227. Bishop and Bishop, pp. 378–386, 405–406. Aggarwal, p. 304. Reconstruct the batch before opening Lab 06.}

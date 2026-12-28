@@ -1,0 +1,291 @@
+\lesson{PREDICTIONS  /  01}{From tokens to predictions}
+
+I have three messages for you, in the order they arrived. The first was “go go”, the second “go”, the third “go home”. A fourth has just begun “go go”. Would you bet on another word, or on silence?
+
+“go go” ended the first message. Yet “go” sometimes leads to “home”. Keep the fourth message sealed. What exactly shall we count?
+
+\topic{How long is “go home”?}
+
+\chart{segments}
+
+The first line counts the space. The second recovers it by joining words with a single space. Only the first would preserve a second space.
+
+• Characters. We have five letters and a space. The most frequent pair, g then o, occurs four times. Merge it into one symbol. “go home” drops from seven positions to six. Recount and repeat to build word fragments.
+
+• Words. Use 3 for “go”, 4 for “home”, 0 for padding, 1 for START, 5 for STOP and 2 for unknown words. Decode 2 as “?”. Both “go west” and “go east” return “go ?”. Their IDs cannot tell us which was sent.
+
+With four reserved symbols and eight features, the word table $E$ needs six rows, the character table ten. To select rows 3 and 4 use a one-hot matrix $U$.
+
+\[
+X=UE,\qquad (2\times6)(6\times8)=2\times8.
+\]
+
+The first row of $U$ has its 1 in column 3, counting from zero. Prince puts tokens in columns, giving $X^\top=E^\top U^\top$. In practice we just gather rows. Two copies of “go” fetch the same vector. Why should they ever predict different words?
+
+\credit{Prince, pp. 217–219, Figs. 12.8–9. Original corpus and token conventions. Lab 06 uses words for both models.}
+
+\lesson{PREDICTIONS  /  02}{What can counts predict?}
+
+Four of our five words were “go”. What do we lose by shuffling them?
+
+\topic{Fit a single distribution}
+
+With lengths fixed, let $c_w$ count word $w$ in $C$ independent draws from $p$. Each of its occurrences contributes $\log p_w$ to the log likelihood. Move any mass on unseen words to observed words to improve the fit. For each observed word differentiate $c_w\log p_w-\lambda p_w$, using one multiplier for unit mass.
+
+\[
+\frac{c_w}{p_w}=\lambda,\qquad
+1=\sum_w\frac{c_w}{\lambda}=\frac{C}{\lambda},\qquad
+\widehat p_w=\frac{c_w}{C}.
+\]
+
+For $C>0$ the log likelihood is strictly concave on that support, so this is the unique maximum. The fit assigns “go home” and “home go” the same probability, $(4/5)(1/5)$. Only one ever arrived.
+
+\topic{Keep the preceding token}
+
+Insert START and STOP around each message. Count adjacent pairs within messages. Now fit the same categorical law separately in each row.
+
+\chart{counts}
+
+• All three messages start with “go”. Of its four occurrences, one leads to “go”, one to “home” and two to STOP. The chance of silence after “go” is $1/2$.
+
+• “home” occurs once and ends its message. The fitted probability of STOP there is one. One observation has made the estimate quite certain of itself.
+
+A bigram remembers one token. It can assemble familiar pairs into an unfamiliar message. What would it cost to keep the whole history?
+
+\credit{Bishop and Bishop, pp. 378–379 and 405, Eq. 12.28 and Exercises 12.11–13. Counts exclude boundary symbols in the bag and include boundary transitions in the bigram.}
+
+\continued{Does the message ever end?}
+
+A generator always emits “go”. What total probability goes to finite messages?
+
+\topic{How many rows do we need?}
+
+For a fixed length and $K$ ordinary symbols, position $n$ has $K^{n-1}$ possible histories. A general conditional table has $K^n$ entries there. Each row sum removes one free coordinate. Through position $T$ the total number of free coordinates is
+
+\[
+\sum_{n=1}^{T}K^{n-1}(K-1)=K^T-1.
+\]
+
+The sum telescopes. We have exactly as many free coordinates as a table over all $K^T$ strings. The chain rule alone saves nothing.
+
+An $n$-gram model keeps at most $n-1$ previous symbols and shares its rows across positions. With $K$ ordinary successors plus STOP, each full history has $K$ free coordinates. For our bigram there are three contexts including START, so six free coordinates before fitting.
+
+\topic{Count only histories with a successor}
+
+Let $C(h,w)$ count occurrences of history $h$ followed by $w$. Store only observed pairs and their history totals. Dividing both counts by the same number of eligible windows gives the joint and its marginal. Their ratio is
+
+\[
+p(w\mid h)=\frac{C(h,w)}{\sum_u C(h,u)}.
+\]
+
+• Without STOP, “go” occurs four times but has only two successors. Dividing those two transitions by four loses half the row. Omit final positions from the history counts. With STOP appended, all four occurrences have successors and STOP itself has none.
+
+• For an unseen history supply a fallback distribution or leave the prediction undefined. A row of zeros cannot be sampled.
+
+\topic{Local sums and a global guarantee}
+
+The endless loop gives every finite message probability zero. In our fitted table, after the first word each step has at least probability $1/2$ of stopping. Surviving $k$ more draws therefore has probability at most $2^{-k}$ by repeated conditioning. It tends to zero. No independence assumption was needed.
+
+\credit{Bishop and Bishop, pp. 379 and 405, Eqs. 12.31–32 and 12.46, Exercises 12.12–13. The termination bound is an original extension.}
+
+\lesson{PREDICTIONS  /  03}{Which word is the answer?}
+
+The last message in our training set says “go home”. Put both words on the desk. Cover “home”. We want the model to predict it. How can we put the whole sentence on the computer at once without giving the answer away?
+
+\topic{Move the answer one place}
+
+\chart{shifted}
+
+In the last row, the input “go” must predict “home”. By the time “home” enters the model it has a different job. It must predict STOP. Feeding the true preceding tokens during training is called teacher forcing.
+
+• Visibility. For a real query at position $i$, key $j$ is visible exactly when $j\leq i$ and it is real. True means visible. All heads normalize over the allowed keys. Ignore padded queries, or give them a safe key and discard their results.
+
+• Supervision. Score every word and every STOP. The middle message has only two answers. Its last cell contributes neither a loss nor a count.
+
+Both arrays of IDs have shape $3\times3$. Looking up eight features per input and adding a position vector gives $3\times3\times8$. A causal layer returns the same shape. With a final matrix of shape $8\times3$, each row produces three logits for “go”, “home” and STOP. Subtract 3 from each scored target ID to obtain its class index.
+
+\topic{A test a triangular mask can fail}
+
+Change the last input of “go home” to “go”. With fixed weights and positions, earlier logits must agree. At each layer the earlier rows read only earlier or current rows. Induction preserves that property through the stack.
+
+If we had aligned each target with itself, the diagonal would let the input disclose its own answer. Even a perfect causal mask would pass the suffix test. Check the shift as well.
+
+\credit{Prince, p. 224, Fig. 12.12. Bishop and Bishop, p. 383, Eq. 12.33. Lab 06 tests both the shifted batch and the forbidden path.}
+
+\continued{Eight answers in nine places}
+
+A colleague reports a lower loss after adding one empty slot to each message. The probabilities on every word are identical. Where would you look first?
+
+\topic{From a probability to a loss}
+
+Give a message $x_1,\ldots,x_T$ a final symbol $x_{T+1}=\mathrm{STOP}$. Repeatedly split off the last conditional probability. With START understood,
+
+\[
+p(x_1,\ldots,x_T,\mathrm{STOP})=\prod_{t=1}^{T+1}p(x_t\mid x_{<t}).
+\]
+
+Take negative logarithms to turn the product into a sum. At each scored position, cross-entropy against the one-hot target picks out the term for the correct class $c$. Write $a$ for the largest logit.
+
+\[
+-\log p_c=-z_c+\log\sum_j e^{z_j}
+=(a-z_c)+\log\sum_j e^{z_j-a}.
+\]
+
+Subtracting $a$ prevents exponential overflow. Now sum these losses over scored positions and divide by their count $M$. Perplexity is the exponential of this mean in natural units. It is the reciprocal geometric mean probability assigned to the answers.
+
+\topic{Trace the bigram by hand}
+
+• “go go” has probability $1(1/4)(1/2)=1/8$. “go” has probability $1/2$. “go home” has probability $1(1/4)1=1/4$.
+
+• The three messages cost 3, 1 and 2 bits since $-\log_2(1/8)=3$, and likewise for the others. There are $3+2+3=8$ predictions. The mean loss in nats and the perplexity are
+
+\[
+L=\frac{6\ln 2}{8}\simeq0.520,\qquad \exp L=2^{3/4}\simeq1.682.
+\]
+
+Dividing by nine would make the score look better simply by adding padding. Averaging the three per-message means would instead give each message equal influence. Neither reports the mean cost per predicted token.
+
+After the first “go” three identical prefixes have different answers. How far can even a perfect memory reduce the cost?
+
+\credit{Prince, pp. 222–224, Eqs. 12.14–15 and Fig. 12.12. Bishop and Bishop, pp. 379 and 383. Original loss calculation. Compare perplexities on a common tokenization and scoring rule.}
+
+\continued{The price of remembering}
+
+Open the fourth message. It says “go go home”. The bigram has seen every transition. A model that remembers the entire history has seen “go go” followed only by STOP. Which would you trust with the next word?
+
+\topic{The best possible fit to these three messages}
+
+After the first “go” the training targets are “go”, STOP and “home”, once each. Any causal model given the same prefix and positions must give them the same distribution on all three occasions. Write its probabilities as $a,b,c$. The arithmetic mean bounds the geometric mean.
+
+\[
+(abc)^{1/3}\leq(a+b+c)/3=1/3.
+\]
+
+Thus these three predictions alone cost at least $3\ln 3$ nats. Every other training context has a unique successor. A table indexed by the entire prefix attains the bound. A softmax with finite logits can approach those deterministic rows arbitrarily closely.
+
+\topic{Give the decoder a fair trial}
+
+Lab 06 uses one width-eight causal head with learned positions. Its read is added to its input before projection to three logits. Fit on the same three messages, keeping the fourth out of both fits. Count STOP in both scores.
+
+• Bigram. Training costs $0.520$ nats per token. On the fourth message the probability is $1(1/4)(1/4)1=1/16$. Four answers cost $\ln 2\simeq0.693$ nats apiece on average.
+
+• Decoder. In one CPU run the training loss was $0.412$, close to $3\ln 3/8$. On the fourth message it rose to $3.889$. At the decisive third prediction the probability of “home” was about $5.24\times10^{-7}$. That one word cost $14.46$ nats.
+
+The fourth prediction uses a position never trained on a real target. It contributed less than $0.001$ nat in this run. The damage was done one position earlier, where the decoder had learned its lesson almost perfectly.
+
+\focus{Fit “go go” alone in a fresh model. A near-zero training loss checks that the code can learn this example. Why would the same result on all three messages warrant an investigation?}
+
+\credit{Original experiment, Lab 06. PyTorch CPU, float64, seed 0, 120 full-batch Adam steps at 0.03. One held-out message cannot rank architectures.}
+
+\lesson{PREDICTIONS  /  04}{When do we put the pencil down?}
+
+The first word is “go”. Suppose the next two draws are $0.31$ and $0.82$. Which message will our bigram send? Fix the order “go”, “home”, STOP before drawing.
+
+\topic{One uniform draw chooses a word}
+
+After “go” the three intervals are $[0,1/4)$, $[1/4,1/2)$ and $[1/2,1)$. The first draw gives “home”. The second draw uses the row for “home”, where STOP has the whole interval. Reusing the previous row would happen to give the right ending. Try $0.12$ in place of $0.82$.
+
+\topic{Sample until STOP or a limit}
+
+1. Set the prefix to START, the emitted list to empty and the step budget to $L$. Initialize the model state. Each pass below uses one draw.
+
+2. If no steps remain, return the emitted list marked truncated. Otherwise get $p$ for the current prefix. Require a nonnegative row of total mass one.
+
+3. Draw a fresh uniform $u$ in $[0,1)$. Choose the first class $k$ for which the cumulative mass through $k$ exceeds $u$. Spend one step.
+
+4. If $k$ is STOP, return the list marked complete. Otherwise append its token to the list and prefix. Go back to step 2.
+
+The strict inequality matters. A zero-probability class at the left end must never win, even when $u=0$. Hitting the limit gives a prefix. Its probability includes no invented STOP factor.
+
+\topic{What must survive from one pass to the next?}
+
+• For a recurrent model initialize $h_0$ and feed START. At step $t$, apply the trained recurrence to $h_{t-1}$ and the last input. Read logits from $h_t$, normalize over classes and feed the sampled word back.
+
+• For our decoder, project the new row at its absolute position. Append its key and value to the cache. For one sequence, a $1\times8$ query scores $t$ keys. Add the read to the input row and project to three logits.
+
+A correct cache preserves the distribution. Compare all three logits at every step with a fresh calculation on that very prefix. Two different distributions can easily yield the same sampled word.
+
+\credit{Bishop and Bishop, pp. 380–381, 386 and 405, Figs. 12.13–14 and Exercise 12.14. Lab 06 checks stop, truncation and cached logits.}
+
+\continued{The likeliest first step loses}
+
+A receiver allows exactly two symbols, each A or B. The first is A with probability $0.60$. If you must commit to one entire message now, is it safe to discard every message beginning with B?
+
+\chart{paths2}
+
+The first fork assigns more mass to A. That mass splits almost evenly at the next fork. B receives less, but passes nine tenths of it to a single leaf. Greedy decoding takes AA with probability $0.60(0.55)=0.33$. The most probable message is BA with probability $0.40(0.90)=0.36$.
+
+\topic{Recover the branches from the leaves}
+
+Add the two A leaves to get $0.33+0.27=0.60$. Dividing by this marginal gives $p(A\mid A)=0.33/0.60=0.55$. Similarly $p(A\mid B)=0.36/(0.36+0.04)=0.90$. A branch with zero mass would not determine its conditional probabilities.
+
+\topic{How far can the first fork move?}
+
+Replace $0.60$ by $q$ and keep both second forks fixed. Greedy starts with A when $q>1/2$. For AA to beat BA we need
+
+\[
+0.55q>0.90(1-q)\quad\Longleftrightarrow\quad q>18/29.
+\]
+
+Between these thresholds greedy loses. At $18/29$ the two leaves tie. Try moving the first fork in the interactive edition.
+
+• With variable lengths, include the probability of STOP when comparing finished messages. A prefix represents all its continuations.
+
+• Dividing log probability by length can reverse a ranking. That rule answers a different question from maximizing the probability of the whole message.
+
+\credit{Original probabilities. Bishop and Bishop, pp. 405–406, Exercise 12.15. Their July 2025 errata, p. 5, correct the winning pair to BA in the source example.}
+
+\lesson{PREDICTIONS  /  05}{Who may see the missing word?}
+
+A translator may read the last source word before writing the first target word. When does reading ahead give the answer away?
+
+\chart{contexts}
+
+Trace the paths to “home”. Exclude padding keys in every stream.
+
+• Causal prediction. START and “go” are available. Within each layer queries, keys and values come from the target stream. Row $i$ sees real keys through $i$. The output after “go” predicts the next word.
+
+• Masked prediction. Replace “home” by a special mask symbol. An encoder can read both sides, including STOP. Score the original word at the replaced slot. The mask needs its own input embedding in this variant. It is never a possible answer in our three-class decoder.
+
+• Translation. Use “go go” as a source and “go home” as its paired target. Encode all real source positions together. Decode the shifted target causally. At cross-attention, each target query can use every real source key and value.
+
+\topic{Follow the rectangular product}
+
+For $N$ target positions and $M$ source positions, let $R$ contain the target states after masked self-attention and $S$ the source states. Project from the two different streams.
+
+\[
+Q=RW^Q,\quad K=SW^K,\quad V=SW^V,\quad
+Y=\mathrm{softmax}_{\mathrm{row}}(QK^\top/\sqrt{d_k})V.
+\]
+
+Our complete target input is START, “go”, “home”. With two source words the cross-attention scores have shape $3\times2$. A triangular source mask would hide the second source word from the first query without protecting a single target label.
+
+\credit{Prince, pp. 220, 224 and 226–227, Figs. 12.10 and 12.12–14. Original paired messages. The masked and translation variants illustrate different objectives.}
+
+\continued{A perfect score by accident}
+
+Instead of replacing “home”, a programmer hides just the diagonal of the attention matrix. Can a one-layer network still read the answer?
+
+Yes. The skip carries the embedding straight to the classifier. With two layers a neighbor might also read it and send it back.
+
+\topic{Change the answer without changing the question}
+
+• Substitute “go” for the hidden word, then mask the same slot again. The two corrupted inputs must agree, hence so must the logits in deterministic evaluation. The losses may differ because the correct labels differ.
+
+• For translation, hold the source and earlier target words fixed. Alter the current answer and its suffix. The logits predicting that answer must agree. Now change the source alone. The model is allowed to notice.
+
+\topic{Teaching a translator with a single stream}
+
+Concatenate the source, a separator and the target. For our pair the inputs are “go go SEP go home”. Supervise just the last three positions. SEP predicts “go”, the following “go” predicts “home”, and “home” predicts STOP. During training feed the true previous word. At generation supply only the source and separator, then feed back the chosen tokens.
+
+This converts a language model into a conditional predictor. A recurrent model compresses the source into its state. An encoder with cross-attention leaves all source rows available. For scarce paired data, initialize source embeddings from source text and the decoder and output layer from a target language model. Align token IDs before copying rows. Neither monolingual fit identifies which message translates which.
+
+\topic{What can pretraining buy?}
+
+Recovering a masked token is generative in the sense of reconstructing missing content. Distinguishing genuine sentence neighbors from sampled impostors is contrastive. One rewards local detail, the other links sentences.
+
+Match a command to its reply among equally long replies. Or detect a middle turn borrowed from the same speaker in another exchange. Controlling length and speaker removes two shortcuts.
+
+To transfer the encoder, train a classifier on a special summary row for a whole message, or apply one shared classifier to each row for word tags. Which would you choose to locate a mistaken word?
+
+\credit{Prince, pp. 220–221 and 239, Figs. 12.10–11 and Problem 12.6. Aggarwal, pp. 271 and 304, Fig. 8.4 and Exercises 7 and 11. Original leakage tests and contrastive tasks.}

@@ -26,6 +26,10 @@ The [labs](../../notebooks/) follow the same order. See the [reading map](../../
 
 Read [the chapter](tiles.tex) alongside [Lab 05](../../notebooks/05-tiles.ipynb). Derive a two-scalar and one-vector summary for each query, merge tiles, reconstruct gradients and compare with a changed kernel. Then try [the exercises](../../exercises/tiles.tex). The [extra recall pages](depth-recall.tex) cover the longer arguments and tile invariants.
 
+## From tokens to predictions
+
+Start with [three messages](predictions.tex) on pages 70–79. Build a vocabulary, fit a bigram, construct a padded batch and compare the loss of a causal decoder on the same split. Draw a sample, check the cache, then change what is visible to an encoder and a translator. [Lab 06](../../notebooks/06-predictions.ipynb) runs on a CPU. Try the [repair log](../../exercises/predictions.tex) before checking [recall](predictions-recall.tex). The [review](../../audits/predictions.md) records assumptions, checks and open work.
+
 ## Transfer
 
 Attempt the [fresh case](../../exercises/transfer.tex) after a day away. Record the predicted mask, derivatives and ablation before turning to the key.
