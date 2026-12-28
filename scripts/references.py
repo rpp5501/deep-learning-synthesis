@@ -175,9 +175,12 @@ def link_document(doc, tags, pages, lessons, available):
         if tag in lessons:
             items.append(("Passage notes", REPO + "docs/references.md#" + section(tag)))
             items.extend(source_items(lessons[tag], available))
-        elif tag == "READING GUIDE" or tag in RECALL:
-            guide = tag == "READING GUIDE"
-            topics = STARTS if guide else RECALL[tag]
+        elif tag == "INTRODUCTION":
+            items = [("First lesson", pages[STARTS[0]][0]),
+                     ("Recall sheets", pages["RECALL/01"][0]),
+                     ("Source index", REPO+"docs/references.md")]
+        elif tag in RECALL:
+            topics = RECALL[tag]
             headings = [s for b in page.get_text("dict", flags=pdf.TEXTFLAGS_TEXT)["blocks"]
                         for line in b["lines"] for s in line["spans"]
                         if abs(s["size"]-12.2) < .1 and "Bold" in s["font"]]
@@ -200,10 +203,7 @@ def link_document(doc, tags, pages, lessons, available):
                 page.draw_line((left, y+2), (right, y+2), color=TEAL, width=.55)
                 page.insert_link(dict(action(dest), **{"from": pdf.Rect(box.x0, box.y0, right, box.y1+2)}))
             items = [("Source index", REPO+"docs/references.md")]
-            if guide:
-                items.append(("Recall sheets", pages["RECALL/01"][0]))
-            else:
-                items.extend(source_items([index[key] for key in RECALL_SOURCES[tag]], available))
+            items.extend(source_items([index[key] for key in RECALL_SOURCES[tag]], available))
         else:
             for i, pair in enumerate(EXERCISES):
                 if tag in pair:
@@ -214,7 +214,7 @@ def link_document(doc, tags, pages, lessons, available):
                         items.insert(0, ("Revisit lesson", pages[STARTS[i]][0]))
                         items.append((f"Lab {i+1:02}", REPO+"notebooks/"+LABS[i]+".ipynb"))
                     else:
-                        items.append(("Reading guide", 1))
+                        items.append(("Introduction", pages["INTRODUCTION"][0]))
                     break
         if not items:
             raise ValueError(f"Missing navigation for {tag}")

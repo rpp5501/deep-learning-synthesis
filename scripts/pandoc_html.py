@@ -64,7 +64,7 @@ def export(edition, blocks, current, pages, lessons, out):
     parts.append('</ol></details></nav><main>')
     for (tag, (n, _)), body in zip(current.items(), re.split(r"(?=<h1\b)", html)[1:], strict=True):
         parts.append(f'<article id="p{n}"><header>{escape(tag)} <span>{n:02}</span></header>')
-        targets = STARTS if tag == "READING GUIDE" else RECALL.get(tag)
+        targets = RECALL.get(tag)
         if targets:
             links = iter(targets)
 
@@ -79,6 +79,10 @@ def export(edition, blocks, current, pages, lessons, out):
                 raise ValueError("Heading count changed on " + tag)
         parts.append(body)
         actions = ['<a href="#contents">Contents</a>']
+        if tag == "INTRODUCTION":
+            actions.append(f'<a href="#p{pages[STARTS[0]][0]}">First lesson</a>')
+            actions.append(f'<a href="#p{pages["RECALL/01"][0]}">Recall sheets</a>')
+            actions.append(f'<a href="{REPO}docs/references.md">Source index</a>')
         source_tag = tag.partition("-")[0]
         if source_tag in lessons:
             actions.append(f'<a href="{REPO}docs/references.md#{section(source_tag)}">Passage notes</a>')

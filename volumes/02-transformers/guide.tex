@@ -1,31 +1,19 @@
-\lesson{READING GUIDE}{From memory to attention}
+\lesson{INTRODUCTION}{From memory to attention}
 
-Three numbers arrive in sequence. Only then do you learn the question. Which information will you wish you had kept?
+I have lost the slip of paper on which I wrote three measurements, but I remember that their mean was 4. I now discover that the last measurement was 10 units too low. Can you tell me the corrected mean? Can you tell me the corrected last measurement?
 
-\topic{01. What does a token read?}
+The three numbers added up to 12. They should have added up to 22, so the corrected mean is $22/3$. As for the last measurement, I might have written down 2, 4, 6 or I might have written down 6, 4, 2. In one case the correct value is 16. In the other it is 12.
 
-A head reads 2, 4 and 6 and returns 4. Did it copy the middle record? Test the claim. Follow a row from scaling to symmetry and dynamics.
+How good a memory is the mean? I have to know what you are going to ask me before I can answer that question.
 
-\topic{02. Where did the records come from?}
+Consider the predicament of a translator who has to choose between two words for a crane, one for the bird and one for the machine. Suppose the sentence begins “The crane stood motionless for an hour” and ends “on one leg.” A detail that comes almost as an afterthought settles the choice of a word near the beginning.
 
-Find two messages with the same final state. Give a decoder access to earlier states and trace the gradient to the first input.
+A translator can glance back at the original as often as necessary. How might we give a machine the same freedom? One idea is to keep a record at each position in the sentence and postpone the act of summarizing. Each time the machine is about to write a word, it can ask a fresh question of the same records. This is the idea behind attention.
 
-\topic{03. What do two heads buy?}
+I have written this volume for readers who want to follow an idea like this all the way into a working program. We shall spend what may seem an extravagant amount of time on the numbers 2, 4 and 6. An error in a program is easy to spot when it gives an absurd answer. The interesting errors are the ones that give us precisely the answer we expected.
 
-Compare a selective head with a uniform one. Delete each in turn and follow the change through a complete block.
+Here is a habit I hope you will acquire. Before running a program, change one number on paper and predict the result. If two explanations of the program give the same prediction, can you find a change on which they disagree?
 
-\topic{04. What can a decoder reuse?}
+On the next page we shall give the machine all three measurements. It will give us back the middle one. Or so it will seem.
 
-Rotate a query by hand. Decode with a cache, break the position offset and count the bytes moved.
-
-\topic{05. What if the scores arrive in pieces?}
-
-Change the scale without losing the read. Merge two tiles, recover a gradient and test a different kernel.
-
-\topic{06. Can you transfer the method?}
-
-Save this assessment for a later sitting. The numbers, support and projection have changed.
-
-\focus{Stop at the questions in each part. Write a prediction before running the matching CPU notebook. Return later to the seven recall pages at the end.}
-
-\credit{Volume II. Assumed background includes dot products, matrix multiplication, basic probability and the chain rule.}
+\credit{I assume familiarity with dot products, matrix multiplication, elementary probability and the chain rule.}

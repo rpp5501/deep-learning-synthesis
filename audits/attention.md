@@ -61,3 +61,9 @@ Local branch based on the file tree of main at a41d504. The original shared-key 
 - Public links now target main. Until this revision is published, the remote PDFs and passage notes still have the previous pagination. Publisher availability, private copies, native typesetting, learner outcomes and independent review remain unverified.
 - Source comparisons remain partial. Check Prince Eq. 12.10 (214/228), Figs. 12.6 and 12.7 (215/229 and 216/230), Bishop Exercises 12.6 and 12.16 (404/420 and 406/422), printed/PDF. These are existing inventory locators. The trace, diagram and budget are original. No original pages were available for comparison.
 - Next independent task. Derive the alternative multiplier argument for Bishop Exercise 12.1 and connect it to learned temperature in Aggarwal Exercise 12.11. Keep the earlier M1 source checks open.
+
+## Volume II introduction, 27 December 2026
+
+Page 1 now opens with a lost measurement log and a translator choosing a word for a crane. Both examples are original. For editorial context I read the prefaces in [Prince, February 2026](https://astro.caltech.edu/~george/ay119/UnderstandingDeepLearning_02_09_26_C.pdf#page=11) and [Aggarwal, second edition](https://www.charuaggarwal.net/TOC-neuralii.pdf). No new lesson claims or coverage decisions. Private source copies were unavailable.
+
+The PDF outline and HTML Contents retain all lessons. Only pages 1, 68 and 69 changed in extracted PDF text, the latter two in their return links. Checked the grayscale opening, both return footers, PDF outline, first lesson and recall destinations and the HTML opening at 390 px in Edge. Both public builds passed (76 and 7 pages or sections), as did 83 tests, five CPU labs, the 95-item audit and navigation checks (309 HTML links). External availability and native LaTeX remain unchecked. Next, derive the alternative multiplier argument for Bishop Exercise 12.1 and relate it to temperature in Aggarwal Exercise 12.11.

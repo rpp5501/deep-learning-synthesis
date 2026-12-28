@@ -48,6 +48,12 @@ def test_public_links(edition):
     current = contents(edition)
     with pdf.open(ROOT / "docs" / (edition + ".pdf")) as doc:
         assert len(doc) == len(current)
+        assert doc.get_toc() == [[1, title, n] for n, title in current.values()]
+        if edition == "book":
+            assert current["INTRODUCTION"][0] == 1
+            assert {link["page"] + 1 for link in doc[0].get_links()
+                    if link["kind"] == pdf.LINK_GOTO} == {
+                        current["ATTENTION/01"][0], current["RECALL/01"][0]}
         for page, tag in zip(doc, current, strict=True):
             links = page.get_links()
             assert links, tag

@@ -47,7 +47,7 @@ Pages 68-69 are a delayed assessment and its key. Allow 15 minutes after a day a
 
 ## Follow a reference
 
-Click the underlined author and page at the foot of a lesson. For example, on page 4, **Prince 214** and **Bishop 366** give the two conventions for storing tokens. [Passage notes](docs/references.md#attention-03) lists the section, equation, printed page, PDF page and a check to try. The reading guide and recall headings jump to the matching explanations. Exercise pages link to their solutions and labs.
+Click the underlined author and page at the foot of a lesson. For example, on page 4, **Prince 214** and **Bishop 366** give the two conventions for storing tokens. [Passage notes](docs/references.md#attention-03) lists the section, equation, printed page, PDF page and a check to try. Use the PDF bookmarks or the HTML Contents menu to move between lessons. The introduction links to the first lesson and the recall sheets. Each recall heading takes you back to its explanation. Exercise pages link to their solutions and labs.
 
 Download the PDFs if the preview ignores links. Public links lead to author releases, papers or publisher chapters. Some publishers require access. Some readers download the file or ignore page fragments.
 
