@@ -91,3 +91,75 @@ For $H$ heads of width $D/H$, the combined width stays $D$. The output projectio
 With one bias-free head and a frozen attention matrix, the block from input row $j$ to output row $i$ is $A_{ij}W^V O$ in row notation. A mask can zero it. In self-attention the coefficients usually change with the input. A single fixed linear operator generally cannot describe the whole function.
 
 \credit{Prince, p. 239, problems 12.1 and 12.5. Bishop and Bishop, p. 404, exercises 12.5-6. We distinguish frozen attention from the learned shared projections.}
+
+\lesson{BLOCKS  /  11}{Can one token expose a tied key?}
+
+Replace $K_2$ by $K_1$. Will token one reveal the change? What about token two?
+
+• Use the rows $(1,0),(0,1),(1,1)$ of $X$. Set $c=\sqrt{2}\ln 2$. Both heads see every key. Use no biases in attention and no dropout.
+
+• Head one keeps $Q_1=X$, $K_1=cX$ and $V_1=X(2,4)^\top$. Its first read is 4.
+
+• Head two swaps the columns of $X$ for $Q_2$. Set $K_2=cX\,\mathrm{diag}(2,1)$ and $V_2=X(1,3)^\top=(1,3,4)^\top$. All six projections are separate.
+
+\chart{independent}
+
+Normalize $Q_hK_h^\top/\sqrt{2}$ across keys. Join $Y_h=A_hV_h$ along features.
+
+\topic{Trace token one}
+
+The query $(0,1)$ sees scores $(0,1,1)\ln 2$ in head two. Exponentiation gives $(1,2,2)$. The read is $(1+6+8)/5=3$. Use $(u,v)W^O=(u-v,u+v)$ as before.
+
+\[
+(4,3)W^O=(1,7),\qquad (1,0)+(1,7)=(2,7).
+\]
+
+With unit gains, zero offsets and $\epsilon=1/4$, centering gives $(-5,5)/2$ and the variance is $25/4$. Write $t=5/\sqrt{26}$. The first normalization returns $z=(-t,t)$. The hidden unit reads $t$ and writes $(3t,0)$.
+
+\[
+z+F(z)=(2t,t),\qquad L_2(2t,t)=\frac{5}{\sqrt{51}}(1,-1).
+\]
+
+\focus{Query one ignores the first coordinate. Query two reads it. Its weights change from $(4,1,4)/9$ to $(2,1,2)/5$ when we tie keys. Its read rises from $23/9$ to $13/5$.}
+
+\credit{Prince, pp. 214–216. Bishop and Bishop, pp. 367–371. Original trace and diagram. Lab 03.}
+
+\lesson{BLOCKS  /  12}{What does sharing actually save?}
+
+Double the number of tokens. Which trainable arrays grow? First count one encoder with a five-word vocabulary. Then run Lab 03 and count the scalars that PyTorch exposes to the optimizer.
+
+• Look up width-two rows in one $5\times2$ table. Use one Post-LN block, no position parameters, no final normalization and no classifier.
+
+• Keep $H=2$, $d_k=2$, $d_v=1$, $D=2$ and hidden width $m=1$. The two normalizations learn separate gains and offsets. Only the feed-forward maps have linear biases.
+
+\topic{Read each term off the wiring}
+
+Each head uses two $2\times2$ matrices and one $2\times1$ column. The joined read has width two, so one $2\times2$ matrix projects it back to the residual stream.
+
+\[
+P_{\mathrm{att}}=H(2Dd_k+Dd_v)+(Hd_v)D=2(4+4+2)+4=24.
+\]
+
+The hidden unit has two incoming weights and a bias. Its output map has two weights and two biases. Each normalization has two gains and two offsets.
+
+\[
+P_F=(D+1)m+(m+1)D=3+4=7,\qquad P_L=2(2D)=8.
+\]
+
+\[
+P=5D+P_{\mathrm{att}}+P_F+P_L=10+24+7+8=49.
+\]
+
+Sharing one key projection removes four scalars. Sharing the value column too removes two more, leaving 43. Copying equal numbers into separate arrays still costs 49. More tokens enlarge the score arrays, never these weights.
+
+\topic{Where does the linear picture stop?}
+
+Freeze both attention maps. Let $O_h$ be the rows of $W^O$ assigned to head $h$. Collect the terms multiplying input row $x_j$ in the first residual sum $r_i$.
+
+\[
+r_i=\sum_j x_j B_{ji},\qquad B_{ji}=\delta_{ij}I+\sum_h A_{h,ij}W_h^V O_h .
+\]
+
+The diagonal identity carries the skip. The other blocks carry the reads. In the actual encoder, changing a token can change $A_h$ itself. Even with frozen maps, doubling $(2,7)$ does not double its normalized row. The denominator changes with the gap. The rectifier also changes slope at zero.
+
+\credit{Original encoder budget and block expansion. Compare Bishop and Bishop, Exercises 12.6 and 12.16, pp. 404 and 406. Lab 03 checks parameter identity.}

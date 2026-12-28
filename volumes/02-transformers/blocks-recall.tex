@@ -2,11 +2,11 @@
 
 \topic{Which dimension counts heads?}
 
-For $N$ row tokens and $H$ heads, concatenate the $N\times d_v$ reads along features. Multiply the $N\times H d_v$ result by a matrix of shape $H d_v\times D$. Now the update and the residual both have shape $N\times D$.
+• Join $H$ reads of shape $N\times d_v$ side by side. A projection of shape $Hd_v\times D$ restores the residual width $D$.
 
 \topic{What does the uniform head contribute?}
 
-One head reads $(4,4.4,4.5)^\top$ and the uniform one reads $(4,4,4)^\top$. Map $(u,v)$ to $(u-v,u+v)$. The first token gets $(0,8)$, or $(4,4)$ if the uniform head is deleted. Equal first reads do not justify deletion.
+• Map $(4,4)$ to $(0,8)$ by difference and sum. Delete the uniform head and obtain $(4,4)$. The next reads, 4.4 and 4, already disagree.
 
 \topic{When can you combine two heads?}
 
@@ -14,14 +14,22 @@ With output row blocks $O_h$, write $B_h=W_h^V O_h$. If both maps equal $A$, the
 
 \topic{Which operations mix tokens?}
 
-Attention mixes projected values across keys. Normalization computes statistics across one token's features. The shared feed-forward network processes each row separately.
+• Attention mixes rows. Normalization mixes features within a row. The same network acts separately on each row.
 
 \topic{Where does the normalization go?}
 
-For either branch $G$, Post-LN uses $L(X+G(X))$ and Pre-LN uses $X+G(L(X))$. Apply attention first and the feed-forward branch second. Use a separate normalization for each branch.
+• Compare Post-LN $L(X+G(X))$ with Pre-LN $X+G(L(X))$. Use attention then the feed-forward map, each with its own normalization.
 
-\focus{Add a constant to all features of one token. Pre-LN passes that shift unchanged through the stack until a final normalization. This gives no guarantee for other directions. Try $G(z)=-z/2$ at zero with unit gain, zero offset and $\epsilon=1/4$.}
+\topic{Which query detects the tied keys?}
 
-Along $(1,-1)$ the derivative of normalization doubles the perturbation. The branch then negates it, exactly cancelling the residual derivative.
+• Predict which row sees a doubled first key coordinate. The swapped queries start with $(0,1)$ and $(1,0)$. Only the second of these detects it.
 
-\credit{Volume II / Blocks. Bishop and Bishop, pp. 367-371 and exercise 12.5, with July 2025 corrections. Prince, pp. 214-216. Lab 03.}
+• Recover the path from $(4,3)$ to $(1,7)$, then $(2,7)$ after the skip. Center, normalize, add $(3t,0)$ and normalize again. Here $t=5/\sqrt{26}$.
+
+\topic{What counts as one parameter?}
+
+• Rebuild $49=10+24+7+8$ from the table, attention, network and norms. Sharing the key matrix saves four. Equal initial entries alone save none.
+
+\focus{Pre-LN passes a constant feature shift until final normalization. Can other directions vanish? At zero with unit gain, zero offset and $\epsilon=1/4$, $L$ doubles $(1,-1)$ to first order. The branch $-L/2$ cancels the skip.}
+
+\credit{Bishop and Bishop, pp. 367–371, 404, 406 with July 2025 corrections. Prince, pp. 214–216. Lab 03.}

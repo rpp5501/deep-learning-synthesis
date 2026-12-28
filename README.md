@@ -1,6 +1,6 @@
 # Deep Learning Synthesis
 
-[Read the book · 74 pages](docs/book.pdf) · [Review from memory · 7 pages](docs/review.pdf) · [Open the five PyTorch labs](notebooks/)
+[Read the book · 76 pages](docs/book.pdf) · [Review from memory · 7 pages](docs/review.pdf) · [Open the five PyTorch labs](notebooks/)
 
 An attention head reads three values, 2, 4 and 6. It returns 4. Did it copy the middle value? Change only the 6 to a 9 and predict the new answer. Two heads can agree on the original input and disagree on the change.
 
@@ -25,24 +25,25 @@ Both heads originally return 4. Increasing the last value by 3 raises the first 
 
 ## Read, predict, then run
 
-Each part ends with five questions. Write down your answers before turning to the worked solutions on the next page. Use the matching notebook to test what changes when an assumption fails.
+Each part ends with a question set. Write down your answers before turning to the worked solutions on the next page. Use the matching notebook to test what changes when an assumption fails.
 
 | Chapter pages | What to work out | Questions | CPU notebook |
 | --- | --- | --- | --- |
 | 2-18 | What can a single head read? When does order matter? | p. 17 | [01 · Attention](notebooks/01-attention.ipynb) |
 | 19-33 | Can two messages leave the same final state? Can cross-attention tell them apart? | p. 32 | [02 · Recurrence](notebooks/02-recurrence.ipynb) |
-| 34-46 | What survives mixing two heads, adding a residual and normalizing? | p. 45 | [03 · Transformer blocks](notebooks/03-blocks.ipynb) |
-| 47-57 | Why does reusing the right keys at the wrong positions give the wrong answer? | p. 56 | [04 · Positions and decoding](notebooks/04-decoding.ipynb) |
-| 58-65 | How can we merge two partial reads and recover a gradient? | p. 64 | [05 - Tiled attention](notebooks/05-tiles.ipynb) |
+| 34-48 | What survives mixing two heads, adding a residual and normalizing? | p. 47 | [03 · Transformer blocks](notebooks/03-blocks.ipynb) |
+| 49-59 | Why does reusing the right keys at the wrong positions give the wrong answer? | p. 58 | [04 · Positions and decoding](notebooks/04-decoding.ipynb) |
+| 60-67 | How can we merge two partial reads and recover a gradient? | p. 66 | [05 - Tiled attention](notebooks/05-tiles.ipynb) |
 
-Pages 66-67 are a delayed assessment and its key. Allow 15 minutes after a day away. Pages 68-74 also appear in the standalone review. Cover each answer and reconstruct the argument.
+Pages 68-69 are a delayed assessment and its key. Allow 15 minutes after a day away. Pages 70-76 also appear in the standalone review. Cover each answer and reconstruct the argument.
 
-### Three experiments worth trying
+### Four experiments worth trying
 
 - **Pages 5–6**. Add the same vector to both queries. Compare their weights before checking the reads. Lab 01 repeats the test with a rectangular mask.
 
 - **Page 41**. Drop the head with nonuniform weights. Its contribution to the projected update is nonzero, but the entire Post-LN block gives the same answer. Change one entry of the projection in Lab 03 to break the cancellation.
-- **Page 62**. Recover the score gradient after discarding the probabilities. Lab 05 compares a [tiled forward and backward implementation](scripts/tiled.py) with dense autograd. The Python loops teach the algebra of first derivatives. They do not measure GPU performance.
+- **Pages 45–46**. Tie the key projections. Token one misses the change. Use token two to detect it and explain why copying the keys saves no parameters.
+- **Page 64**. Recover the score gradient after discarding the probabilities. Lab 05 compares a [tiled forward and backward implementation](scripts/tiled.py) with dense autograd. The Python loops teach the algebra of first derivatives. They do not measure GPU performance.
 
 ## Follow a reference
 
@@ -54,7 +55,7 @@ For direct jumps into your own books, follow the [local reading instructions](so
 
 ## Run locally
 
-Use Python 3.11 or later in a virtual environment. A CPU is enough. From the repository root, run
+Use Python 3.11 or later in a virtual environment. A CPU is enough. Install Pandoc 3.14 for the last two commands. From the repository root, run
 
 ```sh
 python -m pip install -r requirements.txt
@@ -62,6 +63,8 @@ python -m pytest -q
 python scripts/run_lab.py
 python -m scripts.audit --gaps
 python scripts/build.py
+python scripts/build.py --pandoc
+python scripts/check_navigation.py
 ```
 
 The runner executes each notebook's Python cells in order with a fresh namespace. Open Jupyter at the repository root or in the notebooks directory with the same environment. Lab 05 imports the local scripts package. The labs need no downloaded data or model weights.

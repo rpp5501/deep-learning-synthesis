@@ -27,7 +27,7 @@ These CPU examples use double precision. They do not measure accelerator speed, 
 
 ## Open work
 
-Pages 66-67 now provide a delayed test with fresh dimensions, a masked gradient and a shifted maximum. Record a first attempt before the key. No learner outcomes have been collected. A full source audit and independent mathematical review remain open.
+Pages 68-69 now provide a delayed test with fresh dimensions, a masked gradient and a shifted maximum. Record a first attempt before the key. No learner outcomes have been collected. A full source audit and independent mathematical review remain open.
 
 ## Second edition
 
@@ -37,8 +37,8 @@ Pages 66-67 now provide a delayed test with fresh dimensions, a masked gradient 
 | Euler error | pp. 15-16 and common-state closed form | Smooth identity-projection field at a fixed horizon. Existence uses the local ODE theorem. |
 | Recurrent paths | pp. 26-31, Lab 02 | Matrix order, shear, reset counterexample and a two-unit rank reversal. |
 | Deletion | pp. 41-43, Lab 03, [ablation tests](../tests/test_blocks.py) | Selective output lies in the shift direction. The zero Pre-LN uniform read depends on the input. |
-| Cache | pp. 53-55, Lab 04 | Rate is inherited or checked. Cache identity, layer and input history remain caller responsibilities. The two-layer example omits normalization and MLPs. |
-| Exact tiles | pp. 58-65, Lab 05, [tests](../tests/test_tiled.py) | Two-dimensional float32/64 head, fixed support, finite representable intermediates. First-order gradients only. Empty final rows raise. No GPU benchmark or claim about peak memory. |
+| Cache | pp. 55-57, Lab 04 | Rate is inherited or checked. Cache identity, layer and input history remain caller responsibilities. The two-layer example omits normalization and MLPs. |
+| Exact tiles | pp. 60-67, Lab 05, [tests](../tests/test_tiled.py) | Two-dimensional float32/64 head, fixed support, finite representable intermediates. First-order gradients only. Empty final rows raise. No GPU benchmark or claim about peak memory. |
 
 The [source-first audit](../knowledge/coverage.csv) includes all 51 numbered exercises from Prince 12, Bishop 12 and Aggarwal 8 and 12. It also covers the 19 numbered figures and 20 numbered equations of Prince 12 plus five selected items. Run `python -m scripts.audit --gaps`. The validator can detect a missing member of a declared set or a stale destination. Editorial judgments still require comparing the passages in both directions. The inventory does not count unique concepts or measure total five-book coverage.
 
@@ -51,4 +51,13 @@ Local source snapshot from attention-second-edition at c40474a. Git transport wa
 - All 80 retrieved and added tests and all five labs passed. Portable PDFs have 74 and 7 pages. Pandoc produced 74 and 7 sections. Inspected the spread, practice, solutions and recall in grayscale and the opening at 390 CSS pixels. Long equations scroll on narrow screens. Tectonic could not fetch its uncached bundle. No learner results or independent review.
 - The public review links target the attention-second-edition branch. Use the embedded recall pages or keep both HTML files together locally.
 - Source check still open. Compare Prince draft 2026-02-08 Eq. 12.2 (printed 208, PDF 222), Eq. 12.4 (210, 224), Eq. 12.6 and Fig. 12.4 (212, 226) against pp. 3–6. Recheck Eq. 12.9 (214, 228) and Bishop Eq. 12.14 (366, 382) for the convention bridge. The original pages were unavailable. All four partial decisions remain partial.
-- Next independent lesson (M2). Trace two heads with distinct keys and values through concatenation, output projection, both residuals, normalization and the feed-forward map. Compare the tiny encoder parameter count with code.
+
+## M2 · Independent heads and encoder budget · 27 December 2026
+
+Local branch based on the file tree of main at a41d504. The original shared-key comparison on p. 34 remains the control. Blocks 11–12 on pp. 45–46 change all three projections in the second head. Its first query is orthogonal to the key perturbation. The second read changes from 23/9 to 13/5. The frozen multihead expansion includes the diagonal identity. Input-dependent weights and normalization limit its scope.
+
+- Lab 03 and tests compare the independent, copied, shared-key and shared-key/value encoders (49, 49, 45 and 43 trainable scalars). The sensor transfer on pp. 47–48 gives 55. Shared recall is on p. 73 and review p. 4.
+- Local CPU checks passed. 83 tests, five labs, 95 coverage decisions and 119 passage entries. The initial source-only test lacked the two snapshot PDFs. Both portable PDFs and Pandoc HTML editions rebuilt with 76 and 7 pages or sections. Checked PDF navigation and 312 HTML links. Inspected grayscale pages and 390 px HTML. Wide equations scroll within their own lines.
+- Public links now target main. Until this revision is published, the remote PDFs and passage notes still have the previous pagination. Publisher availability, private copies, native typesetting, learner outcomes and independent review remain unverified.
+- Source comparisons remain partial. Check Prince Eq. 12.10 (214/228), Figs. 12.6 and 12.7 (215/229 and 216/230), Bishop Exercises 12.6 and 12.16 (404/420 and 406/422), printed/PDF. These are existing inventory locators. The trace, diagram and budget are original. No original pages were available for comparison.
+- Next independent task. Derive the alternative multiplier argument for Bishop Exercise 12.1 and connect it to learned temperature in Aggarwal Exercise 12.11. Keep the earlier M1 source checks open.

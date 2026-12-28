@@ -27,3 +27,9 @@ lesson,idea,source,chapter,pdf_page,printed_page,locator,role,check
 9,Layer norm Jacobian,bishop,7,246,229,Eqs. 7.58-60 with token mean,original proof,Check three distinct eigendirections
 10,Parameter count,prince,12,253,239,Problems 12.1 and 12.5,derivation,Count scores separately from learned weights
 10,Factorization and freezing,bishop,12,420,404,Exercises 12.5 and 12.6,qualification,Distinguish a frozen map from input-dependent attention
+11,Independent projections,prince,12,228,214,Section 12.3.3 / Eq. 12.10,original example,Swap query columns and double one key coordinate
+11,Joining the heads,prince,12,229,215,Fig. 12.6 and Eq. 12.12,diagram comparison,Transpose the joined reads and the output projection
+11,Residual paths,prince,12,230,216,Fig. 12.7 and Eq. 12.13,diagram comparison,Follow both additions at width two
+11,Two Post-LN branches,bishop,12,387,371,Algorithm 12.3,application,Rebuild the normalized first token
+12,Frozen row blocks,bishop,12,420,404,Exercise 12.6,original derivation,Locate the skip in each diagonal block
+12,Encoder parameter sharing,bishop,12,422,406,Exercise 12.16,original variant,Compare 49 independent parameters with 43 after tying keys and values

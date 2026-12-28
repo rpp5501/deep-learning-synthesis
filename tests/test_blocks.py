@@ -99,3 +99,39 @@ def test_deletion_depends_on_observation_point(lab):
     changed = x.new_tensor([[2., -1.], [3., 1.], [.1, .3], [.7, -.8]])
     close(ablate(changed, 0), block(changed, pre=False))
     assert not torch.allclose(ablate(changed, 1, True), block(changed, pre=True))
+
+
+def test_independent_heads_and_post_ln(lab):
+    x, trace = lab["X"], lab["trace"]
+    close(trace["weights"][1], x.new_tensor([[.2, .4, .4], [4/9, 1/9, 4/9],
+                                             [4/14, 2/14, 8/14]]))
+    close(trace["joined"], x.new_tensor([[4., 3.], [4.4, 23/9], [4.5, 42/14]]))
+    close(trace["first"][0], x.new_tensor([2., 7.]))
+    t = 5 / math.sqrt(26)
+    close(trace["normalized"][0], x.new_tensor([-t, t]))
+    close(trace["second"][0], x.new_tensor([2*t, t]))
+    close(trace["output"][0], x.new_tensor([5., -5.]) / math.sqrt(51))
+    shared = lab["tied"](lab["ids"])
+    close(shared["output"][0], trace["output"][0])
+    assert not torch.allclose(shared["output"][1], trace["output"][1])
+
+
+def test_frozen_residual_blocks(lab):
+    model, x, trace = lab["tiny"], lab["X"], lab["trace"]
+    products = torch.stack([model.v1 @ model.out[:1], model.v2 @ model.out[1:]])
+    blocks = torch.einsum("hij,hde->jide", trace["weights"], products)
+    blocks += torch.eye(3, dtype=x.dtype)[:, :, None, None] * torch.eye(2, dtype=x.dtype)
+    close(torch.einsum("jd,jide->ie", x, blocks), trace["first"])
+    assert not torch.allclose(model.l1(2 * trace["first"]), 2 * trace["normalized"])
+
+
+def test_shared_parameters_and_length(lab):
+    sensor, ids = lab["sensor"], lab["ids"]
+    assert sensor.k1 is sensor.k2
+    assert lab["copied"].k1 is not lab["copied"].k2
+    assert lab["counts"] == [49, 49, 45, 43, 55]
+    assert sensor(ids.repeat(2))["weights"].shape == (2, 6, 6)
+    assert lab["count"](sensor) == 55
+    model = lab["tiny"]
+    model(ids)["output"][:, 0].sum().backward()
+    assert all(p.grad is not None and p.grad.isfinite().all() for p in model.parameters())

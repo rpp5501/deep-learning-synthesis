@@ -8,8 +8,7 @@ from pathlib import Path
 import pymupdf as pdf
 
 ROOT = Path(__file__).resolve().parents[1]
-# Keep edition links valid while the main branch still serves the previous book.
-EDITION = "attention-second-edition"
+EDITION = "main"
 REPO = f"https://github.com/rpp5501/deep-learning-synthesis/blob/{EDITION}/"
 RAW = f"https://raw.githubusercontent.com/rpp5501/deep-learning-synthesis/{EDITION}/"
 BOOKS = json.loads((ROOT / "config/sources.json").read_text(encoding="utf-8"))

@@ -1,6 +1,6 @@
 # Working on this book
 
-Read README.md, knowledge/README.md and the current volume's outline first. Volume II opens with the four-part chapter From memory to attention. The second chapter develops tiled exact attention. Keep lesson tags and figure registrations in config/lessons.json. Develop one coherent lesson at a time. Keep the original four-volume goal and the two reading formats.
+Check the branch, working tree and recent diff. Read README.md, knowledge/README.md, the current volume outline and the relevant audit. Consult Deep-Learning-Project-Instructions.md and Deep-Learning-Project-Plan.md when available in the project workspace. On “continue”, compare the live manuscript and topic branches with the handoff before choosing the first open repair or lesson. A workflow change alone does not finish a lesson. Volume II opens with the four-part chapter From memory to attention. The second chapter develops tiled exact attention. Keep lesson tags and figure registrations in config/lessons.json. Develop one coherent lesson at a time. Keep the original four-volume goal and the two reading formats.
 
 ## Editorial method
 
@@ -10,8 +10,14 @@ Read README.md, knowledge/README.md and the current volume's outline first. Volu
 - Source each claim with edition, printed page, physical PDF page and locator in knowledge. Consult the printed rendering for ambiguous equations. Label official corrections and editorial conjectures separately. Do not silently rewrite a source.
 - Place questions before worked solutions. Distinguish numerical experiments, proofs and unverified claims. A source identifier alone cannot demonstrate coverage.
 
+Use short, substantive bullets in main lessons and shared recall. Keep proofs connected. Carry a numerical example through shapes, an original labeled diagram, arithmetic, code and one changed assumption. Give conceptual questions before calculations, separate solutions and a transfer problem. Keep the compact serif layout legible in print and on narrow screens.
+
+Update affected practice, shared recall, CPU labs, tests, passage rows, coverage and page references together. Check each source objective against its original edition before promoting a partial decision. Distinguish proof, numerical checks, reader evidence and hardware measurements.
+
 ## Build and review
 
 Use blank lines between LaTeX blocks. The portable route supports lesson, continued, topic, focus, chart, credit, plain paragraphs and display equations. Add each lesson to book.tex and include the shared recall text in review.tex. Check equations, axes, figures and pagination visually after edits.
 
 Run the source verifier when private books are present. Run the pytest suite, notebook runner and build commands documented in README.md. Record remaining gaps in audits. Keep source PDFs and extracted material out of commits. Inspect the staged diff. Only the reviewed chapter and recall PDFs in docs/ belong in the public tree. Keep local history containing private file pins off public branches.
+
+Run the coverage audit, both public builds and `python scripts/check_navigation.py`. Inspect changed pages in grayscale and narrow HTML, follow the links and record evidence, limitations and the next task in the audit. Keep commits local unless the user explicitly requests publishing or merging.

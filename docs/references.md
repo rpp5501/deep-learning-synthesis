@@ -301,9 +301,29 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 | [Prince 239](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=253) | 253 | Problems 12.1 and 12.5 | **Parameter count** · Count scores separately from learned weights |
 | [Bishop 404](https://doi.org/10.1007/978-3-031-45468-4_12) | 420 | Exercises 12.5 and 12.6 | **Factorization and freezing** · Distinguish a frozen map from input-dependent attention |
 
+## Blocks 11
+
+**45 · Can one token expose a tied key?**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Prince 214](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=228) | 228 | Section 12.3.3 / Eq. 12.10 | **Independent projections** · Swap query columns and double one key coordinate |
+| [Prince 215](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=229) | 229 | Fig. 12.6 and Eq. 12.12 | **Joining the heads** · Transpose the joined reads and the output projection |
+| [Prince 216](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=230) | 230 | Fig. 12.7 and Eq. 12.13 | **Residual paths** · Follow both additions at width two |
+| [Bishop 371](https://doi.org/10.1007/978-3-031-45468-4_12) | 387 | Algorithm 12.3 | **Two Post-LN branches** · Rebuild the normalized first token |
+
+## Blocks 12
+
+**46 · What does sharing actually save?**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Bishop 404](https://doi.org/10.1007/978-3-031-45468-4_12) | 420 | Exercise 12.6 | **Frozen row blocks** · Locate the skip in each diagonal block |
+| [Bishop 406](https://doi.org/10.1007/978-3-031-45468-4_12) | 422 | Exercise 12.16 | **Encoder parameter sharing** · Compare 49 independent parameters with 43 after tying keys and values |
+
 ## Position 01
 
-**47 · How a token knows its place**
+**49 · How a token knows its place**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -313,7 +333,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Position 02
 
-**48 · Rotate the question and the key**
+**50 · Rotate the question and the key**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -321,7 +341,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Position 03
 
-**49 · One head, now in order**
+**51 · One head, now in order**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -330,7 +350,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Decoding 01
 
-**50 · Which work can we keep?**
+**52 · Which work can we keep?**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -339,7 +359,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Decoding 02
 
-**51 · A mask with a moving origin**
+**53 · A mask with a moving origin**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -348,7 +368,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Decoding 03
 
-**52 · What fits in the cache?**
+**54 · What fits in the cache?**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -357,7 +377,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Decoding 04
 
-**53 · One clock per feature pair**
+**55 · One clock per feature pair**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -367,7 +387,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Decoding 05
 
-**54 · Read a mask as a derivative**
+**56 · Read a mask as a derivative**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -376,7 +396,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Decoding 06
 
-**55 · How often do the bytes move?**
+**57 · How often do the bytes move?**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -385,7 +405,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Tiles 01
 
-**58 · A row too long to keep**
+**60 · A row too long to keep**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -394,7 +414,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Tiles 02
 
-**59 · Change the ruler, keep the read**
+**61 · Change the ruler, keep the read**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -402,7 +422,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Tiles 03
 
-**60 · Can two workers merge answers?**
+**62 · Can two workers merge answers?**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -411,7 +431,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Tiles 04
 
-**61 · Which arrays have to exist?**
+**63 · Which arrays have to exist?**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -421,7 +441,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Tiles 05
 
-**62 · Rebuild a probability on demand**
+**64 · Rebuild a probability on demand**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -430,7 +450,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Tiles 06
 
-**63 · When does the kernel change?**
+**65 · When does the kernel change?**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |

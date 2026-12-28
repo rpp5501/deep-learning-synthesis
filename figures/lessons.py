@@ -27,7 +27,25 @@ def plot(name, path):
         ax.annotate("", (u, v), (x, y), arrowprops=dict(
             arrowstyle="-|>", color=c, lw=1.4, shrinkA=0, shrinkB=0))
 
-    if name == "bptt":
+    if name == "independent":
+        for y, h in [(1.65, 1), (1.10, 2)]:
+            box(1.22, y, rf"$Q_{h}, K_{h}: 3×2$     $V_{h}: 3×1$", 2.34, size=10)
+            arrow(2.41, y, 2.69, y)
+            box(3.32, y, rf"$A_{h}: 3×3$", 1.21, size=10)
+            arrow(3.96, y, 4.24, y)
+            box(4.88, y, rf"$Y_{h}: 3×1$", 1.2, size=10)
+            arrow(5.51, y, 5.91, 1.38)
+        box(6.54, 1.38, "Join  3×2", 1.19, True, 10)
+        arrow(6.54, 1.14, 6.54, .67)
+        for x, width, label in [(6.48, 1.3, r"$W^O: 2×2$"), (4.84, 1.37, "Add X · LN₁"),
+                                (2.95, 1.86, "FF  3×2 → 3×1 → 3×2"),
+                                (.85, 1.56, "Add Z · LN₂")]:
+            box(x, .41, label, width, size=9.4)
+        for a, b in [(5.8, 5.56), (4.13, 3.91), (1.99, 1.66)]:
+            arrow(a, .41, b, .41)
+        text(4.84, .096, "Z   3×2", TEAL, 9, True)
+        text(.85, .096, "Output   3×2", TEAL, 9, True)
+    elif name == "bptt":
         for i, x in enumerate((2.05, 4.15, 6.25)):
             text(x, 1.84, f"Input  {i+2}", TEAL, 10, True)
             arrow(x, 1.65, x, 1.40)

@@ -22,6 +22,10 @@ Let $F(a,b)=(c\max(b,0),0)$ and $z=(-t,t)$ with $t>0$. Which $c$ makes $L(z+F(z)
 
 At a zero row consider $P(x)=x-L(x)/2$ with the same normalization settings. Find both eigenvalues of the Jacobian. Does applying a final normalization preserve either direction to first order?
 
+\topic{6. Transfer / a longer sensor strip}
+
+A second sensor doubles the number of rows. Keep the five-entry table and block of Blocks 12. Tie the two key maps and widen the hidden layer to three. Predict which arrays grow. How many parameters remain? With frozen attention, does doubling the first residual sum double the first normalized output?
+
 \focus{Lab 03 extension. Add 10 to both features of token three only. Predict which rows of the Pre-LN output will change. Repeat after one final layer normalization.}
 
 \credit{Original exercises for Blocks. Use the two heads and the output projection from the first two lesson pages.}
@@ -48,8 +52,12 @@ Since $t>0$, the sum is $((c-1)t,t)$, with gap $(2-c)t$. Only at $c=2$ are the f
 
 For $w=(1,1)$ every multiple of $w$ normalizes to zero. Hence $P(aw)=aw$. For $v=(1,-1)$ the normalized vector is $av/\sqrt{a^2+1/4}$. Its derivative at zero is $2v$. The residual derivative sends $v$ to $v-v=0$.
 
-These two independent eigenvectors have eigenvalues 1 and 0. A final normalization kills $w$ and receives zero derivative along $v$. The composite Jacobian vanishes at this point.
+The eigenvalues are 1 and 0. Final normalization kills $w$, so the composite derivative vanishes.
 
-\focus{Lab extension. Before final normalization only row three changes, by $(10,10)$. Every branch sees exactly the old normalized input. The final normalization removes the shift.}
+\topic{6. Separate storage from activations}
 
-\credit{The last answer is a local derivative statement. For nonzero $a$, the centered vector $P(av)$ need not vanish.}
+Twice as many rows quadruple each score array. The table stays at 10 and tying keys leaves 20 attention parameters. The wider network needs $3(2+1)+2(3+1)=17$. With eight normalization parameters the total is 55. The gap grows from 5 to 10, so the positive coordinate becomes $10/\sqrt{101}$, well below twice $5/\sqrt{26}$.
+
+\focus{Only row three shifts by $(10,10)$. Pre-LN branches see the old inputs. Final normalization removes the shift.}
+
+\credit{Question 5 is local. Away from zero, $P(av)$ need not vanish.}

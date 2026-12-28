@@ -96,7 +96,8 @@ def render(page, number, edition):
     bar(LEFT, 48, WIDTH, 1, TEAL)
     label(LEFT, 66, title, 21, bold=True)
     compact = tag.replace(" ", "") in {"ATTENTION/03-2", "ATTENTION/03-3", "RECALL/01",
-                                       "PRACTICE/01", "SOLUTIONS/01"}
+                                       "PRACTICE/01", "SOLUTIONS/01", "BLOCKS/11", "BLOCKS/12",
+                                       "BLOCKS/PRACTICE", "BLOCKS/SOLUTIONS", "BLOCKS/RECALL"}
     size, leading = (10.5, 14) if compact else (10.9, 16)
     top = 99 if compact else 107
     credit = None
