@@ -1,0 +1,60 @@
+name: Book checks and builds
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  book:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      MPLBACKEND: Agg
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install CPU PyTorch and book dependencies
+        run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu "torch>=2.2"
+          python -m pip install -r requirements.txt
+      - name: Install Pandoc 3.14
+        run: |
+          curl -fsSL --retry 3 https://github.com/jgm/pandoc/releases/download/3.14/pandoc-3.14-linux-amd64.tar.gz -o "$RUNNER_TEMP/pandoc.tar.gz"
+          tar -xzf "$RUNNER_TEMP/pandoc.tar.gz" -C "$RUNNER_TEMP" pandoc-3.14/bin/pandoc
+          echo "$RUNNER_TEMP/pandoc-3.14/bin" >> "$GITHUB_PATH"
+      - name: Run tests
+        run: python -m pytest -q
+      - name: Run all numbered labs
+        run: python scripts/run_lab.py
+      - name: Audit source coverage
+        run: python -m scripts.audit --gaps
+      - name: Build both PDFs and check page fit
+        run: python scripts/build.py
+      - name: Build both HTML editions and check content
+        run: |
+          pandoc --version
+          python scripts/build.py --pandoc
+      - name: Check PDF and HTML navigation
+        run: python scripts/check_navigation.py
+      - uses: actions/upload-artifact@v7
+        with:
+          name: book-and-review
+          if-no-files-found: error
+          retention-days: 14
+          path: |
+            build/book.pdf
+            build/review.pdf
+            build/book.html
+            build/review.html
