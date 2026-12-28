@@ -106,6 +106,23 @@
         "PREDICTIONS/PRACTICE",
         "PREDICTIONS/SOLUTIONS"
       ]
+    },
+    "transformer": {
+      "tags": [
+        "DECODER/01",
+        "DECODER/02",
+        "DECODER/03",
+        "DECODER/04",
+        "DECODER/05",
+        "DECODER/06",
+        "DECODER/07",
+        "DECODER/08"
+      ],
+      "lab": "07-transformer",
+      "practice": [
+        "DECODER/PRACTICE",
+        "DECODER/SOLUTIONS"
+      ]
     }
   },
   "review": {
@@ -234,6 +251,24 @@
         "bishop-errata:5",
         "aggarwal:304"
       ]
+    },
+    "DECODER/RECALL": {
+      "topics": [
+        "DECODER/01",
+        "DECODER/02",
+        "DECODER/03",
+        "DECODER/04",
+        "DECODER/05",
+        "DECODER/06",
+        "DECODER/07",
+        "DECODER/08"
+      ],
+      "sources": [
+        "prince:236",
+        "bishop:383",
+        "aggarwal:485",
+        "shazeer:4"
+      ]
     }
   },
   "assessment": [
@@ -274,6 +309,10 @@
       "shifted",
       "paths2",
       "contexts"
+    ],
+    "transformer": [
+      "tworeads",
+      "offsetmask"
     ]
   }
 }

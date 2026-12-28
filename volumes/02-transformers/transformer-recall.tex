@@ -1,0 +1,35 @@
+\lesson{DECODER  /  RECALL}{Rebuild the decoder}
+
+\topic{Why three to one?}
+
+• The scaled scores differ by $\ln 3$. The two heads read $a(1,1/2)$ and $a(0,-1)$. Concatenate, project and add the original row.
+
+\topic{Where does the word travel unchanged?}
+
+• In each skip. Normalize before each branch. Add attention, then add the rowwise network. Normalize once at the exit and project to vocabulary logits.
+
+\topic{How can the previous word change the next one?}
+
+• Query the available states with the current one. The same final “go” retrieves $4/5$ or $3/7$. A threshold of $3/5$ separates the two histories.
+
+\topic{Can equal weights give unequal reads?}
+
+• Yes. Allow position into queries and keys, then into values too. The second weight stays near $0.881$. The read changes from 1 to $1.881$.
+
+\topic{What do three conflicting labels demand?}
+
+• For one occurrence the logit derivative is probability minus one-hot target. Pool the three identical prefixes. Their common optimum is uniform.
+
+\topic{Which keys may the new query read?}
+
+• Row $i$ after $P$ saved positions reads keys $0$ through $P+i$ inclusive. Use the same offset for position lookup. Test a split as well as a square.
+
+\topic{Which cache entries survive a correction?}
+
+• At every depth keep the strictly earlier prefix. Later first-block keys can stay fixed while later second-block keys change.
+
+\topic{How large is the history?}
+
+• Count keys and values at every block. With equal head widths the payload is $2LBHTdb$ bytes. Capacity, copying, arithmetic and time answer different questions.
+
+\credit{Prince, pp. 215, 236 and 239. Bishop and Bishop, pp. 369–370 and 383–384. Aggarwal, p. 485. Shazeer, pp. 4–5.}

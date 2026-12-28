@@ -96,6 +96,32 @@ moveFork();
 </script></details>"""
 
 
+PACKET = """<details class="experiment"><summary>Try it · Move the packet boundary</summary>
+<p>Keep four inputs. Predict which keys the first new query can read.</p>
+<label for="prefixLength">Saved positions <strong id="savedCount">2</strong></label>
+<input id="prefixLength" type="range" min="0" max="3" value="2" step="1">
+<output id="packetRows" for="prefixLength" aria-live="polite"></output>
+<script>
+const prefixLength = document.getElementById('prefixLength');
+function showPacket() {
+  const p = Number(prefixLength.value);
+  document.getElementById('savedCount').textContent = p;
+  const out = document.getElementById('packetRows');
+  out.replaceChildren();
+  for (let i = 0; i < 4-p; i++) {
+    const row = document.createElement('p');
+    const keys = [0,1,2,3];
+    row.textContent = 'Query ' + (p+i) + ' · Correct keys ' + keys.slice(0,p+i+1).join(', ')
+      + ' · Upper-left keys ' + keys.slice(0,i+1).join(', ');
+    out.append(row);
+  }
+  out.append('Missing pairs ' + p*(4-p) + ' · Cache before append ' + 256*p + ' bytes');
+}
+prefixLength.addEventListener('input', showPacket);
+showPacket();
+</script></details>"""
+
+
 def note(r):
     return (f'{NAMES[r["source"]]} {r["printed_page"]} (PDF {r["pdf_page"]})'
             f' · {r["locator"]}')
@@ -139,6 +165,8 @@ def edition():
             extra = SCALING + extra
         if tag == "PREDICTIONS/04-2":
             extra = FORK + extra
+        if tag == "DECODER/06":
+            extra = PACKET + extra
         for i, pair in enumerate(EXERCISES[:-1]):
             if tag in pair:
                 links.append((f'Lab {i+1:02}', REPO+'notebooks/'+LABS[i]+'.ipynb'))
@@ -149,7 +177,8 @@ def edition():
         new = block.replace('<footer>', extra+'<footer>')
         new = new.replace('</footer>', ''.join(
             f' · <a href="{escape(url)}">{escape(label)}</a>' for label, url in links)+'</footer>')
-        if (tag in STARTS or tag.startswith('PREDICTIONS/0')
+        if (tag in STARTS or tag.startswith(('PREDICTIONS/0', 'DECODER/0'))
+                or tag in {'PREDICTIONS/RECALL', 'DECODER/RECALL'}
                 or tag in {'BLOCKS/11', 'BLOCKS/12', 'BLOCKS/12-2', 'BLOCKS/12-3'}
                 or any(tag == pair[1] for pair in EXERCISES) or tag == next(iter(RECALL))):
             new = new.replace('<article ', '<article class="separate" ')

@@ -43,7 +43,7 @@ aggarwal,12,exercise,3,485,499,deferred,,Competitive learning and clustering
 aggarwal,12,exercise,4,485,499,deferred,,Self-organizing maps on two lattices
 aggarwal,12,exercise,5,485,499,deferred,,Saddle point conditions in game objectives
 aggarwal,12,exercise,6,485,499,deferred,,Analyze alternating descent and ascent
-aggarwal,12,exercise,7,485,499,partial,RECURRENCE/10,Bilinear scoring covered. Autoregressive application outstanding
+aggarwal,12,exercise,7,485,499,extended,DECODER/03,Turn the bilinear translator into a causal reader and reverse a decision at a fixed last word
 aggarwal,12,exercise,8,485,499,deferred,,Constrain a spatial transformation family
 aggarwal,12,exercise,9,485,499,deferred,,Derive a particular affine sampling grid
 aggarwal,12,exercise,10,485,499,partial,TILES/06,Feature kernels covered. RBF connection outstanding
@@ -66,7 +66,7 @@ prince,12,equation,13,216,230,complete,BLOCKS/05,Shared positionwise network wit
 prince,12,equation,14,222,236,consolidated,RECURRENCE/04,Apply the chain rule to a short generated sequence
 prince,12,equation,15,223,237,complete,RECURRENCE/04,Apply the chain rule to variable length outputs
 prince,12,equation,16,236,250,consolidated,ATTENTION/03,Relate to the earlier scaled expression
-prince,12,equation,17,236,250,partial,POSITION/02,Separate position from values. Explicit additive query-only variant pending
+prince,12,equation,17,236,250,extended,DECODER/04,Transpose the additive query and key rule and separately test query-only and shifted-value controls
 prince,12,equation,18,239,253,extended,ATTENTION/10,Different row permutations for queries and sources
 prince,12,equation,19,239,253,extended,ATTENTION/09-2,Compute the five-key Jacobian
 prince,12,equation,20,239,253,extended,TILES/06,Compare exponential and feature similarities

@@ -1,6 +1,6 @@
 # Deep Learning Synthesis
 
-[Read the book · 91 pages](docs/book.pdf) · [Review from memory · 8 pages](docs/review.pdf) · [Open the six PyTorch labs](notebooks/)
+[Read the book · 102 pages](docs/book.pdf) · [Review from memory · 9 pages](docs/review.pdf) · [Open the seven PyTorch labs](notebooks/)
 
 An attention head reads three values, 2, 4 and 6. It returns 4. Did it copy the middle value? Change only the 6 to a 9 and predict the new answer. Two heads can agree on the original input and disagree on the change.
 
@@ -21,7 +21,7 @@ Both heads originally return 4. Increasing the last value by 3 raises the first 
 
 </details>
 
-**From memory to attention** opens Volume II of a planned [four-volume study text](knowledge/README.md). Follow the same example from a hand calculation to a working decoder cache. **Exact attention in tiles** then recovers the answer and its gradients without saving the score matrix. **From tokens to predictions** fits a count model and a tiny decoder to three messages. Which model is more surprised by the fourth? You'll need dot products, matrix multiplication, basic probability and the chain rule.
+**From memory to attention** opens Volume II of a planned [four-volume study text](knowledge/README.md). Follow the same example from a hand calculation to a working decoder cache. **Exact attention in tiles** then recovers the answer and its gradients without saving the score matrix. **From tokens to predictions** fits a count model and a tiny decoder to three messages. Which model is more surprised by the fourth? **A working decoder** follows the same fourth message through two complete blocks. Which saved computations survive an edit? You'll need dot products, matrix multiplication, basic probability and the chain rule.
 
 ## Read, predict, then run
 
@@ -35,10 +35,11 @@ Each part ends with a question set. Write down your answers before turning to th
 | 51-61 | Why does reusing the right keys at the wrong positions give the wrong answer? | p. 60 | [04 · Positions and decoding](notebooks/04-decoding.ipynb) |
 | 62-69 | How can we merge two partial reads and recover a gradient? | p. 68 | [05 - Tiled attention](notebooks/05-tiles.ipynb) |
 | 70-81 | What do we learn from remembering one word, and what do we lose? | p. 80 | [06 · From tokens to predictions](notebooks/06-predictions.ipynb) |
+| 82–91 | Which saved values survive a correction to the first word? | p. 90 | [07 · A working decoder](notebooks/07-transformer.ipynb) |
 
-Pages 82-83 are a delayed assessment and its key. Allow 15 minutes after a day away. Pages 84-91 also appear in the standalone review. Cover each answer and reconstruct the argument.
+Pages 92–93 are a delayed assessment and its key. Allow 15 minutes after a day away. Pages 94–102 also appear in the standalone review. Cover each answer and reconstruct the argument.
 
-### Seven experiments worth trying
+### Eight experiments worth trying
 
 - **Pages 5–6**. Add the same vector to both queries. Compare their weights before checking the reads. Lab 01 repeats the test with a rectangular mask.
 
@@ -48,6 +49,7 @@ Pages 82-83 are a delayed assessment and its key. Allow 15 minutes after a day a
 - **Pages 46–48**. Double the input, then freeze the attention weights and repeat. Compare the block matrices and reconstruct the BERT-Large budget in Lab 03 without allocating a large model.
 - **Page 66**. Recover the score gradient after discarding the probabilities. Lab 05 compares a [tiled forward and backward implementation](scripts/tiled.py) with dense autograd. The Python loops teach the algebra of first derivatives. They do not measure GPU performance.
 - **Pages 74–77**. Try the held-out message “go go home”. Compare each model’s loss at the third word, then move the first fork in the two-symbol example until greedy decoding wins.
+- **Pages 87–88**. Change the boundary between two packets. Check every logit, then replace the first “go” and see which stored values in each block still agree.
 
 ## Follow a reference
 
@@ -71,7 +73,7 @@ python scripts/build.py --pandoc
 python scripts/check_navigation.py
 ```
 
-The runner executes each notebook's Python cells in order with a fresh namespace. Open Jupyter at the repository root or in the notebooks directory with the same environment. Labs 05 and 06 import the local scripts package. The labs need no downloaded data or model weights.
+The runner executes each notebook's Python cells in order with a fresh namespace. Open Jupyter at the repository root or in the notebooks directory with the same environment. Labs 05, 06 and 07 import the local scripts package. The labs need no downloaded data or model weights.
 
 The build renders the [chapter](book.tex) and [review](review.tex) into `build/` using Matplotlib and PyMuPDF. Once the dependencies are installed, the build works offline. It regenerates the figures, checks page fit and adds PDF bookmarks. The two PDFs in `docs/` are reviewed snapshots. An optional native typesetting route, `python scripts/build.py --latex`, requires Tectonic and its support bundle. Native drafts go to `build/latex/` and have different pagination and navigation.
 
@@ -86,13 +88,13 @@ The exporter expands the lesson macros and checks the number of formulas, headin
 After both public builds, run `python -m scripts.compact` from the root. This optional step uses a local Chromium browser for print layout. Set `BOOK_BROWSER` to its executable if detection fails. The checked build used Edge on Windows with Times New Roman, Arial and Cambria Math. Fonts and browser versions can change page breaks.
 
 - Open `build/Attention-annotated.pdf` to study the full lessons with shorter spacing. Cover the right margin to predict, then uncover the check. The margin has room for handwriting and a PDF comment for each prompt. Use the bookmarks and internal links. The linked passage index uses the standard edition's page numbers.
-- Open `build/Attention-interactive.html` offline. In the first lesson, move the last measurement from 6 to 9, then to 16. Compare copying, uniform averaging and the attention read. On page 13, vary the temperature for both value columns. On page 47, scale the input and compare frozen and recomputed attention. On page 77, vary the first branch probability and compare all four paths. Reveal a check or a recall answer when ready. External references and notebooks require a connection.
+- Open `build/Attention-interactive.html` offline. In the first lesson, move the last measurement from 6 to 9, then to 16. Compare copying, uniform averaging and the attention read. On page 13, vary the temperature for both value columns. On page 47, scale the input and compare frozen and recomputed attention. On page 77, vary the first branch probability and compare all four paths. On page 87, move the packet boundary and count the missing pairs. Reveal a check or a recall answer when ready. External references and notebooks require a connection.
 
 Both editions use the lesson order in `book.tex`. Edit the original study prompts in `knowledge/compact-notes.txt` in that order. Each line contains a tag, title, question and answer separated by vertical bars. Keep personal annotations outside the repository.
 
 ## Check the reasoning
 
-- The [attention review](audits/attention.md) and [prediction review](audits/predictions.md) separate proofs, numerical tests and remaining questions.
+- The [attention review](audits/attention.md), [prediction review](audits/predictions.md) and [decoder review](audits/transformer.md) separate proofs, numerical tests and remaining questions.
 - The [reading map](knowledge/README.md) connects the chapter to five books, a correction sheet and seven papers. The [source inventory](config/sources.json) identifies the editions, and the [paper list](knowledge/papers.csv) links to specific versions.
 - The [notation guide](config/notation.yaml) records the two token conventions. The [correction register](config/errata.json) distinguishes published corrections from editorial conjectures.
 - The [source-first inventory](knowledge/coverage.csv) records 95 decisions, including gaps. The audit checks identifiers, destinations and required fields.

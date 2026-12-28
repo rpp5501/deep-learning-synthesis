@@ -1,0 +1,236 @@
+\lesson{DECODER  /  01}{A decoder in four numbers}
+
+Three lines of our training file begin alike. After START and “go”, one asks for “go”, another for STOP and the third for “home”. The machine has to answer all three. Suppose it puts nearly two thirds of its money on “go”. After seeing the three answers, should it raise the bet or lower it?
+
+I have set the weights by hand. We can follow the whole prediction with four numbers on a slip of paper. Write the two inputs as rows, in that order.
+
+\[
+x_0=(1,-1,1,-1),\qquad x_1=(1,1,-1,-1).
+\]
+
+\topic{Two readings of the same word}
+
+For this first calculation the position table is zero. Normalize each row before attention. The mean is zero and the mean square is one, so each entry acquires the factor $a=1/\sqrt{1+10^{-5}}$. The first head takes the first two coordinates of each normalized row for its key and value. The second takes the other two.
+
+\chart{tworeads}
+
+Look at the query from “go”. In the first head multiply its key by $\ln(3)/(a^2\sqrt{2})$ to get its query. The two keys are perpendicular and the second has squared length $2a^2$. Dividing the dot products by $\sqrt{2}$ therefore gives $0$ and $\ln 3$. The odds are one to three. In the other head the query is zero, so the odds are even.
+
+• The first head keeps the common first coordinate. Its second coordinate is $a(-1+3)/4=a/2$.
+
+• The second head cancels the opposing signs in one coordinate and keeps the two minus signs in the other.
+
+Concatenate the reads. I chose the identity for the output projection. Are the four numbers now on your slip the four numbers passed to the next operation?
+
+\credit{Prince, p. 215, Fig. 12.6. Bishop and Bishop, p. 369, Eq. 12.21. The weights, messages and diagram are original.}
+
+\lesson{DECODER  /  02}{The answer takes a shortcut}
+
+The word itself has taken a shorter route. Add its original row to the projected read. Denote the result by $r$.
+
+\[
+r=x_1+a(1,1/2,0,-1)=(1+a,1+a/2,-1,-1-a).
+\]
+
+A block has two chances to change a row. Attention has just brought in information from other rows. The second branch can now act on that information without consulting another word.
+
+\topic{One active hidden unit}
+
+Write $N$ for normalization over the four features, with unit gain and zero offset here. Subtract their mean and divide by the square root of their population variance plus $10^{-5}$. The mean of $r$ is $a/8$, its variance about $2.797$. Hence
+
+\[
+u=N(r)\simeq(1.1212,0.8222,-0.6727,-1.2706).
+\]
+
+Of eight hidden units only the first has nonzero weights. It takes the positive part of the first feature and sends it back to the same coordinate. The residual carries all four.
+
+\[
+h=r+(\max(0,u_1),0,0,0)\simeq(3.1211,1.5000,-1,-2.0000).
+\]
+
+Here features are numbered from one. Normalize once more at the exit from the stack and take the first three coordinates as logits in the order “go”, “home”, STOP. Apply softmax to obtain $p$.
+
+\[
+z\simeq(1.344,0.542,-0.695),\qquad p\simeq(0.634,0.284,0.082).
+\]
+
+• Score “home” and this answer costs $-\ln p_2\simeq1.259$ nats. The very same logits cost only $0.456$ nats when the answer is “go”.
+
+• Set the active weight to zero. Only one entry of $h$ changes. All three logits move because the final mean and variance change with it.
+
+The first head favors the word in front of it. Can an earlier word ever reverse a prediction?
+
+\credit{Bishop and Bishop, pp. 369–370 and 383, Eqs. 12.21, 12.23 and 12.33. Prince, p. 216, Fig. 12.7 places normalization after each sum. Here it precedes each branch.}
+
+\lesson{DECODER  /  03}{The word before “go”}
+
+Compare “go go” with “home go”. If a predictor keeps only the last word, its two answers must agree. We can give it a memory with a single scalar.
+
+\topic{Borrow a translator’s read}
+
+A translator can use its present state to search the source sentence. Let the writer search its own past instead. At step $i$ take the available states $h_0,\ldots,h_i$ as keys and values. A bilinear score compares the present state with each of them. With states in rows,
+
+\[
+s_{ij}=h_i W h_j^\top,\quad
+p_{ij}=\mathrm{softmax}(s_{i,0:i+1})_j,\quad
+c_i=\sum_{j=0}^{i}p_{ij}h_j.
+\]
+
+The slice runs from 0 through $i$. Normalize the exponentials over these visible keys. Use the pair $(h_i,c_i)$ to predict the next word. We may include the present word because the answer comes one step later. Every $h_j$ must itself have been computed without looking ahead.
+
+The first head’s score has this form. If $h_i$ is a normalized row, the two projections give $W=W^Q(W^K)^\top/\sqrt{d_k}$. The head also projects the values. Here we keep the states themselves.
+
+Let START, “go” and “home” have states $0,1,-1$ and take $W=\ln 2$. For both messages the last query is $1$. Try changing just the first word.
+
+• “go go” gives masses $1,2,2$. The read is $(0+2+2)/5=4/5$.
+
+• “home go” gives masses $1,1/2,2$. The negative value still counts in the denominator with positive mass. The read is $(0-1/2+2)/(1+1/2+2)=3/7$.
+
+For a two-choice prediction let the logit for STOP be $c_i$ and that for “home” be $3h_i/5$. We stop after “go go” and continue after “home go”. This is a rule we constructed. The training file never told us what follows “home go”.
+
+\topic{What did we remember?}
+
+Exchange the first two content words of “home go go”, leaving the last “go” alone. Our scalar reader gives exactly the same answer. With the query fixed we merely reordered two sums. How could we make it notice the exchange?
+
+\credit{Aggarwal, pp. 443–444 and 485, Eqs. 12.2–4 and Exercise 7. Original causal adaptation with a two-choice readout.}
+
+\lesson{DECODER  /  04}{Which part remembers the address?}
+
+Put two copies of “go” side by side. We can tell an attention head where to look without asking it to carry the address away in its answer. Can we detect that difference by examining the weights alone?
+
+\topic{One position table, three uses}
+
+Let $X$ contain content rows, $\Pi$ position rows of the same shape and $S=X+\Pi$. In Prince’s column convention the key projection acts on the left. Transposing gives $(\Omega_k S^\top)^\top=S\Omega_k^\top$. Write $W^K=\Omega_k^\top$ and likewise for the other maps. Include a shared bias row for each projection. The position rule becomes
+
+\[
+Q=SW^Q+b^Q,\qquad K=SW^K+b^K,\qquad V=XW^V+b^V.
+\]
+
+For the next experiment set all biases to zero. Omit START, take scalar contents $(1,1)$ and positions $(0,1)$, and set the three projection weights to one. Inspect the last query.
+
+• Move only the query. It becomes 2, but both keys remain 1. Both scores are 2. The weights stay equal and the read is 1.
+
+• Move queries and keys. The scores are now 2 and 4. The second weight is $w=e^2/(1+e^2)\simeq0.881$. Both values are still 1, so the read is still 1.
+
+• Move the values too. The weights stay exactly as they were. The read becomes $(1-w)1+w2=1+w$.
+
+Changing the weights left the answer untouched. Changing the answer left the weights untouched.
+
+\topic{Where the working model adds position}
+
+In the trainable decoder we add the learned position row at entry. The first block projects $N(S)$ into all three streams. Its skip carries $S$ itself. Our scalar experiment isolates the projections and omits normalization. Normalizing a single feature would erase its variation.
+
+\credit{Prince, p. 236, Eqs. 12.16–17. Position enters queries and keys in Eq. 12.17. The query-only case and the comparison with three shifted streams are original controls.}
+
+\lesson{DECODER  /  05}{Three corrections to one answer}
+
+The machine gave “go” probability $0.634$. One training message rewards it. Two object. Which way will their combined vote move the logit?
+
+\topic{Pool the evidence before taking a step}
+
+For target $c$ the loss is $\ln(e^{z_1}+e^{z_2}+e^{z_3})-z_c$. Differentiate with respect to logit $z_j$. The first term contributes $p_j$ and the second subtracts one if $j=c$. The three copies of our prefix have the same logits. Imagine tying those three rows to a single variable $z$. Their contribution to the gradient of the eight-target mean is
+
+\[
+\frac{3p-(1,1,1)}{8}\simeq(0.1126,-0.0185,-0.0941).
+\]
+
+Descent in these logits lowers the first and raises the other two. It stops at equal probabilities. Actual training adjusts shared weights. A change that helps this prefix can hurt another one.
+
+\topic{Give both blocks a turn}
+
+Keep the messages, replace the hand-set model with two independently initialized blocks and use width eight. Each block has two heads of width four and a hidden layer of width sixteen. With $N_1,N_2$ separate learned normalizations, one block computes
+
+\[
+R=X+\mathrm{MHA}(N_1(X)),\qquad H=R+\mathrm{ReLU}(N_2(R)U)D_f.
+\]
+
+The matrices $U$ and $D_f$ have shapes $8\times16$ and $16\times8$. The first block’s $H$ becomes the second block’s $X$. A final normalization and an $8\times3$ readout give the logits. Lab 07 checks a second calculation head by head and compares all weight derivatives before and after training.
+
+• At steps 0, 10, 40 and 120 the mean training loss was $1.067,0.428,0.413,0.412$ nats. The floor is $3\ln(3)/8$.
+
+• On “go go home” the corresponding means were $1.104,1.268,2.056,2.283$. We fixed the schedule in advance. One message offers little evidence about other messages.
+
+Now let the decoder write. Start at START, draw from the last row, feed the result back and stop at STOP or the length limit. Must it read the whole message again after each draw?
+
+\credit{Bishop and Bishop, pp. 369–370 and 383. Original CPU run, float64, seed 0, full-batch Adam with step size 0.03. STOP counts. Padding does not.}
+
+\lesson{DECODER  /  06}{A triangle in the wrong corner}
+
+The first envelope contains START and “go”. The second contains “go” and “home”. Before opening the second, put aside the keys and values from both blocks. When the next “go” arrives, how many keys should it see?
+
+\chart{offsetmask}
+
+The wrong mask lets the new “go” see START alone. It hides even the word asking the question. Count the hatched cells. Each is an opportunity to read that the full calculation allowed.
+
+\topic{Two ways to number a row}
+
+Let $P$ be the number of saved tokens and $C$ the number just received. Count from zero. In the new array the query at row $i$ is at position $P+i$ in the message. We concatenate old keys before new ones, so the keys already have their message indices $j$. For unpadded input the test is
+
+\[
+0\leq i<C,\qquad 0\leq j<P+C,\qquad
+\mathrm{visible}(i,j)=[j\leq P+i].
+\]
+
+• With $P=0$ the faulty test $j\leq i$ passes every square trial. With $P=2$ and $C=2$ it admits one and two keys in place of three and four. Every faulty row still sums to one after softmax.
+
+• The position lookup also starts at $P$. In Lab 07 we leave this lookup correct and change only the inequality. The logit for “home” at the new “go” moves by about $0.543$. The most likely class is still STOP.
+
+A four-token message has three gaps. Cut or leave each one. All eight ways of sending it give the same logits to numerical precision with the correct mask. Why should this hold for a message of any length within the table?
+
+\credit{Bishop and Bishop, p. 384. Shazeer, p. 4. The two envelopes and the deliberately misplaced triangle are original tests.}
+
+\lesson{DECODER  /  07}{Correcting the first “go”}
+
+In our opening experiment a correction to one sensor reading traveled through a running total. Editing a single entry in the saved log left its neighbors alone. Which kind of correction do we make when we edit a word?
+
+\topic{Why an append works}
+
+Fix the parameters and position indices. Assume deterministic evaluation, feature normalization within a row, and causal attention with at least one visible key per query. Consider real arithmetic first.
+
+At entry, appending tokens leaves every old embedding unchanged. Suppose the old rows at the entrance to a block agree with those in the longer calculation. Their keys and values agree too. No old query sees a new key, so even its softmax denominator is unchanged. The projection, both additions and the feed-forward network act row by row. The old rows therefore agree at the next block.
+
+For each new query we now have precisely the old keys and values just justified and the new ones through its own position. Its weighted sum agrees with the full calculation. Starting at the embeddings and repeating the argument up the stack proves agreement for every row, including the readout. Repeating over chunks proves the claim for any partition. Floating-point reductions may round differently.
+
+\topic{Why an edit is different}
+
+Replace the first “go” in START, “go”, “go”, “home” by “home”. Keep the remaining positions fixed. At the second “go”, predict which stored value vectors change.
+
+• Block one projects the same token at the same position before it has consulted any neighbor. Its cached value is unchanged. Its attention read can change.
+
+• Block two projects the result of block one. In our trained model the largest absolute change in this position’s value coordinates was $0.109$. The word did not change. Its history did.
+
+Keep only START in both caches and replay the corrected suffix. The logits agree with a fresh run. Keeping the old first three rows instead gives a final logit error as large as $0.160$.
+
+\focus{For an edit at position $s$, rows strictly before $s$ are safe at every depth. Later entries may coincide. Would you rely on that coincidence?}
+
+\credit{Prince, p. 239, Problem 12.7. Shazeer, p. 4. The proof, edit and measurements refer to the decoder in Lab 07.}
+
+\lesson{DECODER  /  08}{What costs 1,024 bytes?}
+
+We saved the keys and values for four positions, including START. One more position costs 256 bytes. Does that mean appending it writes 256 bytes?
+
+\topic{Count the model once}
+
+Let the width be $D=8$ and the hidden width $F=16$. The token table includes all six rows, even the fixed padding row. The position table has room for eight positions. Linear maps have no biases. Each normalization learns a gain and an offset per feature.
+
+• Per block the query, key, value and output matrices cost $4D^2$. The two feed-forward matrices add $2DF$. The two normalizations add $4D$. Together these give $544$ entries.
+
+• The two tables cost $14D$. The final normalization and the untied readout cost $2D+3D$. In all we store $112+2(544)+16+24=1{,}240$ parameter entries.
+
+\topic{Count the history once per message}
+
+At each of $L$ blocks a key array and a value array each have shape $B\times H\times T\times d$, with $H$ heads of width $d=D/H$. For $b$ bytes per entry the payload is
+
+\[
+2LBHTdb=2(2)(1)(2)(4)(4)(8)=1{,}024\ \mathrm{bytes}.
+\]
+
+These are live tensor elements. A preallocated eight-slot cache would reserve twice as much. A growing array built by concatenation copies the prefix too. At length five its new destination holds $5(256)=1{,}280$ bytes. Actual traffic also depends on how the operations run and which data stay nearby.
+
+\topic{Count a different currency}
+
+For the fifth query one head forms five dot products of length four and mixes five four-component values. That is 40 scalar multiplications. Four heads across the two blocks give 160, excluding scaling, softmax and projections. Neither the byte count nor this arithmetic tells us elapsed time.
+
+If we halve the number of heads and double their width, which of these bills changes? What if we keep the queries but share only the keys and values?
+
+\credit{Shazeer, pp. 4–5. Aggarwal, p. 485, Exercise 2. Original parameter inventory and tensor counts. No speed measurement is implied.}

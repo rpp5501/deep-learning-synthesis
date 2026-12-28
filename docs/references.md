@@ -523,6 +523,82 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 | [Aggarwal 271](https://doi.org/10.1007/978-3-031-29642-0_8) | 287 | Fig. 8.4 | **Recurrent language model** · Place a separator between the source and target |
 | [Aggarwal 304](https://doi.org/10.1007/978-3-031-29642-0_8) | 320 | Exercises 7 and 11 | **Translation data** · Initialize from monolingual fits and align each next-token label |
 
+## Decoder 01
+
+**82 · A decoder in four numbers**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Prince 215](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=229) | 229 | Fig. 12.6 and Eq. 12.12 | **Independent reads** · Concatenate two distinct reads before projecting back to four features |
+| [Bishop 369](https://doi.org/10.1007/978-3-031-45468-4_12) | 385 | Eq. 12.21 | **Normalized attention input** · Apply the gain before the projections and leave the skip intact |
+
+## Decoder 02
+
+**83 · The answer takes a shortcut**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Bishop 369](https://doi.org/10.1007/978-3-031-45468-4_12) | 385 | Eq. 12.21 | **First residual** · Add the untouched word to the projected read |
+| [Bishop 370](https://doi.org/10.1007/978-3-031-45468-4_12) | 386 | Eq. 12.23 | **Row network** · Silence a single active unit and follow the changed mean into the logits |
+| [Prince 216](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=230) | 230 | Fig. 12.7 | **Order of operations** · Locate both normalizations relative to the additions |
+| [Bishop 383](https://doi.org/10.1007/978-3-031-45468-4_12) | 399 | Eq. 12.33 | **Readout** · Reduce four normalized features to three next-word scores |
+
+## Decoder 03
+
+**84 · The word before “go”**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Aggarwal 443](https://doi.org/10.1007/978-3-031-29642-0_12) | 457 | Fig. 12.5 and Eq. 12.2 | **Translated context** · Replace the source sequence by the available prefix |
+| [Aggarwal 444](https://doi.org/10.1007/978-3-031-29642-0_12) | 458 | Eqs. 12.3–4 | **Weighted states** · Compare a signed value with its positive mass |
+| [Aggarwal 485](https://doi.org/10.1007/978-3-031-29642-0_12) | 499 | Exercise 7 | **Autoregressive read** · Change the previous word and reverse the decision for the same final word |
+
+## Decoder 04
+
+**85 · Which part remembers the address?**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Prince 236](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=250) | 250 | Eqs. 12.16–17 | **Position in the score** · Hold contents fixed and compare one shifted map with two and three |
+
+## Decoder 05
+
+**86 · Three corrections to one answer**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Bishop 369](https://doi.org/10.1007/978-3-031-45468-4_12) | 385 | Eq. 12.21 | **Two branches** · Count two heads per block and retain the input skip |
+| [Bishop 370](https://doi.org/10.1007/978-3-031-45468-4_12) | 386 | Eq. 12.23 and following paragraph | **Stacking** · Pass one block output to another independently initialized block |
+| [Bishop 383](https://doi.org/10.1007/978-3-031-45468-4_12) | 399 | Section 12.3.1 and Eq. 12.33 | **Next-token loss** · Pool the three copies of a single prefix in a batch of eight targets |
+
+## Decoder 06
+
+**87 · A triangle in the wrong corner**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Bishop 384](https://doi.org/10.1007/978-3-031-45468-4_12) | 400 | Section 12.3.1 | **Masking** · Keep position offsets correct while corrupting key visibility |
+| [Shazeer 4](https://arxiv.org/pdf/1911.02150v1#page=4) | 4 | Incremental self-attention | **Incremental queries** · Test all eight partitions of four inputs |
+
+## Decoder 07
+
+**88 · Correcting the first “go”**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Prince 239](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=253) | 253 | Problem 12.7 | **One more token** · Distinguish appending a token from editing an earlier one |
+| [Shazeer 4](https://arxiv.org/pdf/1911.02150v1#page=4) | 4 | Incremental self-attention | **Stored prefix** · Compare first and second block cached values after a correction |
+
+## Decoder 08
+
+**89 · What costs 1,024 bytes?**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Shazeer 4](https://arxiv.org/pdf/1911.02150v1#page=4) | 4 | Incremental self-attention | **Cache elements** · Sum the tensor payload by layer |
+| [Shazeer 5](https://arxiv.org/pdf/1911.02150v1#page=5) | 5 | Section 3 | **Shared projections** · Distinguish narrower independent heads from shared keys and values |
+| [Aggarwal 485](https://doi.org/10.1007/978-3-031-29642-0_12) | 499 | Exercise 2 | **Work per query** · Count only score and value multiplications for the fifth query |
+
 ## Books and corrections
 
 - Simon J. D. Prince, [Understanding Deep Learning](https://udlbook.github.io/udlbook/) · Draft dated 2026-02-08

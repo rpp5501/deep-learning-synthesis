@@ -30,6 +30,10 @@ Read [the chapter](tiles.tex) alongside [Lab 05](../../notebooks/05-tiles.ipynb)
 
 Start with [three messages](predictions.tex) on pages 70–79. Build a vocabulary, fit a bigram, construct a padded batch and compare the loss of a causal decoder on the same split. Draw a sample, check the cache, then change what is visible to an encoder and a translator. [Lab 06](../../notebooks/06-predictions.ipynb) runs on a CPU. Try the [repair log](../../exercises/predictions.tex) before checking [recall](predictions-recall.tex). The [review](../../audits/predictions.md) records assumptions, checks and open work.
 
+## A working decoder
+
+On [pages 82–89](transformer.tex) trace a fixed prediction through two heads and both residuals. Train two blocks, send four inputs in eight different ways and correct the first word. Which cache entries change before the model reads the correction? Attempt the [weather station problem](../../exercises/transformer.tex) before the last cell of [Lab 07](../../notebooks/07-transformer.ipynb). Use [recall](transformer-recall.tex) to reconstruct the calculation. The [audit](../../audits/transformer.md) records numerical evidence and limits.
+
 ## Transfer
 
 Attempt the [fresh case](../../exercises/transfer.tex) after a day away. Record the predicted mask, derivatives and ablation before turning to the key.

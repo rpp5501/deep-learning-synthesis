@@ -79,6 +79,16 @@ PREDICTIONS/05|Which stream?|May the first decoder query read the last source to
 PREDICTIONS/05-2|A hidden shortcut|Can we hide a target simply by blocking its self-attention edge?|The skip still carries the answer. Replace the input embedding and test by changing the original word.
 PREDICTIONS/PRACTICE|Check the event|Does the repair code include a third choice for STOP?|No. Each code is exactly two symbols long. The transmitter instead needs a stopping event.
 PREDICTIONS/SOLUTIONS|A new split|What happens to the held-out score after we refit on the fourth message?|It is a training score now. Reserve another message before claiming improvement.
+DECODER/01|Two votes|What would equal weights do to the first head’s second coordinate?|The signs cancel. The observed half-unit tells us the weights differ.
+DECODER/02|Remove a wire|What changes if the hidden unit is silenced?|The attention read is fixed. Only the first residual coordinate loses an increment. Final normalization moves every logit.
+DECODER/03|Two histories|Which word gives a negative contribution to the numerator?|Home has value minus one. Its positive mass still enters the denominator.
+DECODER/04|Same weights|Can a different read leave every weight fixed?|Yes. Change only the values, keeping the query and keys fixed.
+DECODER/05|Three answers|Which logit should fall in a direct step on the shared row?|Go has more than a third of the mass, so its derivative is positive.
+DECODER/06|An empty prefix|When do the two masks coincide?|With no saved keys the local and absolute query indices agree.
+DECODER/07|A correction|Which later entries may stay fixed after a substitution?|Later first-block keys and values use the same token and position. The second block has already mixed in context.
+DECODER/08|One more token|Is 256 bytes the number written by concatenation?|It is the extra payload. The new array also takes a copy of the prefix.
+DECODER/PRACTICE|A packet of five|How many readings precede the first new query?|Seven. Include the current reading as well when counting its permitted keys.
+DECODER/SOLUTIONS|A missing test|If two masks have equal row counts, what else should we compare?|Compare the indices. Exchanging two entries in a row can leave the count unchanged.
 TRANSFER/PRACTICE|First attempt|Which answer are you least certain of?|Record your confidence now. Keep the original work when you check the next page.
 TRANSFER/SOLUTIONS|After the test|Which result did you predict correctly for the wrong reason?|Change one assumption in that question. Write a new prediction and justify it before recalculating.
 RECALL/01|Recover the head|Which width can change without changing the score matrix if queries and keys stay fixed?|The value width changes the readout width. It does not enter the scores.
@@ -89,3 +99,4 @@ RECALL/05|Cache or rerun?|If a word near the beginning changes, which cached pos
 RECALL/06|Recover a hypothesis|When can you replace the expectation of a product by a product of expectations?|Independence is sufficient when the expectations exist. Shared inputs deserve a separate check.
 RECALL/07|Recover a tile|Can one stored read tell you how to combine it with the next read?|No. Two groups with the same local read can carry different mass. Save the scale and the two shifted sums.
 PREDICTIONS/RECALL|One more draw|Which convention must match before two perplexities can be compared?|Use the same examples, tokenization, boundary symbols and denominator. Count the same targets.
+DECODER/RECALL|Two bills|What happens to cache size if width stays fixed while head count doubles?|With independent equal heads their widths halve. The key and value payload is unchanged.

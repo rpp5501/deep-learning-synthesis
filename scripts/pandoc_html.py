@@ -43,6 +43,10 @@ def embed(match):
                     "3 scored positions. Each real query can read only its prefix including itself."),
         "paths2": ("The first fork favors A at 0.60. The four leaves AA, AB, BA and BB have "
                    "probabilities 0.33, 0.27, 0.36 and 0.04. Greedy AA loses to BA."),
+        "tworeads": ("At go the first head weights START and go by one quarter and three quarters. "
+                     "The second weights both equally. In units of a their joined read is (1, 0.5, 0, -1)."),
+        "offsetmask": ("With two saved positions, the new queries need keys 0 through 2 and 0 through 3. "
+                       "The upper-left triangle admits only key 0 and keys 0 through 1 respectively."),
         "contexts": ("Predict home from the prefix, from a masked slot with both neighbors, or from the "
                      "target prefix and a source message. Cross-attention reads source keys and values."),
     }.get(name, name + " diagram")

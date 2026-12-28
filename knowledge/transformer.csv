@@ -1,0 +1,21 @@
+lesson,idea,source,chapter,pdf_page,printed_page,locator,role,check
+1,Independent reads,prince,12,229,215,Fig. 12.6 and Eq. 12.12,original weights,Concatenate two distinct reads before projecting back to four features
+1,Normalized attention input,bishop,12,385,369,Eq. 12.21,construction,Apply the gain before the projections and leave the skip intact
+2,First residual,bishop,12,385,369,Eq. 12.21,calculation,Add the untouched word to the projected read
+2,Row network,bishop,12,386,370,Eq. 12.23,calculation,Silence a single active unit and follow the changed mean into the logits
+2,Order of operations,prince,12,230,216,Fig. 12.7,contrast,Locate both normalizations relative to the additions
+2,Readout,bishop,12,399,383,Eq. 12.33,shape,Reduce four normalized features to three next-word scores
+3,Translated context,aggarwal,12,457,443,Fig. 12.5 and Eq. 12.2,adaptation,Replace the source sequence by the available prefix
+3,Weighted states,aggarwal,12,458,444,Eqs. 12.3–4,derivation,Compare a signed value with its positive mass
+3,Autoregressive read,aggarwal,12,499,485,Exercise 7,worked extension,Change the previous word and reverse the decision for the same final word
+4,Position in the score,prince,12,250,236,Eqs. 12.16–17,translation and controls,Hold contents fixed and compare one shifted map with two and three
+5,Two branches,bishop,12,385,369,Eq. 12.21,model,Count two heads per block and retain the input skip
+5,Stacking,bishop,12,386,370,Eq. 12.23 and following paragraph,model,Pass one block output to another independently initialized block
+5,Next-token loss,bishop,12,399,383,Section 12.3.1 and Eq. 12.33,original gradient,Pool the three copies of a single prefix in a batch of eight targets
+6,Masking,bishop,12,400,384,Section 12.3.1,intervention,Keep position offsets correct while corrupting key visibility
+6,Incremental queries,shazeer,,4,4,Incremental self-attention,original split,Test all eight partitions of four inputs
+7,One more token,prince,12,253,239,Problem 12.7,proof and converse test,Distinguish appending a token from editing an earlier one
+7,Stored prefix,shazeer,,4,4,Incremental self-attention,original edit,Compare first and second block cached values after a correction
+8,Cache elements,shazeer,,4,4,Incremental self-attention,measurement,Sum the tensor payload by layer
+8,Shared projections,shazeer,,5,5,Section 3,contrast,Distinguish narrower independent heads from shared keys and values
+8,Work per query,aggarwal,12,499,485,Exercise 2,original budget,Count only score and value multiplications for the fifth query

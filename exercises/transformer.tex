@@ -1,0 +1,57 @@
+\lesson{DECODER  /  PRACTICE}{The last five readings}
+
+A weather station sends twelve readings in two packets of seven and five. Its decoder embeds each reading separately, adds an absolute position and uses three blocks of width 24. Each has four equal heads and a hidden width of 48. Two stations share the model and transmit in step. The cache uses two bytes per element. Predict before running Lab 07.
+
+\topic{1. A suspicious success}
+
+The decoder passes every test on an unsplit packet. After a split the predictions differ, though every attention row sums to one. What would you inspect on the first new row? Give one test that distinguishes a mask error from a position lookup error.
+
+\topic{2. A correction from the field}
+
+The station corrects reading six, counting from one. Can we keep reading seven’s key in the first block? In the third? Give a safe rule for resuming from a saved prefix.
+
+\topic{3. Five queries}
+
+Give the shapes of the new queries, the accumulated keys and the scores in one block. How many query-key pairs does the correct mask allow per head per station in the second packet? How many would an upper-left triangle allow?
+
+\topic{4. The memory invoice}
+
+Compute the cache payload after both packets, the increase during the second and the size of the new destination if each pair of arrays is rebuilt by concatenation. A colleague doubles the head count at fixed width and expects twice the payload. Decide the claim.
+
+\topic{5. The missing coordinate}
+
+The hand-set decoder now loses its only active feed-forward connection. Recalculate the logits at the first “go”. A technician blames a changed attention map. Which intermediate result would settle the matter?
+
+\topic{6. An accidental agreement}
+
+Two cached runs give the same most likely next word. Is comparing all three softmax probabilities a sufficient test for identical logits? Construct a disagreement that even the probabilities miss.
+
+\credit{Original transfer problems. Treat the station inputs as unpadded. Keep weights, position indices and evaluation conditions fixed.}
+
+\lesson{DECODER  /  SOLUTIONS}{Which rows can we trust?}
+
+\topic{1. Two clocks}
+
+The first new query must see keys 0 through 7 and use position row 7. Inspect the Boolean mask before softmax. An upper-left triangle admits only key 0. Next compare the position vector actually fetched with row 7 of the table, using distinct rows. Either error can occur alone. Row sums detect neither.
+
+\topic{2. Stop at five}
+
+The first block builds reading seven’s key from reading seven and its unchanged position. Keep it if storing entries selectively. The third block may already encode the correction through earlier reads. For a common prefix across blocks keep five positions and replay from reading six. Editing a reading differs from inserting one, which also shifts indices.
+
+\topic{3. Thirty-five extra pairs}
+
+The head width is $24/4=6$. New queries have shape $(2,4,5,6)$, all keys $(2,4,12,6)$ and scores $(2,4,5,12)$. The correct row lengths are $8,9,10,11,12$, totaling 50. The faulty lengths are $1,2,3,4,5$, totaling 15. Each query loses seven usable keys.
+
+\topic{4. Storage and copying}
+
+Each new time step costs $2(3)(2)(4)(6)(2)=576$ bytes across both stations. Twelve steps occupy $6{,}912$ bytes. Five add $2{,}880$, but the complete new destination holds $6{,}912$. The old arrays may still be live. Eight heads of width three keep the product at 24, so the payload stays fixed. The score array doubles in size.
+
+\topic{5. A shared denominator}
+
+Compare the projected read or, with the skip fixed, the first residual $r$. It has not moved. Now $h=r$, so the final normalization returns $u$ and the logits are $(1.121,0.822,-0.673)$ to three decimals. Checking the actual attention weights resolves the technician’s claim. Equal reads alone would leave it open.
+
+\topic{6. An invisible shift}
+
+The logits $(2,1,0)$ and $(5,4,3)$ give identical probabilities. Every exponential in the second row gains the same factor $e^3$, which cancels. Compare logits directly when reproducing the computation. For sampling alone, equality of the probability laws suffices.
+
+\credit{Check the packet geometry in Lab 07. A correct count of visible keys still permits the wrong keys. Compare their indices.}
