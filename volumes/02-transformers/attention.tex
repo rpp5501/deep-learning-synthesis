@@ -83,6 +83,78 @@ Keep the column convention but normalize across each row. On our three tokens, t
 
 \credit{Prince, Eq. 12.9, p. 214. Bishop and Bishop, Eq. 12.14, p. 366. These equations use the same projected tensors, including any projection biases.}
 
+\continued{Which biases change a read?}
+
+\focus{Add $(1,0)$ to every key. Will either query read a different value? Now undo the change and add the same vector to every query. Predict both answers.}
+
+Keep the first two queries of Attention 02 and all three records. With $c=\sqrt{2}\ln 2$, the keys are $(c,0),(0,c),(c,c)$ and the values are $2,4,6$. There is no mask. A bias is one learned row added to every row of a projection.
+
+\chart{bias}
+
+The first query moves from $(1,0)$ to $(2,0)$. Doubling its scores squares its relative weights from $(2,1,2)$ to $(4,1,4)$. In both rows the two outer records balance around four.
+
+\[
+2a+4(1-2a)+6a=4,\qquad 0\leq a\leq 1/2.
+\]
+
+The first weight moves from $2/5$ to $4/9$ along this line of equal means. A matching read cannot certify matching weights. The second query moves from $(0,1)$ to $(1,1)$, so the record matching both features gains most.
+
+\[
+(2+8+12)/5=4.4,\qquad (4+8+24)/8=4.5.
+\]
+
+\topic{Change one projection at a time}
+
+• Keys. Adding $(1,0)$ raises all three scores of query one by $1/\sqrt{2}$ and leaves row two alone. The reads stay at 4 and 4.4.
+
+• Queries. Adding $(1,0)$ favors records one and three in both rows. The reads become 4 and 4.5. Only the second answer gives the change away.
+
+• Values. Adding 1 leaves every score alone. Both reads rise by one to 5 and 5.4. Which step guarantees exactly one?
+
+\credit{Original intervention on the Attention 02 example. Lab 01 repeats the calculation with restricted visibility.}
+
+\continued{What survives normalization?}
+
+Stack $N$ query inputs in $U$ and $M$ records in $X$, one per row for a single head. The column $\mathbf{1}_n$ of $n$ ones copies a bias down the token axis.
+
+\[
+Q=UW_q+\mathbf{1}_N b_q,\quad K=XW_k+\mathbf{1}_M b_k,\quad V=XW_v+\mathbf{1}_M b_v.
+\]
+
+\topic{Look at the gap between two visible scores}
+
+Use ordinary scaled dot products immediately after projection. Hold the Boolean mask fixed, with true for visible and at least one visible key per row. For finite visible scores the normalizing denominator cancels in the odds.
+
+\[
+\log(A_{ij}/A_{i\ell})=s_{ij}-s_{i\ell}=q_i(k_j-k_\ell)^\top/\sqrt{d_k}.
+\]
+
+A shared key shift adds $q_i b_k^\top/\sqrt{d_k}$ to each visible score in row $i$. It disappears from every gap. Equal odds and unit total mass determine the same probabilities, including the trivial one-key case.
+
+A query shift adds $b_q k_j^\top/\sqrt{d_k}$ to score $j$. The row stays fixed exactly when $b_q$ is perpendicular to every visible key difference. A value shift acts after the probabilities have been determined.
+
+\[
+A(V+\mathbf{1}_M b_v)=AV+(A\mathbf{1}_M)b_v=Y+\mathbf{1}_N b_v.
+\]
+
+\topic{Turn the entire calculation on its side}
+
+In Prince's convention transpose each product and reverse its factors.
+
+\[
+Q_c=W_q^\top U^\top+b_q^\top\mathbf{1}_N^\top,\qquad K_c=W_k^\top X^\top+b_k^\top\mathbf{1}_M^\top.
+\]
+
+\[
+V_c=W_v^\top X^\top+b_v^\top\mathbf{1}_M^\top,\qquad S_c=K_c^\top Q_c/\sqrt{d_k}=S^\top.
+\]
+
+Transpose the mask too. Normalize down visible rows of each column to get $A_c=A^\top$. Then $Y_c=V_c A_c=Y^\top$, of shape $d_v\times N$.
+
+\focus{Break the proof. Start with two zero keys. After adding $(1,0)$, rotate only the second by a quarter turn. Query $(1,0)$ now sees scores $1/\sqrt{2}$ and zero. The shift reaching the dot product depends on position.}
+
+\credit{Original derivation using the conventions on the preceding pages. Lab 01 checks the transposed mask and the gradients.}
+
 \lesson{ATTENTION  /  04}{Why a square root?}
 
 The scale chosen for the keys in our example made a small example convenient. A separate question is why attention divides scores by the square root of the key dimension in the first place.

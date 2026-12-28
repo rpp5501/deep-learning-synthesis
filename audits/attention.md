@@ -27,17 +27,28 @@ These CPU examples use double precision. They do not measure accelerator speed, 
 
 ## Open work
 
-Pages 64-65 now provide a delayed test with fresh dimensions, a masked gradient and a shifted maximum. Record a first attempt before the key. No learner outcomes have been collected. A full source audit and independent mathematical review remain open.
+Pages 66-67 now provide a delayed test with fresh dimensions, a masked gradient and a shifted maximum. Record a first attempt before the key. No learner outcomes have been collected. A full source audit and independent mathematical review remain open.
 
 ## Second edition
 
 | Result | Evidence | Scope |
 | --- | --- | --- |
-| Softmax and covariance | pp. 9-12, Lab 01, [example tests](../tests/test_derivations.py) | Centered independent vectors for the trace formula. Finite scores on a fixed visible set for the Jacobian. |
-| Euler error | pp. 13-14 and common-state closed form | Smooth identity-projection field at a fixed horizon. Existence uses the local ODE theorem. |
-| Recurrent paths | pp. 24-29, Lab 02 | Matrix order, shear, reset counterexample and a two-unit rank reversal. |
-| Deletion | pp. 39-41, Lab 03, [ablation tests](../tests/test_blocks.py) | Selective output lies in the shift direction. The zero Pre-LN uniform read depends on the input. |
-| Cache | pp. 51-53, Lab 04 | Rate is inherited or checked. Cache identity, layer and input history remain caller responsibilities. The two-layer example omits normalization and MLPs. |
-| Exact tiles | pp. 56-63, Lab 05, [tests](../tests/test_tiled.py) | Two-dimensional float32/64 head, fixed support, finite representable intermediates. First-order gradients only. Empty final rows raise. No GPU benchmark or claim about peak memory. |
+| Softmax and covariance | pp. 11-14, Lab 01, [example tests](../tests/test_derivations.py) | Centered independent vectors for the trace formula. Finite scores on a fixed visible set for the Jacobian. |
+| Euler error | pp. 15-16 and common-state closed form | Smooth identity-projection field at a fixed horizon. Existence uses the local ODE theorem. |
+| Recurrent paths | pp. 26-31, Lab 02 | Matrix order, shear, reset counterexample and a two-unit rank reversal. |
+| Deletion | pp. 41-43, Lab 03, [ablation tests](../tests/test_blocks.py) | Selective output lies in the shift direction. The zero Pre-LN uniform read depends on the input. |
+| Cache | pp. 53-55, Lab 04 | Rate is inherited or checked. Cache identity, layer and input history remain caller responsibilities. The two-layer example omits normalization and MLPs. |
+| Exact tiles | pp. 58-65, Lab 05, [tests](../tests/test_tiled.py) | Two-dimensional float32/64 head, fixed support, finite representable intermediates. First-order gradients only. Empty final rows raise. No GPU benchmark or claim about peak memory. |
 
 The [source-first audit](../knowledge/coverage.csv) includes all 51 numbered exercises from Prince 12, Bishop 12 and Aggarwal 8 and 12. It also covers the 19 numbered figures and 20 numbered equations of Prince 12 plus five selected items. Run `python -m scripts.audit --gaps`. The validator can detect a missing member of a declared set or a stale destination. Editorial judgments still require comparing the passages in both directions. The inventory does not count unique concepts or measure total five-book coverage.
+
+## Affine attention handoff · 27 December 2026
+
+Local source snapshot from attention-second-edition at c40474a. Git transport was unavailable. The working copy contains the files retrieved for the build and tests, without upstream history. Both missing public PDF snapshots were rebuilt before the baseline rerun (77 tests passed).
+
+- Pages 5–6 continue ATTENTION/03 using the bias-free example on p. 3. The score-gap proof, shared value shift, two-panel figure, rotation counterexample and practice variant on pp. 17–18 are original. The recall prompt on p. 68 links to the row-sum proof.
+- Lab 01 sections 2a–b and the attention tests use CPU float64. Both reads, the mask transpose, wrong-axis failure and all three bias gradients were checked. The table counts are 24 + 30 + 28 + 19 + 12 = 113. The audit now rejects stale totals and part counts.
+- All 80 retrieved and added tests and all five labs passed. Portable PDFs have 74 and 7 pages. Pandoc produced 74 and 7 sections. Inspected the spread, practice, solutions and recall in grayscale and the opening at 390 CSS pixels. Long equations scroll on narrow screens. Tectonic could not fetch its uncached bundle. No learner results or independent review.
+- The public review links target the attention-second-edition branch. Use the embedded recall pages or keep both HTML files together locally.
+- Source check still open. Compare Prince draft 2026-02-08 Eq. 12.2 (printed 208, PDF 222), Eq. 12.4 (210, 224), Eq. 12.6 and Fig. 12.4 (212, 226) against pp. 3–6. Recheck Eq. 12.9 (214, 228) and Bishop Eq. 12.14 (366, 382) for the convention bridge. The original pages were unavailable. All four partial decisions remain partial.
+- Next independent lesson (M2). Trace two heads with distinct keys and values through concatenation, output projection, both residuals, normalization and the feed-forward map. Compare the tiny encoder parameter count with code.

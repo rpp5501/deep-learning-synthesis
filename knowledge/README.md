@@ -26,15 +26,15 @@ Run `python -m scripts.audit --gaps` to print open items and current book pages.
 
 ## Start with a lesson
 
-The [passage index](../docs/references.md) works back from lessons to 112 source entries. Edit the tables and rebuild to refresh links. Each row records a locator, a role and a check. Physical PDF pages start at 1. Printed pages follow the source labels. The lesson numbers index the ordered tags in [lessons.json](../config/lessons.json). A continuation shares its opening page's references.
+The [passage index](../docs/references.md) works back from lessons to 113 source entries. Edit the tables and rebuild to refresh links. Each row records a locator, a role and a check. Physical PDF pages start at 1. Printed pages follow the source labels. The lesson numbers index the ordered tags in [lessons.json](../config/lessons.json). A continuation shares its opening page's references.
 
 | Evidence | Book pages | Entries |
 | --- | --- | ---: |
-| [Single-head attention](attention.csv) | 2-14 | 24 |
-| [Recurrence and cross-attention](recurrence.csv) | 17-29 | 30 |
-| [Transformer blocks](blocks.csv) | 32-42 | 28 |
-| [Positions and decoding](positions.csv) | 45-53 | 19 |
-| [Exact attention in tiles](tiles.csv) | 56-61 | 11 |
+| [Single-head attention](attention.csv) | 2-16 | 24 |
+| [Recurrence and cross-attention](recurrence.csv) | 19-31 | 30 |
+| [Transformer blocks](blocks.csv) | 34-44 | 28 |
+| [Positions and decoding](positions.csv) | 47-55 | 19 |
+| [Exact attention in tiles](tiles.csv) | 58-63 | 12 |
 
 For entries without a numbered chapter consult Appendix A of Berlyand and Jabin, the correction sheet or the [versioned papers](papers.csv). The [correction register](../config/errata.json) distinguishes official errata from editorial conjectures.
 

@@ -2,8 +2,8 @@ lesson,idea,source,chapter,pdf_page,printed_page,locator,role,check
 1,Reading source records,aggarwal,12,457,443,Section 12.2.4 / Fig. 12.5,motivation,Compare the encoder states accessible to the two decoders
 1,Query key value distinction,prince,12,225,211,Section 12.2 / Fig. 12.3,mechanism,Recover the first output by hand
 2,Scaled scores,bishop,12,382,366,Section 12.1.5 / Eq. 12.14,row tokens,Match PyTorch forward pass and gradients
-3,Column tokens,prince,12,228,214,Section 12.3.2 / Eq. 12.9,translation,Transpose all three projections and test a rectangular input
-3,Row convention,bishop,12,382,366,Section 12.1.5 / Eq. 12.14,translation,Transpose the product and track the normalization axis
+3,Column tokens,prince,12,228,214,Section 12.3.2 / Eq. 12.9,translation,Transpose all three affine projections and test a rectangular mask
+3,Row convention,bishop,12,382,366,Section 12.1.5 / Eq. 12.14,translation,Track the key axis and compare score gaps under shared shifts
 4,Variance of the score,bishop,12,420,404,Exercise 12.4,derivation,Identify which independence hypotheses delete the cross terms
 4,Softmax sensitivity,prince,12,253,239,Problem 12.4,extension,Check derivative for two keys and a shared shift
 4,Scaling factor,bishop,12,382,366,Section 12.1.5,derivation,Check why the denominator depends on the key width

@@ -79,3 +79,27 @@ def test_euler_exact_uniform_case():
 def test_lab_matches_lesson():
     lab = run()
     close(lab["Y"], head(*example())[1])
+
+
+@pytest.mark.parametrize("masked", [False, True])
+def test_affine_bias_gradients(masked):
+    q, k, v = example()
+    q = q[:2]
+    mask = torch.tensor([[True, True, False], [False, True, True]]) if masked else None
+    biases = tuple(q.new_tensor(b, requires_grad=True) for b in ([1., 0.], [.5, -2.], [1.]))
+    bq, bk, bv = biases
+    a, y = head(q+bq, k+bk, v+bv, mask)
+    base, read = head(q+bq, k, v, mask)
+    close(a, base)
+    close(y, read+1)
+    if not masked:
+        close(a, q.new_tensor([[4., 1., 4.], [2., 2., 4.]]) / q.new_tensor([[9.], [8.]]))
+        close(read[:, 0], q.new_tensor([4., 4.5]))
+        close((a @ v.new_tensor([[2.], [4.], [9.]]))[0, 0], q.new_tensor(16/3))
+    ref = F.scaled_dot_product_attention(q+bq, k+bk, v+bv, attn_mask=mask)
+    close(y, ref)
+    probe = y.new_tensor([[2.], [-1.]])
+    got = torch.autograd.grad(y, biases, probe)
+    close(got, torch.autograd.grad(ref, biases, probe))
+    close(got[1], torch.zeros_like(bk))
+    close(got[2], probe.sum(0))

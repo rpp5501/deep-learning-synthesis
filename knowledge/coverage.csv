@@ -51,11 +51,11 @@ aggarwal,12,exercise,11,485,499,partial,ATTENTION/09-2,Scaling and saturation co
 aggarwal,12,exercise,12,485,499,deferred,,Combine spatial and channel attention
 aggarwal,12,exercise,13,485,499,extended,ATTENTION/10,Distinguish equivariant elements from invariant sets
 prince,12,equation,1,208,222,consolidated,BLOCKS/05,Shared affine and rectification in the token network
-prince,12,equation,2,208,222,partial,ATTENTION/02,Bias-free value projection and the role of output width
+prince,12,equation,2,208,222,partial,ATTENTION/02,Value shift derived in ATTENTION/03-3. Check affine projection against original
 prince,12,equation,3,208,222,complete,ATTENTION/02,Normalize a row and weight the values
-prince,12,equation,4,210,224,partial,ATTENTION/03,Transposition of projected inputs. Explicit query biases outstanding
+prince,12,equation,4,210,224,partial,ATTENTION/03,Query bias and score gaps derived. Source comparison pending
 prince,12,equation,5,210,224,complete,ATTENTION/06,Unscaled weights in the orthogonal case
-prince,12,equation,6,212,226,partial,ATTENTION/03,Column convention covered. Broadcast bias formula pending
+prince,12,equation,6,212,226,partial,ATTENTION/03,Both broadcast directions derived. Source comparison pending
 prince,12,equation,7,212,226,consolidated,ATTENTION/03,Recover the unscaled product by dropping the scalar division
 prince,12,equation,8,213,227,consolidated,ATTENTION/03,Same matrix rule with suppressed input dependence
 prince,12,equation,9,214,228,complete,ATTENTION/03,Translate the scaled column expression
@@ -73,7 +73,7 @@ prince,12,equation,20,239,253,extended,TILES/06,Compare exponential and feature 
 prince,12,figure,1,209,223,consolidated,ATTENTION/01,Visualize the contributions of one read
 prince,12,figure,2,210,224,partial,ATTENTION/02,Three-record weights shown. Routing sparsity comparison pending
 prince,12,figure,3,211,225,consolidated,ATTENTION/02,Show weights and numerical reads together
-prince,12,figure,4,212,226,partial,ATTENTION/03,Matrix translation proved. Full shape diagram outstanding
+prince,12,figure,4,212,226,partial,ATTENTION/03,Rectangular projection diagram added. Check figure scope against original
 prince,12,figure,5,213,227,partial,POSITION/01,Pairs derived. Encoding grid not yet shown
 prince,12,figure,6,215,229,partial,BLOCKS/08,Head contributions shown. General projection wiring pending
 prince,12,figure,7,216,230,partial,BLOCKS/08-2,Normalization paths shown. Full two-branch stack diagram pending

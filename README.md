@@ -1,6 +1,6 @@
 # Deep Learning Synthesis
 
-[Read the book · 72 pages](docs/book.pdf) · [Review from memory · 7 pages](docs/review.pdf) · [Open the five PyTorch labs](notebooks/)
+[Read the book · 74 pages](docs/book.pdf) · [Review from memory · 7 pages](docs/review.pdf) · [Open the five PyTorch labs](notebooks/)
 
 An attention head reads three values, 2, 4 and 6. It returns 4. Did it copy the middle value? Change only the 6 to a 9 and predict the new answer. Two heads can agree on the original input and disagree on the change.
 
@@ -29,18 +29,20 @@ Each part ends with five questions. Write down your answers before turning to th
 
 | Chapter pages | What to work out | Questions | CPU notebook |
 | --- | --- | --- | --- |
-| 2-16 | What can a single head read? When does order matter? | p. 15 | [01 · Attention](notebooks/01-attention.ipynb) |
-| 17-31 | Can two messages leave the same final state? Can cross-attention tell them apart? | p. 30 | [02 · Recurrence](notebooks/02-recurrence.ipynb) |
-| 32-44 | What survives mixing two heads, adding a residual and normalizing? | p. 43 | [03 · Transformer blocks](notebooks/03-blocks.ipynb) |
-| 45-55 | Why does reusing the right keys at the wrong positions give the wrong answer? | p. 54 | [04 · Positions and decoding](notebooks/04-decoding.ipynb) |
-| 56-63 | How can we merge two partial reads and recover a gradient? | p. 62 | [05 - Tiled attention](notebooks/05-tiles.ipynb) |
+| 2-18 | What can a single head read? When does order matter? | p. 17 | [01 · Attention](notebooks/01-attention.ipynb) |
+| 19-33 | Can two messages leave the same final state? Can cross-attention tell them apart? | p. 32 | [02 · Recurrence](notebooks/02-recurrence.ipynb) |
+| 34-46 | What survives mixing two heads, adding a residual and normalizing? | p. 45 | [03 · Transformer blocks](notebooks/03-blocks.ipynb) |
+| 47-57 | Why does reusing the right keys at the wrong positions give the wrong answer? | p. 56 | [04 · Positions and decoding](notebooks/04-decoding.ipynb) |
+| 58-65 | How can we merge two partial reads and recover a gradient? | p. 64 | [05 - Tiled attention](notebooks/05-tiles.ipynb) |
 
-Pages 64-65 are a delayed assessment and its key. Allow 15 minutes after a day away. Pages 66-72 also appear in the standalone review. Cover each answer and reconstruct the argument.
+Pages 66-67 are a delayed assessment and its key. Allow 15 minutes after a day away. Pages 68-74 also appear in the standalone review. Cover each answer and reconstruct the argument.
 
-### Two experiments worth trying
+### Three experiments worth trying
 
-- **Page 39**. Drop the head with nonuniform weights. Its contribution to the projected update is nonzero, but the entire Post-LN block gives the same answer. Change one entry of the projection in Lab 03 to break the cancellation.
-- **Page 60**. Recover the score gradient after discarding the probabilities. Lab 05 compares a [tiled forward and backward implementation](scripts/tiled.py) with dense autograd. The Python loops teach the algebra of first derivatives. They do not measure GPU performance.
+- **Pages 5–6**. Add the same vector to both queries. Compare their weights before checking the reads. Lab 01 repeats the test with a rectangular mask.
+
+- **Page 41**. Drop the head with nonuniform weights. Its contribution to the projected update is nonzero, but the entire Post-LN block gives the same answer. Change one entry of the projection in Lab 03 to break the cancellation.
+- **Page 62**. Recover the score gradient after discarding the probabilities. Lab 05 compares a [tiled forward and backward implementation](scripts/tiled.py) with dense autograd. The Python loops teach the algebra of first derivatives. They do not measure GPU performance.
 
 ## Follow a reference
 

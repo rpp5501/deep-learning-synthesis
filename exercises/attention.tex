@@ -12,7 +12,7 @@ A decoder asks two questions about five source tokens. Keys and queries have fou
 
 \topic{3. Detect a misleading test}
 
-A developer accidentally replaces every attention row with a uniform distribution. Would the first output of the running example detect the error? Design a test using a one-unit perturbation of a single value that detects the mistake from the first output alone. Keep scores fixed.
+A developer accidentally replaces every attention row with a uniform distribution. Would the first output of the running example detect the error? Design a test using a one-unit perturbation of a single value that detects the mistake from the first output alone. Keep scores fixed. Then use values $(2,4,9)$. Predict the first read before and after adding $(1,0)$ to both queries.
 
 \topic{4. Move the mask}
 
@@ -40,7 +40,7 @@ With column tokens, the projections are $4\times2$, $4\times5$ and $3\times5$. T
 
 \topic{3. Make the two models disagree}
 
-Both first outputs equal 4. Raise the middle value from 4 to 5. The true head now reads $4+1/5=4.2$. The uniform head reads $4+1/3$. This test isolates the coefficient of the middle value.
+Both first outputs equal 4. Raise the middle value from 4 to 5. The true head now reads $4+1/5=4.2$. The uniform head reads $4+1/3$. This test isolates the coefficient of the middle value. With 9 last, add three times the last weight to 4. The reads are $4+3(2/5)=5.2$ and $4+3(4/9)=16/3$.
 
 \topic{4. A mask is a relation}
 

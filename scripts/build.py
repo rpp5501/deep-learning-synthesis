@@ -95,7 +95,10 @@ def render(page, number, edition):
     label(LEFT+WIDTH-extent(tag,8.6,True,False), 29, tag, 8.6, TEAL, True)
     bar(LEFT, 48, WIDTH, 1, TEAL)
     label(LEFT, 66, title, 21, bold=True)
-    top = 107
+    compact = tag.replace(" ", "") in {"ATTENTION/03-2", "ATTENTION/03-3", "RECALL/01",
+                                       "PRACTICE/01", "SOLUTIONS/01"}
+    size, leading = (10.5, 14) if compact else (10.9, 16)
+    top = 99 if compact else 107
     credit = None
     for block in page[1:]:
         s = " ".join(block.split())
@@ -131,10 +134,10 @@ def render(page, number, edition):
                 top += 15
             top += 24
         else:
-            for row in lines(s, WIDTH, 10.9, True):
-                label(LEFT, top, row, 10.9, serif=True)
-                top += 16
-            top += 8
+            for row in lines(s, WIDTH, size, True):
+                label(LEFT, top, row, size, serif=True)
+                top += leading
+            top += 6 if compact else 8
     if not credit:
         raise ValueError("Missing source or exercise note: " + title)
     notes = list(lines(credit, WIDTH, 8.5, False))

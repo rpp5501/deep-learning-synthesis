@@ -1,9 +1,10 @@
 """Validate the source-first inventory against its declared scope and print its gaps."""
 import argparse
+import re
 from collections import Counter
 
 from scripts.build import contents
-from scripts.references import BOOKS, rows
+from scripts.references import BOOKS, PARTS, ROOT, rows
 
 # Independently counted endpoints. Dropping a CSV row must fail even when the
 # corresponding lesson and every other citation still render correctly.
@@ -56,12 +57,22 @@ def validate(records, pages):
     return Counter(r["status"] for r in records)
 
 
+def check_reading_map(text):
+    counts = {part: len(rows(part)) for part in PARTS}
+    listed = re.findall(r"\]\(([\w-]+)\.csv\) \| [^|]+ \| (\d+) \|", text)
+    if [(name, int(n)) for name, n in listed] != list(counts.items()):
+        raise ValueError(f"Stale passage table, expected {counts}")
+    if f"to {sum(counts.values())} source entries" not in text:
+        raise ValueError("Stale passage total")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--gaps", action="store_true", help="List partial and deferred items")
     args = parser.parse_args()
     pages = contents("book")
     records = rows("coverage")
+    check_reading_map((ROOT / "knowledge/README.md").read_text(encoding="utf8"))
     counts = validate(records, pages)
     print(f"{len(records)} items within the declared scope")
     for status in STATUSES:

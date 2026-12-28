@@ -22,7 +22,33 @@ def plot(name, path):
 
     q, k, v = example()
     a, y = head(q, k, v)
-    if name == "read":
+    if name == "bias":
+        label(.05, 1.93, "A   COPY DOWN ROWS", TEAL, 11, "bold", "left")
+        label(3.38, 1.93, "B   FIRST QUERY  /  MASS BY VALUE", TEAL, 11, "bold", "left")
+        ax.axvline(3.2, color="#b7ccca", lw=1)
+        for i, (symbol, n, d) in enumerate([("Q", 2, 2), ("K", 3, 2), ("V", 3, 1)]):
+            x = .55 + i
+            label(x, 1.6, rf"$b_{symbol.lower()}$  1×{d}", INK, 11)
+            for j in range(d):
+                left = x + (j-d/2)*.28
+                ax.add_patch(Rectangle((left,1.31),.25,.14,color=GOLD))
+                for r in range(n):
+                    ax.add_patch(Rectangle((left,.86-r*.21),.25,.17,fc=PALE,ec=TEAL))
+            label(x, 1.16, "↓", GOLD, 14)
+            label(x, .21, f"{symbol}  {n}×{d}", INK, 11, "bold")
+        for j in range(3):
+            label(4.58+.79*j, 1.56, str(int(v[j,0])), INK, 11, "bold")
+        label(6.83, 1.56, "read", INK, 11)
+        for i, query in enumerate([q[:1], 2*q[:1]]):
+            weights, read = head(query, k, v)
+            y0 = 1.17 - .65*i
+            label(3.82, y0, ["(1, 0)", "(2, 0)"][i], INK, 12)
+            for j, mass in enumerate(weights[0].tolist()):
+                x = 4.58 + .79*j
+                label(x, y0, f"{mass:.3f}", INK, 11)
+                ax.add_patch(Rectangle((x-.32,y0-.26),1.44*mass,.10,fc=[TEAL,GOLD][i]))
+            label(6.83, y0, f"{read.item():.0f}", INK, 15, "bold")
+    elif name == "read":
         for i, name_ in enumerate(["RECORD", "WEIGHT", "VALUE", "CONTRIBUTION"]):
             label([.58, 1.83, 3.03, 4.55][i], 1.90, name_, TEAL, 9, "bold")
         for i, h in enumerate([1.49, .94, .39]):

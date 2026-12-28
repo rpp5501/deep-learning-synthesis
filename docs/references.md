@@ -25,12 +25,12 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
-| [Prince 214](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=228) | 228 | Section 12.3.2 / Eq. 12.9 | **Column tokens** · Transpose all three projections and test a rectangular input |
-| [Bishop 366](https://doi.org/10.1007/978-3-031-45468-4_12) | 382 | Section 12.1.5 / Eq. 12.14 | **Row convention** · Transpose the product and track the normalization axis |
+| [Prince 214](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=228) | 228 | Section 12.3.2 / Eq. 12.9 | **Column tokens** · Transpose all three affine projections and test a rectangular mask |
+| [Bishop 366](https://doi.org/10.1007/978-3-031-45468-4_12) | 382 | Section 12.1.5 / Eq. 12.14 | **Row convention** · Track the key axis and compare score gaps under shared shifts |
 
 ## Attention 04
 
-**5 · Why a square root?**
+**7 · Why a square root?**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -41,7 +41,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Attention 05
 
-**6 · When order matters**
+**8 · When order matters**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -50,7 +50,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Attention 06
 
-**7 · Does orthogonality imply copying?**
+**9 · Does orthogonality imply copying?**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -61,7 +61,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Attention 07
 
-**8 · A readout becomes a velocity**
+**10 · A readout becomes a velocity**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -69,7 +69,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Attention 08
 
-**9 · Which directions carry variance?**
+**11 · Which directions carry variance?**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -77,7 +77,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Attention 09
 
-**10 · All the slopes of one row**
+**12 · All the slopes of one row**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -86,7 +86,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Attention 10
 
-**12 · Two independent permutations**
+**14 · Two independent permutations**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -96,7 +96,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Attention 11
 
-**13 · Do the particles stay finite?**
+**15 · Do the particles stay finite?**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -105,7 +105,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Recurrence 01
 
-**17 · What survives the last step?**
+**19 · What survives the last step?**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -114,7 +114,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Recurrence 02
 
-**18 · Count every use of a weight**
+**20 · Count every use of a weight**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -125,7 +125,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Recurrence 03
 
-**19 · Can the receiver choose to keep?**
+**21 · Can the receiver choose to keep?**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -135,7 +135,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Recurrence 04
 
-**20 · A decoder with one clue**
+**22 · A decoder with one clue**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -145,7 +145,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Recurrence 05
 
-**21 · Add the question to the key**
+**23 · Add the question to the key**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -155,7 +155,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Recurrence 06
 
-**22 · Two questions, three records**
+**24 · Two questions, three records**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -166,7 +166,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Recurrence 07
 
-**23 · Which quantity did you change?**
+**25 · Which quantity did you change?**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -175,7 +175,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Recurrence 08
 
-**24 · Which way do the arrows run?**
+**26 · Which way do the arrows run?**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -186,7 +186,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Recurrence 09
 
-**26 · Where does a gate act?**
+**28 · Where does a gate act?**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -196,7 +196,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Recurrence 10
 
-**28 · Which path carries the change?**
+**30 · Which path carries the change?**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -205,7 +205,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Blocks 01
 
-**32 · Two ways to get four**
+**34 · Two ways to get four**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -215,7 +215,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Blocks 02
 
-**33 · Where the heads meet**
+**35 · Where the heads meet**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -229,7 +229,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Blocks 03
 
-**34 · Can two heads become one?**
+**36 · Can two heads become one?**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -239,7 +239,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Blocks 04
 
-**35 · What does a token keep?**
+**37 · What does a token keep?**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -248,7 +248,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Blocks 05
 
-**36 · One network at every token**
+**38 · One network at every token**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -258,7 +258,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Blocks 06
 
-**37 · Move the normalization**
+**39 · Move the normalization**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -267,7 +267,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Blocks 07
 
-**38 · What can a skip path guarantee?**
+**40 · What can a skip path guarantee?**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -276,7 +276,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Blocks 08
 
-**39 · Which head can the block see?**
+**41 · Which head can the block see?**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -286,7 +286,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Blocks 09
 
-**41 · Three ways a row can move**
+**43 · Three ways a row can move**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -294,7 +294,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Blocks 10
 
-**42 · Can coordinates be identified?**
+**44 · Can coordinates be identified?**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -303,7 +303,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Position 01
 
-**45 · How a token knows its place**
+**47 · How a token knows its place**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -313,7 +313,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Position 02
 
-**46 · Rotate the question and the key**
+**48 · Rotate the question and the key**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -321,7 +321,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Position 03
 
-**47 · One head, now in order**
+**49 · One head, now in order**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -330,7 +330,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Decoding 01
 
-**48 · Which work can we keep?**
+**50 · Which work can we keep?**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -339,7 +339,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Decoding 02
 
-**49 · A mask with a moving origin**
+**51 · A mask with a moving origin**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -348,7 +348,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Decoding 03
 
-**50 · What fits in the cache?**
+**52 · What fits in the cache?**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -357,7 +357,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Decoding 04
 
-**51 · One clock per feature pair**
+**53 · One clock per feature pair**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -367,7 +367,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Decoding 05
 
-**52 · Read a mask as a derivative**
+**54 · Read a mask as a derivative**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -376,7 +376,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Decoding 06
 
-**53 · How often do the bytes move?**
+**55 · How often do the bytes move?**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -385,7 +385,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Tiles 01
 
-**56 · A row too long to keep**
+**58 · A row too long to keep**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -394,7 +394,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Tiles 02
 
-**57 · Change the ruler, keep the read**
+**59 · Change the ruler, keep the read**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -402,7 +402,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Tiles 03
 
-**58 · Can two workers merge answers?**
+**60 · Can two workers merge answers?**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -411,7 +411,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Tiles 04
 
-**59 · Which arrays have to exist?**
+**61 · Which arrays have to exist?**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -421,7 +421,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Tiles 05
 
-**60 · Rebuild a probability on demand**
+**62 · Rebuild a probability on demand**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
@@ -430,7 +430,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 ## Tiles 06
 
-**61 · When does the kernel change?**
+**63 · When does the kernel change?**
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |

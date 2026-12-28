@@ -18,6 +18,10 @@ Use rows $(1,0)$, $(0,1)$ and $(1,1)$ for $X$. Set $Q=X$, $K=(\sqrt{2}\ln 2)X$ a
 
 \chart{weights}
 
+\topic{Which bias uses the row sum?}
+
+A shared value shift passes through because $A\mathbf{1}_M=\mathbf{1}_N$. A key shift cancels in score gaps. A query shift can change them.
+
 \topic{Why does the score use a square root?}
 
 For mutually independent, centered entries of unit variance, each product has variance one. Variances of the $d_k$ independent products add. The unscaled score standard deviation is $\sqrt{d_k}$. Correlated queries and keys can violate the argument.

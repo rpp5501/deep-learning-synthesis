@@ -1,6 +1,6 @@
 import pytest
 
-from scripts.audit import validate
+from scripts.audit import check_reading_map, validate
 from scripts.build import contents, read_pages
 from scripts.references import MANIFEST, PARTS, ROOT, reading_map, rows
 
@@ -33,3 +33,12 @@ def test_manuscript_and_manifest_agree():
             if block.startswith(r"\chart{")}
     assert set(declared) == used
     assert len(declared) == len(used)
+
+
+def test_reading_map_counts():
+    text = (ROOT / "knowledge/README.md").read_text(encoding="utf8")
+    check_reading_map(text)
+    with pytest.raises(ValueError, match="passage total"):
+        check_reading_map(text.replace("source entries", "extra source entries"))
+    with pytest.raises(ValueError, match="passage table"):
+        check_reading_map(text.replace("(tiles.csv)", "(missing.csv)"))

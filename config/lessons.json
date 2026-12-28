@@ -97,6 +97,7 @@
       "topics": [
         "ATTENTION/03",
         "ATTENTION/02",
+        "ATTENTION/03-3",
         "ATTENTION/04"
       ],
       "sources": [
@@ -202,7 +203,8 @@
     "attention": [
       "weights",
       "norms",
-      "read"
+      "read",
+      "bias"
     ],
     "decoding": [
       "rotation",
