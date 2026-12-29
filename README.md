@@ -87,6 +87,8 @@ For a reflowable edition, run `python scripts/build.py --pandoc` with Pandoc 3.1
 
 The exporter expands the lesson macros and checks the number of formulas, headings and figures. Use the browser print dialog for a paper copy. Choose A4, disable browser headers and footers, and enable backgrounds for the tinted boxes. Browser fonts and scaling can change pagination. The PDFs in `docs/` use the portable renderer for fixed page numbers and source navigation.
 
+Choose Light, Dark mode, Nord Grey or Neon from the Theme selector in the contents panel of either HTML edition or the compact interactive edition. The setting is remembered where browser storage is available. Figures keep their original colors on white in dark themes; printing always uses the light layout.
+
 ## Compact annotated textbook
 
 After both public builds, run `python -m scripts.compact` from the root. This optional step uses a local Chromium browser for print layout. Set `BOOK_BROWSER` to its executable if detection fails. The checked build used Edge on Windows with Times New Roman, Arial and Cambria Math. Fonts and browser versions can change page breaks.

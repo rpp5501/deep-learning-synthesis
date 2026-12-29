@@ -83,12 +83,18 @@ def export(edition, blocks, current, pages, lessons, out):
     if images != source.count(r"\includegraphics{"):
         raise ValueError("An image was not embedded")
 
-    style = (ROOT / "config/reading.css").read_text(encoding="utf8")
+    style = "\n".join((ROOT / "config" / name).read_text(encoding="utf8")
+                      for name in ("reading.css", "themes.css"))
+    themes = (ROOT / "config/themes.js").read_text(encoding="utf8")
     title = "From memory to attention" if edition == "book" else "Recall sheets"
     parts = ['<!doctype html><html lang="en"><head><meta charset="utf-8">',
              '<meta name="viewport" content="width=device-width, initial-scale=1">',
              f'<title>{title} | Deep Learning Synthesis</title><style>{style}</style></head>',
              '<body><nav id="contents"><strong>DEEP LEARNING &nbsp; / &nbsp; VOL. II</strong>',
+             '<label class="theme-picker" hidden>Theme <select id="reader-theme">'
+             '<option value="light">Light</option><option value="dark">Dark mode</option>'
+             '<option value="nord">Nord Grey</option><option value="neon">Neon</option>'
+             '</select></label>',
              f'<details><summary>{title} &middot; Contents</summary><ol>']
     for tag, (n, heading) in current.items():
         parts.append(f'<li><a href="#p{n}">{escape(heading)}</a></li>')
@@ -123,7 +129,7 @@ def export(edition, blocks, current, pages, lessons, out):
             elif tag == answers:
                 actions.append(f'<a href="#p{pages[questions][0]}">Questions</a>')
         parts.append('<footer>' + ' &middot; '.join(actions) + '</footer></article>')
-    parts.append('</main></body></html>')
+    parts.append(f'</main><script>{themes}</script></body></html>')
     path = out / (edition + ".html")
     path.write_text("\n".join(parts), encoding="utf8", newline="\n")
     print(path.name, len(current), "sections,", expected_math, "formulas,", images, "figures")

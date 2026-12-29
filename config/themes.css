@@ -1,0 +1,54 @@
+/* Screen-only palettes. Never recolor the mathematical figures or the printed edition. */
+.theme-picker{display:none}
+@media screen{
+ :root{
+  --theme-control-bg:#f1f6f4;--theme-control-text:#163c49;--theme-control-line:#bdcecc;
+ }
+ :root[data-theme="dark"]{
+  color-scheme:dark;
+  --theme-bg:#12161c;--theme-paper:#1b2027;--theme-nav:#171c22;
+  --theme-ink:#e3e8ec;--theme-heading:#f3f6f9;--theme-accent:#8dded5;
+  --theme-hover:#ffd1a1;--theme-muted:#b3c0cd;--theme-box:#28333d;
+  --theme-line:#8295a4;--theme-callout:#f3ba91;
+ }
+ :root[data-theme="nord"]{
+  color-scheme:dark;
+  --theme-bg:#2e3440;--theme-paper:#3b4252;--theme-nav:#343b49;
+  --theme-ink:#e5e9f0;--theme-heading:#eceff4;--theme-accent:#98d0df;
+  --theme-hover:#ebcb8b;--theme-muted:#c7d1df;--theme-box:#434c5e;
+  --theme-line:#929eb2;--theme-callout:#eac5a2;
+ }
+ :root[data-theme="neon"]{
+  color-scheme:dark;
+  --theme-bg:#080e17;--theme-paper:#101a29;--theme-nav:#0c1420;
+  --theme-ink:#e3edf5;--theme-heading:#f4f8ff;--theme-accent:#73ffd7;
+  --theme-hover:#f3b4ff;--theme-muted:#a8c4d2;--theme-box:#1b2b3a;
+  --theme-line:#63a0ab;--theme-callout:#f6a9dc;
+ }
+ .theme-picker:not([hidden]){display:flex;align-items:center;gap:.4rem .65rem;flex-wrap:wrap;margin:.9rem 0 .55rem;color:inherit;font:600 .8rem/1.4 system-ui,sans-serif}
+ .theme-picker select{font:inherit;min-width:0;max-width:100%;padding:.38rem .5rem;border:1px solid var(--theme-control-line);border-radius:4px;background:var(--theme-control-bg);color:var(--theme-control-text)}
+ .theme-picker select:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+ :root[data-theme]:not([data-theme="light"]){
+  --theme-control-bg:var(--theme-box);--theme-control-text:var(--theme-ink);--theme-control-line:var(--theme-line);
+  background:var(--theme-bg);accent-color:var(--theme-accent);
+ }
+ :root[data-theme]:not([data-theme="light"]) body{background:var(--theme-bg);color:var(--theme-ink)}
+ :root[data-theme]:not([data-theme="light"]) article{background:var(--theme-paper)}
+ :root[data-theme]:not([data-theme="light"]) nav{background:var(--theme-nav);border-color:var(--theme-line)}
+ :root[data-theme]:not([data-theme="light"]) h1{color:var(--theme-heading)}
+ :root[data-theme]:not([data-theme="light"]) :is(h2,a,nav,header,footer,summary){color:var(--theme-accent)}
+ :root[data-theme]:not([data-theme="light"]) :is(header,footer){border-color:var(--theme-line)}
+ :root[data-theme]:not([data-theme="light"]) a:is(:hover,:focus-visible){color:var(--theme-hover)}
+ :root[data-theme]:not([data-theme="light"]) :is(blockquote,details.notes,details.experiment){background:var(--theme-box);border-color:var(--theme-accent);color:var(--theme-ink)}
+ :root[data-theme]:not([data-theme="light"]) :is(article>p.credit,article>p.credit em,article>p:last-of-type>em:only-child){color:var(--theme-muted)}
+ :root[data-theme]:not([data-theme="light"]) aside{border-color:var(--theme-callout)}
+ :root[data-theme]:not([data-theme="light"]) aside strong{color:var(--theme-callout)}
+ :root[data-theme]:not([data-theme="light"]) p.point::first-letter{color:var(--theme-accent)}
+ :root[data-theme]:not([data-theme="light"]) article:target header{border-color:var(--theme-callout)}
+ :root[data-theme]:not([data-theme="light"]) input[type=range]{accent-color:var(--theme-accent)}
+ :root[data-theme]:not([data-theme="light"]) .contents-resizer::after{background:var(--theme-line)}
+ :root[data-theme]:not([data-theme="light"]) :is(.contents-resizer:hover,.contents-resizer:focus-visible,.resizing-contents .contents-resizer){background:var(--theme-box)}
+ :root[data-theme]:not([data-theme="light"]) .contents-resizer:focus-visible::after{background:var(--theme-accent)}
+ :root[data-theme]:not([data-theme="light"]) img{background:white;border:1px solid var(--theme-line);border-radius:4px;filter:none}
+ :root[data-theme]:not([data-theme="light"]) ::selection{background:var(--theme-accent);color:var(--theme-bg)}
+}
