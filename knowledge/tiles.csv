@@ -2,7 +2,7 @@ lesson,idea,source,chapter,pdf_page,printed_page,locator,role,check
 1,Safe exponentiation,online,,2,2,Algorithm 2,mechanism,Add 1000 to every score
 1,Weighted sum,dao,,5,5,Algorithm 1,adaptation,Split a row after the first key
 2,Online normalizer,online,,3,3,Algorithm 3 and Theorem 1,derivation,Halve the previous mass and numerator
-3,Associative reduction,online,,4,4,Equation 3,extension,Merge disjoint summaries in two orders
+3,Associative reduction,online,,4,4,Equations 3-4,extension,Merge disjoint summaries in two orders
 3,Masked tiles,dao,,5,5,Algorithm 1,original extension,Delay the first visible key
 4,Work and workspace,dao,,5,5,Algorithm 1 and Theorem 1,analysis,Count tile elements and retained statistics
 4,Memory movement,dao,,6,6,Section 3.2,qualification,Distinguish capacity from traffic

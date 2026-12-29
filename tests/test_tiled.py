@@ -42,6 +42,16 @@ def test_ties_large_scores_and_empty_tiles():
     assert all(t.grad.isfinite().all() for t in (q, k, v))
 
 
+@pytest.mark.parametrize("cols", [1, 2])
+def test_unrepresentable_numerator(cols):
+    q = torch.zeros(1, 1, dtype=torch.float32)
+    k = q.repeat(2, 1)
+    v = torch.full_like(k, 2e38)
+    # Each term and the exact mean fit. The unnormalized sum does not.
+    with pytest.raises(ValueError, match="nonfinite weighted sum"):
+        tiled(q, k, v, cols=cols)
+
+
 def test_gradient_numerically():
     assert torch.autograd.gradcheck(lambda *args: tiled(*args, rows=1, cols=2), sample(2, 3))
 

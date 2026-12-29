@@ -12,7 +12,7 @@ lesson,idea,source,chapter,pdf_page,printed_page,locator,role,check
 4,Softmax sensitivity,prince,12,253,239,Problem 12.4,extension,Check derivative for two keys and a shared shift
 4,Scaling factor,bishop,12,382,366,Section 12.1.5,derivation,Check why the denominator depends on the key width
 4,Scaled scores,prince,12,228,214,Section 12.3.2,translation,Compare the scale in column notation
-5,Translations versus permutations,berlyand-jabin,11,139,130,Section 11.6 / Definition 11.6.1,analogy,Separate cyclic shifts from general permutations
+5,Translations versus permutations,berlyand-jabin,11,139,130,Definitions 11.6.1 and 11.6.2 through equation 11.45,extension,Compare adjacent sums with and without the pair across the boundary
 5,Permutation equivariance,prince,12,253,239,Problem 12.3,proof,Compare fixed and transported causal masks
 6,Orthogonal inputs,bishop,12,420,404,Exercise 12.3,correction,Compare equal norms with exponential growth
 6,Limit qualification,bishop-errata,,5,5,Correction to exercise 12.3,official correction,Separate convergence of weights and outputs

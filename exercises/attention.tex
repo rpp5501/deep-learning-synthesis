@@ -16,7 +16,7 @@ A developer accidentally replaces every attention row with a uniform distributio
 
 \topic{4. Move the mask}
 
-Reverse the order of our three records and retain a lower triangular mask. Compute all three outputs. Then reverse both axes of the mask as well. Which attention pattern have you created, and what outputs do you expect?
+Reverse the order of our three records and retain a lower triangular mask. Compute all three outputs. Then reverse both axes of the mask as well. Which pattern and outputs result? For the values 2, 4, 6, compare cyclic shifts of adjacent sums with and without the wraparound pair.
 
 \topic{5. Challenge / growth of the values}
 
@@ -48,9 +48,9 @@ Both first outputs equal 4. Raise the middle value from 4 to 5. The true head no
 
 \topic{4. A mask is a relation}
 
-After reversal, the values are 6, 4 and 2. The first output is 6. For the next query the two allowed exponentiated scores are both 2, giving 5. The last query still sees everything and reads 4. The result is $(6,5,4)$.
+After reversal, the first query reads 6. Equal scores give $(6+4)/2=5$ for the next query. The last sees all and reads 4. Reversing both mask axes gives upper triangular access and $(4.5,10/3,2)$.
 
-Reversing both mask axes gives an upper triangular pattern. Each query can see itself and all later positions. This preserves the original record pairs and gives the reversed old outputs $(4.5,10/3,2)$.
+The valid pair sums $(6,10)$ become $(8,6)$ after a cyclic input shift. Shifting the sums gives $(10,6)$. With the wraparound pair, $(6,10,8)$ becomes $(8,6,10)$.
 
 \topic{5. A sharp condition}
 

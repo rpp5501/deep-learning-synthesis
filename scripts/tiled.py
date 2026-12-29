@@ -48,6 +48,8 @@ class _Tiled(torch.autograd.Function):
                 maxima[i] = new
         if (mass == 0).any():
             raise ValueError("each query needs at least one key")
+        if not y.isfinite().all():
+            raise ValueError("nonfinite weighted sum before normalization")
         y.div_(mass)
         ctx.save_for_backward(q, k, v, mask, y, maxima, mass)
         ctx.layout = prefix, rows, cols
@@ -72,7 +74,7 @@ class _Tiled(torch.autograd.Function):
 
 
 def tiled(q, k, v, allowed=None, *, prefix=None, rows=32, cols=64):
-    """Return N x d_v. Use finite float32/64 inputs with representable products.
+    """Return N x d_v. Use finite float32/64 inputs with representable intermediate results.
 
     prefix=P selects j <= P+i for an append with M=P+N. An optional
     boolean mask further restricts the permitted pairs.

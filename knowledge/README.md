@@ -16,9 +16,9 @@ The [coverage inventory](coverage.csv) works from source item to destination. Ea
 | Status | Items | Meaning |
 | --- | ---: | --- |
 | Complete | 16 | The identified operation or argument is taught |
-| Extended | 49 | A derivation, test or qualification goes beyond it |
+| Extended | 50 | A derivation, test or qualification goes beyond it |
 | Consolidated | 10 | A shared treatment carries the idea |
-| Partial | 1 | A named part remains |
+| Partial | 0 | A named part remains |
 | Deferred | 19 | The topic is still outside these lessons |
 | Excluded | 0 | Requires an explicit reason for removal |
 
@@ -41,6 +41,14 @@ The [passage index](../docs/references.md) works back from lessons to 230 source
 | [Inference and long contexts](inference.csv) | 104–113 | 30 |
 
 For entries without a numbered chapter consult Appendix A of Berlyand and Jabin, the correction sheet or the [versioned papers](papers.csv). The [correction register](../config/errata.json) distinguishes official errata from editorial conjectures.
+
+## Required review before publication
+
+For each changed lesson compare the rendered, versioned originals and applicable corrections to the draft, figures, practice, solutions, recall and lab. Verify private copies against the edition pins. Check printed and physical page numbers separately. Record the compared pages, conclusions, unresolved differences and tests in a dated audit section. On a new chapter, verify its page offsets against the rendering before extending the offset table in [the checker](../scripts/source_review.py).
+
+Record each part, date, evidence heading and passage count in [the review ledger](source-review.json). Leave any unfinished review pending. Run `python -m scripts.source_review` and record the displayed public input digest only after reviewing the changes since the last accepted digest. Unchanged passages can retain their earlier evidence. Rebuild the reading guide and rerun the tests, labs, builds and navigation checks.
+
+CI rejects missing, pending or stale evidence. A matching digest identifies the reviewed inputs. The reviewer remains responsible for the comparison. Never commit private files, fingerprints of source copies or extracts.
 
 ## Limits of the map
 

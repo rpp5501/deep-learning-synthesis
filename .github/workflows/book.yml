@@ -34,6 +34,8 @@ jobs:
           curl -fsSL --retry 3 https://github.com/jgm/pandoc/releases/download/3.14/pandoc-3.14-linux-amd64.tar.gz -o "$RUNNER_TEMP/pandoc.tar.gz"
           tar -xzf "$RUNNER_TEMP/pandoc.tar.gz" -C "$RUNNER_TEMP" pandoc-3.14/bin/pandoc
           echo "$RUNNER_TEMP/pandoc-3.14/bin" >> "$GITHUB_PATH"
+      - name: Require current rendered source and errata reviews
+        run: python -m scripts.source_review
       - name: Run tests
         run: python -m pytest -q
       - name: Run all numbered labs
@@ -48,6 +50,15 @@ jobs:
           python scripts/build.py --pandoc
       - name: Check PDF and HTML navigation
         run: python scripts/check_navigation.py
+      - name: Compile native TeX drafts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends texlive-latex-recommended
+          mkdir -p build/latex
+          for edition in book review; do
+            pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build/latex "$edition.tex" > "build/latex/$edition.stdout" || { tail -50 "build/latex/$edition.stdout"; exit 1; }
+            grep "Output written on" "build/latex/$edition.stdout"
+          done
       - uses: actions/upload-artifact@v7
         with:
           name: book-and-review
@@ -58,3 +69,11 @@ jobs:
             build/review.pdf
             build/book.html
             build/review.html
+      - uses: actions/upload-artifact@v7
+        with:
+          name: native-tex-drafts
+          if-no-files-found: error
+          retention-days: 14
+          path: |
+            build/latex/book.pdf
+            build/latex/review.pdf

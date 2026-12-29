@@ -22,7 +22,7 @@ For any nonempty set $I$ of visible keys with finite scores, store
 m=\max_{j\in I}s_j,\quad d=\sum_{j\in I} e^{s_j-m},\quad z=\sum_{j\in I} e^{s_j-m} v_j .
 \]
 
-Every exponential lies in $(0,1]$ in real arithmetic and at least one is one. Hence $1\leq d\leq |I|$. The ratio $z/d$ is unchanged because both sums were scaled by $e^{-m}$. We store two scalars and one vector of width $d_v$ per query.
+Every exponential lies in $(0,1]$ in real arithmetic and at least one is one. Hence $1\leq d\leq |I|$. Scaling both sums by $e^{-m}$ preserves $z/d$. We store two scalars and one vector of width $d_v$ per query. Bounded weights still allow overflow in $z$. Two equal scores and two float32 values of $2\times10^{38}$ give a representable mean but an unrepresentable sum.
 
 \focus{Suppose a later key has twice the unshifted weight of the previous largest key. Before adding the newcomer, what should happen to the old $d$ and $z$?}
 

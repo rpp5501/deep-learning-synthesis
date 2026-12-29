@@ -1,24 +1,24 @@
 lesson,idea,source,chapter,pdf_page,printed_page,locator,role,check
-1,Adjacent merges,prince,12,231,217,Fig. 12.8 and Section 12.5.1,original corpus,Count four occurrences of g followed by o and update the length
+1,Adjacent merges,prince,12,231,217,Fig. 12.8 panels a to c and caption,original corpus,Count four occurrences of g followed by o and update the length
 1,Embedding lookup,prince,12,233,219,Fig. 12.9,translation,Transpose a one-hot lookup and count reserved rows under both rules
 2,Bag model,bishop,12,394,378,Eq. 12.28,derivation,Fit the five ordinary words at fixed lengths
 2,History length,bishop,12,395,379,Eqs. 12.31–32,parameter count,Sum conditional degrees of freedom and compare with shared rows
 2,Trigram correction,bishop-errata,,4,4,Page 379 after Eq. 12.32,official correction,Use both preceding words in the trigram conditional
 2,Fitted counts and endings,bishop,12,421,405,Exercises 12.11–13 and Eq. 12.46,proof and extension,Count only eligible histories and contrast normalized rows with eventual termination
 3,Chain rule,prince,12,236,222,Eq. 12.14,derivation,Factor a string into prefix conditionals
-3,End marker,prince,12,237,223,Eq. 12.15,variable length,Include the final STOP in the log loss
+3,Sequence likelihood,prince,12,237,223,Eq. 12.15 and Section 12.7.2,variable-length extension,Apply the fixed-length product to the sequence extended by STOP
 3,Shifted causal targets,prince,12,238,224,Fig. 12.12,batch construction,Identify eight scored positions and perturb a future token
 3,Vocabulary projection,bishop,12,399,383,Eq. 12.33,shape translation,Trace eight features into three logits per input
 4,Recurrent state,bishop,12,396,380,Fig. 12.13,algorithm,Carry the hidden state between successive inputs
 4,Feedback,bishop,12,397,381,Fig. 12.14,generation,Feed the previous draw back after START
 4,Sequence search,bishop,12,402,386,Section 12.3.2 and Eq. 12.34,branch comparison,Find the threshold where a greedy decision becomes optimal
 4,Sampling and greedy search,bishop,12,421,405,Exercises 12.14–15,original tree,Enumerate the four leaves and recover both conditionals
-4,Corrected winning sequence,bishop,12,422,406,Exercise 12.15 continuation,correction context,Distinguish the published correction from the original numerical example here
+4,Corrected winning sequence,bishop,12,422,406,Exercise 12.15 table and first sentence,editorial check,Check total mass before deriving conditionals. Renormalizing the printed entries still makes greedy choose BA
 4,Winning pair,bishop-errata,,5,5,Page 406 first line,official correction,Check the corrected token order BA
 5,Masked training,prince,12,234,220,Fig. 12.10,intervention,Change only the hidden label and rebuild the corrupted input
 5,Transfer,prince,12,235,221,Fig. 12.11,comparison,Choose between a summary vector and a shared per-token classifier
 5,Paired sequences,prince,12,240,226,Fig. 12.13,architecture,Separate bidirectional source and causal target paths
-5,Cross-attention,prince,12,241,227,Fig. 12.14,translation,Construct three queries and two source keys from different streams
+5,Cross-attention,prince,12,241,227,Fig. 12.14 and closing paragraph of Section 12.8,scaled row translation,Transpose the source-key by target-query grid and apply the chapter scale
 5,Pretraining objectives,prince,12,253,239,Problem 12.6,original tasks,Distinguish reconstruction from discrimination and control two shortcuts
 5,Recurrent language model,aggarwal,8,287,271,Fig. 8.4,adaptation,Place a separator between the source and target
 5,Translation data,aggarwal,8,320,304,Exercises 7 and 11,training recipe,Initialize from monolingual fits and align each next-token label

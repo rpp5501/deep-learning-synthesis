@@ -36,7 +36,7 @@ With $r=1/\sqrt{2}$ the normalized values are $-2r,2r,0$. Their mean vanishes, s
 
 \topic{Follow the selective head}
 
-Removing its first-row contribution $(u,u)$ changes the raw Pre-LN residual by $(-u,-u)$. The next normalized branch cannot see this shift. The final raw output retains the change. With the original three rows, the largest absolute change is $6/(7\sqrt{2})$, about 0.606.
+Removing the selective head’s first-row contribution $(u,u)$ changes the raw Pre-LN residual by $(-u,-u)$. The next normalized branch cannot see this shift. The final raw output retains the change. With the original three rows, the largest absolute change is $6/(7\sqrt{2})$, about 0.606.
 
 A final layer normalization erases that difference. The same conclusion holds through any intervening stack satisfying the shift identity in Blocks 07. A readout of the unnormalized stream could still detect it.
 
@@ -96,7 +96,7 @@ With one bias-free head and a frozen attention matrix, the block from input row 
 
 Replace $K_2$ by $K_1$. Will token one reveal the change? What about token two?
 
-Prince stacks the heads vertically. Transpose each affine map as in Attention 03. His heads have separate weights and biases. Its tokens now run down the rows, so we join the heads horizontally and transpose the final projection too.
+Prince stacks the heads vertically. Transpose each affine map as in Attention 03. Each head has its own weights and biases. With tokens in rows, join the heads horizontally and transpose the final projection too.
 
 • Use the rows $(1,0),(0,1),(1,1)$ of $X$. Set $c=\sqrt{2}\ln 2$. Both heads see every key. Use no biases in attention and no dropout.
 
@@ -122,7 +122,7 @@ With unit gains, zero offsets and $\epsilon=1/4$, centering gives $(-5,5)/2$ and
 z+F(z)=(2t,t),\qquad L_2(2t,t)=\frac{5}{\sqrt{51}}(1,-1).
 \]
 
-\focus{In head two only the second of these queries detects tying. Its weights change from $(4,1,4)/9$ to $(2,1,2)/5$. Its read rises from $23/9$ to $13/5$.}
+\focus{Of the first two queries in head two, only the second detects tying. Its weights change from $(4,1,4)/9$ to $(2,1,2)/5$. Its read rises from $23/9$ to $13/5$.}
 
 \credit{Prince, pp. 214–216. Bishop and Bishop, pp. 367–371. Original trace and diagram. Lab 03.}
 

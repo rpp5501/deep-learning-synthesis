@@ -16,10 +16,10 @@ lesson,idea,source,chapter,pdf_page,printed_page,locator,role,check
 4,Architecture comparison,xiong,,4,4,Table 1,control,Identify the normalization at the end of the stack
 4,Training qualifications,xiong,,5,5,Discussion of pre-normalization,scope,Distinguish a local identity from convergence claims
 5,RMS divisor,rms,,3,3,Eq. 4,derivation,Recover the mean square and test a constant row with a stabilizer
-5,Normalizing one record,aggarwal,8,296,282,Layer normalization and learned gains,contrast,Check which operation erases a common shift
-6,Batch statistics,aggarwal,8,295,281,Batch statistics across examples,contrast,Change one example and inspect the other normalized rows
-6,Featurewise gains,aggarwal,8,296,282,Gain and bias after normalization,model,Fix the original targets and refit only two coefficients per feature
-6,Rescaled training data,aggarwal,8,320,304,Exercise 9,worked extension,Compare full and subset scaling and two recenterings against least squares
+5,Normalizing one record,aggarwal,8,298,282,Section 8.3.1 single-instance statistics and Eq. 8.7,contrast,Check which operation erases a common shift
+6,Batch statistics,aggarwal,8,297,281,Section 8.3.1 opening paragraph on mini-batch statistics,contrast,Change one example and inspect the other normalized rows
+6,Featurewise gains,aggarwal,8,298,282,Gain and bias in Eq. 8.7,model,Fix the original targets and refit only two coefficients per feature
+6,Rescaled training data,aggarwal,8,320,304,Section 8.10 exercise 9,worked extension,Compare full and subset scaling and two recenterings against least squares
 7,Scaled cosine,qkn,,3,3,Eqs. 3–5,adaptation,Hold the scale fixed and bound a single visible probability
 8,Uniform directions,bishop,12,420,404,Exercise 12.8,assumptions,Identify the distribution of the second direction given the first
 8,Orthonormal basis,bishop,12,421,405,Exercise 12.8 continuation,proof and extension,Bound the tail and show why copied keys violate the hypothesis

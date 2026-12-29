@@ -209,17 +209,15 @@ Let $k=q$ with independent, standardized entries across coordinates. Now $\mathr
 
 \lesson{ATTENTION  /  05}{When order matters}
 
-A convolution invites a symmetry question. If we shift the input, does the output shift the same way? For attention without positional information, we can ask a stronger question. What happens under any reordering of tokens?
+Shift $(2,4,6)$ cyclically right to $(6,2,4)$. Do adjacent sums follow? We get $(8,6)$ where shifting $(6,10)$ gives $(10,6)$. Include the pair across the boundary and $(6,10,8)$ becomes $(8,6,10)$. Now each pair travels with its first entry, along a row or down a column.
 
-\topic{Claim and hypotheses}
+\topic{Can attention respect any reordering?}
 
 Use identical projection rules at every position, with no position features, fixed mask or stochastic operations. Let $P$ permute the rows of $X$. Then the output rows follow the same permutation.
 
 \[
 Y(PX)=P Y(X).
 \]
-
-\topic{Proof}
 
 The shared projections produce $PQ$, $PK$ and $PV$. The new scores are $PSP^\top$. The left factor permutes the queries. The right factor reorders the keys. Reordering a row leaves the sum of its exponentials unchanged, so each probability follows its key. The new weights are therefore $PAP^\top$. Since $P^\top P=I$,
 
@@ -235,7 +233,7 @@ Reverse the records but keep the mask fixed. The new first query can read only 6
 
 \focus{Equivariance moves the output with the input. Invariance leaves the output unchanged. Averaging all output rows turns the former into the latter here.}
 
-\credit{Berlyand and Jabin, section 11.6, pp. 129-131, on translation symmetry. Prince, problem 12.3, p. 239. The mask counterexample uses the running example.}
+\credit{Berlyand and Jabin, p. 130, equations 11.42-11.45. The pair sums illustrate the boundary case. Prince, problem 12.3, p. 239. The mask counterexample uses the running example.}
 
 \lesson{ATTENTION  /  06}{Does orthogonality imply copying?}
 

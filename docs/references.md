@@ -49,7 +49,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
-| [Berlyand & Jabin 130](https://doi.org/10.1515/9783112218211-011) | 139 | Section 11.6 / Definition 11.6.1 | **Translations versus permutations** · Separate cyclic shifts from general permutations |
+| [Berlyand & Jabin 130](https://doi.org/10.1515/9783112218211-011) | 139 | Definitions 11.6.1 and 11.6.2 through equation 11.45 | **Translations versus permutations** · Compare adjacent sums with and without the pair across the boundary |
 | [Prince 239](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=253) | 253 | Problem 12.3 | **Permutation equivariance** · Compare fixed and transported causal masks |
 
 ## Attention 06
@@ -238,7 +238,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
 | [Bishop 368](https://doi.org/10.1007/978-3-031-45468-4_12) | 384 | Paragraph before section 12.1.7 | **Value and output products** · Rescale a value projection and inversely rescale its output block |
-| [Bishop 404](https://doi.org/10.1007/978-3-031-45468-4_12) | 420 | Exercise 12.5 | **Rank limit** · Compare two scalar heads with a single rank-one product |
+| [Bishop 404](https://doi.org/10.1007/978-3-031-45468-4_12) | 420 | Exercise 12.5 equations 12.42-43 | **Rank limit** · Check the weight matrix shape before comparing two scalar heads with a rank-one product |
 | [Aggarwal 451](https://doi.org/10.1007/978-3-031-29642-0_12) | 465 | Section 12.2.5.5 paragraph citing reference 335 | **Head pruning** · Separate exact deletion from validation loss after ablation |
 
 ## Blocks 04
@@ -335,7 +335,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
-| [Prince 213](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=227) | 227 | Section 12.3.1 / Fig. 12.5 | **Absolute and relative features** · Compare positions of repeated tokens |
+| [Prince 213](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=227) | 227 | Section 12.3.1 / Fig. 12.5 (relative encoding continues on p. 214 / PDF 228) | **Absolute and relative features** · Compare positions of repeated tokens |
 | [Bishop 374](https://doi.org/10.1007/978-3-031-45468-4_12) | 390 | Section 12.1.9 / Discussion of Eq. 12.25 | **Position as a linear shift** · Apply the angle sum rule |
 | [Vaswani et al. 6](https://arxiv.org/pdf/1706.03762v7#page=6) | 6 | Section 3.5 | **Sinusoidal code** · Separate extrapolation of a function from quality at long lengths |
 
@@ -434,7 +434,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
-| [Online 4](https://arxiv.org/pdf/1805.02867v2#page=4) | 4 | Equation 3 | **Associative reduction** · Merge disjoint summaries in two orders |
+| [Online 4](https://arxiv.org/pdf/1805.02867v2#page=4) | 4 | Equations 3-4 | **Associative reduction** · Merge disjoint summaries in two orders |
 | [Dao et al. 5](https://arxiv.org/pdf/2205.14135v2#page=5) | 5 | Algorithm 1 | **Masked tiles** · Delay the first visible key |
 
 ## Tiles 04
@@ -471,7 +471,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
-| [Prince 217](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=231) | 231 | Fig. 12.8 and Section 12.5.1 | **Adjacent merges** · Count four occurrences of g followed by o and update the length |
+| [Prince 217](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=231) | 231 | Fig. 12.8 panels a to c and caption | **Adjacent merges** · Count four occurrences of g followed by o and update the length |
 | [Prince 219](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=233) | 233 | Fig. 12.9 | **Embedding lookup** · Transpose a one-hot lookup and count reserved rows under both rules |
 
 ## Predictions 02
@@ -492,7 +492,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
 | [Prince 222](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=236) | 236 | Eq. 12.14 | **Chain rule** · Factor a string into prefix conditionals |
-| [Prince 223](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=237) | 237 | Eq. 12.15 | **End marker** · Include the final STOP in the log loss |
+| [Prince 223](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=237) | 237 | Eq. 12.15 and Section 12.7.2 | **Sequence likelihood** · Apply the fixed-length product to the sequence extended by STOP |
 | [Prince 224](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=238) | 238 | Fig. 12.12 | **Shifted causal targets** · Identify eight scored positions and perturb a future token |
 | [Bishop 383](https://doi.org/10.1007/978-3-031-45468-4_12) | 399 | Eq. 12.33 | **Vocabulary projection** · Trace eight features into three logits per input |
 
@@ -506,7 +506,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 | [Bishop 381](https://doi.org/10.1007/978-3-031-45468-4_12) | 397 | Fig. 12.14 | **Feedback** · Feed the previous draw back after START |
 | [Bishop 386](https://doi.org/10.1007/978-3-031-45468-4_12) | 402 | Section 12.3.2 and Eq. 12.34 | **Sequence search** · Find the threshold where a greedy decision becomes optimal |
 | [Bishop 405](https://doi.org/10.1007/978-3-031-45468-4_12) | 421 | Exercises 12.14–15 | **Sampling and greedy search** · Enumerate the four leaves and recover both conditionals |
-| [Bishop 406](https://doi.org/10.1007/978-3-031-45468-4_12) | 422 | Exercise 12.15 continuation | **Corrected winning sequence** · Distinguish the published correction from the original numerical example here |
+| [Bishop 406](https://doi.org/10.1007/978-3-031-45468-4_12) | 422 | Exercise 12.15 table and first sentence | **Corrected winning sequence** · Check total mass before deriving conditionals. Renormalizing the printed entries still makes greedy choose BA |
 | [Errata 5](https://www.bishopbook.com/Concepts_in_Deep_Learning_errata_July_2025.pdf#page=5) | 5 | Page 406 first line | **Winning pair** · Check the corrected token order BA |
 
 ## Predictions 05
@@ -518,7 +518,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 | [Prince 220](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=234) | 234 | Fig. 12.10 | **Masked training** · Change only the hidden label and rebuild the corrupted input |
 | [Prince 221](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=235) | 235 | Fig. 12.11 | **Transfer** · Choose between a summary vector and a shared per-token classifier |
 | [Prince 226](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=240) | 240 | Fig. 12.13 | **Paired sequences** · Separate bidirectional source and causal target paths |
-| [Prince 227](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=241) | 241 | Fig. 12.14 | **Cross-attention** · Construct three queries and two source keys from different streams |
+| [Prince 227](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=241) | 241 | Fig. 12.14 and closing paragraph of Section 12.8 | **Cross-attention** · Transpose the source-key by target-query grid and apply the chapter scale |
 | [Prince 239](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=253) | 253 | Problem 12.6 | **Pretraining objectives** · Distinguish reconstruction from discrimination and control two shortcuts |
 | [Aggarwal 271](https://doi.org/10.1007/978-3-031-29642-0_8) | 287 | Fig. 8.4 | **Recurrent language model** · Place a separator between the source and target |
 | [Aggarwal 304](https://doi.org/10.1007/978-3-031-29642-0_8) | 320 | Exercises 7 and 11 | **Translation data** · Initialize from monolingual fits and align each next-token label |
@@ -549,7 +549,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
-| [Aggarwal 443](https://doi.org/10.1007/978-3-031-29642-0_12) | 457 | Fig. 12.5 and Eq. 12.2 | **Translated context** · Replace the source sequence by the available prefix |
+| [Aggarwal 443](https://doi.org/10.1007/978-3-031-29642-0_12) | 457 | Fig. 12.5 panel b and Eq. 12.2 | **Translated context** · Replace the source sequence by the available prefix |
 | [Aggarwal 444](https://doi.org/10.1007/978-3-031-29642-0_12) | 458 | Eqs. 12.3–4 | **Weighted states** · Compare a signed value with its positive mass |
 | [Aggarwal 485](https://doi.org/10.1007/978-3-031-29642-0_12) | 499 | Exercise 7 | **Autoregressive read** · Change the previous word and reverse the decision for the same final word |
 
@@ -577,7 +577,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
-| [Bishop 384](https://doi.org/10.1007/978-3-031-45468-4_12) | 400 | Section 12.3.1 | **Masking** · Keep position offsets correct while corrupting key visibility |
+| [Bishop 384](https://doi.org/10.1007/978-3-031-45468-4_12) | 400 | Figure 12.15 and masking paragraph below it | **Masking** · Keep position offsets correct while corrupting key visibility |
 | [Shazeer 4](https://arxiv.org/pdf/1911.02150v1#page=4) | 4 | Incremental self-attention | **Incremental queries** · Test all eight partitions of four inputs |
 
 ## Decoder 07
@@ -650,7 +650,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
 | [Zhang 3](https://arxiv.org/pdf/1910.07467v1#page=3) | 3 | Eq. 4 | **RMS divisor** · Recover the mean square and test a constant row with a stabilizer |
-| [Aggarwal 282](https://doi.org/10.1007/978-3-031-29642-0_8) | 296 | Layer normalization and learned gains | **Normalizing one record** · Check which operation erases a common shift |
+| [Aggarwal 282](https://doi.org/10.1007/978-3-031-29642-0_8) | 298 | Section 8.3.1 single-instance statistics and Eq. 8.7 | **Normalizing one record** · Check which operation erases a common shift |
 
 ## Stability 06
 
@@ -658,9 +658,9 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
-| [Aggarwal 281](https://doi.org/10.1007/978-3-031-29642-0_8) | 295 | Batch statistics across examples | **Batch statistics** · Change one example and inspect the other normalized rows |
-| [Aggarwal 282](https://doi.org/10.1007/978-3-031-29642-0_8) | 296 | Gain and bias after normalization | **Featurewise gains** · Fix the original targets and refit only two coefficients per feature |
-| [Aggarwal 304](https://doi.org/10.1007/978-3-031-29642-0_8) | 320 | Exercise 9 | **Rescaled training data** · Compare full and subset scaling and two recenterings against least squares |
+| [Aggarwal 281](https://doi.org/10.1007/978-3-031-29642-0_8) | 297 | Section 8.3.1 opening paragraph on mini-batch statistics | **Batch statistics** · Change one example and inspect the other normalized rows |
+| [Aggarwal 282](https://doi.org/10.1007/978-3-031-29642-0_8) | 298 | Gain and bias in Eq. 8.7 | **Featurewise gains** · Fix the original targets and refit only two coefficients per feature |
+| [Aggarwal 304](https://doi.org/10.1007/978-3-031-29642-0_8) | 320 | Section 8.10 exercise 9 | **Rescaled training data** · Compare full and subset scaling and two recenterings against least squares |
 
 ## Stability 07
 

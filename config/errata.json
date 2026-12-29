@@ -91,5 +91,23 @@
     "reference": "bishop-errata",
     "reference_page": 5,
     "note": "The winning pair is BA. The manuscript uses an independent normalized probability tree to compare greedy and joint decoding."
+  },
+  {
+    "id": "B12-pair-mass",
+    "source": "bishop",
+    "pdf_page": 422,
+    "printed_page": 406,
+    "location": "Exercise 12.15 probability table",
+    "status": "editorial conjecture",
+    "note": "The four entries sum to 0.75. After common rescaling the first B has mass 13/15 and A given B has probability 8/13. Greedy and joint search both choose BA. The July 2025 sheet corrects the winner only. The intended missing mass is unknown."
+  },
+  {
+    "id": "B12-factor",
+    "source": "bishop",
+    "pdf_page": 420,
+    "printed_page": 404,
+    "location": "Exercise 12.5 equation 12.42",
+    "status": "editorial conjecture",
+    "note": "Read the left factor as the square attention matrix. The head output already includes projected values and need not have N columns."
   }
 ]

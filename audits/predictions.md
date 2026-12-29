@@ -1,5 +1,7 @@
 # From tokens to predictions
 
+[Rendered source review, 29 December 2026](middle-review.md) supersedes the source-access limitations below. Page numbers and counts in the original audit describe its build.
+
 Reviewed 28 December 2026. [Five lessons](../volumes/02-transformers/predictions.tex) occupy pages 70–79. [Questions and solutions](../exercises/predictions.tex) follow on 80–81. The earlier delayed transfer case is on 82–83. The new [recall page](../volumes/02-transformers/predictions-recall.tex) is page 91 in the book and page 8 in the separate edition. [Lab 06](../notebooks/06-predictions.ipynb) uses the same three training messages throughout.
 
 ## Where the fourth message costs more
@@ -18,7 +20,7 @@ We withhold “go go home” from both fits. We count STOP, exclude padding and 
 
 ## Sources and scope
 
-The [23 passage records](../knowledge/predictions.csv) bring the index to 150 entries. Compared the segmentation and shift diagrams with Prince’s explanations and captions, the derivations and search argument with Bishop and Bishop, and the single-stream translation alternative with Aggarwal. The July 2025 [corrections](../config/errata.json) on pages 4 and 5 address the trigram context and the winning sequence BA. The extracted exercise table was ambiguous. The four normalized paths here are original and make no claim about a further printing error.
+The [23 passage records](../knowledge/predictions.csv) bring the index to 150 entries. Compared the segmentation and shift diagrams with Prince’s explanations and captions, the derivations and search argument with Bishop and Bishop, and the single-stream translation alternative with Aggarwal. The July 2025 [corrections](../config/errata.json) on pages 4 and 5 address the trigram context and the winning sequence BA. The extracted exercise table was ambiguous. The [rendered check](middle-review.md#two-different-trees) resolves the entries and explains the need for an original example.
 
 The comparison used Drive text and captions and the published corrections. Page mappings follow the source inventory. The original textbook glyphs, page images and private file checksums remain unverified. No private source PDFs were available to the local verifier. The public and simulated local-link checks cannot establish that the private files open on a reader’s machine.
 

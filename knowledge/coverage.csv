@@ -23,7 +23,7 @@ bishop,12,exercise,11,405,421,complete,PREDICTIONS/02,Maximize categorical likel
 bishop,12,exercise,12,405,421,extended,PREDICTIONS/02-2,Count full conditional tables and telescope the free coordinates over all positions
 bishop,12,exercise,13,405,421,extended,PREDICTIONS/02-2,Derive eligible history counts and contrast row normalization with eventual termination
 bishop,12,exercise,14,405,421,extended,PREDICTIONS/04,Carry the RNN state and previous symbol through sampling with a separate truncation flag
-bishop,12,exercise,15,405,421,extended,PREDICTIONS/04-2,Use a normalized original tree to recover marginals and conditionals and derive the greedy failure interval. See the official correction
+bishop,12,exercise,15,405,421,extended,PREDICTIONS/04-2,Recover both conditionals and the greedy failure interval using an independent normalized tree. The BA erratum leaves the printed mass defect unresolved
 bishop,12,exercise,16,406,422,extended,BLOCKS/12-3,Reconcile the 24-layer count with the published estimate under explicit encoder and tied pretraining conventions
 aggarwal,8,exercise,1,303,319,deferred,,Train and compare sequence samples at multiple times
 aggarwal,8,exercise,2,303,319,deferred,,Compare independent reservoirs with grouped state transitions
@@ -64,7 +64,7 @@ prince,12,equation,11,214,228,complete,BLOCKS/01,Calculate the two readouts
 prince,12,equation,12,215,229,consolidated,BLOCKS/02,Output projection and transpose with zero bias
 prince,12,equation,13,216,230,complete,BLOCKS/05,Shared positionwise network with bias
 prince,12,equation,14,222,236,consolidated,RECURRENCE/04,Apply the chain rule to a short generated sequence
-prince,12,equation,15,223,237,complete,RECURRENCE/04,Apply the chain rule to variable length outputs
+prince,12,equation,15,223,237,complete,RECURRENCE/04,Factor a fixed token sequence and extend it to variable length by scoring STOP
 prince,12,equation,16,236,250,consolidated,ATTENTION/03,Relate to the earlier scaled expression
 prince,12,equation,17,236,250,extended,DECODER/04,Transpose the additive query and key rule and separately test query-only and shifted-value controls
 prince,12,equation,18,239,253,extended,ATTENTION/10,Different row permutations for queries and sources
@@ -89,7 +89,7 @@ prince,12,figure,16,230,244,deferred,,Autoregressive image models
 prince,12,figure,17,231,245,deferred,,Vision transformer patch embeddings
 prince,12,figure,18,231,245,deferred,,Shifted local windows
 prince,12,figure,19,233,247,consolidated,RECURRENCE/08,Unrolled states and gradients
-berlyand-jabin,11,definition,11.6.1,130,139,partial,ATTENTION/05,Shift analogy used. Boundary treatment pending
+berlyand-jabin,11,definition,11.6.1,130,139,extended,ATTENTION/05,Compute the boundary mismatch for valid sums and restore equivariance with a cyclic pair
 berlyand-jabin,,equation,A.8,144,153,extended,RECURRENCE/08,Apply the matrix chain rule to noncommuting recurrent steps
 bulte,3,equation,3.6,69,82,extended,ATTENTION/11-2,Prove the fixed-field bound and distinguish changing depth from changing horizon
 bulte,3,equation,3.50,98,111,extended,ATTENTION/07,Show the literal uniform weights and label the proposed repair

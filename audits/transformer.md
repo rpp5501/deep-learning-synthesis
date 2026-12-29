@@ -1,5 +1,7 @@
 # A working decoder
 
+[Rendered source review, 29 December 2026](middle-review.md) supersedes the source-access limitations below. Page numbers and counts in the original audit describe its build.
+
 Reviewed 28 December 2026. [Pages 82–89](../volumes/02-transformers/transformer.tex) follow a fixed prediction through both residuals, then train a fresh two-block model. [Questions and solutions](../exercises/transformer.tex) occupy pages 90–91. The earlier delayed assessment moves to 92–93. The [shared recall page](../volumes/02-transformers/transformer-recall.tex) is page 102 in the book and page 9 in the separate edition. [Lab 07](../notebooks/07-transformer.ipynb) runs offline after dependency installation.
 
 ## Three votes for one prediction

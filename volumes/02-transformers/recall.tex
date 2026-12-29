@@ -38,7 +38,7 @@ For mutually independent, centered entries of unit variance, each product has va
 
 \topic{2. The order test}
 
-For shared, position-free projections and no mask, permuting rows by $P$ transforms the scores and weights by $A\mapsto PAP^\top$. The values become $PV$, so the result is $PAV$. A fixed causal mask can break this symmetry.
+For shared, position-free projections and no mask, permuting rows by $P$ transforms the scores and weights by $A\mapsto PAP^\top$. The values become $PV$, so the result is $PAV$. A fixed causal mask can break this symmetry. Adjacent sums follow cyclic shifts when we include the wraparound pair.
 
 Block future keys before softmax. The running outputs change from $(4,4.4,4.5)$ to $(2,10/3,4.5)$. Explicitly handle a query with no permitted key. Its normalizing sum would be zero.
 

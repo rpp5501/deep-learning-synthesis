@@ -1,0 +1,69 @@
+{
+  "inputs": "716e84054abd58d0b2451850c11513d861b511f9bbe7ed83ab439db46e35a99c",
+  "papers": "source-review.md",
+  "parts": {
+    "attention": {
+      "date": "2026-12-29",
+      "status": "rendered and errata checked",
+      "audit": "early-review.md",
+      "heading": "Evidence",
+      "records": 28
+    },
+    "recurrence": {
+      "date": "2026-12-29",
+      "status": "rendered and errata checked",
+      "audit": "early-review.md",
+      "heading": "Evidence",
+      "records": 30
+    },
+    "blocks": {
+      "date": "2026-12-29",
+      "status": "rendered and errata checked",
+      "audit": "early-review.md",
+      "heading": "Evidence",
+      "records": 38
+    },
+    "positions": {
+      "date": "2026-12-29",
+      "status": "rendered and errata checked",
+      "audit": "early-review.md",
+      "heading": "Evidence",
+      "records": 19
+    },
+    "tiles": {
+      "date": "2026-12-29",
+      "status": "rendered and errata checked",
+      "audit": "early-review.md",
+      "heading": "Evidence",
+      "records": 12
+    },
+    "predictions": {
+      "date": "2026-12-29",
+      "status": "rendered and errata checked",
+      "audit": "middle-review.md",
+      "heading": "Two different trees",
+      "records": 23
+    },
+    "transformer": {
+      "date": "2026-12-29",
+      "status": "rendered and errata checked",
+      "audit": "middle-review.md",
+      "heading": "Exercises and code",
+      "records": 20
+    },
+    "stability": {
+      "date": "2026-12-29",
+      "status": "rendered and errata checked",
+      "audit": "late-review.md",
+      "heading": "Position and stability",
+      "records": 30
+    },
+    "inference": {
+      "date": "2026-12-29",
+      "status": "rendered and errata checked",
+      "audit": "late-review.md",
+      "heading": "Inference and long contexts",
+      "records": 30
+    }
+  }
+}

@@ -23,3 +23,7 @@ Use blank lines between LaTeX blocks. The portable route supports lesson, contin
 Run the source verifier when private books are present. Run the pytest suite, notebook runner and build commands documented in README.md. Record remaining gaps in audits. Keep source PDFs and extracted material out of commits. Inspect the staged diff. Only the reviewed chapter and recall PDFs in docs/ belong in the public tree. Keep local history containing private file pins off public branches.
 
 Run the coverage audit, both public builds and `python scripts/check_navigation.py`. After both builds, run `python -m scripts.compact` when a Chromium browser is available. Inspect changed pages in grayscale and narrow HTML, follow the links and record evidence, limitations and the next task in the audit. After each completed project change, commit the verified project files and push to main unless the user asks otherwise. Check the remote tip first, preserve newer work and verify the resulting commit on GitHub. Keep private files and unrelated changes out of the commit.
+
+## Required milestone review
+
+Before publishing any milestone, follow the rendered-source and errata procedure in knowledge/README.md. Record a dated audit for every affected part. Run python -m scripts.source_review. If originals or corrections are unavailable, keep the review pending and report the missing evidence. Never refresh the input digest merely to pass a check.

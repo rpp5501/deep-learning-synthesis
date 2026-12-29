@@ -56,7 +56,7 @@ Each scalar read lies between 2 and 6. The projected coordinates 0 and 8 both es
 
 \lesson{BLOCKS  /  03}{Can two heads become one?}
 
-A parameter can be changed without changing the function. Does that give us permission to delete a head? Separate three operations that often go by the name of redundancy.
+If changing a parameter leaves the function intact, can we delete a head?
 
 \topic{Change the coordinates inside a head}
 
@@ -65,6 +65,8 @@ Split $W^O$ into row blocks $O_h$ of height $d_v$. For bias-free projections, bl
 \[
 M(X)=\sum_{h=1}^{H}Y_h O_h=\sum_{h=1}^{H} A_h X B_h,\qquad B_h=W_h^V O_h .
 \]
+
+Check the first factor in Bishop and Bishop's Eq. 12.42. Their $H_h$ already contains the values. Here we read that factor as the $N\times N$ weight matrix $A_h$, since it must multiply the $N$ rows of $X$.
 
 For any invertible $d_v\times d_v$ matrix $R$, replace $W_h^V$ by $W_h^V R$ and $O_h$ by $R^{-1} O_h$. Their product stays fixed. Double the first head's values and halve its output row. The read 4 becomes 8 while its contribution stays $(4,4)$.
 
@@ -78,7 +80,7 @@ For instance, take two scalar heads that keep the first and second feature respe
 
 With other weights fixed, deleting head $h$ preserves the projected update $M(X)$ exactly on a given input if and only if $Y_h O_h=0$ there. To judge an approximate deletion, measure the change in task loss on held-out examples. Equality on one row establishes neither result.
 
-\credit{Bishop and Bishop, p. 368 and exercise 12.5, p. 404. Aggarwal, p. 451, motivates the pruning question. The two-feature counterexample is original. No pruning rate is inferred.}
+\credit{Bishop and Bishop, p. 368 and exercise 12.5, p. 404. Aggarwal, p. 451, motivates the pruning question. Our reading of Eq. 12.42 is an editorial correction. The counterexample is original.}
 
 \lesson{BLOCKS  /  04}{What does a token keep?}
 

@@ -10,7 +10,7 @@ lesson,idea,source,chapter,pdf_page,printed_page,locator,role,check
 2,Input span,bishop,12,385,369,Section 12.1.7 / Last paragraph,correction,Map identical input rows onto a perpendicular direction
 2,Span claim,bishop-errata,,4,4,Page 369 last paragraph,official correction,Distinguish projected values from raw input vectors
 3,Value and output products,bishop,12,384,368,Paragraph before section 12.1.7,derivation,Rescale a value projection and inversely rescale its output block
-3,Rank limit,bishop,12,420,404,Exercise 12.5,extension,Compare two scalar heads with a single rank-one product
+3,Rank limit,bishop,12,420,404,Exercise 12.5 equations 12.42-43,editorial conjecture,Check the weight matrix shape before comparing two scalar heads with a rank-one product
 3,Head pruning,aggarwal,12,465,451,Section 12.2.5.5 paragraph citing reference 335,motivation,Separate exact deletion from validation loss after ablation
 4,Feature normalization,prince,12,230,216,Fig. 12.7 and section 12.4,axis,Shift one token and test other rows independently
 4,Token mean,bishop,7,246,229,Section 7.4.3 / Eqs. 7.58-60,editorial conjecture,Use the row mean mu_n in Eq. 7.59 and check constant rows with positive epsilon

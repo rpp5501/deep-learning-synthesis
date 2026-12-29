@@ -1,0 +1,40 @@
+# M1–M5B verification · 29 December 2026
+
+The [ledger](../knowledge/source-review.json) covers 230 passage records across nine parts. The 167 textbook and correction records lead to 71 distinct pages. The 63 paper records lead to 33 pages in 17 preprints. Five more source pages occur only in the coverage inventory. These counts describe the cited material, not the complete contents of the five books.
+
+## Textbooks and errata
+
+The five private books and July 2025 correction sheet matched the edition pins and page counts. Compared printed pages, physical offsets and rendered equations, diagrams and exercise statements. For the detailed results see [M1–M2 and tiles](early-review.md), [M3–M4](middle-review.md), [M5A–M5B](late-review.md) and the [M5B paper comparison](inference.md#source-review). Older audits describe the edition at their original date.
+
+Bishop’s correction sheet pp. 3–5 distinguishes the official output, head, span, history, limiting hypothesis and sequence repairs from our [editorial readings](../config/errata.json). We checked the transposed output on pp. 362–363 and the text corrections on pp. 386 and 390 as well. The correction to Eq. 7.64 leaves the mean index in Eq. 7.59 unresolved. The printed Exercise 12.15 misses a quarter of the probability mass. The sheet corrects its winner only. Lab 06 uses an independent tree. Aggarwal’s correction on physical p. 500 addresses supplementary material.
+
+## Papers
+
+Use the [pinned versions](../knowledge/papers.csv) and the [page-by-page guide](../docs/references.md). The 17 rendered pages already checked for M5B include the shared Shazeer, Ainslie, online normalizer and FlashAttention references. The other 16 rendered pages complete the paper comparison.
+
+| Sources and PDF pages | Decisive comparison |
+| --- | --- |
+| Vaswani et al. 6, Su et al. 4–5 | A sine and cosine pair admits a linear shift. Transposing the two rotation factors gives the key position minus the query position. A fixed displacement alone does not force decreasing scores. |
+| Shazeer 4–5, Ainslie et al. 2 | Retain the query axis when sharing keys and values. M3–M4 append projected current rows. The undeclared input in the incremental pseudocode is discussed in M5B. |
+| Milakov and Gimelshein 2–4, Dao et al. 5–6 and 20–21 | Equations 3–4 give the reduction and the two-state operation. Backward recomputation uses the row product of output and upstream gradient. Our tiled case omits dropout. Real-arithmetic equivalence does not prevent intermediate overflow. |
+| Devlin et al. 3–4 | Footnote 3 gives the feed-forward width. The masked prediction intervention isolates one replacement case. It does not reproduce the full selection and replacement distribution. |
+| Zhang and Sennrich 3, Shazeer on GLU 2, Henry et al. 3 | RMS scaling omits centering. Matching three bias-free maps to two gives two thirds of the old hidden width. A learned scale follows query and key normalization. The probability bound is our calculation. |
+| Chen et al. 4, Press et al. 5, Xiong et al. 4–5 | Interpolation rescales positions by old length over new length. A fixed head slope biases signed distance. The pre-normalized stack ends with a separate normalization. The shift proof concerns the raw stream. |
+
+## Coverage
+
+Checked all 95 inventory rows against the declared banks and reviewed coverage-only physical pages 223, 244–245 and 247 in Prince and 319 in Aggarwal. On p. 8, adjacent sums now exhibit the boundary exception in Berlyand and Jabin, p. 130. Keeping the wraparound pair restores cyclic equivariance. This moves the last partial objective to extended. Counts are 16 complete, 50 extended, 10 consolidated and 19 deferred. The [deferred items](../knowledge/coverage.csv) include three image figures and sixteen exercises in recurrent applications and other architectures. They remain outside the delivered scope.
+
+
+## Integrated verification
+
+- All 232 tests and nine numbered CPU labs passed. The coverage audit and the rendered-source gate passed on the reviewed public inputs. The ledger records all nine parts.
+- Rebuilt the full and recall PDFs (130 and 13 pages), both Pandoc HTML editions, local-link PDF variants and the private compact PDF (112 pages) and interactive HTML. Compared all 293 teaching-page source-link occurrences with the pinned physical pages and public destinations. Navigation checks covered 455 and 102 public HTML links, 130 compact bookmarks and 661 PDF and 990 HTML compact links.
+- Inspected grayscale contact sheets for every page of the full, recall and compact PDFs, the revised pages at reading size, and checked PDF text bounds. At a 390 px Edge iframe (375 px content width), all three HTML editions fit without document-level horizontal overflow. All 35 full-book figures, the recall figure and all 35 interactive figures loaded and fit; opened the disclosures and exercised all seven interactive controls at minimum, midpoint and maximum, producing three distinct outputs for each.
+- Native TeX compilation locally was blocked by the uncached Tectonic bundle and restricted network. The GitHub workflow now also compiles native drafts using pdfLaTeX and uploads them separately from the portable editions. Follow the [workflow runs](https://github.com/rpp5501/deep-learning-synthesis/actions/workflows/book.yml) for the exact main commit and remote result.
+
+## Release boundaries and next milestone
+
+This review establishes the mapped material through M5B. Unmapped chapters of the original books and the nineteen deferred objectives remain outside the delivered scope. Live publisher access, independent learner validation and native TeX layout need separate evidence. The source gate checks the public-input fingerprint, page offsets and dated audit evidence; human comparison with rendered pages remains mandatory. For any later milestone, refresh the relevant records and review against rendered sources and applicable errata before accepting the new fingerprint.
+
+Next: [M5C expert routing](inference.md#next--m5c), beginning with the four-token capacity example.

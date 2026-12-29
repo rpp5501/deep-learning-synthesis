@@ -133,9 +133,17 @@ def test_two_step_greedy_and_best_path_disagree():
     paths = dict(two_step_tree())
     assert paths == pytest.approx({"AA": .33, "AB": .27, "BA": .36, "BB": .04})
     assert sum(paths.values()) == pytest.approx(1.)
-    greedy = "AA"
+    marginal = {a: sum(paths[a + b] for b in "AB") for a in "AB"}
+    assert marginal == pytest.approx({"A": .60, "B": .40})
+    first = max(marginal, key=marginal.get)
+    greedy = first + max("AB", key=lambda b: paths[first + b] / marginal[first])
+    assert greedy == "AA"
     assert max(paths, key=paths.get) == "BA"
-    assert paths[greedy] < max(paths.values())
+
+    # Keep the second forks fixed. Where do the two best leaves tie?
+    aa = paths["AA"] / marginal["A"]
+    ba = paths["BA"] / marginal["B"]
+    assert ba / (aa + ba) == pytest.approx(18 / 29)
 
 
 def test_sampling_stops_or_reports_truncation_and_rejects_undefined_rows():

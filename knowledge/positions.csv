@@ -1,5 +1,5 @@
 lesson,idea,source,chapter,pdf_page,printed_page,locator,role,check
-1,Absolute and relative features,prince,12,227,213,Section 12.3.1 / Fig. 12.5,setup,Compare positions of repeated tokens
+1,Absolute and relative features,prince,12,227,213,Section 12.3.1 / Fig. 12.5 (relative encoding continues on p. 214 / PDF 228),setup,Compare positions of repeated tokens
 1,Position as a linear shift,bishop,12,390,374,Section 12.1.9 / Discussion of Eq. 12.25,derivation,Apply the angle sum rule
 1,Sinusoidal code,vaswani,,6,6,Section 3.5,primary paper,Separate extrapolation of a function from quality at long lengths
 2,Rotary identity,su,,5,5,Eqs. 14-16,proof,Shift both positions and test an oscillatory example
