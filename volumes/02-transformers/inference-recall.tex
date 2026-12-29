@@ -1,0 +1,67 @@
+\lesson{INFERENCE  /  RECALL}{What must we keep?}
+
+\topic{Can shared values give different answers?}
+
+• With keys $0,\log 2,\log 4$, queries $1,-1$ give weights proportional to $(1,2,4)$ and $(4,2,1)$. The same readings $2,4,6$ give $34/7$ and $22/7$.
+
+• With one visible key both heads must read its value. A single-token test can miss an error in the routing of keys.
+
+\topic{What halves when we halve the group count?}
+
+• For $G$ equal groups of $H/G$ heads, each group stores one key and one value per position. MHA uses $G=H$ and MQA uses $G=1$.
+
+• Count $bBLTG(d_k+d_v)$ bytes for the cache. A full score array per layer still takes $BHCT$ scalars for $C$ new queries per head.
+
+\topic{Which decoder is the reference?}
+
+• Repeat the chosen projections in the ordinary decoder. The grouped implementation must match every prefix of this tied reference for every packet split. Query $i$ sees through key $P+i$ after a prefix of length $P$.
+
+• A difference between tied and original logits measures the effect of changing parameters. Payload alone says nothing about latency.
+
+\topic{Can we expand only the answer?}
+
+• With $K=ZU$ and $V=ZW$, compute $(qU^\top)Z^\top$ and $(aZ)W$. Keep the divisor $\sqrt{d_k}$ even if the latent width is different.
+
+• Factoring the combined lists through $r$ columns bounds joint rank by $r$. Within that model the reassociation is exact.
+
+\topic{Why store a separate rotary key?}
+
+• A position-dependent rotation between query and key projections generally prevents a single query transform. Identical content rows can receive different scores.
+
+• Add content and positional scores before normalizing. A shared positional key of width $d_R$ brings the per-token cost to $r+d_R$ scalars per layer.
+
+\credit{Shazeer, p. 5. Ainslie et al., p. 2. DeepSeek-AI, pp. 7–9.}
+
+\lesson{INFERENCE  /  CHECKS}{What did we change?}
+
+\topic{Can a tile summary serve tomorrow’s query?}
+
+• Keep a maximum, scaled mass and scaled value sum for each live query. Rescale before merging. These quantities depend on that query.
+
+• An $a\times b$ score tile uses $ab$ slots. Tiling preserves the visible pairs and their softmax. It leaves the cache for future queries intact.
+
+\topic{How far does a window reach?}
+
+• A causal window of width $w$ includes the current row. At depth $L$ its reach is at most $L(w-1)$ positions back. Dilation may skip whole classes of positions.
+
+• At length eight, width three gives 21 pairs. Pinning key zero adds five. A dense mask can change the answer while saving no arithmetic.
+
+\topic{Which image axis costs more?}
+
+• For $P$ patches of width $D$, full score and value products cost $2P^2D$ multiplications across patches and $2PD^2$ across channels.
+
+• Restricting each patch to $w$ neighbors costs $2PwD$. Grouping channels in sets of $g$ costs $2PDg$. Equal counts need not imply equal information paths.
+
+\topic{When can we drop the key norms?}
+
+• Divide a Gaussian vote by total mass. Its scores are dot products minus half the squared key norms, all divided by $\sigma^2$. Only the query term cancels unconditionally.
+
+• Equal key norms remove the penalty from softmax. A linear output with a bias can change its winning class when the votes are normalized.
+
+\topic{What does a feature sum forget?}
+
+• Keep $S=\sum_j\phi(k_j)v_j$ and $z=\sum_j\phi(k_j)$. Contract both with the query features and divide for positive mass. Storage is $r(d_v+1)$ scalars per head.
+
+• This is exact for the feature kernel. Degree one loses the change $(1,-2,1)$ at our three keys. Exponential attention detects it.
+
+\credit{Dao et al., p. 5. Prince, pp. 228 and 239. Aggarwal, p. 485. Katharopoulos et al., p. 4.}

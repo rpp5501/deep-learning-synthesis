@@ -6,8 +6,8 @@ prince,12,exercise,4,239,253,extended,ATTENTION/09-2,Compute all entries by inde
 prince,12,exercise,5,239,253,complete,BLOCKS/10,Compare full-width heads with fixed total width
 prince,12,exercise,6,239,253,complete,PREDICTIONS/05-2,Classify reconstruction and discrimination and design two contrastive pretraining tasks
 prince,12,exercise,7,239,253,extended,DECODING/05,Trace one appended token through multiple layers and a visibility derivative
-prince,12,exercise,8,239,253,deferred,,Relate sparse image attention patterns to the patch budget
-prince,12,exercise,9,239,253,deferred,,Compare patch and channel complexity in vision
+prince,12,exercise,8,239,253,extended,INFERENCE/08,Compare a local image partition and a relay by pair count and path length
+prince,12,exercise,9,239,253,extended,INFERENCE/08,Count patch and channel products before and after grouping
 prince,12,exercise,10,239,253,extended,TILES/06,Reassociate the feature kernel and challenge equivalence with softmax
 bishop,12,exercise,1,403,419,extended,ATTENTION/02,Direct and multiplier proofs with the distinction between a boundary maximum and finite softmax weights
 bishop,12,exercise,2,404,420,complete,ATTENTION/02,Check positivity and unit mass directly from normalized exponentials
@@ -46,7 +46,7 @@ aggarwal,12,exercise,6,485,499,deferred,,Analyze alternating descent and ascent
 aggarwal,12,exercise,7,485,499,extended,DECODER/03,Turn the bilinear translator into a causal reader and reverse a decision at a fixed last word
 aggarwal,12,exercise,8,485,499,deferred,,Constrain a spatial transformation family
 aggarwal,12,exercise,9,485,499,deferred,,Derive a particular affine sampling grid
-aggarwal,12,exercise,10,485,499,partial,TILES/06,Feature kernels covered. RBF connection outstanding
+aggarwal,12,exercise,10,485,499,extended,INFERENCE/09,Derive the Gaussian score correction and test signed votes and output bias
 aggarwal,12,exercise,11,485,499,extended,ATTENTION/09-2,Scaling on p. 7 and ties on p. 12 lead to a learned log-temperature and a zero-gradient control in Lab 01
 aggarwal,12,exercise,12,485,499,deferred,,Combine spatial and channel attention
 aggarwal,12,exercise,13,485,499,extended,ATTENTION/10,Distinguish equivariant elements from invariant sets
@@ -84,7 +84,7 @@ prince,12,figure,11,221,235,complete,PREDICTIONS/05-2,Choose a message classifie
 prince,12,figure,12,224,238,extended,PREDICTIONS/03,Distinguish shifted inputs and labels from key visibility and the loss mask
 prince,12,figure,13,226,240,extended,PREDICTIONS/05,Trace full source and causal target paths and compare a concatenated stream
 prince,12,figure,14,227,241,extended,PREDICTIONS/05,Locate target queries and source keys and values and diagnose triangular cross-attention
-prince,12,figure,15,228,242,deferred,,Sparse interaction patterns differ from exact tiling
+prince,12,figure,15,228,242,extended,INFERENCE/07,Derive causal pair counts and contrast dilation and relay paths with exact tiling
 prince,12,figure,16,230,244,deferred,,Autoregressive image models
 prince,12,figure,17,231,245,deferred,,Vision transformer patch embeddings
 prince,12,figure,18,231,245,deferred,,Shifted local windows

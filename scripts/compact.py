@@ -122,6 +122,30 @@ showPacket();
 </script></details>"""
 
 
+BUOY = """<details class="experiment"><summary>Try it · Change the tide record</summary>
+<p>Keep the keys fixed. Which reader can detect the change at query one?</p>
+<label for="tide">Change to the first reading <strong id="delta">0</strong></label>
+<input id="tide" type="range" min="-2" max="2" value="0" step="1">
+<output id="transmission" for="tide" aria-live="polite"></output>
+<script>
+function changeTide() {
+  const d = Number(document.getElementById('tide').value);
+  const v = [2+d, 4-2*d, 6+d];
+  const k = [0, Math.log(2), Math.log(4)];
+  function read(weights) {
+    const total = weights.reduce((s,w,i) => s+w*v[i], 0);
+    return (total/weights.reduce((s,w) => s+w, 0)).toFixed(3);
+  }
+  document.getElementById('delta').textContent = d;
+  document.getElementById('transmission').textContent =
+    'Readings '+v.join(', ')+' · Degree one '+read(k.map(x => 1+x))
+    +' · Exponential '+read(k.map(Math.exp));
+}
+document.getElementById('tide').addEventListener('input', changeTide);
+changeTide();
+</script></details>"""
+
+
 SEATS = """<details class="experiment"><summary>Try it · Move both copies of go</summary>
 <p>Read values 0 and 1. Which move will change the second weight?</p>
 <label for="origin">First seat <strong id="seat">0</strong></label>
@@ -191,6 +215,8 @@ def edition():
             extra = PACKET + extra
         if tag == "STABILITY/02":
             extra = SEATS + extra
+        if tag == "INFERENCE/SOLUTIONS":
+            extra = BUOY + extra
         for i, pair in enumerate(EXERCISES[:-1]):
             if tag in pair:
                 links.append((f'Lab {i+1:02}', REPO+'notebooks/'+LABS[i]+'.ipynb'))
@@ -201,7 +227,7 @@ def edition():
         new = block.replace('<footer>', extra+'<footer>')
         new = new.replace('</footer>', ''.join(
             f' · <a href="{escape(url)}">{escape(label)}</a>' for label, url in links)+'</footer>')
-        if (tag in STARTS or tag.startswith(('PREDICTIONS/0', 'DECODER/0', 'STABILITY/'))
+        if (tag in STARTS or tag.startswith(('PREDICTIONS/0', 'DECODER/0', 'STABILITY/', 'INFERENCE/'))
                 or tag in {'PREDICTIONS/RECALL', 'DECODER/RECALL'}
                 or tag in {'BLOCKS/11', 'BLOCKS/12', 'BLOCKS/12-2', 'BLOCKS/12-3'}
                 or any(tag == pair[1] for pair in EXERCISES) or tag == next(iter(RECALL))):

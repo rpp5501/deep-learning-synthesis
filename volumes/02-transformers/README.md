@@ -38,10 +38,14 @@ On [pages 82–89](transformer.tex) trace a fixed prediction through two heads a
 
 On [pages 92–101](stability.tex) move two copies of “go” along the same row. Can both scores change while the read stays fixed? Follow the same decoder through a change of coordinates, normalization and gating. In [Lab 08](../../notebooks/08-stability.ipynb), check which part of a longer message benefits when the rotary angles are halved. Try the [problems](../../exercises/stability.tex) before the [recall sheets](stability-recall.tex). The [review](../../audits/stability.md) records the controls and limits of the comparisons.
 
+## Inference and long contexts
+
+On [pages 104–113](inference.tex) let two heads consult the same three readings. Trace how many lists, scores and visible pairs survive grouping, latent compression, tiling and windowing. Compare Gaussian votes and polynomial features. Attempt [the tide gauge](../../exercises/inference.tex) before transmitting the two histories in [Lab 09](../../notebooks/09-inference.ipynb). Use [recall](inference-recall.tex) to reconstruct both budgets. The [review](../../audits/inference.md) separates equivalences from changes of model.
+
 ## Transfer
 
 Attempt the [fresh case](../../exercises/transfer.tex) after a day away. Record the predicted mask, derivatives and ablation before turning to the key.
 
 ## Later work
 
-Study latent attention, routing, graph attention, multimodal models and transformer dynamics. Verify paper versions and experimental conditions before drawing performance conclusions.
+Study expert routing, graph attention, multimodal models and transformer dynamics. Verify paper versions and experimental conditions before drawing performance conclusions.

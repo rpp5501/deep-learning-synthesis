@@ -12,3 +12,7 @@ qkn,Henry et al.,Query-Key Normalization for Transformers,2010.04245v1,https://a
 chen,Chen et al.,Extending Context Window of Large Language Models via Position Interpolation,2306.15595v2,https://arxiv.org/abs/2306.15595v2,18
 xiong,Xiong et al.,On Layer Normalization in the Transformer Architecture,2002.04745v2,https://arxiv.org/abs/2002.04745v2,17
 press,Press et al.,"Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation",2108.12409v2,https://arxiv.org/abs/2108.12409v2,25
+deepseek,DeepSeek-AI,"DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model",2405.04434v5,https://arxiv.org/abs/2405.04434v5,52
+linear,Katharopoulos et al.,Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention,2006.16236v3,https://arxiv.org/abs/2006.16236v3,17
+longformer,Beltagy et al.,Longformer: The Long-Document Transformer,2004.05150v2,https://arxiv.org/abs/2004.05150v2,17
+davit,Ding et al.,DaViT: Dual Attention Vision Transformers,2204.03645v1,https://arxiv.org/abs/2204.03645v1,23

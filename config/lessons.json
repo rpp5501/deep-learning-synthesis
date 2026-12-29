@@ -142,6 +142,25 @@
         "STABILITY/PRACTICE",
         "STABILITY/SOLUTIONS"
       ]
+    },
+    "inference": {
+      "tags": [
+        "INFERENCE/01",
+        "INFERENCE/02",
+        "INFERENCE/03",
+        "INFERENCE/04",
+        "INFERENCE/05",
+        "INFERENCE/06",
+        "INFERENCE/07",
+        "INFERENCE/08",
+        "INFERENCE/09",
+        "INFERENCE/10"
+      ],
+      "lab": "09-inference",
+      "practice": [
+        "INFERENCE/PRACTICE",
+        "INFERENCE/SOLUTIONS"
+      ]
     }
   },
   "review": {
@@ -318,6 +337,36 @@
         "bishop:404",
         "glu:2"
       ]
+    },
+    "INFERENCE/RECALL": {
+      "topics": [
+        "INFERENCE/01",
+        "INFERENCE/02",
+        "INFERENCE/03",
+        "INFERENCE/04",
+        "INFERENCE/05"
+      ],
+      "sources": [
+        "shazeer:5",
+        "ainslie:2",
+        "deepseek:7",
+        "deepseek:8"
+      ]
+    },
+    "INFERENCE/CHECKS": {
+      "topics": [
+        "INFERENCE/06",
+        "INFERENCE/07",
+        "INFERENCE/08",
+        "INFERENCE/09",
+        "INFERENCE/10"
+      ],
+      "sources": [
+        "dao:5",
+        "prince:228",
+        "aggarwal:485",
+        "linear:4"
+      ]
     }
   },
   "assessment": [
@@ -367,6 +416,11 @@
       "phasegrid",
       "stretch",
       "gates"
+    ],
+    "inference": [
+      "groups",
+      "patterns",
+      "kernel"
     ]
   }
 }

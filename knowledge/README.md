@@ -5,7 +5,7 @@ The [chapter inventory](chapters.csv) maps 89 numbered chapters from [five books
 | Volume | Learning path | State |
 | --- | --- | --- |
 | [I](../volumes/01-foundations/README.md) | Probability, linear models, kernels, optimization and symmetry | Planned |
-| [II](../volumes/02-transformers/README.md) | Recurrence, attention, transformer systems and graphs | [First five chapters](../docs/book.pdf) available |
+| [II](../volumes/02-transformers/README.md) | Recurrence, attention, transformer systems and graphs | [First six chapters](../docs/book.pdf) available |
 | [III](../volumes/03-generative-models/README.md) | Latent variables, generative models and control | Planned |
 | [IV](../volumes/04-advanced-theory/README.md) | Learning theory, scientific ML, reliability and ethics | Planned |
 
@@ -16,17 +16,17 @@ The [coverage inventory](coverage.csv) works from source item to destination. Ea
 | Status | Items | Meaning |
 | --- | ---: | --- |
 | Complete | 16 | The identified operation or argument is taught |
-| Extended | 45 | A derivation, test or qualification goes beyond it |
+| Extended | 49 | A derivation, test or qualification goes beyond it |
 | Consolidated | 10 | A shared treatment carries the idea |
-| Partial | 2 | A named part remains |
-| Deferred | 22 | The topic is still outside these lessons |
+| Partial | 1 | A named part remains |
+| Deferred | 19 | The topic is still outside these lessons |
 | Excluded | 0 | Requires an explicit reason for removal |
 
 Run `python -m scripts.audit --gaps` to print open items and current book pages. The [scope](../scripts/audit.py) lists six counted sets and five individual items separately from the CSV. These checks cannot certify the mathematical explanations. The remaining chapters, unnumbered examples and most figures and proofs still need inventory.
 
 ## Start with a lesson
 
-The [passage index](../docs/references.md) works back from lessons to 200 source entries. Edit the tables and rebuild to refresh links. Each row records a locator, a role and a check. Physical PDF pages start at 1. Printed pages follow the source labels. The lesson numbers index the ordered tags in [lessons.json](../config/lessons.json). A continuation shares its opening page's references.
+The [passage index](../docs/references.md) works back from lessons to 230 source entries. Edit the tables and rebuild to refresh links. Each row records a locator, a role and a check. Physical PDF pages start at 1. Printed pages follow the source labels. The lesson numbers index the ordered tags in [lessons.json](../config/lessons.json). A continuation shares its opening page's references.
 
 | Evidence | Book pages | Entries |
 | --- | --- | ---: |
@@ -38,6 +38,7 @@ The [passage index](../docs/references.md) works back from lessons to 200 source
 | [From tokens to predictions](predictions.csv) | 70–79 | 23 |
 | [A working decoder](transformer.csv) | 82–89 | 20 |
 | [Position and stability](stability.csv) | 92–101 | 30 |
+| [Inference and long contexts](inference.csv) | 104–113 | 30 |
 
 For entries without a numbered chapter consult Appendix A of Berlyand and Jabin, the correction sheet or the [versioned papers](papers.csv). The [correction register](../config/errata.json) distinguishes official errata from editorial conjectures.
 

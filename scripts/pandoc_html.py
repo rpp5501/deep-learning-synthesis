@@ -47,6 +47,12 @@ def embed(match):
                       "and 0.001 radians per position. At position 15 the slowest sine is about 0.015."),
         "stretch": ("Halving the rotation rate moves the score at gap two from minus one to zero. "
                     "The first full return moves from gap four to eight."),
+        "groups": ("Four query heads use four, two or one key-value lists. With four tokens and "
+                   "two coordinates per key and per value the lists hold 64, 32 or 16 scalars."),
+        "patterns": ("Eight causal rows contain 36 pairs. A window of three keeps 21. "
+                     "Giving rows three through seven access to key zero raises this to 26."),
+        "kernel": ("All three reads start at four. At query one exponential attention gives 4.857, "
+                   "the cubic approximation 4.823 and the linear approximation 4.546."),
         "gates": ("ReLU and SiLU with signals of opposite signs. At gate input minus one ReLU is zero "
                   "and the products are minus 0.269 for signal one and plus 0.269 for signal minus one."),
         "tworeads": ("At go the first head weights START and go by one quarter and three quarters. "

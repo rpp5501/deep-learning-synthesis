@@ -699,6 +699,106 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 | [Henry 3](https://arxiv.org/pdf/2010.04245v1#page=3) | 3 | Eq. 5 | **Cosine logits** · Set the per-head scale to two instead of fitting it |
 | [Shazeer (GLU) 2](https://arxiv.org/pdf/2002.05202v1#page=2) | 2 | Eq. 6 | **Two input paths** · Copy the up projection into the gate and hold hidden width fixed |
 
+## Inference 01
+
+**104 · One notebook, two answers**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Shazeer 5](https://arxiv.org/pdf/1911.02150v1#page=5) | 5 | Section 3 Multi-Query Attention | **Shared lists** · Reverse a scalar query without replacing the values |
+| [Bishop 368](https://doi.org/10.1007/978-3-031-45468-4_12) | 384 | Algorithm 12.2 | **Head outputs** · Keep a separate query and output for each head |
+| [Errata 4](https://www.bishopbook.com/Concepts_in_Deep_Learning_errata_July_2025.pdf#page=4) | 4 | Page 368 both Algorithm 12.2 corrections | **Concatenation index** · Distinguish the number of tokens from the number of heads |
+
+## Inference 02
+
+**105 · Who owns the keys?**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [GQA 2](https://arxiv.org/pdf/2305.13245v3#page=2) | 2 | Figure 2 and Section 2.2 | **Group routing** · Route four heads to four or two or one list |
+| [Shazeer 5](https://arxiv.org/pdf/1911.02150v1#page=5) | 5 | Section 3 | **Shared projection** · Preserve all four query projections |
+| [Shazeer 6](https://arxiv.org/pdf/1911.02150v1#page=6) | 6 | Section 3.1 | **Storage and work** · Separate cache payload from score array size |
+
+## Inference 03
+
+**106 · A fair test for a smaller cache**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Shazeer 4](https://arxiv.org/pdf/1911.02150v1#page=4) | 4 | Incremental self-attention | **Incremental reads** · Compare all eight packet partitions |
+| [GQA 1](https://arxiv.org/pdf/2305.13245v3#page=1) | 1 | Figure 1 | **Checkpoint conversion** · Use a fixed projection selection instead of mean pooling |
+| [GQA 2](https://arxiv.org/pdf/2305.13245v3#page=2) | 2 | Figure 2 | **Grouping** · Repeat selected projections only in a separate reference |
+
+## Inference 04
+
+**107 · A list that stores neither**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [DeepSeek 7](https://arxiv.org/pdf/2405.04434v5#page=7) | 7 | Section 2.1.2 | **Joint compression** · Factor keys and values through a shared row |
+| [Bishop 368](https://doi.org/10.1007/978-3-031-45468-4_12) | 384 | Paragraph before Section 12.1.7 | **Value product** · Reassociate the value expansion with the read |
+
+## Inference 05
+
+**108 · The rotation in the way**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [DeepSeek 8](https://arxiv.org/pdf/2405.04434v5#page=8) | 8 | Section 2.1.3 | **Position dependence** · Rotate identical expanded keys at two positions |
+| [DeepSeek 9](https://arxiv.org/pdf/2405.04434v5#page=9) | 9 | Table 1 | **Latent cache budget** · Compare latent and rotary widths with one and two groups |
+
+## Inference 06
+
+**109 · What lives past the next word?**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Online 3](https://arxiv.org/pdf/1805.02867v2#page=3) | 3 | Algorithm 3 and Theorem 1 | **Tile rescaling** · Restore a common exponential scale |
+| [Dao et al. 5](https://arxiv.org/pdf/2205.14135v2#page=5) | 5 | Algorithm 1 and Theorem 1 | **Exact tile traversal** · Change tile boundaries on a three-key row |
+| [Dao et al. 6](https://arxiv.org/pdf/2205.14135v2#page=6) | 6 | Section 3.2 | **Mask and storage** · Distinguish teaching workspace from device traffic |
+
+## Inference 07
+
+**110 · Which voices reach the last row?**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Prince 228](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=242) | 242 | Figure 12.15 panels a to h | **Interaction graphs** · Contrast local and dilated access with collector rows and broadcast columns |
+| [Beltagy 3](https://arxiv.org/pdf/2004.05150v2#page=3) | 3 | Figure 2 | **Local and global patterns** · Pin the first key without adding future access |
+| [Beltagy 4](https://arxiv.org/pdf/2004.05150v2#page=4) | 4 | Dilated Sliding Window and Global Attention | **Global attention** · Check whether a signal can reach both parities |
+
+## Inference 08
+
+**111 · Turn the image on its side**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Prince 239](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=253) | 253 | Problem 12.8 | **Two image patterns** · Count a tiled image and a relay graph including self edges |
+| [Prince 239](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=253) | 253 | Problem 12.9 | **Patch and channel costs** · Compare the two full products and find the crossover |
+| [Prince 238](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=252) | 252 | Notes on vision transformers | **DaViT context** · Distinguish spatial windows from channel groups |
+| [DaViT 6](https://arxiv.org/pdf/2204.03645v1#page=6) | 6 | Spatial window attention | **Spatial windows** · Count only the two attention products |
+| [DaViT 7](https://arxiv.org/pdf/2204.03645v1#page=7) | 7 | Channel group attention | **Grouped channels** · Match window area to channel group width |
+
+## Inference 09
+
+**112 · A classifier in the notebook**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Aggarwal 216](https://doi.org/10.1007/978-3-031-29642-0_6) | 232 | Equation 6.1 | **Prototype similarity** · Expand a Gaussian with common bandwidth |
+| [Aggarwal 217](https://doi.org/10.1007/978-3-031-29642-0_6) | 233 | Figure 6.1 and output layer | **Output bias** · Check the winning class before and after normalization |
+| [Aggarwal 485](https://doi.org/10.1007/978-3-031-29642-0_12) | 499 | Section 12.10 exercise 10 | **RBF classifier** · Use sampled centers and compare normalized votes with a signed expansion |
+| [Linear 3](https://arxiv.org/pdf/2006.16236v3#page=3) | 3 | Section 3.2 | **Kernel similarities** · Identify positivity and denominator assumptions |
+
+## Inference 10
+
+**113 · Close the notebook**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Prince 239](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=253) | 253 | Problem 12.10 | **Feature expansion** · Compute degree one and degree three on the same inputs |
+| [Linear 4](https://arxiv.org/pdf/2006.16236v3#page=4) | 4 | Section 3.3 Causal Masking | **Prefix state** · Compare a running state against an explicit matrix and exhibit a collision |
+
 ## Books and corrections
 
 - Simon J. D. Prince, [Understanding Deep Learning](https://udlbook.github.io/udlbook/) · Draft dated 2026-02-08
@@ -723,3 +823,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 - Chen et al., [Extending Context Window of Large Language Models via Position Interpolation](https://arxiv.org/abs/2306.15595v2) · 2306.15595v2
 - Xiong et al., [On Layer Normalization in the Transformer Architecture](https://arxiv.org/abs/2002.04745v2) · 2002.04745v2
 - Press et al., [Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation](https://arxiv.org/abs/2108.12409v2) · 2108.12409v2
+- DeepSeek-AI, [DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model](https://arxiv.org/abs/2405.04434v5) · 2405.04434v5
+- Katharopoulos et al., [Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention](https://arxiv.org/abs/2006.16236v3) · 2006.16236v3
+- Beltagy et al., [Longformer: The Long-Document Transformer](https://arxiv.org/abs/2004.05150v2) · 2004.05150v2
+- Ding et al., [DaViT: Dual Attention Vision Transformers](https://arxiv.org/abs/2204.03645v1) · 2204.03645v1

@@ -1,0 +1,57 @@
+\lesson{INFERENCE  /  PRACTICE}{The tide gauge}
+
+A harbor logs readings $2,4,6$ under keys $0,\log 2,\log 4$. Two forecasters ask with $q=1$ and $q=-1$. Can we discard old reports?
+
+\topic{1. Two tests pass}
+
+A one-group decoder agrees with a two-list decoder on the first reading. Does that prove the conversion safe? Give a pair of value lists that pass this test and disagree on the next reading. Which two models must agree after every packet split?
+
+\topic{2. An exact deletion}
+
+The engineer wants to delete the first reading without changing the answer. For positive weights, prove a necessary and sufficient condition on the first value and the read of the other two. Can one replacement for the first value satisfy both forecasters?
+
+\topic{3. An extra coordinate}
+
+Suppose we store the two coordinates $(1,j)$ of page 107. A colleague divides the scores by $\sqrt{2}$ after moving the projection onto the query. Predict the direction of the change at $q=1$. Give the new weights up to a common factor.
+
+\topic{4. Count the right thing}
+
+A batch has two sequences, each of length eight. Each of three layers uses four query heads in two groups, $d_k=3$, $d_v=5$, two bytes per scalar. Find the full cache payload. Repeat for a rolling window of three plus the first record. What changes if we tile the full attention instead?
+
+\topic{5. A warning threshold}
+
+An alarm sounds if a normalized Gaussian vote for danger exceeds $1/2$. The safe prototype is at 2 and the danger prototype at 0. Take $q=0$, $\sigma=1$. Would dot products alone trigger the same alarm? Can a common rescaling of the scores fix the discrepancy?
+
+\topic{6. A summary on a buoy}
+
+A buoy transmits only the degree-one state on page 113. Find two triples of readings it cannot distinguish but exponential attention can. Can a cleverer receiver repair the loss?
+
+\credit{Original transfer problems. Try the last question before running the final cell of Lab 09.}
+
+\lesson{INFERENCE  /  SOLUTIONS}{What never reached the harbor}
+
+\topic{1. Agreement on a single key}
+
+Use $(2,4,6)$ and $(2,6,4)$. Both start with 2. With the first two keys visible the negative query gives weights $(2,1)/3$, hence $8/3$ and $10/3$. A one-group implementation must match the reference that repeats the chosen projections. Comparing it with untied weights mixes conversion error with cache error.
+
+\topic{2. Delete a value equal to the remaining read}
+
+Let $a$ be the first normalized weight and $u$ the read after deletion. The old read is $av_0+(1-a)u$. Since $0<a<1$, equality to $u$ holds exactly when $v_0=u$. The two remaining reads are $(4+12)/3=16/3$ and $(8+6)/3=14/3$. No single replacement does both jobs.
+
+\topic{3. A flatter distribution}
+
+The weights are proportional to $1,2^{1/\sqrt{2}},4^{1/\sqrt{2}}$. The last-to-first ratio shrinks. More precisely, differentiating the read with respect to the score multiplier gives the weighted covariance of keys and values. It is positive because both grow strictly together. The read falls when the multiplier falls.
+
+\topic{4. The oldest entry is still live}
+
+The full cache needs $2(3)(8)(2)(3+5)(2)=1536$ bytes. At the eighth position the rolling cache holds four distinct entries per group, hence 768 bytes. Tiling the full read keeps all 1536 bytes. It bounds the temporary scores.
+
+\topic{5. A tie is below the trigger}
+
+The Gaussian danger vote is $1/(1+e^{-2})$, about $0.881$. Both dot products are zero. Any common multiplier leaves the vote at exactly $1/2$. Restore the key norm penalty in the scores.
+
+\topic{6. Two histories with one transmission}
+
+Add $(1,-2,1)$ to obtain $(3,2,7)$. The change sums to zero. Its key-weighted sum is $-2\log 2+\log 4=0$. Thus neither row of $S$ changes, and $z$ is independent of the values. At $q=1$ the exponential read rises by $(1-4+4)/7=1/7$. Identical messages force identical reconstructions for the same query. No decoder of that message can always be right.
+
+\credit{Original solutions. The counterexample concerns the specified summary. Other summaries can preserve different information.}
