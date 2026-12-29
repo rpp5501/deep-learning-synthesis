@@ -10,7 +10,17 @@ from scripts.rescaling import example, fit_affine, normalize
 close = torch.testing.assert_close
 
 
-@pytest.mark.parametrize("eps", [0.0, 0.25])
+def test_exact_population_normalization():
+    # Training-mode BatchNorm requires positive epsilon on newer PyTorch.
+    # Check the unstabilized mathematical limit using population moments.
+    x = example()
+    for axis in (0, 1):
+        std, mean = torch.std_mean(x, dim=axis, correction=0, keepdim=True)
+        close(normalize(x, axis=axis, eps=0.0), (x - mean) / std,
+              rtol=1e-12, atol=1e-12)
+
+
+@pytest.mark.parametrize("eps", [1e-5, 0.25])
 def test_population_normalization_matches_pytorch(eps):
     x = example()
     assert x.device.type == "cpu" and x.dtype == torch.float64
