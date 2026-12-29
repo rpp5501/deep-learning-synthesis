@@ -1,0 +1,61 @@
+\lesson{STABILITY  /  PRACTICE}{A longer voyage}
+
+A buoy sends ten readings to a decoder trained on at most three positions. Halving the rotary angles lowers its mean loss. Has it learned to handle long gaps?
+
+\topic{1. Which part of the voyage improved?}
+
+The mean falls from $5.630$ to $5.394$ nats per target. The first three targets together cost $9.593$ nats before the change and $3.343$ after it. Compare the mean on the remaining seven. What else should we hold fixed before recommending the change?
+
+\topic{2. A change of origin}
+
+At 09:00 a program resets the clock for new queries while retaining cached, rotated keys. Test common-shift invariance with a quarter-turn pair. What if we rotate the old keys into the new frame too?
+
+\topic{3. The instruments change units}
+
+The first row $(2,4,6)$ is doubled. The other records are untouched. For layer normalization with $\epsilon=1/4$, what stabilizer restores this row exactly? Would a single replacement also preserve the other nonconstant rows? What if each row gains a different constant instead?
+
+\topic{4. A crowd of rivals}
+
+A normalized query has 17 visible keys and scale $g=\ln 2$. Can a single key receive half the attention without a bias? Find the smallest scale that permits it. Give an arrangement attaining the limit.
+
+\topic{5. A silent gate}
+
+A scalar unit writes $y=v\,t/(1+e^{-t})$. At $t=0$ and $v=4$, compute both partial derivatives. Which wire can receive a gradient from a nonzero loss derivative? For input width 12, replace a 30-unit ordinary branch by a gated branch of equal parameter count.
+
+\topic{6. A selected direction}
+
+In dimension 100 a colleague searches 50 keys and reports one absolute cosine above $0.2$. Does the single-pair probability bound make this surprising? Give a construction where both marginal directions are uniform and a match is certain.
+
+\credit{Original transfer case. The rounded losses come from the ten-target stress test in Lab 08. Attempt the diagnosis before running its final cell.}
+
+\lesson{STABILITY  /  SOLUTIONS}{Where the average hid the error}
+
+\topic{1. A loss that falls in the wrong place}
+
+The old tail costs $(10(5.630)-9.593)/7\simeq6.67$ nats per target. The new tail costs $(10(5.394)-3.343)/7\simeq7.23$. The early saving exceeds the entire reduction. Beyond the training positions, prediction got worse.
+
+Keep the checkpoint, tokens, masks and scoring rule fixed for this intervention. Compare many held-out voyages of matched lengths. Score by position and by the distance to information needed for the answer. A late target might depend only on its neighbor.
+
+\topic{2. Change both clocks}
+
+Take a key at 1 and a query at 2, each initially $(1,0)$ before rotation. Their dot product is zero. Reset just the query to position 0 and the result is still zero. A lucky test! Try a key at 0 instead. The correct score is $-1$ and the faulty score is $1$.
+
+Rotate every stored key by the same extra angle as the queries, per pair. Scores recover if the content and visibility agree and no other operation uses absolute time. Halving the rate would be a different intervention.
+
+\topic{3. One constant cannot do both jobs}
+
+Use $4(1/4)=1$ for the doubled row. The untouched rows require $1/4$. No one replacement does both. Adding constants within rows leaves the centered vectors and variances unchanged even with the original stabilizer.
+
+\topic{4. Sixteen against one}
+
+Each rival contributes at least $e^{-2g}=1/4$ relative to the winner. The largest possible weight is $1/(1+16/4)=1/5$. Half the mass requires $g\geq\ln(16)/2=\ln 4$. Align one key with the query and point all sixteen others the opposite way.
+
+\topic{5. Open to correction}
+
+At zero the sigmoid equals $1/2$. The derivative with respect to $t$ is $v/2=2$ and that with respect to $v$ is zero. Only the gate input receives a signal through this product. Both budgets equal 720 entries at gated width 20, omitting biases.
+
+\topic{6. How many chances?}
+
+For one independent pair the bound is $1/(100(0.2)^2)=1/4$. Adding 50 such bounds gives 12.5, useless for a probability. Copy a uniform query into one key to guarantee a match. That pair violates independence.
+
+\credit{Lab 08 checks the split loss with unrounded values. A loose upper bound alone cannot tell us whether the event is likely.}

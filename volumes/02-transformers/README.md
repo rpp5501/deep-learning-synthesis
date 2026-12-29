@@ -34,6 +34,10 @@ Start with [three messages](predictions.tex) on pages 70–79. Build a vocabular
 
 On [pages 82–89](transformer.tex) trace a fixed prediction through two heads and both residuals. Train two blocks, send four inputs in eight different ways and correct the first word. Which cache entries change before the model reads the correction? Attempt the [weather station problem](../../exercises/transformer.tex) before the last cell of [Lab 07](../../notebooks/07-transformer.ipynb). Use [recall](transformer-recall.tex) to reconstruct the calculation. The [audit](../../audits/transformer.md) records numerical evidence and limits.
 
+## Position and stability
+
+On [pages 92–101](stability.tex) move two copies of “go” along the same row. Can both scores change while the read stays fixed? Follow the same decoder through a change of coordinates, normalization and gating. In [Lab 08](../../notebooks/08-stability.ipynb), check which part of a longer message benefits when the rotary angles are halved. Try the [problems](../../exercises/stability.tex) before the [recall sheets](stability-recall.tex). The [review](../../audits/stability.md) records the controls and limits of the comparisons.
+
 ## Transfer
 
 Attempt the [fresh case](../../exercises/transfer.tex) after a day away. Record the predicted mask, derivatives and ablation before turning to the key.

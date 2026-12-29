@@ -16,7 +16,7 @@ bishop,12,exercise,4,404,420,extended,ATTENTION/08,Recover identity covariance a
 bishop,12,exercise,5,404,420,extended,BLOCKS/03,Factor through output blocks and show the rank obstruction
 bishop,12,exercise,6,404,420,extended,BLOCKS/12-2,Separate the shared diagonal projection from generally dense mixing and test homogeneity after recomputation
 bishop,12,exercise,7,404,420,complete,ATTENTION/10,Commute a permutation through concatenation and projection
-bishop,12,exercise,8,404,420,deferred,,Prove spherical concentration and state independence explicitly
+bishop,12,exercise,8,404,420,extended,STABILITY/08,Condition on the independent query and bound one cosine and the maximum over many keys
 bishop,12,exercise,9,405,421,complete,DECODING/04,Split a linear projection of concatenated content and position
 bishop,12,exercise,10,405,421,extended,DECODING/04,Pair the rotation derivation in Position 01 with the sine-only obstruction
 bishop,12,exercise,11,405,421,complete,PREDICTIONS/02,Maximize categorical likelihood on the observed support and account for unseen words
@@ -33,7 +33,7 @@ aggarwal,8,exercise,5,304,320,deferred,,Sequence anomaly example outside this ma
 aggarwal,8,exercise,6,304,320,deferred,,Supervised sequence labeling outside this mathematical pilot
 aggarwal,8,exercise,7,304,320,complete,PREDICTIONS/05-2,Initialize input and output rows from monolingual models and state the need for paired supervision
 aggarwal,8,exercise,8,304,320,deferred,,Study an incremental recommendation task
-aggarwal,8,exercise,9,304,320,partial,BLOCKS/09,Feature shifts and scales addressed. Retraining under rescaled datasets outstanding
+aggarwal,8,exercise,9,304,320,extended,STABILITY/06,Refit gains and offsets after global and single-record scaling and two recenterings with stabilizer controls
 aggarwal,8,exercise,10,304,320,deferred,,Study multilingual latent representations
 aggarwal,8,exercise,11,304,320,extended,PREDICTIONS/05-2,Turn a language model into a translator by concatenating the pair and scoring only the target
 aggarwal,8,exercise,12,304,320,deferred,,Define a two-dimensional recurrence for images
@@ -74,7 +74,7 @@ prince,12,figure,1,209,223,consolidated,ATTENTION/01,Visualize the contributions
 prince,12,figure,2,210,224,extended,BLOCKS/12-2,Compare diagonal value blocks and featurewise scalar mixing with the assembled map
 prince,12,figure,3,211,225,consolidated,ATTENTION/02,Show weights and numerical reads together
 prince,12,figure,4,212,226,consolidated,ATTENTION/03,Trace the three projections through column softmax and the right value product with unequal token counts
-prince,12,figure,5,213,227,partial,POSITION/01,Pairs derived. Encoding grid not yet shown
+prince,12,figure,5,213,227,extended,STABILITY/01,Inspect sixteen explicit address rows and resolve the slowest pair numerically
 prince,12,figure,6,215,229,extended,BLOCKS/11,Transpose vertical concatenation and the combining matrix and trace independent projected reads
 prince,12,figure,7,216,230,extended,BLOCKS/11,Follow both residual additions and rowwise normalizations through an exact Post-LN example
 prince,12,figure,8,217,231,extended,PREDICTIONS/01,Merge a frequent pair and compare word and character reversibility and table costs

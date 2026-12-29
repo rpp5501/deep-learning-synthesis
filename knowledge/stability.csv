@@ -1,0 +1,31 @@
+lesson,idea,source,chapter,pdf_page,printed_page,locator,role,check
+1,Position grid,prince,12,227,213,Fig. 12.5 and Section 12.3.1,original visualization,Transpose a column-token grid into sixteen rows and inspect the slowest pair
+1,Frequency assignment,bishop,12,388,372,Eq. 12.25,notation,Translate sine-first coordinates into cosine-first pairs
+1,Grid axes,bishop,12,389,373,Fig. 12.10,comparison,Identify rows and feature pairs before reading off the two endpoints
+1,Base rate,vaswani,,6,6,Section 3.5,formula,Compute all four rates at width eight
+2,Absolute address,prince,12,227,213,Section 12.3.1,control,Observe the common shift of both scores
+2,Relative information,prince,12,228,214,Section 12.3.1,contrast,Keep the distance fixed while moving both tokens
+2,Address in scores,prince,12,250,236,Eq. 12.17,intervention,Use fixed diagnostic values to expose the weight
+2,Rotary relative product,su,,5,5,Eq. 16,comparison,Compute the two odds at three origins
+2,Linear penalty,press,,5,5,Fig. 3 and slope discussion,adaptation,Subtract half the gap on visible keys
+3,Complex rotation,su,,4,4,Section 3.2.1,clock,Find the first repeated phase
+3,Paired rotations,su,,5,5,Eqs. 14–16,derivation,Cancel a common origin shift
+3,Position interpolation,chen,,4,4,Eq. 4,changed window,Distinguish the continuous interval from the integer training grid
+4,Residual placement,bishop,12,385,369,Eqs. 12.20–21,intervention,Move a normalization around a single addition
+4,Second branch,bishop,12,386,370,Eqs. 12.22–23,induction,Track a shared shift through the row network
+4,Architecture comparison,xiong,,4,4,Table 1,control,Identify the normalization at the end of the stack
+4,Training qualifications,xiong,,5,5,Discussion of pre-normalization,scope,Distinguish a local identity from convergence claims
+5,RMS divisor,rms,,3,3,Eq. 4,derivation,Recover the mean square and test a constant row with a stabilizer
+5,Normalizing one record,aggarwal,8,296,282,Layer normalization and learned gains,contrast,Check which operation erases a common shift
+6,Batch statistics,aggarwal,8,295,281,Batch statistics across examples,contrast,Change one example and inspect the other normalized rows
+6,Featurewise gains,aggarwal,8,296,282,Gain and bias after normalization,model,Fix the original targets and refit only two coefficients per feature
+6,Rescaled training data,aggarwal,8,320,304,Exercise 9,worked extension,Compare full and subset scaling and two recenterings against least squares
+7,Scaled cosine,qkn,,3,3,Eqs. 3–5,adaptation,Hold the scale fixed and bound a single visible probability
+8,Uniform directions,bishop,12,420,404,Exercise 12.8,assumptions,Identify the distribution of the second direction given the first
+8,Orthonormal basis,bishop,12,421,405,Exercise 12.8 continuation,proof and extension,Bound the tail and show why copied keys violate the hypothesis
+9,Gated feed-forward layer,glu,,2,2,Eq. 6 and width discussion,calculation,Reverse the value sign and check the nearest integer budgets
+10,Position intervention,chen,,4,4,Eq. 4,original test,Score the familiar and novel positions separately on one frozen decoder
+10,Layer placement,xiong,,4,4,Table 1,matched comparison,Move branch normalizations and keep the exit normalization
+10,Gain without centering,rms,,3,3,Eq. 4,intervention,Reuse the initial gains with no offsets
+10,Cosine logits,qkn,,3,3,Eq. 5,intervention,Set the per-head scale to two instead of fitting it
+10,Two input paths,glu,,2,2,Eq. 6,intervention,Copy the up projection into the gate and hold hidden width fixed

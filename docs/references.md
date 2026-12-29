@@ -599,6 +599,106 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 | [Shazeer 5](https://arxiv.org/pdf/1911.02150v1#page=5) | 5 | Section 3 | **Shared projections** · Distinguish narrower independent heads from shared keys and values |
 | [Aggarwal 485](https://doi.org/10.1007/978-3-031-29642-0_12) | 499 | Exercise 2 | **Work per query** · Count only score and value multiplications for the fifth query |
 
+## Stability 01
+
+**92 · The same message, two seats over**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Prince 213](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=227) | 227 | Fig. 12.5 and Section 12.3.1 | **Position grid** · Transpose a column-token grid into sixteen rows and inspect the slowest pair |
+| [Bishop 372](https://doi.org/10.1007/978-3-031-45468-4_12) | 388 | Eq. 12.25 | **Frequency assignment** · Translate sine-first coordinates into cosine-first pairs |
+| [Bishop 373](https://doi.org/10.1007/978-3-031-45468-4_12) | 389 | Fig. 12.10 | **Grid axes** · Identify rows and feature pairs before reading off the two endpoints |
+| [Vaswani et al. 6](https://arxiv.org/pdf/1706.03762v7#page=6) | 6 | Section 3.5 | **Base rate** · Compute all four rates at width eight |
+
+## Stability 02
+
+**93 · A change the softmax misses**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Prince 213](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=227) | 227 | Section 12.3.1 | **Absolute address** · Observe the common shift of both scores |
+| [Prince 214](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=228) | 228 | Section 12.3.1 | **Relative information** · Keep the distance fixed while moving both tokens |
+| [Prince 236](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=250) | 250 | Eq. 12.17 | **Address in scores** · Use fixed diagnostic values to expose the weight |
+| [RoFormer 5](https://arxiv.org/pdf/2104.09864v5#page=5) | 5 | Eq. 16 | **Rotary relative product** · Compute the two odds at three origins |
+| [Press 5](https://arxiv.org/pdf/2108.12409v2#page=5) | 5 | Fig. 3 and slope discussion | **Linear penalty** · Subtract half the gap on visible keys |
+
+## Stability 03
+
+**94 · Twice as much room**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [RoFormer 4](https://arxiv.org/pdf/2104.09864v5#page=4) | 4 | Section 3.2.1 | **Complex rotation** · Find the first repeated phase |
+| [RoFormer 5](https://arxiv.org/pdf/2104.09864v5#page=5) | 5 | Eqs. 14–16 | **Paired rotations** · Cancel a common origin shift |
+| [Chen 4](https://arxiv.org/pdf/2306.15595v2#page=4) | 4 | Eq. 4 | **Position interpolation** · Distinguish the continuous interval from the integer training grid |
+
+## Stability 04
+
+**95 · Where did the extra unit go?**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Bishop 369](https://doi.org/10.1007/978-3-031-45468-4_12) | 385 | Eqs. 12.20–21 | **Residual placement** · Move a normalization around a single addition |
+| [Bishop 370](https://doi.org/10.1007/978-3-031-45468-4_12) | 386 | Eqs. 12.22–23 | **Second branch** · Track a shared shift through the row network |
+| [Xiong 4](https://arxiv.org/pdf/2002.04745v2#page=4) | 4 | Table 1 | **Architecture comparison** · Identify the normalization at the end of the stack |
+| [Xiong 5](https://arxiv.org/pdf/2002.04745v2#page=5) | 5 | Discussion of pre-normalization | **Training qualifications** · Distinguish a local identity from convergence claims |
+
+## Stability 05
+
+**96 · A meter that keeps the mean**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Zhang 3](https://arxiv.org/pdf/1910.07467v1#page=3) | 3 | Eq. 4 | **RMS divisor** · Recover the mean square and test a constant row with a stabilizer |
+| [Aggarwal 282](https://doi.org/10.1007/978-3-031-29642-0_8) | 296 | Layer normalization and learned gains | **Normalizing one record** · Check which operation erases a common shift |
+
+## Stability 06
+
+**97 · Would we learn the same weights?**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Aggarwal 281](https://doi.org/10.1007/978-3-031-29642-0_8) | 295 | Batch statistics across examples | **Batch statistics** · Change one example and inspect the other normalized rows |
+| [Aggarwal 282](https://doi.org/10.1007/978-3-031-29642-0_8) | 296 | Gain and bias after normalization | **Featurewise gains** · Fix the original targets and refit only two coefficients per feature |
+| [Aggarwal 304](https://doi.org/10.1007/978-3-031-29642-0_8) | 320 | Exercise 9 | **Rescaled training data** · Compare full and subset scaling and two recenterings against least squares |
+
+## Stability 07
+
+**98 · How sure can one head be?**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Henry 3](https://arxiv.org/pdf/2010.04245v1#page=3) | 3 | Eqs. 3–5 | **Scaled cosine** · Hold the scale fixed and bound a single visible probability |
+
+## Stability 08
+
+**99 · A room full of right angles**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Bishop 404](https://doi.org/10.1007/978-3-031-45468-4_12) | 420 | Exercise 12.8 | **Uniform directions** · Identify the distribution of the second direction given the first |
+| [Bishop 405](https://doi.org/10.1007/978-3-031-45468-4_12) | 421 | Exercise 12.8 continuation | **Orthonormal basis** · Bound the tail and show why copied keys violate the hypothesis |
+
+## Stability 09
+
+**100 · A gate that changes the sign**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Shazeer (GLU) 2](https://arxiv.org/pdf/2002.05202v1#page=2) | 2 | Eq. 6 and width discussion | **Gated feed-forward layer** · Reverse the value sign and check the nearest integer budgets |
+
+## Stability 10
+
+**101 · The fourth message again**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Chen 4](https://arxiv.org/pdf/2306.15595v2#page=4) | 4 | Eq. 4 | **Position intervention** · Score the familiar and novel positions separately on one frozen decoder |
+| [Xiong 4](https://arxiv.org/pdf/2002.04745v2#page=4) | 4 | Table 1 | **Layer placement** · Move branch normalizations and keep the exit normalization |
+| [Zhang 3](https://arxiv.org/pdf/1910.07467v1#page=3) | 3 | Eq. 4 | **Gain without centering** · Reuse the initial gains with no offsets |
+| [Henry 3](https://arxiv.org/pdf/2010.04245v1#page=3) | 3 | Eq. 5 | **Cosine logits** · Set the per-head scale to two instead of fitting it |
+| [Shazeer (GLU) 2](https://arxiv.org/pdf/2002.05202v1#page=2) | 2 | Eq. 6 | **Two input paths** · Copy the up projection into the gate and hold hidden width fixed |
+
 ## Books and corrections
 
 - Simon J. D. Prince, [Understanding Deep Learning](https://udlbook.github.io/udlbook/) · Draft dated 2026-02-08
@@ -617,3 +717,9 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 - Milakov and Gimelshein, [Online normalizer calculation for softmax](https://arxiv.org/abs/1805.02867v2) · 1805.02867v2
 - Dao et al., [FlashAttention - Fast and Memory-Efficient Exact Attention with IO-Awareness](https://arxiv.org/abs/2205.14135v2) · 2205.14135v2
 - Devlin et al., [BERT - Pre-training of Deep Bidirectional Transformers for Language Understanding](https://arxiv.org/abs/1810.04805v2) · 1810.04805v2
+- Zhang and Sennrich, [Root Mean Square Layer Normalization](https://arxiv.org/abs/1910.07467v1) · 1910.07467v1
+- Noam Shazeer, [GLU Variants Improve Transformer](https://arxiv.org/abs/2002.05202v1) · 2002.05202v1
+- Henry et al., [Query-Key Normalization for Transformers](https://arxiv.org/abs/2010.04245v1) · 2010.04245v1
+- Chen et al., [Extending Context Window of Large Language Models via Position Interpolation](https://arxiv.org/abs/2306.15595v2) · 2306.15595v2
+- Xiong et al., [On Layer Normalization in the Transformer Architecture](https://arxiv.org/abs/2002.04745v2) · 2002.04745v2
+- Press et al., [Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation](https://arxiv.org/abs/2108.12409v2) · 2108.12409v2

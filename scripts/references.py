@@ -14,7 +14,9 @@ RAW = f"https://raw.githubusercontent.com/rpp5501/deep-learning-synthesis/{EDITI
 BOOKS = json.loads((ROOT / "config/sources.json").read_text(encoding="utf-8"))
 NAMES = {"bert": "Devlin et al.", "online": "Online", "dao": "Dao et al.", "aggarwal": "Aggarwal", "bishop": "Bishop", "bishop-errata": "Errata",
          "bulte": "Chemnitz et al.", "prince": "Prince", "berlyand-jabin": "Berlyand & Jabin",
-         "su": "RoFormer", "vaswani": "Vaswani et al.", "shazeer": "Shazeer", "ainslie": "GQA"}
+         "su": "RoFormer", "vaswani": "Vaswani et al.", "shazeer": "Shazeer", "ainslie": "GQA",
+         "rms": "Zhang", "glu": "Shazeer (GLU)", "qkn": "Henry", "chen": "Chen",
+         "xiong": "Xiong", "press": "Press"}
 MANIFEST = json.loads((ROOT / "config/lessons.json").read_text(encoding="utf-8"))
 PARTS = MANIFEST["parts"]
 STARTS = [p["tags"][0] for p in PARTS.values()] + [MANIFEST["assessment"][0]]

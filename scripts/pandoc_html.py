@@ -43,6 +43,12 @@ def embed(match):
                     "3 scored positions. Each real query can read only its prefix including itself."),
         "paths2": ("The first fork favors A at 0.60. The four leaves AA, AB, BA and BB have "
                    "probabilities 0.33, 0.27, 0.36 and 0.04. Greedy AA loses to BA."),
+        "phasegrid": ("Sixteen positions by eight features. Four cosine-sine pairs turn at 1, 0.1, 0.01 "
+                      "and 0.001 radians per position. At position 15 the slowest sine is about 0.015."),
+        "stretch": ("Halving the rotation rate moves the score at gap two from minus one to zero. "
+                    "The first full return moves from gap four to eight."),
+        "gates": ("ReLU and SiLU with signals of opposite signs. At gate input minus one ReLU is zero "
+                  "and the products are minus 0.269 for signal one and plus 0.269 for signal minus one."),
         "tworeads": ("At go the first head weights START and go by one quarter and three quarters. "
                      "The second weights both equally. In units of a their joined read is (1, 0.5, 0, -1)."),
         "offsetmask": ("With two saved positions, the new queries need keys 0 through 2 and 0 through 3. "

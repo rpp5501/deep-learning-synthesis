@@ -123,6 +123,25 @@
         "DECODER/PRACTICE",
         "DECODER/SOLUTIONS"
       ]
+    },
+    "stability": {
+      "tags": [
+        "STABILITY/01",
+        "STABILITY/02",
+        "STABILITY/03",
+        "STABILITY/04",
+        "STABILITY/05",
+        "STABILITY/06",
+        "STABILITY/07",
+        "STABILITY/08",
+        "STABILITY/09",
+        "STABILITY/10"
+      ],
+      "lab": "08-stability",
+      "practice": [
+        "STABILITY/PRACTICE",
+        "STABILITY/SOLUTIONS"
+      ]
     }
   },
   "review": {
@@ -269,6 +288,36 @@
         "aggarwal:485",
         "shazeer:4"
       ]
+    },
+    "STABILITY/RECALL": {
+      "topics": [
+        "STABILITY/01",
+        "STABILITY/02",
+        "STABILITY/03",
+        "STABILITY/04",
+        "STABILITY/05"
+      ],
+      "sources": [
+        "prince:213",
+        "bishop:373",
+        "chen:4",
+        "rms:3"
+      ]
+    },
+    "STABILITY/CHECKS": {
+      "topics": [
+        "STABILITY/06",
+        "STABILITY/07",
+        "STABILITY/08",
+        "STABILITY/09",
+        "STABILITY/10"
+      ],
+      "sources": [
+        "aggarwal:304",
+        "qkn:3",
+        "bishop:404",
+        "glu:2"
+      ]
     }
   },
   "assessment": [
@@ -313,6 +362,11 @@
     "transformer": [
       "tworeads",
       "offsetmask"
+    ],
+    "stability": [
+      "phasegrid",
+      "stretch",
+      "gates"
     ]
   }
 }

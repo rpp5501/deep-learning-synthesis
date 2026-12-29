@@ -33,6 +33,9 @@ def test_index_matches_sources(tmp_path):
 @pytest.mark.parametrize("tag, expected", [
     ("ATTENTION/03", {"prince": [222, 224, 226, 228], "bishop": [382]}),
     ("BLOCKS/12-2", {"prince": [224], "bishop": [382, 420, 422]}),
+    ("STABILITY/01", {"prince": [227], "bishop": [388, 389]}),
+    ("STABILITY/06", {"aggarwal": [295, 296, 320]}),
+    ("STABILITY/08", {"bishop": [420, 421]}),
     ("DECODER/02", {"prince": [230], "bishop": [385, 386, 399]}),
     ("DECODER/03", {"aggarwal": [457, 458, 499]}),
     ("DECODER/04", {"prince": [250]}),

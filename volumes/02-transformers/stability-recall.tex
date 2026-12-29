@@ -1,0 +1,63 @@
+\lesson{STABILITY  /  RECALL}{Change the address}
+
+\topic{Which pair moves least?}
+
+• For width eight and base 10,000 the angular increments are $1,0.1,0.01,0.001$ radians. The last pair turns just $0.015$ radians over fifteen steps. Its sine changes at first order, its cosine only at second order.
+
+• Use one row per position and two coordinates per frequency. The grid adds to content of the same shape. A learned table stores a separate row for each available position.
+
+\topic{Can both scores change without changing the read?}
+
+• Hold the values fixed. Moving “go go” one seat changes $(2,2)$ into $(0,0)$. The log odds remain zero. Move again and $(0,2)$ gives the second key weight $0.881$.
+
+• With finite scores and fixed visible keys, softmax preserves the whole row of probabilities exactly when every score changes by the same amount. Use one key as a reference and take log odds.
+
+\topic{Is a longer message just a change of origin?}
+
+• A common shift preserves gaps. A longer message can introduce new gaps. Rotary scores use relative angles. A linear penalty subtracts a chosen multiple of distance.
+
+• Interpolation scales positions by $L/L'$. For a quarter turn per step and a doubled window the score at gap two changes from $-1$ to zero. Existing relationships can change too.
+
+\topic{Where does a common feature shift travel?}
+
+• Pre-LN sends it through the skip. The branch sees the same input. A final layer normalization erases the shift. Post-LN allows the branch to act on it first and convert it to feature differences.
+
+\topic{Which size does RMSNorm measure?}
+
+• The mean square equals variance plus squared mean. RMSNorm retains the mean in the numerator. Centered normalization removes it. For zero mean and matched gains, offsets and stabilizers the two agree.
+
+• Positive scaling by $c$ replaces the effective stabilizer by $\epsilon/c^2$. At fixed positive stabilizer exact invariance is generally lost.
+
+\credit{Prince, p. 213. Bishop and Bishop, pp. 369–373. Chen et al., p. 4. Zhang and Sennrich, p. 3.}
+
+\lesson{STABILITY  /  CHECKS}{Change the evidence}
+
+\topic{When does retraining reproduce the fit?}
+
+• Double one nonconstant row at zero stabilizer. Layer normalization cancels it. Batch normalization can change every example in that feature. In the first column the fitted gain falls from 1 to $1/\sqrt{3}$.
+
+• With identical normalized inputs, targets and deterministic updates from the same start, the training paths agree. Distinct inputs can still have the same optimum.
+
+\topic{How large can one normalized weight be?}
+
+• Normalize queries and keys separately. Multiply their cosine by $g>0$. With $M$ visible keys and no extra biases, one weight is at most $1/(1+(M-1)e^{-2g})$.
+
+• Align the preferred key and reverse all rivals to attain the bound. Half the mass requires $g\geq\ln(M-1)/2$ for $M>1$.
+
+\topic{Why do random directions approach a right angle?}
+
+• Choose the first direction as one basis vector. The independent uniform second direction has squared coordinates summing to one and equal in expectation. The expected squared cosine is $1/D$.
+
+• The probability of an absolute cosine at least $t>0$ is at most $1/(Dt^2)$. A copied key defeats independence. Searching many keys changes the event.
+
+\topic{What passes through a closed gate?}
+
+• At zero gate input the product is zero, but its derivative with respect to that input is half the signal. A negative gate input can reverse the sign.
+
+• Three matrices at two thirds the hidden width match two ordinary matrices when the width is integral and there are no biases.
+
+\topic{What can the overall loss conceal?}
+
+• Hold the weights fixed. Report separate means on familiar and new positions. The first three savings can outweigh seven later errors. Check which gaps actually matter.
+
+\credit{Aggarwal, p. 304. Henry et al., p. 3. Bishop and Bishop, pp. 404–405. Shazeer, GLU Variants, p. 2.}

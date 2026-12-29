@@ -89,6 +89,18 @@ DECODER/07|A correction|Which later entries may stay fixed after a substitution?
 DECODER/08|One more token|Is 256 bytes the number written by concatenation?|It is the extra payload. The new array also takes a copy of the prefix.
 DECODER/PRACTICE|A packet of five|How many readings precede the first new query?|Seven. Include the current reading as well when counting its permitted keys.
 DECODER/SOLUTIONS|A missing test|If two masks have equal row counts, what else should we compare?|Compare the indices. Exchanging two entries in a row can leave the count unchanged.
+STABILITY/01|A slow clock|Which entry first betrays the motion of the slowest pair?|Near zero the sine changes to first order while the cosine changes only to second order.
+STABILITY/02|One seat over|Why did the first move fail as a test of attention weights?|Both scores fell by two. Their difference stayed zero. Moving twice changes the log odds.
+STABILITY/03|Familiar ground|With a doubled window, where does the last new position land?|Seven maps to 3.5. This is inside the continuous interval but beyond the last old integer.
+STABILITY/04|A faulty meter|Which path carries a common shift through a Pre-LN block?|The skip carries it untouched. The normalized branch cannot see it.
+STABILITY/05|A small constant|Which stabilizer preserves the normalized row when the input triples?|Multiply the stabilizer by nine. Its units are those of a squared reading.
+STABILITY/06|One changed row|Why did the fourth example move in column normalization?|The batch mean and variance depend on the changed first example.
+STABILITY/07|A crowded room|Can a key get half the mass among 64 at scale two without biases?|No. Even with 63 opposite keys the winner gets only about 0.464.
+STABILITY/08|A copied direction|Which hypothesis fails if the query is copied into a key?|The key is uniform marginally but fixed given the query.
+STABILITY/09|The quiet wire|Does zero output imply a zero derivative with respect to the gate input?|At zero the derivative is half the signal. A nonzero signal lets the gate learn.
+STABILITY/10|Which target?|Where was home predicted in the fourth message?|After START and two copies of go. All three positions were familiar.
+STABILITY/PRACTICE|A diagnostic split|Which three errors should be removed before comparing longer contexts?|Remove the losses at the three familiar query positions, keeping the other seven.
+STABILITY/SOLUTIONS|One experiment|Which quarter-turn key can hide the broken reset?|At key one and query two both the correct and faulty scores vanish. Use key zero instead.
 TRANSFER/PRACTICE|First attempt|Which answer are you least certain of?|Record your confidence now. Keep the original work when you check the next page.
 TRANSFER/SOLUTIONS|After the test|Which result did you predict correctly for the wrong reason?|Change one assumption in that question. Write a new prediction and justify it before recalculating.
 RECALL/01|Recover the head|Which width can change without changing the score matrix if queries and keys stay fixed?|The value width changes the readout width. It does not enter the scores.
@@ -100,3 +112,5 @@ RECALL/06|Recover a hypothesis|When can you replace the expectation of a product
 RECALL/07|Recover a tile|Can one stored read tell you how to combine it with the next read?|No. Two groups with the same local read can carry different mass. Save the scale and the two shifted sums.
 PREDICTIONS/RECALL|One more draw|Which convention must match before two perplexities can be compared?|Use the same examples, tokenization, boundary symbols and denominator. Count the same targets.
 DECODER/RECALL|Two bills|What happens to cache size if width stays fixed while head count doubles?|With independent equal heads their widths halve. The key and value payload is unchanged.
+STABILITY/RECALL|An unchanged gap|Which clock change preserves every gap?|Add the same constant to every position. Multiplying positions generally changes gaps.
+STABILITY/CHECKS|One overall mean|Can a lower mean hide worse performance on all new positions?|Yes. Sufficient gains on familiar positions can outweigh losses on every new one.

@@ -122,6 +122,28 @@ showPacket();
 </script></details>"""
 
 
+SEATS = """<details class="experiment"><summary>Try it · Move both copies of go</summary>
+<p>Read values 0 and 1. Which move will change the second weight?</p>
+<label for="origin">First seat <strong id="seat">0</strong></label>
+<input id="origin" type="range" min="0" max="6" value="0" step="1">
+<output id="moved" for="origin" aria-live="polite"></output>
+<script>
+function shiftSeats() {
+  const m = Number(document.getElementById('origin').value);
+  const rows = [[2,0],[1,1],[0,0],[1,-1]];
+  const [x,y] = rows[m%4], [u,v] = rows[(m+1)%4];
+  const earlier = x*u+y*v, later = u*u+v*v;
+  const weight = gap => (1/(1+Math.exp(-gap))).toFixed(3);
+  document.getElementById('seat').textContent = m;
+  document.getElementById('moved').textContent =
+    'Seats '+m+' and '+(m+1)+' · Additive scores ('+earlier+', '+later+') · Second weight '
+    + weight(later-earlier)+' · Rotary '+weight(1)+' · Linear penalty '+weight(0.5);
+}
+document.getElementById('origin').addEventListener('input', shiftSeats);
+shiftSeats();
+</script></details>"""
+
+
 def note(r):
     return (f'{NAMES[r["source"]]} {r["printed_page"]} (PDF {r["pdf_page"]})'
             f' · {r["locator"]}')
@@ -167,6 +189,8 @@ def edition():
             extra = FORK + extra
         if tag == "DECODER/06":
             extra = PACKET + extra
+        if tag == "STABILITY/02":
+            extra = SEATS + extra
         for i, pair in enumerate(EXERCISES[:-1]):
             if tag in pair:
                 links.append((f'Lab {i+1:02}', REPO+'notebooks/'+LABS[i]+'.ipynb'))
@@ -177,7 +201,7 @@ def edition():
         new = block.replace('<footer>', extra+'<footer>')
         new = new.replace('</footer>', ''.join(
             f' · <a href="{escape(url)}">{escape(label)}</a>' for label, url in links)+'</footer>')
-        if (tag in STARTS or tag.startswith(('PREDICTIONS/0', 'DECODER/0'))
+        if (tag in STARTS or tag.startswith(('PREDICTIONS/0', 'DECODER/0', 'STABILITY/'))
                 or tag in {'PREDICTIONS/RECALL', 'DECODER/RECALL'}
                 or tag in {'BLOCKS/11', 'BLOCKS/12', 'BLOCKS/12-2', 'BLOCKS/12-3'}
                 or any(tag == pair[1] for pair in EXERCISES) or tag == next(iter(RECALL))):

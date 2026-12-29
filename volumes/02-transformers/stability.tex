@@ -1,0 +1,288 @@
+\lesson{STABILITY  /  01}{The same message, two seats over}
+
+I have moved “go go” two places to the right. I have added no words. The two copies are still neighbors and the second can still read the first. Would you expect a different prediction?
+
+On page 51 we moved the pair one place and found that a dot product changed. I owe you a better test. A dot product can change without moving a single attention weight.
+
+\topic{Read across one row}
+
+Number positions from zero. For width $D=8$, pair the coordinates and give pair $j$ an angular increment $\theta_j=10000^{-2j/D}$ radians per position. At position $m$ enter $(\cos m\theta_j,\sin m\theta_j)$ in that pair. The four rates are $1,0.1,0.01,0.001$.
+
+\chart{phasegrid}
+
+Follow the last two columns down the page. The cosine looks constant. At row 15 it is about $0.99989$. Its partner has reached $0.01500$. The partner gives away a motion we might otherwise miss.
+
+• Each row supplies one address. Adding the grid to a $16\times8$ content matrix leaves the shape unchanged. Prince puts the same tokens in columns, so his addition reads $X^\top+\Pi^\top$ in our notation.
+
+• Bishop and Bishop put the sine first. Exchanging the two coordinates in every pair preserves dot products between addresses. In a trained model, exchanging just the address coordinates need not preserve their alignment with content.
+
+Our four pairs turn at different rates. To catch the first change of attention weight, one pair will do.
+
+\credit{Prince, p. 213, Fig. 12.5. Bishop and Bishop, pp. 372–373, Eq. 12.25 and Fig. 12.10. Vaswani et al., p. 6. Original grid, cosine first.}
+
+\lesson{STABILITY  /  02}{A change the softmax misses}
+
+Let each “go” be $x=(1,0)$. Return to the quarter turn on page 51. Add $p_m=(\cos(m\pi/2),\sin(m\pi/2))$ to $x$. Write $u_m=x+p_m$. Use identity projections and unscaled scores so that we can see the integers.
+
+The later word asks the question. Write its scores in the order earlier, later. Before calculating, decide which of the following moves first changes the odds.
+
+• Seats 0 and 1. The rows are $(2,0)$ and $(1,1)$. The scores are $(2,2)$.
+
+• Seats 1 and 2. The rows are $(1,1)$ and $(0,0)$. The scores are $(0,0)$. Both have fallen by two. The weights are still equal.
+
+• Seats 2 and 3. The rows are $(0,0)$ and $(1,-1)$. The scores are $(0,2)$. The second weight has risen to $e^2/(1+e^2)\simeq0.881$.
+
+\topic{Make the weight observable}
+
+If both values say “go”, every mixture sounds the same. Give the earlier key value 0 and the later key value 1. This measuring device returns exactly the second weight. For scores $s_0,s_1$, the decisive number is
+
+\[
+\log(p_1/p_0)=s_1-s_0.
+\]
+
+The same test works with many visible keys. Equal probabilities imply equal log odds against any one reference key. Hence the scores can differ only by a common constant on that row. Conversely the constant cancels. Assume finite scores and the same nonempty visible set.
+
+\topic{Two ways to keep the odds}
+
+Rotate the projected vectors instead. With both vectors $(1,0)$ and a quarter turn per step, the scores are always $(0,1)$. Or keep both content scores at one and subtract half the distance from each. This gives $(1/2,1)$ at all three origins. Both rules survive the move. They disagree about the odds.
+
+\credit{Prince, pp. 213–214 and 236. Su et al., p. 5. Press et al., p. 5. The linear penalty uses one chosen slope. Lab 08 restores the usual scaling for full heads.}
+
+\lesson{STABILITY  /  03}{Twice as much room}
+
+A decoder has practiced on four positions. We want eight. If numbering the same words two places later makes no difference, why should the decoder have trouble?
+
+Moving both ends of a gap leaves its length alone. Adding words can produce a gap the head has never seen. For a single rotary pair, page 52 gave us the identity
+
+\[
+(R(m\theta)q)^\top R(n\theta)k=q^\top R((n-m)\theta)k.
+\]
+
+With $q=k=(1,0)$ and $\theta=\pi/2$, a gap of four brings the score all the way back to one. A distant copy now looks as close as the word itself to this pair.
+
+\chart{stretch}
+
+The circles show the original scores. To fit twice as many positions into the same interval, try halving every position before rotation. Read the arrow at gap two. We have altered a relationship the head could already have learned.
+
+\topic{Which gaps are familiar?}
+
+• Extrapolate. Keep the rate and use positions 0 through 7. The old gaps keep their scores. The largest phase is now $7\pi/2$.
+
+• Interpolate. For original length $L$ and new length $L'$ use $mL/L'$. Here the positions run from 0 to 3.5 in half steps. Even the point 3.5 lies beyond the last old integer 3. The continuous interval $[0,4)$ contains more points than the training grid did.
+
+A learned table has a different problem. Row seven may not exist at all. Allocating four new rows supplies storage. What evidence determines their entries?
+
+\credit{Su et al., pp. 4–5. Chen et al., p. 4, Eq. 4. The graph uses an illustrative four-position window and one frequency. Gap eight marks the next recurrence outside the new window.}
+
+\lesson{STABILITY  /  04}{Where did the extra unit go?}
+
+Take the receiver’s three readings $(2,4,6)$ as the features of one row $x$. A faulty meter adds one to every feature. Does the next block know?
+
+Write $N$ for layer normalization with unit gain and zero offset. Choose zero stabilizer for this calculation on nonconstant rows. Subtracting the mean gives $(-2,0,2)$ and the mean square after centering is $8/3$. Hence
+
+\[
+N(x)=(-a,0,a),\qquad a=\sqrt{3/2},\qquad N(x+\mathbf{1})=N(x).
+\]
+
+\topic{Move just one operation}
+
+Give the branch a simple job. Copy its first feature into the middle and set the others to zero, so $F(u)=(0,u_1,0)$. The skip carries the original row. Predict which order lets the meter error change the middle feature relative to its neighbors.
+
+• Pre-LN. The sum is $x+F(N(x))=(2,4-a,6)$. With the fault it becomes $(3,5-a,7)$. A later normalization removes the common unit.
+
+• Post-LN. The sum before normalization is $x+F(x)=(2,6,6)$. With the fault it becomes $(3,8,7)$. The last two features were equal and now differ. Subtracting a mean and dividing by a common positive number cannot restore equality.
+
+\topic{Follow the error through depth}
+
+At every Pre-LN branch, the normalized input is unchanged, even if different rows have different constant offsets. The branch therefore returns the same update. The skip alone carries the offsets onward. Induction takes us to the final normalization, which erases them. The argument survives a positive stabilizer and fixed learned gains and offsets.
+
+This is an exact statement about one family of perturbations. On page 40 a different direction disappeared even along a residual path. Neither calculation settles how quickly training converges.
+
+\credit{Bishop and Bishop, pp. 369–370, Eqs. 12.20–23. Xiong et al., pp. 4–5. Original meter test. Lab 08 holds the final normalization fixed when moving the branch normalizations.}
+
+\lesson{STABILITY  /  05}{A meter that keeps the mean}
+
+If the three readings were temperatures, we might care very much about an extra degree. Could we control their size without losing the common shift?
+
+For a row of width $D$, let $\mu$ be its mean and $v$ its population variance. Expanding the square shows exactly what centering costs.
+
+\[
+D^{-1}\|x\|^2=D^{-1}\|x-\mu\mathbf{1}\|^2+\mu^2=v+\mu^2.
+\]
+
+The cross term vanishes because the deviations sum to zero. Root mean square normalization, or RMSNorm, divides by a measure of the whole row. With unit gains and no offsets, compare
+
+\[
+N(x)=\frac{x-\mu\mathbf{1}}{\sqrt{v+\epsilon}},\qquad
+M(x)=\frac{x}{\sqrt{v+\mu^2+\epsilon}}.
+\]
+
+• On $(2,4,6)$ at $\epsilon=0$, the RMS divisor is $\sqrt{56/3}$. The middle output is about $0.926$. On $(3,5,7)$ it becomes $5/\sqrt{83/3}\simeq0.951$. The centered middle output is zero in both cases.
+
+• A nonzero constant row becomes a row of signs under unregularized RMSNorm. Unregularized layer normalization is undefined there. With $\epsilon>0$ the centered output is zero.
+
+\topic{Does doubling the row matter?}
+
+For $c>0$ factor $c^2$ from the squared divisor. Writing the stabilizer as a subscript gives
+
+\[
+M_\epsilon(cx)=M_{\epsilon/c^2}(x),\qquad
+N_\epsilon(cx)=N_{\epsilon/c^2}(x).
+\]
+
+Exact scale invariance holds at zero stabilizer wherever the divisor exists. With fixed positive $\epsilon$ doubling changes the effective stabilizer to a quarter of its old value. To preserve the output exactly, multiply the stabilizer by four as well.
+
+So far we have held the weights fixed. If we start training again with different units, will we learn the same weights?
+
+\credit{Zhang and Sennrich, p. 3, Eq. 4. Aggarwal, p. 282. We add an explicit stabilizer and retain the per-feature gain in code.}
+
+\lesson{STABILITY  /  06}{Would we learn the same weights?}
+
+Recalibrate one instrument and repeat the fit. Which other instruments will notice? Put these four records in a matrix $X$ with one record per row.
+
+\[
+(2,4,6),\quad(2,4,9),\quad(4,2,4),\quad(4,6,2).
+\]
+
+Ask the model to reconstruct the original numbers even when we change the input units. Normalize either down each column over the whole batch or across each row. Call the result $Z$. Train only one gain and one offset per feature, shared across records. For feature $j$ the prediction is $\gamma_j Z_{ij}+\beta_j$.
+
+\topic{Double the first record}
+
+With zero stabilizer, layer normalization cancels the doubling before the fit starts. All four normalized rows, all targets and therefore every gradient at a given parameter value are unchanged. Identical initial values and updates give identical fits.
+
+Batch normalization couples the records. The first column changes from $(2,2,4,4)$ to $(4,2,4,4)$. The normalized column changes from $(-1,-1,1,1)$ to $(1,-3,1,1)/\sqrt{3}$. Even the last record, whose instrument we never touched, has moved.
+
+Write $z$ for either normalized column and $y$ for the original first column. Since $z$ sums to zero and $z^\top z=4$, minimizing the sum of squared residuals gives
+
+\[
+\beta=\bar y=3,\qquad \gamma=z^\top(y-3\mathbf{1})/4.
+\]
+
+Indeed, setting the offset derivative to zero makes the residuals sum to zero. Setting the gain derivative to zero makes them orthogonal to $z$. Substitution gives gains $1$ and $1/\sqrt{3}$ respectively.
+
+\topic{Change the experiment}
+
+• Double every row. Both methods cancel the change. Subtract each column’s mean instead. Only the column normalization is guaranteed to cancel it. The largest change in a fitted row-normalization gain was $0.432$.
+
+• Give every row the same target. Zero gains and the target as offset fit perfectly even when $Z$ changes. A change of inputs permits a change of weights. It cannot demand one.
+
+\credit{Aggarwal, pp. 281–282 and 304, Exercise 9. Lab 08 uses 256 matched gradient steps. These conclusions concern the stated fit with batch statistics recomputed during training.}
+
+\lesson{STABILITY  /  07}{How sure can one head be?}
+
+Suppose a query points straight at its preferred key. Double the length of that key. Has it become a better match?
+
+Take $q=(1,0)$ and keys $(1,0),(0,1)$. Dividing the two dot products by $\sqrt{2}$ gives the first key weight $0.670$. Doubling the first key raises this to $0.804$. The angle never moved.
+
+\topic{Keep direction and price it separately}
+
+Normalize each nonzero projected query and key to unit Euclidean length within its own head. Replace division by $\sqrt{d_k}$ with a scale $g>0$.
+
+\[
+s_j=g\,\frac{q^\top k_j}{\|q\|\,\|k_j\|}.
+\]
+
+At $g=2$ the scores are $(2,0)$ before and after doubling. The first weight is $0.881$. Henry and colleagues learn the scale. We fix it while changing the inputs. A zero vector has no direction. Lab 08 maps it to zero explicitly.
+
+\topic{An upper bound that depends on the crowd}
+
+Give the query $M$ visible keys. No extra biases are present. By Cauchy–Schwarz, each score lies between $-g$ and $g$. Divide the softmax numerator and denominator by the winning exponential. Each rival contributes at least $e^{-2g}$ to the denominator. Thus
+
+\[
+p_{\max}\leq\frac{1}{1+(M-1)e^{-2g}}.
+\]
+
+One parallel key and $M-1$ antiparallel keys attain the bound. With $g=2$ even this arrangement gives only $0.464$ of the mass to one key among 64. To reach half the mass requires $g\geq\ln(M-1)/2$ for $M>1$.
+
+Add a distance penalty and the premise about the range of scores can fail. Mask out 62 rivals and $M$ itself changes. Neither modification alters the angles.
+
+How often should we expect a random key to point straight at the query in the first place?
+
+\credit{Henry et al., p. 3, Eq. 5. Original two-key intervention and sharp bound for finite visible scores without additive biases.}
+
+\lesson{STABILITY  /  08}{A room full of right angles}
+
+Pick two independent directions uniformly on the unit sphere in $D$ dimensions. I claim that their dot product is usually small. Symmetry gives a mean of zero, but so does a coin that returns only $-1$ and $1$. We need the square.
+
+\topic{Spend one unit across the coordinates}
+
+Fix the first direction $a$ and complete it to an orthonormal basis $u_1=a,u_2,\ldots,u_D$. Expand the second direction $b$ in this basis with coefficients $c_i=u_i^\top b$. Independence lets us choose the basis after seeing $a$ without changing the conditional law of $b$.
+
+The coefficients need not be independent. Their squares sum to one. Rotational symmetry makes their expected squares equal. Consequently
+
+\[
+1=\mathbb{E}[c_1^2+\cdots+c_D^2\mid a]
+=D\,\mathbb{E}[(a^\top b)^2\mid a].
+\]
+
+Whenever the absolute cosine is at least $t>0$, its square contributes at least $t^2$. Averaging gives
+
+\[
+t^2\,\Pr(|a^\top b|\geq t)\leq \mathbb{E}[(a^\top b)^2]=1/D.
+\]
+
+At $D=400$ the probability of an absolute cosine at least $0.2$ is at most $1/16$. The bound tends to zero for each fixed positive threshold. This is convergence in probability. It does not say that any particular pair is perpendicular.
+
+\topic{Now choose the key after seeing the query}
+
+• Set $b=a$. Each vector separately is uniform. Their dot product is always one. A shared input can make learned queries and keys dependent.
+
+• Search among $M$ keys, each uniform and independent of the query. The probability of even one absolute cosine above threshold is at most $M/(Dt^2)$ by adding the individual bounds. The keys need not be independent of one another. When the bound exceeds one it tells us nothing useful.
+
+For one independent pair the root mean square of the scaled score is $g/\sqrt{D}$. What scale would keep this quantity fixed as the width grows?
+
+\credit{Bishop and Bishop, pp. 404–405, Exercise 12.8. Independence is explicit here. The selection bound and dependent counterexample qualify the random-direction model.}
+
+\lesson{STABILITY  /  09}{A gate that changes the sign}
+
+The active unit on page 83 passed the positive part of a coordinate. Feed it $-1$ and it writes zero. A gated unit can write a positive number for the same input. Which of its two wires would you inspect?
+
+\topic{Separate the signal from its multiplier}
+
+Let one projection supply a scalar $t$ and a second supply $v$. In a SwiGLU unit the product is $v\,s(t)$, where $s(t)=t/(1+e^{-t})$ is SiLU. At $t=-1$ the multiplier is $-1/(1+e)\simeq-0.269$.
+
+\chart{gates}
+
+Hold $v=1$ and move left from zero. The output first falls and then climbs back toward zero. Reverse the signal to $v=-1$ and the same negative multiplier writes a positive number. A gate of this kind is neither a probability nor a command to discard all negative inputs.
+
+\topic{Pay for the extra wire}
+
+For $X$ of shape $T\times D$, let $G,U$ each have shape $D\times F$ and $W$ shape $F\times D$. Multiply corresponding entries before mixing the features.
+
+\[
+Y=(s(XG)\odot XU)W.
+\]
+
+• A bias-free two-matrix branch of hidden width $F_0$ costs $2DF_0$ entries. An independent gated branch costs $3DF$. Equal budgets require $F=2F_0/3$.
+
+• At $D=8$ and $F_0=16$ the old cost is 256. Widths 10 and 11 cost 240 and 264. Neither is an exact match. Lab 08 first copies the existing projection into the gate to isolate the arithmetic at fixed width.
+
+When $t=0$, no signal passes. Does this also prevent the gate weights from learning?
+
+\credit{Shazeer, GLU Variants, p. 2, Eq. 6. Original scalar curves and rounding comparison. The copied gate is a controlled intervention.}
+
+\lesson{STABILITY  /  10}{The fourth message again}
+
+“Go go” ended the first message. The fourth continued with “home”. A colleague halves every rotary angle and reports that the decoder now scores much better on the fourth message. Has it learned to read longer texts?
+
+\topic{Hold the model still}
+
+First take the two-block decoder on page 86 before training. Use START, “go”, “go”, “home”. Change one operation, restore it, then try the next. Measure the largest absolute change among the twelve logits.
+
+• Move the two branch normalizations after their additions, keeping the final normalization. The largest change was $0.172$. Replacing layer normalization by RMSNorm instead gave $0.692$.
+
+• Replace scaled dots by scaled cosines with $g=2$. The change was $0.043$. Replace only the feed-forward rule with the copied gate and it was $0.223$. These numbers measure sensitivity at one initialization.
+
+Now renumber all positions by adding two. With sinusoidal addition at entry the largest change was $0.569$. With rotary positions alone it was below $10^{-12}$. Why does a statement about one score survive two entire blocks?
+
+The initial content is unchanged. Within a block every visible pair keeps its gap, so the rotary products, weights and reads agree. The skips and rowwise operations then agree. Repeat at the next block. An absolute embedding left in the input would spoil the first step.
+
+\topic{Open the envelope}
+
+Train a fresh rotary decoder with the same three messages and schedule as on page 86. Freeze it. After START, “go”, “go”, its probability for “home” is $0.000505$. Halving the angles raises that probability to $0.192$. The fourth message’s loss falls from $2.173$ to $0.646$ nats per target.
+
+Here is the catch. The prediction that benefited used positions 0, 1 and 2. All three were present during training. On the original message “go go”, the same change raises the loss from $0.367$ to $0.421$.
+
+\focus{The fourth message really is longer. The gain began before we reached a new position. Which targets would you score separately to test the claim about length?}
+
+\credit{Original CPU experiment with the rule of Chen et al., p. 4. Seed 0, float64, 120 Adam updates at 0.03. No further fitting after changing the angles.}
