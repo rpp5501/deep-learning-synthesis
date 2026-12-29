@@ -725,8 +725,8 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
-| [Shazeer 4](https://arxiv.org/pdf/1911.02150v1#page=4) | 4 | Incremental self-attention | **Incremental reads** · Compare all eight packet partitions |
-| [GQA 1](https://arxiv.org/pdf/2305.13245v3#page=1) | 1 | Figure 1 | **Checkpoint conversion** · Use a fixed projection selection instead of mean pooling |
+| [Shazeer 4](https://arxiv.org/pdf/1911.02150v1#page=4) | 4 | MultiheadSelfAttentionIncremental before Section 2.4.1 | **Incremental reads** · Compare all eight packet partitions |
+| [GQA 1](https://arxiv.org/pdf/2305.13245v3#page=1) | 1 | Figure 1 and Section 2.1 | **Checkpoint conversion** · Use a fixed projection selection instead of mean pooling |
 | [GQA 2](https://arxiv.org/pdf/2305.13245v3#page=2) | 2 | Figure 2 | **Grouping** · Repeat selected projections only in a separate reference |
 
 ## Inference 04
@@ -735,7 +735,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
-| [DeepSeek 7](https://arxiv.org/pdf/2405.04434v5#page=7) | 7 | Section 2.1.2 | **Joint compression** · Factor keys and values through a shared row |
+| [DeepSeek 7](https://arxiv.org/pdf/2405.04434v5#page=7) | 7 | Section 2.1.2 equations 9–11 and absorption paragraph | **Joint compression** · Factor keys and values through a shared row |
 | [Bishop 368](https://doi.org/10.1007/978-3-031-45468-4_12) | 384 | Paragraph before Section 12.1.7 | **Value product** · Reassociate the value expansion with the read |
 
 ## Inference 05
@@ -744,7 +744,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
-| [DeepSeek 8](https://arxiv.org/pdf/2405.04434v5#page=8) | 8 | Section 2.1.3 | **Position dependence** · Rotate identical expanded keys at two positions |
+| [DeepSeek 8](https://arxiv.org/pdf/2405.04434v5#page=8) | 8 | Section 2.1.3 equations 14–19 | **Position dependence** · Rotate identical expanded keys at two positions |
 | [DeepSeek 9](https://arxiv.org/pdf/2405.04434v5#page=9) | 9 | Table 1 | **Latent cache budget** · Compare latent and rotary widths with one and two groups |
 
 ## Inference 06
@@ -755,7 +755,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 | --- | ---: | --- | --- |
 | [Online 3](https://arxiv.org/pdf/1805.02867v2#page=3) | 3 | Algorithm 3 and Theorem 1 | **Tile rescaling** · Restore a common exponential scale |
 | [Dao et al. 5](https://arxiv.org/pdf/2205.14135v2#page=5) | 5 | Algorithm 1 and Theorem 1 | **Exact tile traversal** · Change tile boundaries on a three-key row |
-| [Dao et al. 6](https://arxiv.org/pdf/2205.14135v2#page=6) | 6 | Section 3.2 | **Mask and storage** · Distinguish teaching workspace from device traffic |
+| [Dao et al. 6](https://arxiv.org/pdf/2205.14135v2#page=6) | 6 | Section 3.2 Theorem 2 and Section 3.3 block mask | **Mask and storage** · Distinguish teaching workspace from device traffic |
 
 ## Inference 07
 
@@ -775,9 +775,9 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 | --- | ---: | --- | --- |
 | [Prince 239](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=253) | 253 | Problem 12.8 | **Two image patterns** · Count a tiled image and a relay graph including self edges |
 | [Prince 239](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=253) | 253 | Problem 12.9 | **Patch and channel costs** · Compare the two full products and find the crossover |
-| [Prince 238](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=252) | 252 | Notes on vision transformers | **DaViT context** · Distinguish spatial windows from channel groups |
-| [DaViT 6](https://arxiv.org/pdf/2204.03645v1#page=6) | 6 | Spatial window attention | **Spatial windows** · Count only the two attention products |
-| [DaViT 7](https://arxiv.org/pdf/2204.03645v1#page=7) | 7 | Channel group attention | **Grouped channels** · Match window area to channel group width |
+| [Prince 238](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=252) | 252 | From pixels to video (DaViT paragraph) | **DaViT context** · Distinguish spatial windows from channel groups |
+| [DaViT 6](https://arxiv.org/pdf/2204.03645v1#page=6) | 6 | Spatial Window Attention equation 2 | **Spatial windows** · Count only the two attention products |
+| [DaViT 7](https://arxiv.org/pdf/2204.03645v1#page=7) | 7 | Channel Group Attention equation 3 and complexity analysis | **Grouped channels** · Match window area to channel group width |
 
 ## Inference 09
 
@@ -788,7 +788,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 | [Aggarwal 216](https://doi.org/10.1007/978-3-031-29642-0_6) | 232 | Equation 6.1 | **Prototype similarity** · Expand a Gaussian with common bandwidth |
 | [Aggarwal 217](https://doi.org/10.1007/978-3-031-29642-0_6) | 233 | Figure 6.1 and output layer | **Output bias** · Check the winning class before and after normalization |
 | [Aggarwal 485](https://doi.org/10.1007/978-3-031-29642-0_12) | 499 | Section 12.10 exercise 10 | **RBF classifier** · Use sampled centers and compare normalized votes with a signed expansion |
-| [Linear 3](https://arxiv.org/pdf/2006.16236v3#page=3) | 3 | Section 3.2 | **Kernel similarities** · Identify positivity and denominator assumptions |
+| [Linear 3](https://arxiv.org/pdf/2006.16236v3#page=3) | 3 | Section 3.2 equations 4–6 | **Kernel similarities** · Identify positivity and denominator assumptions |
 
 ## Inference 10
 
@@ -797,7 +797,7 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 | Source | PDF | Passage | What to check |
 | --- | ---: | --- | --- |
 | [Prince 239](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=253) | 253 | Problem 12.10 | **Feature expansion** · Compute degree one and degree three on the same inputs |
-| [Linear 4](https://arxiv.org/pdf/2006.16236v3#page=4) | 4 | Section 3.3 Causal Masking | **Prefix state** · Compare a running state against an explicit matrix and exhibit a collision |
+| [Linear 4](https://arxiv.org/pdf/2006.16236v3#page=4) | 4 | Section 3.3 Causal Masking equations 8–12 | **Prefix state** · Compare a running state against an explicit matrix and exhibit a collision |
 
 ## Books and corrections
 

@@ -36,15 +36,36 @@ The [grouped decoder](../scripts/grouped.py) keeps compact K and V projections a
 
 ## Source review
 
-The [30 passage records](../knowledge/inference.csv) include the corrected Bishop & Bishop head index, Prince's interaction patterns and two image problems, Aggarwal's RBF construction and classifier exercise, and [versioned primary papers](../knowledge/papers.csv). The figure and paired examples distinguish a row that gathers from a column that broadcasts. The supplemental DeepSeek implementation informed the order of the tensor walkthrough. The paper is the reference for the architecture. Checked the original Drive text, captions and July 2025 correction sheet. The source verifier found no local source PDFs. A fresh checksum and complete rendered-textbook comparison remain open.
+Compared all [30 M5B records](../knowledge/inference.csv) with 25 distinct rendered pages on 29 December 2026. These include seven pages from three textbooks and one page of errata. The other 17 pages come from eight [versioned papers](../knowledge/papers.csv). All five private textbook files and the correction sheet matched their recorded SHA-256 digests and page counts. Only the sources cited in M5B received this page comparison. The supplementary implementation informed the order of the walkthrough.
+
+| Book pages | Records | What the sources establish and what the lesson changes |
+| --- | ---: | --- |
+| 104–106 | 9 | The July 2025 errata (p. 4) correct two indices in Bishop & Bishop’s Algorithm 12.2 (p. 368). The output list ends at token N and the concatenation at head H. Shazeer (pp. 4–6) keeps separate queries. Ainslie et al. (pp. 1–2) pool projections and continue training. Lab 09 selects the first projection and freezes it to isolate storage. |
+| 107–108 | 4 | Bishop & Bishop (p. 368) discuss the two successive value and output maps. The DeepSeek-V2 paper (pp. 7–9) gives the joint factors, rotary branch and cache count. Transposing to row vectors leaves the content divisor unchanged. A rotary key of width $d_R$ adds $d_R$ entries per token per layer. The score divisor becomes $\sqrt{d_k+d_R}$. |
+| 109 | 3 | Milakov and Gimelshein (p. 3) rescale the running mass. Dao et al. (pp. 5–6) also rescale the output contribution. Theorem 2 counts memory transfers. The block mask begins in §3.3. The CPU example counts temporary entries. |
+| 110 | 3 | Prince (p. 228, Fig. 12.15) and Beltagy et al. (pp. 3–4) distinguish gathering rows from broadcasting columns. Longformer uses symmetric global access. Pinning key zero in our causal window adds five pairs and reveals no future key. |
+| 111 | 5 | Prince (pp. 238–239) supplies the image setting and problems 12.8 and 12.9. Ding et al. (pp. 6–7) separate spatial windows from channel groups. The equal budget at width 16 counts only the score and value products. The single relay is our comparison. |
+| 112 | 4 | Aggarwal’s network (pp. 216–217) allows an output bias. Exercise 10 (p. 485) asks how sampled centers act as keys. The normalized vote assumes common bandwidth and positive total mass. Katharopoulos et al. (p. 3) give the feature factorization. |
+| 113 | 2 | Prince’s problem 12.10 (p. 239) motivates changing the similarity. Katharopoulos et al. (p. 4, equations 8–12) give the causal sums. The Taylor features and the two histories on pp. 114–115 test the limits of that particular summary. |
+
+**Editorial reading.** Shazeer's incremental examples on pp. 4 and 6 use an undeclared `M` in the new key and value projections. We interpret this as the current input `x`. The [grouped implementation](../scripts/grouped.py) projects the current normalized rows before appending them. This is our reading of the pseudocode.
+
+The [reading guide](../docs/references.md#inference-01) now gives ten more precise locators. Checked all 30 destinations in the published PDF and in a local-link build in memory, including the physical page offsets for the private books. Checked the two recall pages against the same records. Publisher links can open a chapter shared by several entries. The index supplies the page within it.
 
 Prince Fig. 12.15 and problems 12.8 and 12.9 move from deferred to extended. Aggarwal Ch. 12 Ex. 10 moves from partial to extended. The [inventory](../knowledge/coverage.csv) has 16 complete, 49 extended, 10 consolidated, 1 partial and 19 deferred objectives out of 95. The remaining partial objective is the boundary treatment in Berlyand and Jabin, Definition 11.6.1. The passage index contains 230 entries. Neither inventory covers every passage of all five books.
 
-## Local verification
+## Original local checks · 28 December 2026
 
 - All 226 tests, the nine CPU labs, the source coverage audit, portable PDFs, Pandoc HTML and navigation checks passed. The first 103 pages have the same extracted text as the M5A snapshot. The introduction has identical rendered pixels at default resolution. Checked layout in grayscale and simulated private link placement without distributing private material.
 - The book and review have 455 and 102 checked HTML links. The 112-page compact PDF has 130 bookmarks. The compact build checked 661 PDF and 990 HTML links. Inspected diagrams and checked all five slider positions, 76 answer disclosures, recall jumps, horizontal formula scrolling and question links at 390 px in Edge.
-- Local evidence does not establish remote CI or private delivery, native TeX layout, live publisher availability, independent mathematical review or learner outcomes.
+
+## Verification follow-up · 29 December 2026
+
+The [original push](https://github.com/rpp5501/deep-learning-synthesis/actions/runs/52451629176) stopped after 225 passes and one failure. PyTorch 2.16.0+cpu rejects zero epsilon in training-mode BatchNorm. The [test fix](https://github.com/rpp5501/deep-learning-synthesis/commit/4edba08cb52c2f64a3d7bc8bbc0069eb050a8645) checks the exact zero-epsilon result on both axes against population moments with correction zero. The native comparisons still run at 0.00001 and 0.25. The normalization code and lesson are unchanged.
+
+All 227 tests, all nine CPU labs and the coverage audit passed locally and in the [successful push run](https://github.com/rpp5501/deep-learning-synthesis/actions/runs/52566394071). The runner built 130 book pages and 13 review pages, checked both HTML editions and navigation (455 and 102 HTML links), and uploaded all four files. After refining the ten locators, we reran the local suite, labs, coverage, PDF, Pandoc and navigation checks. The regenerated guide matched the tracked index. Both PDFs retained identical text and link destinations throughout. The M5B lessons, practice, solutions and recall also matched pixel for pixel at the default render scale. The compact build checked 661 PDF and 990 HTML links.
+
+Private delivery, native TeX layout, live publisher access, independent mathematical review and learner outcomes remain separate checks.
 
 ## Next · M5C
 

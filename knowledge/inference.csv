@@ -5,27 +5,27 @@ lesson,idea,source,chapter,pdf_page,printed_page,locator,role,check
 2,Group routing,ainslie,,2,2,Figure 2 and Section 2.2,visual comparison,Route four heads to four or two or one list
 2,Shared projection,shazeer,,5,5,Section 3,endpoint,Preserve all four query projections
 2,Storage and work,shazeer,,6,6,Section 3.1,accounting,Separate cache payload from score array size
-3,Incremental reads,shazeer,,4,4,Incremental self-attention,implementation,Compare all eight packet partitions
-3,Checkpoint conversion,ainslie,,1,1,Figure 1,contrast,Use a fixed projection selection instead of mean pooling
+3,Incremental reads,shazeer,,4,4,MultiheadSelfAttentionIncremental before Section 2.4.1,implementation,Compare all eight packet partitions
+3,Checkpoint conversion,ainslie,,1,1,Figure 1 and Section 2.1,contrast,Use a fixed projection selection instead of mean pooling
 3,Grouping,ainslie,,2,2,Figure 2,control,Repeat selected projections only in a separate reference
-4,Joint compression,deepseek,,7,7,Section 2.1.2,derivation,Factor keys and values through a shared row
+4,Joint compression,deepseek,,7,7,Section 2.1.2 equations 9–11 and absorption paragraph,derivation,Factor keys and values through a shared row
 4,Value product,bishop,12,384,368,Paragraph before Section 12.1.7,connection,Reassociate the value expansion with the read
-5,Position dependence,deepseek,,8,8,Section 2.1.3,mechanism,Rotate identical expanded keys at two positions
+5,Position dependence,deepseek,,8,8,Section 2.1.3 equations 14–19,mechanism,Rotate identical expanded keys at two positions
 5,Latent cache budget,deepseek,,9,9,Table 1,accounting,Compare latent and rotary widths with one and two groups
 6,Tile rescaling,online,,3,3,Algorithm 3 and Theorem 1,derivation,Restore a common exponential scale
 6,Exact tile traversal,dao,,5,5,Algorithm 1 and Theorem 1,implementation,Change tile boundaries on a three-key row
-6,Mask and storage,dao,,6,6,Section 3.2,qualification,Distinguish teaching workspace from device traffic
+6,Mask and storage,dao,,6,6,Section 3.2 Theorem 2 and Section 3.3 block mask,qualification,Distinguish teaching workspace from device traffic
 7,Interaction graphs,prince,12,242,228,Figure 12.15 panels a to h,visual comparison,Contrast local and dilated access with collector rows and broadcast columns
 7,Local and global patterns,longformer,,3,3,Figure 2,comparison,Pin the first key without adding future access
 7,Global attention,longformer,,4,4,Dilated Sliding Window and Global Attention,qualification,Check whether a signal can reach both parities
 8,Two image patterns,prince,12,253,239,Problem 12.8,extension,Count a tiled image and a relay graph including self edges
 8,Patch and channel costs,prince,12,253,239,Problem 12.9,derivation,Compare the two full products and find the crossover
-8,DaViT context,prince,12,252,238,Notes on vision transformers,interpretation,Distinguish spatial windows from channel groups
-8,Spatial windows,davit,,6,6,Spatial window attention,comparison,Count only the two attention products
-8,Grouped channels,davit,,7,7,Channel group attention,comparison,Match window area to channel group width
+8,DaViT context,prince,12,252,238,From pixels to video (DaViT paragraph),interpretation,Distinguish spatial windows from channel groups
+8,Spatial windows,davit,,6,6,Spatial Window Attention equation 2,comparison,Count only the two attention products
+8,Grouped channels,davit,,7,7,Channel Group Attention equation 3 and complexity analysis,comparison,Match window area to channel group width
 9,Prototype similarity,aggarwal,6,232,216,Equation 6.1,definition,Expand a Gaussian with common bandwidth
 9,Output bias,aggarwal,6,233,217,Figure 6.1 and output layer,qualification,Check the winning class before and after normalization
 9,RBF classifier,aggarwal,12,499,485,Section 12.10 exercise 10,extension,Use sampled centers and compare normalized votes with a signed expansion
-9,Kernel similarities,linear,,3,3,Section 3.2,connection,Identify positivity and denominator assumptions
+9,Kernel similarities,linear,,3,3,Section 3.2 equations 4–6,connection,Identify positivity and denominator assumptions
 10,Feature expansion,prince,12,253,239,Problem 12.10,extension,Compute degree one and degree three on the same inputs
-10,Prefix state,linear,,4,4,Section 3.3 Causal Masking,derivation,Compare a running state against an explicit matrix and exhibit a collision
+10,Prefix state,linear,,4,4,Section 3.3 Causal Masking equations 8–12,derivation,Compare a running state against an explicit matrix and exhibit a collision
