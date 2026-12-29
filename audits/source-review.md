@@ -38,3 +38,13 @@ Checked all 95 inventory rows against the declared banks and reviewed coverage-o
 This review establishes the mapped material through M5B. Unmapped chapters of the original books and the nineteen deferred objectives remain outside the delivered scope. Live publisher access, independent learner validation and native TeX layout need separate evidence. The source gate checks the public-input fingerprint, page offsets and dated audit evidence; human comparison with rendered pages remains mandatory. For any later milestone, refresh the relevant records and review against rendered sources and applicable errata before accepting the new fingerprint.
 
 Next: [M5C expert routing](inference.md#next--m5c), beginning with the four-token capacity example.
+
+## Private reader navigation follow-up
+
+The five Drive textbook files and correction sheet matched the six already reviewed edition pins by SHA-256. No source passages, mathematical claims, figures, labs or coverage decisions changed. The compact renderer now resolves each textbook target separately to a private Drive file and its one-based physical PDF page; the public renderer keeps its prior destinations. Verified all 230 passage records with the existing offset checks. The private file-ID map is ignored by Git.
+
+The private compact build produced 112 pages and 130 bookmarks. Checked 727 PDF and 1,282 HTML links, including 104 distinct source targets. The Drive viewer can ignore a PDF page fragment, and the direct PDF-view alternative may download the file. The live viewer opened the Prince file but its rendered page could not be observed during this check; the expanded notes retain the exact physical page so the reader can navigate manually if needed.
+
+At a 1,280 px viewport the resizer started at 320 px, moved to 336 px by keyboard, clamped at 184 and 768 px, and reset to 320 px. A simulated pointer sequence moved it to 470 px and saved the width. At a 390 px viewport the divider disappeared, the contents menu remained usable, and there was no document-level overflow. Inspected the narrower desktop reading layout. Printing retains the annotation layout and hides the divider. The source-review fingerprint is renewed for the checked navigation-only change; the prior rendered content evidence remains valid.
+
+All 235 tests, nine CPU labs, coverage audit, full and recall PDF and HTML builds and navigation checks passed. The rebuilt public PDFs match the tracked editions in text and link destinations on every page; the public reading guide is byte-identical. No public PDF replacement or notebook changes are needed.

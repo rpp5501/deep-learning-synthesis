@@ -1,4 +1,5 @@
 """Produce the compact reading edition from the verified public builds."""
+import json
 import os
 import re
 import shutil
@@ -10,7 +11,7 @@ from pathlib import Path
 import pymupdf as pdf
 
 from scripts.build import OUT, ROOT, contents
-from scripts.references import (EXERCISES, LABS, NAMES, RECALL, REPO, STARTS,
+from scripts.references import (BOOKS, EXERCISES, LABS, NAMES, RECALL, REPO, STARTS,
                                 public_url, reading_map, source_items)
 
 EXPERIMENT = """<details class="experiment"><summary>Try it · Change the last measurement</summary>
@@ -180,7 +181,37 @@ def cards():
     return {k: (title, q, answer) for k, title, q, answer in rows}
 
 
-def edition():
+def drive_sources(path=ROOT/'private/drive-sources.json'):
+    """Optional private file IDs. Never include these in the public tree."""
+    if not path.exists():
+        return {}
+    ids = json.loads(path.read_text('utf8'))
+    if set(ids) != set(BOOKS) or any(not isinstance(id, str) or
+                                    not re.fullmatch(r'[\w-]{10,}', id) for id in ids.values()):
+        raise ValueError('Expected a Drive file ID for every pinned book and correction sheet')
+    return ids
+
+
+def source_url(r, ids):
+    """The viewer may ignore PDF fragments; retain the physical page in the note."""
+    if r['source'] not in ids:
+        return public_url(r)
+    page = int(r['pdf_page'])
+    if not 1 <= page <= BOOKS[r['source']]['pages']:
+        raise ValueError('Source page outside pinned edition')
+    return f"https://drive.google.com/file/d/{ids[r['source']]}/view#page={page}"
+
+
+def source_note(r, ids):
+    link = f'<a href="{escape(source_url(r, ids))}" target="_blank" rel="noopener">{escape(note(r))}</a>'
+    if r['source'] in ids:
+        direct = f"https://drive.google.com/uc?export=view&id={ids[r['source']]}#page={int(r['pdf_page'])}"
+        link += f' · <a href="{escape(direct)}" target="_blank" rel="noopener">Try PDF view</a>'
+    return f'<p>{link}<br>{escape(r["check"])}</p>'
+
+
+def edition(ids=None):
+    ids = drive_sources() if ids is None else ids
     lessons = reading_map()
     prompts = cards()
     pages = contents('book')
@@ -199,10 +230,12 @@ def edition():
         links = []
         if key in lessons:
             rows = lessons[key]
-            notes = ''.join(f'<p><a href="{escape(public_url(r))}">{escape(note(r))}</a>'
-                            f'<br>{escape(r["check"])}</p>' for r in rows)
+            notes = ''.join(source_note(r, ids) for r in rows)
+            if ids:
+                notes = ('<p class="source-hint">If Drive opens the first page, use its page control '
+                         'and the PDF page number below. PDF view may download the original.</p>' + notes)
             extra = f'<details class="notes"><summary>Sources and checks</summary>{notes}</details>'
-            links.extend(source_items(rows, set()))
+            links.extend(source_items(rows, set(), resolve=lambda r: source_url(r, ids)))
         if tag == STARTS[0]:
             extra = EXPERIMENT + extra
         if tag == "ATTENTION/09-2":
@@ -226,7 +259,9 @@ def edition():
                      f'<details><summary>Check your reasoning</summary>{answer}</details></aside>') + extra
         new = block.replace('<footer>', extra+'<footer>')
         new = new.replace('</footer>', ''.join(
-            f' · <a href="{escape(url)}">{escape(label)}</a>' for label, url in links)+'</footer>')
+            f' · <a href="{escape(url)}" target="_blank" rel="noopener"'
+            + (f' title="PDF page {escape(url.rsplit("#page=", 1)[1])}"' if '#page=' in url else '')
+            + f'>{escape(label)}</a>' for label, url in links)+'</footer>')
         if (tag in STARTS or tag.startswith(('PREDICTIONS/0', 'DECODER/0', 'STABILITY/', 'INFERENCE/'))
                 or tag in {'PREDICTIONS/RECALL', 'DECODER/RECALL'}
                 or tag in {'BLOCKS/11', 'BLOCKS/12', 'BLOCKS/12-2', 'BLOCKS/12-3'}
@@ -354,18 +389,33 @@ def assemble(draft):
         print(len(book), 'pages,', len(toc),'bookmarks')
 
 
-def verify(folder):
+def verify(folder, ids=None):
     from scripts.check_navigation import Navigation
+    ids = drive_sources() if ids is None else ids
     html = Navigation()
-    html.feed((folder/'Attention-interactive.html').read_text('utf8'))
+    source = (folder/'Attention-interactive.html').read_text('utf8')
+    html.feed(source)
     html.close()
     if any(not (url.startswith('https://') or
                 (url.startswith('#') and url[1:] in html.ids)) for url in html.links):
         raise ValueError('Invalid HTML link')
+    mapped = set()
+    lessons = reading_map()
+    for tag, block in zip(contents('book'), re.findall(r'<article\b.*?</article>', source, re.S), strict=True):
+        rows = lessons.get(tag.partition('-')[0], [])
+        expected = {source_url(r, ids) for r in rows}
+        footer = Navigation()
+        footer.feed(re.search(r'<footer>.*?</footer>', block, re.S).group())
+        if expected - set(footer.links):
+            raise ValueError(f'Missing exact source target in {tag}')
+        if ids and any(public_url(r) in footer.links for r in rows if r['source'] in ids):
+            raise ValueError(f'Public textbook target in private footer {tag}')
+        mapped.update(expected)
     with pdf.open(folder/'Attention-annotated.pdf') as doc:
         if [r[1] for r in doc.get_toc()] != [title for _, title in contents('book').values()]:
             raise ValueError('Missing or out-of-order bookmarks')
         count = 0
+        uris = set()
         for page in doc:
             if not page.first_annot or not page.get_links():
                 raise ValueError(f'Missing margin or links on page {page.number+1}')
@@ -374,9 +424,12 @@ def verify(folder):
                 if link['kind'] == pdf.LINK_GOTO and 0 <= link['page'] < len(doc):
                     continue
                 if link['kind'] == pdf.LINK_URI and link['uri'].startswith('https://'):
+                    uris.add(link['uri'])
                     continue
                 raise ValueError(f'Unexpected link on page {page.number+1}')
-        print(count, 'PDF links and', len(html.links), 'HTML links checked')
+        if mapped - uris:
+            raise ValueError('Missing exact source targets in annotated PDF')
+        print(count, 'PDF links and', len(html.links), 'HTML links checked;', len(mapped), 'distinct source targets')
 
 
 if __name__ == '__main__':

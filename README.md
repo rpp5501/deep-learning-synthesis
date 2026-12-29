@@ -96,6 +96,10 @@ After both public builds, run `python -m scripts.compact` from the root. This op
 
 Both editions use the lesson order in `book.tex`. Edit the original study prompts in `knowledge/compact-notes.txt` in that order. Each line contains a tag, title, question and answer separated by vertical bars. Keep personal annotations outside the repository.
 
+In the interactive edition, drag the divider beside Contents to adjust the sidebar width. Use left/right arrows while the divider has focus, or double-click it to reset. The browser remembers the chosen width when local storage is available. On narrow screens Contents remains a collapsible menu.
+
+For the private Drive edition, create `private/drive-sources.json` with each key from `config/sources.json` mapped to the file ID of the matching PDF in your Drive. Confirm the Drive checksum against the reviewed local edition pin before using it. The compact build uses those IDs and the physical PDF page numbers from the passage table for source footers and the expanded notes. No private IDs belong in Git. The Drive viewer may ignore PDF page fragments; the expanded notes show the physical page number and include a direct PDF-view alternative that may download the file. With no mapping, the same build uses public URLs.
+
 ## Check the reasoning
 
 - The [attention review](audits/attention.md), [prediction review](audits/predictions.md), [decoder review](audits/transformer.md), [stability review](audits/stability.md) and [inference review](audits/inference.md) separate proofs, numerical tests and remaining questions.

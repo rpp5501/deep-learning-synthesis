@@ -152,10 +152,11 @@ def footer(page, items):
         x += width+13
 
 
-def source_items(records, available):
+def source_items(records, available, *, resolve=None):
     groups = defaultdict(dict)
     for r in records:
-        groups[r["source"]][int(r["printed_page"])] = target(r, available)
+        groups[r["source"]][int(r["printed_page"])] = (
+            resolve(r) if resolve is not None else target(r, available))
     for name, group in groups.items():
         # Separate targets for each local page. Group identical publisher URLs.
         by_target = defaultdict(list)
