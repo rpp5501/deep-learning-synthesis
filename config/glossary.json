@@ -1,0 +1,2202 @@
+{
+ "about": "Hover definitions. Each symbol lists the pages on which it has this meaning.",
+ "ignore": ["e", "d", "∂", "i", "j", "n", "k"],
+ "symbols": [
+  {
+   "match": ["X"],
+   "name": "Token rows",
+   "text": "The input records, one per row.",
+   "see": "ATTENTION/02",
+   "in": ["ATTENTION/02", "ATTENTION/03-3", "ATTENTION/05", "RECALL/01"]
+  },
+  {
+   "match": ["X"],
+   "name": "Token rows",
+   "text": "The two tokens, one per row. They serve as queries, keys and values here.",
+   "see": "ATTENTION/06",
+   "in": ["ATTENTION/06"]
+  },
+  {
+   "match": ["Q"],
+   "name": "Queries",
+   "text": "One row per query, asking what to read.",
+   "shape": "N × d_k",
+   "see": "ATTENTION/02",
+   "in": ["ATTENTION/02", "ATTENTION/03", "ATTENTION/03-3", "ATTENTION/05", "ATTENTION/06", "ATTENTION/10", "SOLUTIONS/01", "RECALL/01"]
+  },
+  {
+   "match": ["K"],
+   "name": "Keys",
+   "text": "One row per record, compared with each query to score a match.",
+   "shape": "M × d_k",
+   "see": "ATTENTION/02",
+   "in": ["ATTENTION/02", "ATTENTION/03", "ATTENTION/03-3", "ATTENTION/05", "ATTENTION/06", "ATTENTION/10", "SOLUTIONS/01", "RECALL/01"]
+  },
+  {
+   "match": ["V"],
+   "name": "Values",
+   "text": "One row per record, holding what it contributes to a read.",
+   "shape": "M × d_v",
+   "see": "ATTENTION/02",
+   "in": ["ATTENTION/02", "ATTENTION/03", "ATTENTION/03-3", "ATTENTION/05", "ATTENTION/06", "ATTENTION/10", "SOLUTIONS/01", "RECALL/01", "RECALL/02"]
+  },
+  {
+   "match": ["S"],
+   "name": "Scores",
+   "text": "Row i compares query i with every key, before softmax.",
+   "shape": "N × M",
+   "see": "ATTENTION/02",
+   "in": ["ATTENTION/02", "ATTENTION/03", "ATTENTION/03-3", "ATTENTION/05", "ATTENTION/10", "RECALL/01"]
+  },
+  {
+   "match": ["S_ij"],
+   "name": "One score",
+   "text": "How well query i matches key j, before softmax.",
+   "see": "ATTENTION/02",
+   "in": ["ATTENTION/02", "RECALL/01", "RECURRENCE/05"]
+  },
+  {
+   "match": ["S_iℓ"],
+   "name": "A score in the sum",
+   "text": "Query i against any one key. The denominator adds the exponentials over all keys.",
+   "see": "ATTENTION/02",
+   "in": ["ATTENTION/02", "RECALL/01", "RECURRENCE/05"]
+  },
+  {
+   "match": ["A"],
+   "name": "Attention weights",
+   "text": "Softmax of the scores. Each row sums to one over the visible keys.",
+   "shape": "N × M",
+   "see": "ATTENTION/02",
+   "in": ["ATTENTION/02", "ATTENTION/03", "ATTENTION/03-3", "ATTENTION/05", "ATTENTION/10", "RECALL/01", "RECALL/02"]
+  },
+  {
+   "match": ["A_ij"],
+   "name": "One attention weight",
+   "text": "The share of value j in the answer to query i.",
+   "see": "ATTENTION/02",
+   "in": ["ATTENTION/02", "ATTENTION/03-3", "RECALL/01", "RECURRENCE/05"]
+  },
+  {
+   "match": ["A_iℓ"],
+   "name": "A rival weight",
+   "text": "The share of another value in the answer to the same query i.",
+   "see": "ATTENTION/03-3",
+   "in": ["ATTENTION/03-3"]
+  },
+  {
+   "match": ["Y"],
+   "name": "Reads",
+   "text": "One output row per query, a weighted mean of the value rows.",
+   "shape": "N × d_v",
+   "see": "ATTENTION/02",
+   "in": ["ATTENTION/02", "ATTENTION/03", "ATTENTION/03-3", "ATTENTION/05", "ATTENTION/10", "RECALL/01"]
+  },
+  {
+   "match": ["y_1"],
+   "name": "First read",
+   "text": "The answer to the first query.",
+   "see": "ATTENTION/01",
+   "in": ["ATTENTION/01", "ATTENTION/06", "RECURRENCE/06", "RECURRENCE/07"]
+  },
+  {
+   "match": ["ℓ"],
+   "name": "Running index",
+   "text": "Visits every key in the denominator while the query stays fixed.",
+   "see": "ATTENTION/02",
+   "in": ["ATTENTION/02", "ATTENTION/07", "RECALL/01", "RECURRENCE/05"]
+  },
+  {
+   "match": ["N"],
+   "name": "Number of queries",
+   "text": "The number of rows in Q, S, A and Y.",
+   "see": "ATTENTION/03",
+   "in": ["ATTENTION/03", "ATTENTION/03-3", "ATTENTION/10", "RECALL/01"]
+  },
+  {
+   "match": ["M"],
+   "name": "Number of records",
+   "text": "The number of keys, equal to the number of values.",
+   "see": "ATTENTION/03",
+   "in": ["ATTENTION/03", "ATTENTION/03-3", "ATTENTION/10", "RECALL/01", "RECALL/02", "RECURRENCE/05"]
+  },
+  {
+   "match": ["M"],
+   "name": "Number of tokens",
+   "text": "Every token supplies a key, so each row has M scores.",
+   "see": "ATTENTION/07",
+   "in": ["ATTENTION/07"]
+  },
+  {
+   "match": ["d_k"],
+   "name": "Query and key width",
+   "text": "The number of features in each query and each key.",
+   "see": "ATTENTION/03",
+   "in": ["ATTENTION/03", "ATTENTION/03-3", "ATTENTION/04", "ATTENTION/07", "ATTENTION/08", "ATTENTION/10", "RECALL/01"]
+  },
+  {
+   "match": ["d_v"],
+   "name": "Value width",
+   "text": "The number of features in each value and each read.",
+   "see": "ATTENTION/03",
+   "in": ["ATTENTION/03", "ATTENTION/03-3"]
+  },
+  {
+   "match": ["p"],
+   "name": "A probability row",
+   "text": "Any nonnegative weights that sum to one.",
+   "see": "ATTENTION/02",
+   "in": ["ATTENTION/02"]
+  },
+  {
+   "match": ["p_1"],
+   "name": "First probability",
+   "text": "The share claimed by the first key.",
+   "see": "ATTENTION/02",
+   "in": ["ATTENTION/02"]
+  },
+  {
+   "match": ["p_2", "p_M"],
+   "name": "A probability",
+   "text": "The share claimed by one of the other keys.",
+   "see": "ATTENTION/02",
+   "in": ["ATTENTION/02"]
+  },
+  {
+   "match": ["p_j"],
+   "name": "Probability of key j",
+   "text": "Written as a square, so it cannot be negative.",
+   "see": "ATTENTION/02",
+   "in": ["ATTENTION/02"]
+  },
+  {
+   "match": ["x"],
+   "name": "A unit vector",
+   "text": "Its squared coordinates are the probabilities.",
+   "see": "ATTENTION/02",
+   "in": ["ATTENTION/02"]
+  },
+  {
+   "match": ["x_1", "x_j"],
+   "name": "A coordinate of x",
+   "text": "Its square is the matching probability.",
+   "see": "ATTENTION/02",
+   "in": ["ATTENTION/02"]
+  },
+  {
+   "match": ["λ"],
+   "name": "Lagrange multiplier",
+   "text": "Enforces the constraint that x has unit length.",
+   "see": "ATTENTION/02",
+   "in": ["ATTENTION/02"]
+  },
+  {
+   "match": ["L"],
+   "name": "Lagrangian",
+   "text": "The objective minus the multiplier times the constraint.",
+   "see": "ATTENTION/02",
+   "in": ["ATTENTION/02"]
+  },
+  {
+   "match": ["Q_c"],
+   "name": "Queries in columns",
+   "text": "Prince's layout, the transpose of Q.",
+   "shape": "d_k × N",
+   "see": "ATTENTION/03",
+   "in": ["ATTENTION/03", "ATTENTION/03-3", "RECALL/01"]
+  },
+  {
+   "match": ["K_c"],
+   "name": "Keys in columns",
+   "text": "Prince's layout, the transpose of K.",
+   "shape": "d_k × M",
+   "see": "ATTENTION/03",
+   "in": ["ATTENTION/03", "ATTENTION/03-3", "RECALL/01"]
+  },
+  {
+   "match": ["V_c"],
+   "name": "Values in columns",
+   "text": "Prince's layout, the transpose of V.",
+   "shape": "d_v × M",
+   "see": "ATTENTION/03",
+   "in": ["ATTENTION/03", "ATTENTION/03-3", "RECALL/01"]
+  },
+  {
+   "match": ["Y_c"],
+   "name": "Reads in columns",
+   "text": "Prince's layout, the transpose of Y.",
+   "shape": "d_v × N",
+   "see": "ATTENTION/03",
+   "in": ["ATTENTION/03", "ATTENTION/03-3"]
+  },
+  {
+   "match": ["S_c"],
+   "name": "Scores in columns",
+   "text": "Each column holds one query's scores.",
+   "shape": "M × N",
+   "see": "ATTENTION/03-3",
+   "in": ["ATTENTION/03-3"]
+  },
+  {
+   "match": ["A_c"],
+   "name": "Weights in columns",
+   "text": "Each column sums to one over the visible keys.",
+   "shape": "M × N",
+   "see": "ATTENTION/03-3",
+   "in": ["ATTENTION/03-3"]
+  },
+  {
+   "match": ["c"],
+   "name": "Key scale",
+   "text": "The square root of 2, multiplied by ln 2. It scales the keys.",
+   "see": "ATTENTION/03-2",
+   "in": ["ATTENTION/03-2"]
+  },
+  {
+   "match": ["a"],
+   "name": "Outer weight",
+   "text": "The weight on each of the two outer records. The middle one gets 1 - 2a.",
+   "see": "ATTENTION/03-2",
+   "in": ["ATTENTION/03-2", "ATTENTION/09-2"]
+  },
+  {
+   "match": ["U"],
+   "name": "Query inputs",
+   "text": "The tokens that ask, one per row, before projection.",
+   "see": "ATTENTION/03-3",
+   "in": ["ATTENTION/03-3"]
+  },
+  {
+   "match": ["W_q"],
+   "name": "Query projection",
+   "text": "Learned matrix that turns input features into queries.",
+   "see": "ATTENTION/03-3",
+   "in": ["ATTENTION/03-3"]
+  },
+  {
+   "match": ["W_k"],
+   "name": "Key projection",
+   "text": "Learned matrix that turns input features into keys.",
+   "see": "ATTENTION/03-3",
+   "in": ["ATTENTION/03-3"]
+  },
+  {
+   "match": ["W_v"],
+   "name": "Value projection",
+   "text": "Learned matrix that turns input features into values.",
+   "see": "ATTENTION/03-3",
+   "in": ["ATTENTION/03-3"]
+  },
+  {
+   "match": ["b_q"],
+   "name": "Query bias",
+   "text": "One learned row added to every query.",
+   "shape": "1 × d_k",
+   "see": "ATTENTION/03-3",
+   "in": ["ATTENTION/03-3"]
+  },
+  {
+   "match": ["b_k"],
+   "name": "Key bias",
+   "text": "One learned row added to every key.",
+   "shape": "1 × d_k",
+   "see": "ATTENTION/03-3",
+   "in": ["ATTENTION/03-3"]
+  },
+  {
+   "match": ["b_v"],
+   "name": "Value bias",
+   "text": "One learned row added to every value.",
+   "shape": "1 × d_v",
+   "see": "ATTENTION/03-3",
+   "in": ["ATTENTION/03-3"]
+  },
+  {
+   "match": ["𝟏_n", "𝟏_N", "𝟏_M"],
+   "name": "Column of ones",
+   "text": "Copies one row down the token axis. The subscript gives its length.",
+   "see": "ATTENTION/03-3",
+   "in": ["ATTENTION/03-3", "RECALL/01"]
+  },
+  {
+   "match": ["s_ij"],
+   "name": "Score",
+   "text": "Query i against key j, after scaling and before softmax.",
+   "see": "ATTENTION/02",
+   "in": ["ATTENTION/03-3", "ATTENTION/07"]
+  },
+  {
+   "match": ["s_iℓ"],
+   "name": "A rival score",
+   "text": "The same query i against another key.",
+   "see": "ATTENTION/02",
+   "in": ["ATTENTION/03-3", "ATTENTION/07"]
+  },
+  {
+   "match": ["q_i"],
+   "name": "Query i",
+   "text": "Row i of Q.",
+   "shape": "1 × d_k",
+   "see": "ATTENTION/03-3",
+   "in": ["ATTENTION/03-3"]
+  },
+  {
+   "match": ["k_j", "k_ℓ"],
+   "name": "One key",
+   "text": "The row of K for that record.",
+   "shape": "1 × d_k",
+   "see": "ATTENTION/03-3",
+   "in": ["ATTENTION/03-3"]
+  },
+  {
+   "match": ["q"],
+   "name": "A query",
+   "text": "One query as a column vector with random entries.",
+   "shape": "d_k × 1",
+   "see": "ATTENTION/04",
+   "in": ["ATTENTION/04", "ATTENTION/08"]
+  },
+  {
+   "match": ["k"],
+   "name": "A key",
+   "text": "One key as a column vector with random entries.",
+   "shape": "d_k × 1",
+   "see": "ATTENTION/04",
+   "in": ["ATTENTION/04", "ATTENTION/08"]
+  },
+  {
+   "match": ["q_i"],
+   "name": "Coordinate of the query",
+   "text": "Entry i of one query, with mean 0 and variance 1.",
+   "see": "ATTENTION/04",
+   "in": ["ATTENTION/04"]
+  },
+  {
+   "match": ["k_i"],
+   "name": "Coordinate of the key",
+   "text": "Entry i of one key, with mean 0 and variance 1.",
+   "see": "ATTENTION/04",
+   "in": ["ATTENTION/04"]
+  },
+  {
+   "match": ["rm:E"],
+   "name": "Expectation",
+   "text": "The average over the random entries.",
+   "see": "ATTENTION/04",
+   "in": ["ATTENTION/04", "ATTENTION/08"]
+  },
+  {
+   "match": ["g"],
+   "name": "Score gap",
+   "text": "The larger score minus the smaller one.",
+   "see": "ATTENTION/04",
+   "in": ["ATTENTION/04", "ATTENTION/09"]
+  },
+  {
+   "match": ["p"],
+   "name": "The larger weight",
+   "text": "Depends on the two scores only through their gap g.",
+   "see": "ATTENTION/04",
+   "in": ["ATTENTION/04"]
+  },
+  {
+   "match": ["P"],
+   "name": "Permutation matrix",
+   "text": "Reorders the rows it multiplies on the left. Its transpose undoes it.",
+   "see": "ATTENTION/05",
+   "in": ["ATTENTION/05", "RECALL/02"]
+  },
+  {
+   "match": ["I"],
+   "name": "Identity matrix",
+   "text": "Leaves every row where it was.",
+   "see": "ATTENTION/05",
+   "in": ["ATTENTION/05"]
+  },
+  {
+   "match": ["P"],
+   "name": "Query shuffle",
+   "text": "Permutation matrix that reorders the queries.",
+   "shape": "N × N",
+   "see": "ATTENTION/10",
+   "in": ["ATTENTION/10"]
+  },
+  {
+   "match": ["R"],
+   "name": "Record shuffle",
+   "text": "Permutation matrix that reorders keys and values together.",
+   "shape": "M × M",
+   "see": "ATTENTION/10",
+   "in": ["ATTENTION/10"]
+  },
+  {
+   "match": ["B"],
+   "name": "Visibility mask",
+   "text": "True where a query may read a key.",
+   "shape": "N × M",
+   "see": "ATTENTION/10",
+   "in": ["ATTENTION/10"]
+  },
+  {
+   "match": ["r"],
+   "name": "Common length",
+   "text": "The norm shared by both tokens. In the last example only the first token has it.",
+   "see": "ATTENTION/06",
+   "in": ["ATTENTION/06"]
+  },
+  {
+   "match": ["r"],
+   "name": "Common length",
+   "text": "The norm shared by the two orthogonal vectors.",
+   "see": "ATTENTION/06",
+   "in": ["RECALL/02"]
+  },
+  {
+   "match": ["x_1", "x_2"],
+   "name": "A token",
+   "text": "One of the two orthogonal token vectors.",
+   "see": "ATTENTION/06",
+   "in": ["ATTENTION/06"]
+  },
+  {
+   "match": ["x_i"],
+   "name": "State of token i",
+   "text": "A point that moves as depth increases.",
+   "see": "ATTENTION/07",
+   "in": ["ATTENTION/07", "ATTENTION/11"]
+  },
+  {
+   "match": ["x_j"],
+   "name": "State of token j",
+   "text": "A token that token i reads.",
+   "see": "ATTENTION/07",
+   "in": ["ATTENTION/07", "ATTENTION/11"]
+  },
+  {
+   "match": ["a_ij"],
+   "name": "Attention weight",
+   "text": "The pull of token j on token i. These sum to one over j.",
+   "see": "ATTENTION/07",
+   "in": ["ATTENTION/07", "ATTENTION/11"]
+  },
+  {
+   "match": ["t"],
+   "name": "Continuous depth",
+   "text": "Plays the part of time as the tokens move.",
+   "see": "ATTENTION/07",
+   "in": ["ATTENTION/07", "ATTENTION/11", "ATTENTION/11-2"]
+  },
+  {
+   "match": ["h"],
+   "name": "Step size",
+   "text": "The amount of depth covered by one residual update.",
+   "see": "ATTENTION/07",
+   "in": ["ATTENTION/07", "ATTENTION/11-2"]
+  },
+  {
+   "match": ["F_i"],
+   "name": "Velocity of token i",
+   "text": "The attention read of token i, used as its direction of motion.",
+   "see": "ATTENTION/11",
+   "in": ["ATTENTION/11"]
+  },
+  {
+   "match": ["F"],
+   "name": "Velocity field",
+   "text": "Every token's attention read, stacked in rows.",
+   "see": "ATTENTION/11",
+   "in": ["ATTENTION/11"]
+  },
+  {
+   "match": ["X"],
+   "name": "All token states",
+   "text": "One token per row.",
+   "see": "ATTENTION/11",
+   "in": ["ATTENTION/11", "ATTENTION/11-2"]
+  },
+  {
+   "match": ["R"],
+   "name": "Largest token norm",
+   "text": "The greatest Euclidean length among the rows of its argument.",
+   "see": "ATTENTION/11",
+   "in": ["ATTENTION/11", "ATTENTION/11-2"]
+  },
+  {
+   "match": ["b"],
+   "name": "Growth bound",
+   "text": "The right side of the integral inequality, which grows at most exponentially.",
+   "see": "ATTENTION/11",
+   "in": ["ATTENTION/11"]
+  },
+  {
+   "match": ["x"],
+   "name": "The shared point",
+   "text": "When all tokens start together, x(t) is their common position.",
+   "see": "ATTENTION/11",
+   "in": ["ATTENTION/11"]
+  },
+  {
+   "match": ["x‾"],
+   "name": "Mean token",
+   "text": "The average of all token positions.",
+   "see": "ATTENTION/11",
+   "in": ["ATTENTION/11"]
+  },
+  {
+   "match": ["s"],
+   "name": "Integration variable",
+   "text": "An earlier depth, between 0 and t.",
+   "see": "ATTENTION/11",
+   "in": ["ATTENTION/11"]
+  },
+  {
+   "match": ["n"],
+   "name": "Number of steps",
+   "text": "Residual updates taken to reach the endpoint.",
+   "see": "ATTENTION/11-2",
+   "in": ["ATTENTION/11-2"]
+  },
+  {
+   "match": ["T"],
+   "name": "Total depth",
+   "text": "The fixed endpoint, equal to n steps of length h.",
+   "see": "ATTENTION/11-2",
+   "in": ["ATTENTION/11-2"]
+  },
+  {
+   "match": ["X_k", "X_k+1"],
+   "name": "Euler state",
+   "text": "The approximate tokens after the number of steps in the subscript.",
+   "see": "ATTENTION/11-2",
+   "in": ["ATTENTION/11-2"]
+  },
+  {
+   "match": ["X_0"],
+   "name": "Initial state",
+   "text": "The tokens before the first step, known exactly.",
+   "see": "ATTENTION/11-2",
+   "in": ["ATTENTION/11-2"]
+  },
+  {
+   "match": ["B"],
+   "name": "Ball radius",
+   "text": "No exact or Euler state leaves this ball before depth T.",
+   "see": "ATTENTION/11-2",
+   "in": ["ATTENTION/11-2"]
+  },
+  {
+   "match": ["L"],
+   "name": "Lipschitz bound",
+   "text": "A change in the state changes the velocity by at most L times as much.",
+   "see": "ATTENTION/11-2",
+   "in": ["ATTENTION/11-2"]
+  },
+  {
+   "match": ["δ"],
+   "name": "Initial separation",
+   "text": "The distance between two starting states in the maximum row norm.",
+   "see": "ATTENTION/11-2",
+   "in": ["ATTENTION/11-2"]
+  },
+  {
+   "match": ["s"],
+   "name": "Elapsed depth",
+   "text": "The length of an interval within one step.",
+   "see": "ATTENTION/11-2",
+   "in": ["ATTENTION/11-2"]
+  },
+  {
+   "match": ["e_k", "e_k+1", "e_n", "e_0"],
+   "name": "Accumulated error",
+   "text": "The largest row error of Euler's method after that many steps.",
+   "see": "ATTENTION/11-2",
+   "in": ["ATTENTION/11-2"]
+  },
+  {
+   "match": ["Σ_q"],
+   "name": "Query covariance",
+   "text": "The expected outer product of the centered query with itself.",
+   "shape": "d_k × d_k",
+   "see": "ATTENTION/08",
+   "in": ["ATTENTION/08"]
+  },
+  {
+   "match": ["Σ_k"],
+   "name": "Key covariance",
+   "text": "The expected outer product of the centered key with itself.",
+   "shape": "d_k × d_k",
+   "see": "ATTENTION/08",
+   "in": ["ATTENTION/08"]
+  },
+  {
+   "match": ["Σ_x"],
+   "name": "Input covariance",
+   "text": "The covariance of the input that feeds both projections.",
+   "see": "ATTENTION/08",
+   "in": ["ATTENTION/08"]
+  },
+  {
+   "match": ["W_q"],
+   "name": "Query projection",
+   "text": "Maps a column input x to a query. Here the matrix acts from the left.",
+   "see": "ATTENTION/08",
+   "in": ["ATTENTION/08"]
+  },
+  {
+   "match": ["W_k"],
+   "name": "Key projection",
+   "text": "Maps a column input x to a key. Here the matrix acts from the left.",
+   "see": "ATTENTION/08",
+   "in": ["ATTENTION/08"]
+  },
+  {
+   "match": ["x"],
+   "name": "Shared input",
+   "text": "One centered random vector that supplies both the query and the key.",
+   "see": "ATTENTION/08",
+   "in": ["ATTENTION/08"]
+  },
+  {
+   "match": ["m"],
+   "name": "Visible keys",
+   "text": "The number of keys this query may read.",
+   "see": "ATTENTION/09",
+   "in": ["ATTENTION/09"]
+  },
+  {
+   "match": ["τ"],
+   "name": "Temperature",
+   "text": "Divides every score before softmax. Lower values sharpen the weights.",
+   "see": "ATTENTION/09",
+   "in": ["ATTENTION/09", "ATTENTION/09-2"]
+  },
+  {
+   "match": ["u_i", "u_j", "u_1", "u_m"],
+   "name": "Unnormalized weight",
+   "text": "The exponential of one score divided by the temperature.",
+   "see": "ATTENTION/09",
+   "in": ["ATTENTION/09"]
+  },
+  {
+   "match": ["Z"],
+   "name": "Normalizer",
+   "text": "The sum of the unnormalized weights.",
+   "see": "ATTENTION/09",
+   "in": ["ATTENTION/09", "ATTENTION/09-2"]
+  },
+  {
+   "match": ["p"],
+   "name": "Attention row",
+   "text": "The weights of one query, written as a column vector.",
+   "see": "ATTENTION/09",
+   "in": ["ATTENTION/09", "ATTENTION/09-2"]
+  },
+  {
+   "match": ["p_i", "p_j"],
+   "name": "One weight",
+   "text": "The share of a single key.",
+   "see": "ATTENTION/09",
+   "in": ["ATTENTION/09"]
+  },
+  {
+   "match": ["p_3"],
+   "name": "Winning weight",
+   "text": "The share of the third key, which rounds to one in double precision.",
+   "see": "ATTENTION/09-2",
+   "in": ["ATTENTION/09-2"]
+  },
+  {
+   "match": ["p_win"],
+   "name": "Winning weight",
+   "text": "The share of the key with the largest score.",
+   "see": "ATTENTION/09",
+   "in": ["ATTENTION/09"]
+  },
+  {
+   "match": ["s_i", "s_j"],
+   "name": "One score",
+   "text": "A single score in this query's row.",
+   "see": "ATTENTION/09",
+   "in": ["ATTENTION/09"]
+  },
+  {
+   "match": ["δ_ij"],
+   "name": "Kronecker delta",
+   "text": "One when i equals j, zero otherwise.",
+   "see": "ATTENTION/09",
+   "in": ["ATTENTION/09"]
+  },
+  {
+   "match": ["J"],
+   "name": "Softmax Jacobian",
+   "text": "Collects the slopes of every weight against every score.",
+   "shape": "m × m",
+   "see": "ATTENTION/09",
+   "in": ["ATTENTION/09"]
+  },
+  {
+   "match": ["J_ij"],
+   "name": "One slope",
+   "text": "How fast weight i moves when score j rises.",
+   "see": "ATTENTION/09",
+   "in": ["ATTENTION/09"]
+  },
+  {
+   "match": ["a"],
+   "name": "A test direction",
+   "text": "Any column vector with one entry per visible key.",
+   "see": "ATTENTION/09",
+   "in": ["ATTENTION/09"]
+  },
+  {
+   "match": ["a_i"],
+   "name": "Entry of a",
+   "text": "The part of the direction that belongs to key i.",
+   "see": "ATTENTION/09",
+   "in": ["ATTENTION/09"]
+  },
+  {
+   "match": ["a‾"],
+   "name": "Weighted mean of a",
+   "text": "The average of the entries of a under the weights p.",
+   "see": "ATTENTION/09",
+   "in": ["ATTENTION/09"]
+  },
+  {
+   "match": ["θ"],
+   "name": "Log temperature",
+   "text": "Any real value gives a positive temperature.",
+   "see": "ATTENTION/09-2",
+   "in": ["ATTENTION/09-2"]
+  },
+  {
+   "match": ["r"],
+   "name": "Outer mass",
+   "text": "The unnormalized weight of each outer record. The middle one has mass 1.",
+   "see": "ATTENTION/09-2",
+   "in": ["ATTENTION/09-2"]
+  },
+  {
+   "match": ["y"],
+   "name": "The read",
+   "text": "The first query's answer, a function of temperature.",
+   "see": "ATTENTION/09-2",
+   "in": ["ATTENTION/09-2"]
+  },
+  {
+   "match": ["v_3"],
+   "name": "Last value",
+   "text": "The entry changed from 6 to 9.",
+   "see": "ATTENTION/09-2",
+   "in": ["ATTENTION/09-2"]
+  },
+  {
+   "match": ["t"],
+   "name": "Target",
+   "text": "The answer we want the head to give.",
+   "see": "ATTENTION/09-2",
+   "in": ["ATTENTION/09-2"]
+  },
+  {
+   "match": ["L"],
+   "name": "Loss",
+   "text": "Half the squared error between the read and its target.",
+   "see": "ATTENTION/09-2",
+   "in": ["ATTENTION/09-2"]
+  },
+  {
+   "match": ["w"],
+   "name": "Masses",
+   "text": "The five exponentials after subtracting the largest score.",
+   "see": "ATTENTION/09-2",
+   "in": ["ATTENTION/09-2"]
+  },
+  {
+   "match": ["w_i", "w_j"],
+   "name": "One mass",
+   "text": "The exponential for a single key after subtracting the largest score.",
+   "see": "ATTENTION/09-2",
+   "in": ["ATTENTION/09-2"]
+  },
+  {
+   "match": ["r"],
+   "name": "First token's length",
+   "text": "The first token is (r, 0).",
+   "see": "PRACTICE/01",
+   "in": ["PRACTICE/01", "SOLUTIONS/01"]
+  },
+  {
+   "match": ["b"],
+   "name": "Second token's length",
+   "text": "A function of r that you choose. The second token is (0, b(r)).",
+   "see": "PRACTICE/01",
+   "in": ["PRACTICE/01", "SOLUTIONS/01"]
+  },
+  {
+   "match": ["u_t"],
+   "name": "Reading at step t",
+   "text": "The new input that arrives at step t.",
+   "see": "RECURRENCE/01",
+   "in": ["RECURRENCE/01", "RECURRENCE/03", "RECURRENCE/PRACTICE", "RECURRENCE/RECALL"]
+  },
+  {
+   "match": ["h_t"],
+   "name": "State after step t",
+   "text": "All that the receiver carries forward once reading t has arrived.",
+   "see": "RECURRENCE/01",
+   "in": ["RECURRENCE/01", "RECURRENCE/02", "RECURRENCE/PRACTICE", "RECURRENCE/RECALL"]
+  },
+  {
+   "match": ["h_t−1"],
+   "name": "Previous state",
+   "text": "What the receiver carried before the newest reading.",
+   "see": "RECURRENCE/01",
+   "in": ["RECURRENCE/01", "RECURRENCE/02", "RECURRENCE/PRACTICE", "RECURRENCE/RECALL"]
+  },
+  {
+   "match": ["F_θ"],
+   "name": "Update rule",
+   "text": "One function, applied with the same parameters at every step.",
+   "see": "RECURRENCE/01",
+   "in": ["RECURRENCE/01"]
+  },
+  {
+   "match": ["a"],
+   "name": "Recurrent weight",
+   "text": "The factor applied to the old state. Every step reuses it.",
+   "see": "RECURRENCE/01",
+   "in": ["RECURRENCE/01", "RECURRENCE/02", "RECURRENCE/03", "RECURRENCE/PRACTICE", "RECURRENCE/SOLUTIONS", "RECURRENCE/RECALL"]
+  },
+  {
+   "match": ["h_0"],
+   "name": "Starting state",
+   "text": "Zero, before any reading arrives.",
+   "see": "RECURRENCE/01",
+   "in": ["RECURRENCE/01", "RECURRENCE/PRACTICE", "RECURRENCE/RECALL"]
+  },
+  {
+   "match": ["h_3"],
+   "name": "Final state",
+   "text": "The state after the third and last reading.",
+   "see": "RECURRENCE/01",
+   "in": ["RECURRENCE/01", "RECURRENCE/02", "RECURRENCE/07", "RECURRENCE/08", "RECURRENCE/PRACTICE", "RECURRENCE/RECALL"]
+  },
+  {
+   "match": ["u_1"],
+   "name": "First reading",
+   "text": "The first sensor input. Every later state carries part of it.",
+   "see": "RECURRENCE/01",
+   "in": ["RECURRENCE/01", "RECURRENCE/07", "RECURRENCE/10", "RECURRENCE/PRACTICE", "RECURRENCE/RECALL"]
+  },
+  {
+   "match": ["u_2", "u_3"],
+   "name": "A later reading",
+   "text": "The second or third sensor input.",
+   "see": "RECURRENCE/01",
+   "in": ["RECURRENCE/01"]
+  },
+  {
+   "match": ["h_T"],
+   "name": "Final state",
+   "text": "The state after the last of T readings.",
+   "see": "RECURRENCE/01",
+   "in": ["RECURRENCE/01", "RECURRENCE/02"]
+  },
+  {
+   "match": ["T"],
+   "name": "Last step",
+   "text": "The number of readings in the message.",
+   "see": "RECURRENCE/01",
+   "in": ["RECURRENCE/01", "RECURRENCE/02", "RECURRENCE/08-2"]
+  },
+  {
+   "match": ["u_j"],
+   "name": "One reading",
+   "text": "The input at step j. Each later step multiplies its effect by a.",
+   "see": "RECURRENCE/01",
+   "in": ["RECURRENCE/01", "RECURRENCE/02"]
+  },
+  {
+   "match": ["t"],
+   "name": "Step",
+   "text": "Counts the readings as they arrive.",
+   "see": "RECURRENCE/02",
+   "in": ["RECURRENCE/02", "RECURRENCE/08"]
+  },
+  {
+   "match": ["L"],
+   "name": "Loss",
+   "text": "Half the squared error of the final state against the target 5.",
+   "see": "RECURRENCE/02",
+   "in": ["RECURRENCE/02", "RECURRENCE/RECALL"]
+  },
+  {
+   "match": ["a_t"],
+   "name": "One use of the weight",
+   "text": "A temporary name for the copy of a used at step t.",
+   "see": "RECURRENCE/02",
+   "in": ["RECURRENCE/02"]
+  },
+  {
+   "match": ["g_t"],
+   "name": "Backward signal",
+   "text": "How fast the loss changes with state t, counting every later effect.",
+   "see": "RECURRENCE/02",
+   "in": ["RECURRENCE/02"]
+  },
+  {
+   "match": ["g_3"],
+   "name": "Signal at the last step",
+   "text": "The error of the final state, 6 - 5 = 1.",
+   "see": "RECURRENCE/02",
+   "in": ["RECURRENCE/02", "RECURRENCE/SOLUTIONS"]
+  },
+  {
+   "match": ["g_t−1"],
+   "name": "Signal one step earlier",
+   "text": "The later signal multiplied by the weight between the two states.",
+   "see": "RECURRENCE/02",
+   "in": ["RECURRENCE/02"]
+  },
+  {
+   "match": ["h_1"],
+   "name": "State after step 1",
+   "text": "The state after the first reading.",
+   "see": "RECURRENCE/07",
+   "in": ["RECURRENCE/07", "RECURRENCE/08"]
+  },
+  {
+   "match": ["h_2"],
+   "name": "State after step 2",
+   "text": "The state after the second reading.",
+   "see": "RECURRENCE/07",
+   "in": ["RECURRENCE/07", "RECURRENCE/PRACTICE", "RECURRENCE/SOLUTIONS", "RECURRENCE/RECALL"]
+  },
+  {
+   "match": ["h_1"],
+   "name": "State after step 1",
+   "text": "The state after the first reading. In question 3 it is the LSTM's hidden state.",
+   "see": "RECURRENCE/PRACTICE",
+   "in": ["RECURRENCE/PRACTICE", "RECURRENCE/SOLUTIONS"]
+  },
+  {
+   "match": ["σ"],
+   "name": "Sigmoid",
+   "text": "Squashes each number into the range between 0 and 1.",
+   "see": "RECURRENCE/03",
+   "in": ["RECURRENCE/03", "RECURRENCE/09", "RECURRENCE/09-2"]
+  },
+  {
+   "match": ["s"],
+   "name": "Sigmoid input",
+   "text": "Any real number. Large values give an output near one.",
+   "see": "RECURRENCE/03",
+   "in": ["RECURRENCE/03"]
+  },
+  {
+   "match": ["f_t"],
+   "name": "Forget gate",
+   "text": "Entries near one keep old cell content. Entries near zero erase it.",
+   "see": "RECURRENCE/03",
+   "in": ["RECURRENCE/03"]
+  },
+  {
+   "match": ["i_t"],
+   "name": "Input gate",
+   "text": "Controls how much of the candidate enters the cell.",
+   "see": "RECURRENCE/03",
+   "in": ["RECURRENCE/03"]
+  },
+  {
+   "match": ["o_t"],
+   "name": "Output gate",
+   "text": "Controls how much cell content the hidden state shows.",
+   "see": "RECURRENCE/03",
+   "in": ["RECURRENCE/03"]
+  },
+  {
+   "match": ["b_t"],
+   "name": "Candidate",
+   "text": "New content proposed at step t. Each entry lies between -1 and 1.",
+   "see": "RECURRENCE/03",
+   "in": ["RECURRENCE/03", "RECURRENCE/09"]
+  },
+  {
+   "match": ["c_t"],
+   "name": "Cell state",
+   "text": "What the LSTM stores after step t. Gates decide what stays and what enters.",
+   "see": "RECURRENCE/03",
+   "in": ["RECURRENCE/03", "RECURRENCE/09"]
+  },
+  {
+   "match": ["c_t−1"],
+   "name": "Previous cell state",
+   "text": "What the cell stored before this step.",
+   "see": "RECURRENCE/03",
+   "in": ["RECURRENCE/03", "RECURRENCE/09"]
+  },
+  {
+   "match": ["h_t"],
+   "name": "Hidden state",
+   "text": "What the next step and the next layer can read after step t.",
+   "see": "RECURRENCE/03",
+   "in": ["RECURRENCE/03"]
+  },
+  {
+   "match": ["h_t−1"],
+   "name": "Previous hidden state",
+   "text": "What the last step passed on.",
+   "see": "RECURRENCE/03",
+   "in": ["RECURRENCE/03"]
+  },
+  {
+   "match": ["c_1", "c_3"],
+   "name": "Cell at step 1 or 3",
+   "text": "The direct path between them multiplies by two forget gates.",
+   "see": "RECURRENCE/03",
+   "in": ["RECURRENCE/03"]
+  },
+  {
+   "match": ["f_2", "f_3"],
+   "name": "A forget gate",
+   "text": "The share of cell content kept at step 2 or 3.",
+   "see": "RECURRENCE/03",
+   "in": ["RECURRENCE/03", "RECURRENCE/RECALL"]
+  },
+  {
+   "match": ["h_1"],
+   "name": "Hidden state at step 1",
+   "text": "It also depends on the first cell state, and it feeds the next gates.",
+   "see": "RECURRENCE/03",
+   "in": ["RECURRENCE/03"]
+  },
+  {
+   "match": ["z_t"],
+   "name": "Update gate",
+   "text": "The share of the old state that this GRU keeps. Some authors swap the roles.",
+   "see": "RECURRENCE/03",
+   "in": ["RECURRENCE/03", "RECURRENCE/RECALL"]
+  },
+  {
+   "match": ["r_t"],
+   "name": "Reset gate",
+   "text": "Controls how much old state enters the candidate.",
+   "see": "RECURRENCE/03",
+   "in": ["RECURRENCE/03"]
+  },
+  {
+   "match": ["B"],
+   "name": "Candidate function",
+   "text": "An affine map followed by tanh.",
+   "see": "RECURRENCE/03",
+   "in": ["RECURRENCE/03"]
+  },
+  {
+   "match": ["h_M"],
+   "name": "Final encoder state",
+   "text": "All that this decoder learns about the source.",
+   "see": "RECURRENCE/04",
+   "in": ["RECURRENCE/04"]
+  },
+  {
+   "match": ["G"],
+   "name": "Bridge",
+   "text": "Maps the final encoder state to the first decoder state.",
+   "see": "RECURRENCE/04",
+   "in": ["RECURRENCE/04"]
+  },
+  {
+   "match": ["D"],
+   "name": "Decoder step",
+   "text": "Takes the previous state and symbol, and returns the next state.",
+   "see": "RECURRENCE/04",
+   "in": ["RECURRENCE/04"]
+  },
+  {
+   "match": ["E"],
+   "name": "Embedding",
+   "text": "Turns a symbol into a vector.",
+   "see": "RECURRENCE/04",
+   "in": ["RECURRENCE/04"]
+  },
+  {
+   "match": ["w_0"],
+   "name": "Start symbol",
+   "text": "The fixed symbol that begins every output.",
+   "see": "RECURRENCE/04",
+   "in": ["RECURRENCE/04"]
+  },
+  {
+   "match": ["w_i"],
+   "name": "Output symbol i",
+   "text": "The symbol the decoder predicts at step i.",
+   "see": "RECURRENCE/04",
+   "in": ["RECURRENCE/04"]
+  },
+  {
+   "match": ["w_i−1"],
+   "name": "Previous symbol",
+   "text": "The recorded one in training, the model's own in generation.",
+   "see": "RECURRENCE/04",
+   "in": ["RECURRENCE/04"]
+  },
+  {
+   "match": ["w_1", "w_N"],
+   "name": "An output symbol",
+   "text": "The first symbol, or the last one, which is stop.",
+   "see": "RECURRENCE/04",
+   "in": ["RECURRENCE/04"]
+  },
+  {
+   "match": ["w_<i"],
+   "name": "Prefix",
+   "text": "The output symbols before position i.",
+   "see": "RECURRENCE/04",
+   "in": ["RECURRENCE/04"]
+  },
+  {
+   "match": ["s_0"],
+   "name": "First decoder state",
+   "text": "Computed from the final encoder state alone.",
+   "shape": "d × 1",
+   "see": "RECURRENCE/04",
+   "in": ["RECURRENCE/04"]
+  },
+  {
+   "match": ["s_i"],
+   "name": "Decoder state i",
+   "text": "Summarizes the source and the prefix when predicting symbol i.",
+   "shape": "d × 1",
+   "see": "RECURRENCE/04",
+   "in": ["RECURRENCE/04"]
+  },
+  {
+   "match": ["s_i−1"],
+   "name": "Previous decoder state",
+   "text": "The state one output step earlier.",
+   "shape": "d × 1",
+   "see": "RECURRENCE/04",
+   "in": ["RECURRENCE/04"]
+  },
+  {
+   "match": ["p_i"],
+   "name": "Distribution of symbol i",
+   "text": "One probability for each possible symbol.",
+   "shape": "C × 1",
+   "see": "RECURRENCE/04",
+   "in": ["RECURRENCE/04"]
+  },
+  {
+   "match": ["p"],
+   "name": "Conditional probability",
+   "text": "The chance of what stands before the bar, given what stands after it.",
+   "see": "RECURRENCE/04",
+   "in": ["RECURRENCE/04"]
+  },
+  {
+   "match": ["W"],
+   "name": "Output matrix",
+   "text": "Turns a decoder state into one score per symbol.",
+   "shape": "C × d",
+   "see": "RECURRENCE/04",
+   "in": ["RECURRENCE/04"]
+  },
+  {
+   "match": ["b"],
+   "name": "Output bias",
+   "text": "One learned offset per symbol.",
+   "shape": "C × 1",
+   "see": "RECURRENCE/04",
+   "in": ["RECURRENCE/04"]
+  },
+  {
+   "match": ["C"],
+   "name": "Number of symbols",
+   "text": "The size of the output vocabulary.",
+   "see": "RECURRENCE/04",
+   "in": ["RECURRENCE/04"]
+  },
+  {
+   "match": ["d"],
+   "name": "State width",
+   "text": "The number of features in a decoder state.",
+   "see": "RECURRENCE/04",
+   "in": ["RECURRENCE/04"]
+  },
+  {
+   "match": ["N"],
+   "name": "Output length",
+   "text": "The position of the stop symbol.",
+   "see": "RECURRENCE/04",
+   "in": ["RECURRENCE/04"]
+  },
+  {
+   "match": ["u"],
+   "name": "Source message",
+   "text": "All the readings that the encoder received.",
+   "see": "RECURRENCE/04",
+   "in": ["RECURRENCE/04"]
+  },
+  {
+   "match": ["x_j"],
+   "name": "Key features",
+   "text": "The features of record j that a question is compared with.",
+   "see": "RECURRENCE/05",
+   "in": ["RECURRENCE/05", "RECURRENCE/RECALL"]
+  },
+  {
+   "match": ["v_j"],
+   "name": "Value j",
+   "text": "The number that record j contributes to a read.",
+   "see": "RECURRENCE/05",
+   "in": ["RECURRENCE/05", "RECURRENCE/07"]
+  },
+  {
+   "match": ["h_j"],
+   "name": "Encoder state j",
+   "text": "The state after source reading j. It serves as the value here.",
+   "see": "RECURRENCE/05",
+   "in": ["RECURRENCE/05"]
+  },
+  {
+   "match": ["q_i"],
+   "name": "Question i",
+   "text": "The row that a decoder state supplies for output i.",
+   "see": "RECURRENCE/05",
+   "in": ["RECURRENCE/05", "RECURRENCE/RECALL"]
+  },
+  {
+   "match": ["r"],
+   "name": "Shared width",
+   "text": "The question and the key both get this many features before they are added.",
+   "see": "RECURRENCE/05",
+   "in": ["RECURRENCE/05"]
+  },
+  {
+   "match": ["U"],
+   "name": "Query projection",
+   "text": "Learned matrix that gives a question the shared width.",
+   "see": "RECURRENCE/05",
+   "in": ["RECURRENCE/05", "RECURRENCE/RECALL"]
+  },
+  {
+   "match": ["R"],
+   "name": "Key projection",
+   "text": "Learned matrix that gives a key the shared width.",
+   "see": "RECURRENCE/05",
+   "in": ["RECURRENCE/05", "RECURRENCE/RECALL"]
+  },
+  {
+   "match": ["w"],
+   "name": "Output weights",
+   "text": "A learned column that turns the shared features into one score.",
+   "shape": "r × 1",
+   "see": "RECURRENCE/05",
+   "in": ["RECURRENCE/05", "RECURRENCE/RECALL"]
+  },
+  {
+   "match": ["b"],
+   "name": "Projected key",
+   "text": "The number (ln 3)/2, chosen because its tanh is 1/2.",
+   "see": "RECURRENCE/05",
+   "in": ["RECURRENCE/05", "RECURRENCE/06", "RECURRENCE/PRACTICE"]
+  },
+  {
+   "match": ["w"],
+   "name": "Output weight",
+   "text": "The number 2 ln 2, which scales the tanh into a score.",
+   "see": "RECURRENCE/05",
+   "in": ["RECURRENCE/PRACTICE"]
+  },
+  {
+   "match": ["q_1"],
+   "name": "First question",
+   "text": "The row (1, 0). It tests the first feature.",
+   "see": "RECURRENCE/06",
+   "in": ["RECURRENCE/06"]
+  },
+  {
+   "match": ["q_2"],
+   "name": "Second question",
+   "text": "The row (0, 1). It tests the second feature.",
+   "see": "RECURRENCE/06",
+   "in": ["RECURRENCE/06"]
+  },
+  {
+   "match": ["X"],
+   "name": "Source features",
+   "text": "One row of features per source record.",
+   "shape": "3 × 2",
+   "see": "RECURRENCE/06",
+   "in": ["RECURRENCE/06"]
+  },
+  {
+   "match": ["Q"],
+   "name": "Queries",
+   "text": "The two target questions, one per row.",
+   "shape": "2 × 2",
+   "see": "RECURRENCE/06",
+   "in": ["RECURRENCE/06"]
+  },
+  {
+   "match": ["K"],
+   "name": "Keys",
+   "text": "The source features, scaled so that the scores are multiples of ln 2.",
+   "shape": "3 × 2",
+   "see": "RECURRENCE/06",
+   "in": ["RECURRENCE/06"]
+  },
+  {
+   "match": ["V"],
+   "name": "Values",
+   "text": "The column of encoder states, one per source record.",
+   "shape": "3 × 1",
+   "see": "RECURRENCE/06",
+   "in": ["RECURRENCE/06"]
+  },
+  {
+   "match": ["S"],
+   "name": "Scores",
+   "text": "Row i compares question i with every source key, before softmax.",
+   "shape": "2 × 3",
+   "see": "RECURRENCE/06",
+   "in": ["RECURRENCE/06"]
+  },
+  {
+   "match": ["y_2"],
+   "name": "Second read",
+   "text": "The answer to the second question.",
+   "see": "RECURRENCE/06",
+   "in": ["RECURRENCE/06"]
+  },
+  {
+   "match": ["v_1"],
+   "name": "First value",
+   "text": "The number stored by the first record. Changing it alone leaves the other values fixed.",
+   "see": "RECURRENCE/07",
+   "in": ["RECURRENCE/07", "RECURRENCE/RECALL"]
+  },
+  {
+   "match": ["s_j"],
+   "name": "Score j",
+   "text": "How well key j matches the query, before softmax.",
+   "see": "RECURRENCE/07",
+   "in": ["RECURRENCE/07"]
+  },
+  {
+   "match": ["p_j"],
+   "name": "Weight j",
+   "text": "The share of value j in the read. The weights sum to one.",
+   "see": "RECURRENCE/07",
+   "in": ["RECURRENCE/07"]
+  },
+  {
+   "match": ["y"],
+   "name": "Read",
+   "text": "The weighted mean of the values.",
+   "see": "RECURRENCE/07",
+   "in": ["RECURRENCE/07"]
+  },
+  {
+   "match": ["Z"],
+   "name": "Normalizer",
+   "text": "The sum of the exponentials of all the scores.",
+   "see": "RECURRENCE/07",
+   "in": ["RECURRENCE/07"]
+  },
+  {
+   "match": ["h_t"],
+   "name": "State after step t",
+   "text": "A column holding every feature of the state.",
+   "shape": "d × 1",
+   "see": "RECURRENCE/08",
+   "in": ["RECURRENCE/08"]
+  },
+  {
+   "match": ["h_t−1"],
+   "name": "Previous state",
+   "text": "The column that the recurrent matrix multiplies.",
+   "shape": "d × 1",
+   "see": "RECURRENCE/08",
+   "in": ["RECURRENCE/08"]
+  },
+  {
+   "match": ["W"],
+   "name": "Recurrent matrix",
+   "text": "Mixes the previous state into the next one. Every step reuses it.",
+   "shape": "d × d",
+   "see": "RECURRENCE/08",
+   "in": ["RECURRENCE/08"]
+  },
+  {
+   "match": ["U"],
+   "name": "Input matrix",
+   "text": "Brings the new reading into the state.",
+   "see": "RECURRENCE/08",
+   "in": ["RECURRENCE/08"]
+  },
+  {
+   "match": ["u_t"],
+   "name": "Reading at step t",
+   "text": "The new input, as a column.",
+   "see": "RECURRENCE/08",
+   "in": ["RECURRENCE/08"]
+  },
+  {
+   "match": ["b"],
+   "name": "Bias",
+   "text": "One learned offset per state feature.",
+   "shape": "d × 1",
+   "see": "RECURRENCE/08",
+   "in": ["RECURRENCE/08"]
+  },
+  {
+   "match": ["D_t"],
+   "name": "Activation slopes",
+   "text": "Diagonal matrix of the tanh slopes at step t.",
+   "shape": "d × d",
+   "see": "RECURRENCE/08",
+   "in": ["RECURRENCE/08"]
+  },
+  {
+   "match": ["J_t"],
+   "name": "State Jacobian",
+   "text": "How a small change in the previous state changes state t.",
+   "shape": "d × d",
+   "see": "RECURRENCE/08",
+   "in": ["RECURRENCE/08"]
+  },
+  {
+   "match": ["J_t+1"],
+   "name": "Next Jacobian",
+   "text": "How a small change in state t changes the state after it.",
+   "shape": "d × d",
+   "see": "RECURRENCE/08",
+   "in": ["RECURRENCE/08"]
+  },
+  {
+   "match": ["J_2", "J_3"],
+   "name": "Jacobian of step 2 or 3",
+   "text": "Forward, step 2 acts first. Backward, the transpose of step 3 acts first.",
+   "see": "RECURRENCE/08",
+   "in": ["RECURRENCE/08", "RECURRENCE/08-2"]
+  },
+  {
+   "match": ["L"],
+   "name": "Loss",
+   "text": "The number being differentiated. It may add a local loss at each step.",
+   "see": "RECURRENCE/08",
+   "in": ["RECURRENCE/08"]
+  },
+  {
+   "match": ["ℓ_t"],
+   "name": "Local loss",
+   "text": "A loss that depends directly on state t.",
+   "see": "RECURRENCE/08",
+   "in": ["RECURRENCE/08"]
+  },
+  {
+   "match": ["ℓ_T"],
+   "name": "Last local loss",
+   "text": "It starts the backward pass, since no later state sends a signal.",
+   "see": "RECURRENCE/08",
+   "in": ["RECURRENCE/08"]
+  },
+  {
+   "match": ["g_t"],
+   "name": "Backward signal",
+   "text": "Gradient of the loss with respect to state t, counting every later effect.",
+   "shape": "d × 1",
+   "see": "RECURRENCE/08",
+   "in": ["RECURRENCE/08"]
+  },
+  {
+   "match": ["g_t+1"],
+   "name": "Signal from the next step",
+   "text": "Gradient of the loss with respect to the state after t.",
+   "shape": "d × 1",
+   "see": "RECURRENCE/08",
+   "in": ["RECURRENCE/08"]
+  },
+  {
+   "match": ["g_1", "g_3"],
+   "name": "Signal at step 1 or 3",
+   "text": "Gradient of the loss with respect to that state.",
+   "shape": "d × 1",
+   "see": "RECURRENCE/08",
+   "in": ["RECURRENCE/08"]
+  },
+  {
+   "match": ["g_T"],
+   "name": "Signal at the last step",
+   "text": "Gradient of the loss with respect to the final state.",
+   "see": "RECURRENCE/08",
+   "in": ["RECURRENCE/08", "RECURRENCE/08-2"]
+  },
+  {
+   "match": ["W_ij"],
+   "name": "One entry of W",
+   "text": "Carries feature j of the old state into feature i of the new one.",
+   "see": "RECURRENCE/08",
+   "in": ["RECURRENCE/08"]
+  },
+  {
+   "match": ["h_t−1,j"],
+   "name": "One old feature",
+   "text": "Feature j of the previous state.",
+   "see": "RECURRENCE/08",
+   "in": ["RECURRENCE/08"]
+  },
+  {
+   "match": ["ρ"],
+   "name": "Stretch bound",
+   "text": "No state Jacobian stretches a vector by more than this factor.",
+   "see": "RECURRENCE/08-2",
+   "in": ["RECURRENCE/08-2"]
+  },
+  {
+   "match": ["g_j"],
+   "name": "Signal at step j",
+   "text": "Gradient of the loss with respect to state j.",
+   "see": "RECURRENCE/08-2",
+   "in": ["RECURRENCE/08-2"]
+  },
+  {
+   "match": ["J"],
+   "name": "Shear",
+   "text": "A linear map that adds twice the second coordinate to the first.",
+   "shape": "2 × 2",
+   "see": "RECURRENCE/08-2",
+   "in": ["RECURRENCE/08-2"]
+  },
+  {
+   "match": ["a"],
+   "name": "First coordinate",
+   "text": "The shear adds to it at every application.",
+   "see": "RECURRENCE/08-2",
+   "in": ["RECURRENCE/08-2"]
+  },
+  {
+   "match": ["b"],
+   "name": "Second coordinate",
+   "text": "The shear leaves it unchanged.",
+   "see": "RECURRENCE/08-2",
+   "in": ["RECURRENCE/08-2"]
+  },
+  {
+   "match": ["n"],
+   "name": "Number of applications",
+   "text": "How many times the shear is applied.",
+   "see": "RECURRENCE/08-2",
+   "in": ["RECURRENCE/08-2"]
+  },
+  {
+   "match": ["p"],
+   "name": "Input width",
+   "text": "The number of features in each reading.",
+   "see": "RECURRENCE/09",
+   "in": ["RECURRENCE/09", "RECURRENCE/09-2"]
+  },
+  {
+   "match": ["d"],
+   "name": "Hidden width",
+   "text": "The number of features in the hidden state.",
+   "see": "RECURRENCE/09",
+   "in": ["RECURRENCE/09", "RECURRENCE/09-2"]
+  },
+  {
+   "match": ["u_t"],
+   "name": "Reading at step t",
+   "text": "The new input, as a column.",
+   "shape": "p × 1",
+   "see": "RECURRENCE/09",
+   "in": ["RECURRENCE/09", "RECURRENCE/09-2"]
+  },
+  {
+   "match": ["h_t−1"],
+   "name": "Previous hidden state",
+   "text": "What the last step passed on, as a column.",
+   "shape": "d × 1",
+   "see": "RECURRENCE/09",
+   "in": ["RECURRENCE/09", "RECURRENCE/09-2"]
+  },
+  {
+   "match": ["x"],
+   "name": "Joined column",
+   "text": "The reading stacked above the previous hidden state.",
+   "shape": "(p+d) × 1",
+   "see": "RECURRENCE/09",
+   "in": ["RECURRENCE/09", "RECURRENCE/09-2"]
+  },
+  {
+   "match": ["W"],
+   "name": "Bundled matrix",
+   "text": "Four projections in one, for the three gates and the candidate.",
+   "shape": "4d × (p+d)",
+   "see": "RECURRENCE/09",
+   "in": ["RECURRENCE/09"]
+  },
+  {
+   "match": ["b"],
+   "name": "Biases",
+   "text": "One learned offset for each row of the bundled matrix.",
+   "shape": "4d × 1",
+   "see": "RECURRENCE/09",
+   "in": ["RECURRENCE/09"]
+  },
+  {
+   "match": ["a_f"],
+   "name": "Forget gate input",
+   "text": "The first d entries of Wx + b, before the sigmoid.",
+   "shape": "d × 1",
+   "see": "RECURRENCE/09",
+   "in": ["RECURRENCE/09"]
+  },
+  {
+   "match": ["a_i"],
+   "name": "Input gate input",
+   "text": "The second d entries of Wx + b, before the sigmoid.",
+   "shape": "d × 1",
+   "see": "RECURRENCE/09",
+   "in": ["RECURRENCE/09"]
+  },
+  {
+   "match": ["a_o"],
+   "name": "Output gate input",
+   "text": "The third d entries of Wx + b, before the sigmoid.",
+   "shape": "d × 1",
+   "see": "RECURRENCE/09",
+   "in": ["RECURRENCE/09"]
+  },
+  {
+   "match": ["a_b"],
+   "name": "Candidate input",
+   "text": "The last d entries of Wx + b, before tanh.",
+   "shape": "d × 1",
+   "see": "RECURRENCE/09",
+   "in": ["RECURRENCE/09"]
+  },
+  {
+   "match": ["f"],
+   "name": "Forget gate",
+   "text": "Entries near one keep old cell content. Entries near zero erase it.",
+   "shape": "d × 1",
+   "see": "RECURRENCE/09",
+   "in": ["RECURRENCE/09"]
+  },
+  {
+   "match": ["i"],
+   "name": "Input gate",
+   "text": "Controls how much of the candidate enters the cell.",
+   "shape": "d × 1",
+   "see": "RECURRENCE/09",
+   "in": ["RECURRENCE/09"]
+  },
+  {
+   "match": ["o"],
+   "name": "Output gate",
+   "text": "Controls how much cell content the hidden state shows.",
+   "shape": "d × 1",
+   "see": "RECURRENCE/09",
+   "in": ["RECURRENCE/09"]
+  },
+  {
+   "match": ["h_t"],
+   "name": "Hidden state",
+   "text": "What the next step and the next layer can read after step t.",
+   "shape": "d × 1",
+   "see": "RECURRENCE/09",
+   "in": ["RECURRENCE/09"]
+  },
+  {
+   "match": ["h"],
+   "name": "Previous state",
+   "text": "Short for the state from the last step.",
+   "shape": "d × 1",
+   "see": "RECURRENCE/09-2",
+   "in": ["RECURRENCE/09-2"]
+  },
+  {
+   "match": ["R"],
+   "name": "Reset matrix",
+   "text": "Learned matrix that produces the reset gate.",
+   "shape": "d × (p+d)",
+   "see": "RECURRENCE/09-2",
+   "in": ["RECURRENCE/09-2"]
+  },
+  {
+   "match": ["Z"],
+   "name": "Update matrix",
+   "text": "Learned matrix that produces the update gate.",
+   "shape": "d × (p+d)",
+   "see": "RECURRENCE/09-2",
+   "in": ["RECURRENCE/09-2"]
+  },
+  {
+   "match": ["r"],
+   "name": "Reset gate",
+   "text": "Controls how much of each old feature enters the candidate.",
+   "shape": "d × 1",
+   "see": "RECURRENCE/09-2",
+   "in": ["RECURRENCE/09-2"]
+  },
+  {
+   "match": ["z"],
+   "name": "Update gate",
+   "text": "The share of each old feature that is kept.",
+   "shape": "d × 1",
+   "see": "RECURRENCE/09-2",
+   "in": ["RECURRENCE/09-2"]
+  },
+  {
+   "match": ["b_r", "b_z"],
+   "name": "Gate bias",
+   "text": "One learned offset per entry of the reset gate or the update gate.",
+   "shape": "d × 1",
+   "see": "RECURRENCE/09-2",
+   "in": ["RECURRENCE/09-2"]
+  },
+  {
+   "match": ["U"],
+   "name": "Input projection",
+   "text": "Learned matrix that brings the reading into the candidate.",
+   "shape": "d × p",
+   "see": "RECURRENCE/09-2",
+   "in": ["RECURRENCE/09-2"]
+  },
+  {
+   "match": ["W"],
+   "name": "Hidden projection",
+   "text": "Learned matrix that mixes old features into the candidate.",
+   "shape": "d × d",
+   "see": "RECURRENCE/09-2",
+   "in": ["RECURRENCE/09-2"]
+  },
+  {
+   "match": ["b_t"],
+   "name": "Candidate",
+   "text": "The new state proposed before the update gate mixes it in.",
+   "shape": "d × 1",
+   "see": "RECURRENCE/09-2",
+   "in": ["RECURRENCE/09-2"]
+  },
+  {
+   "match": ["b"],
+   "name": "Candidate bias",
+   "text": "One learned offset per feature, added outside the reset.",
+   "shape": "d × 1",
+   "see": "RECURRENCE/09-2",
+   "in": ["RECURRENCE/09-2"]
+  },
+  {
+   "match": ["h_t"],
+   "name": "New state",
+   "text": "A mix of the old state and the candidate, set by the update gate.",
+   "shape": "d × 1",
+   "see": "RECURRENCE/09-2",
+   "in": ["RECURRENCE/09-2"]
+  },
+  {
+   "match": ["D_r"],
+   "name": "Reset as a matrix",
+   "text": "Diagonal matrix with the reset gate on its diagonal.",
+   "shape": "d × d",
+   "see": "RECURRENCE/09-2",
+   "in": ["RECURRENCE/09-2"]
+  },
+  {
+   "match": ["W_ij"],
+   "name": "One entry of W",
+   "text": "Carries old feature j into candidate feature i.",
+   "see": "RECURRENCE/09-2",
+   "in": ["RECURRENCE/09-2"]
+  },
+  {
+   "match": ["r_i", "r_j"],
+   "name": "One reset factor",
+   "text": "The gate value for that single feature.",
+   "see": "RECURRENCE/09-2",
+   "in": ["RECURRENCE/09-2"]
+  },
+  {
+   "match": ["q"],
+   "name": "Query",
+   "text": "The question, a column in the bilinear score and a number in the scalar case.",
+   "see": "RECURRENCE/10",
+   "in": ["RECURRENCE/10"]
+  },
+  {
+   "match": ["W"],
+   "name": "Bilinear matrix",
+   "text": "Weighs every pairing of a query feature with a key feature.",
+   "see": "RECURRENCE/10",
+   "in": ["RECURRENCE/10"]
+  },
+  {
+   "match": ["k_j", "k_1", "k_2"],
+   "name": "One key",
+   "text": "The features of that record, as a column.",
+   "see": "RECURRENCE/10",
+   "in": ["RECURRENCE/10"]
+  },
+  {
+   "match": ["b_1", "b_2"],
+   "name": "A projected key",
+   "text": "The number added to the scalar query before tanh.",
+   "see": "RECURRENCE/10",
+   "in": ["RECURRENCE/10"]
+  },
+  {
+   "match": ["c"],
+   "name": "Key center",
+   "text": "The query value at which this key scores highest.",
+   "see": "RECURRENCE/10-2",
+   "in": ["RECURRENCE/10-2"]
+  },
+  {
+   "match": ["s_c"],
+   "name": "Score of center c",
+   "text": "A window that peaks where the query equals c.",
+   "see": "RECURRENCE/10-2",
+   "in": ["RECURRENCE/10-2"]
+  },
+  {
+   "match": ["q"],
+   "name": "Scalar query",
+   "text": "One number that slides along the axis.",
+   "see": "RECURRENCE/10-2",
+   "in": ["RECURRENCE/10-2"]
+  },
+  {
+   "match": ["L"],
+   "name": "Loss",
+   "text": "The sum of two penalties, one at step two and one at step three.",
+   "see": "RECURRENCE/PRACTICE",
+   "in": ["RECURRENCE/PRACTICE", "RECURRENCE/SOLUTIONS"]
+  },
+  {
+   "match": ["c_1", "c_2"],
+   "name": "Cell state",
+   "text": "What the scalar LSTM stores after step 1 or 2.",
+   "see": "RECURRENCE/PRACTICE",
+   "in": ["RECURRENCE/PRACTICE"]
+  },
+  {
+   "match": ["ϵ", "ε"],
+   "name": "Small change",
+   "text": "Added to the first reading and to the first score at once.",
+   "see": "RECURRENCE/PRACTICE",
+   "in": ["RECURRENCE/PRACTICE"]
+  },
+  {
+   "match": ["p"],
+   "name": "Chance of answering no",
+   "text": "What the decoder does on seeing the final state 6.",
+   "see": "RECURRENCE/SOLUTIONS",
+   "in": ["RECURRENCE/SOLUTIONS"]
+  },
+  {
+   "match": ["g_2"],
+   "name": "Signal at step 2",
+   "text": "Its own residual plus the signal sent back from step three.",
+   "see": "RECURRENCE/SOLUTIONS",
+   "in": ["RECURRENCE/SOLUTIONS"]
+  },
+  {
+   "match": ["r"],
+   "name": "Outer factor",
+   "text": "The outer weights before normalizing, 2 to the power 3/5.",
+   "see": "RECURRENCE/SOLUTIONS",
+   "in": ["RECURRENCE/SOLUTIONS"]
+  }
+ ],
+ "terms": [
+  {
+   "match": ["query", "queries"],
+   "name": "Query",
+   "text": "The vector a position uses to ask what it should read.",
+   "see": "ATTENTION/01",
+   "in": ["ATTENTION/01", "ATTENTION/02", "ATTENTION/03", "ATTENTION/03-2", "ATTENTION/03-3", "ATTENTION/04", "ATTENTION/05", "ATTENTION/06", "ATTENTION/07", "ATTENTION/08", "ATTENTION/09", "ATTENTION/09-2", "ATTENTION/10", "ATTENTION/11", "ATTENTION/11-2", "PRACTICE/01", "SOLUTIONS/01", "RECALL/01", "RECALL/02", "RECURRENCE/06", "RECURRENCE/07", "RECURRENCE/10", "RECURRENCE/10-2", "RECURRENCE/RECALL"]
+  },
+  {
+   "match": ["key", "keys"],
+   "name": "Key",
+   "text": "The vector that decides how well its record matches a query.",
+   "see": "ATTENTION/01",
+   "in": ["ATTENTION/01", "ATTENTION/02", "ATTENTION/03", "ATTENTION/03-2", "ATTENTION/03-3", "ATTENTION/04", "ATTENTION/05", "ATTENTION/06", "ATTENTION/07", "ATTENTION/08", "ATTENTION/09", "ATTENTION/09-2", "ATTENTION/10", "ATTENTION/11", "ATTENTION/11-2", "PRACTICE/01", "SOLUTIONS/01", "RECALL/01", "RECALL/02", "RECURRENCE/05", "RECURRENCE/06", "RECURRENCE/07", "RECURRENCE/10", "RECURRENCE/10-2", "RECURRENCE/PRACTICE", "RECURRENCE/RECALL"]
+  },
+  {
+   "match": ["value", "values"],
+   "name": "Value",
+   "text": "What a record contributes to the answer, weighted by its match.",
+   "see": "ATTENTION/01",
+   "in": ["ATTENTION/01"]
+  },
+  {
+   "match": ["softmax"],
+   "name": "Softmax",
+   "text": "Exponentiate the scores, then divide by their sum over the visible keys.",
+   "see": "ATTENTION/02",
+   "in": ["ATTENTION/01", "ATTENTION/02", "ATTENTION/03", "ATTENTION/03-2", "ATTENTION/03-3", "ATTENTION/04", "ATTENTION/05", "ATTENTION/06", "ATTENTION/07", "ATTENTION/08", "ATTENTION/09", "ATTENTION/09-2", "ATTENTION/10", "ATTENTION/11", "ATTENTION/11-2", "PRACTICE/01", "SOLUTIONS/01", "RECALL/01", "RECALL/02", "RECURRENCE/04", "RECURRENCE/06", "RECURRENCE/RECALL"]
+  },
+  {
+   "match": ["cross-attention"],
+   "name": "Cross-attention",
+   "text": "Queries come from one sequence, keys and values from another.",
+   "see": "ATTENTION/01",
+   "in": ["ATTENTION/01", "ATTENTION/02", "ATTENTION/03", "ATTENTION/03-2", "ATTENTION/03-3", "ATTENTION/04", "ATTENTION/05", "ATTENTION/06", "ATTENTION/07", "ATTENTION/08", "ATTENTION/09", "ATTENTION/09-2", "ATTENTION/10", "ATTENTION/11", "ATTENTION/11-2", "PRACTICE/01", "SOLUTIONS/01", "RECALL/01", "RECALL/02", "RECURRENCE/06"]
+  },
+  {
+   "match": ["self-attention"],
+   "name": "Self-attention",
+   "text": "One sequence supplies the queries, keys and values.",
+   "see": "ATTENTION/01",
+   "in": ["ATTENTION/01", "ATTENTION/02", "ATTENTION/03", "ATTENTION/03-2", "ATTENTION/03-3", "ATTENTION/04", "ATTENTION/05", "ATTENTION/06", "ATTENTION/07", "ATTENTION/08", "ATTENTION/09", "ATTENTION/09-2", "ATTENTION/10", "ATTENTION/11", "ATTENTION/11-2", "PRACTICE/01", "SOLUTIONS/01", "RECALL/01", "RECALL/02"]
+  },
+  {
+   "match": ["causal mask"],
+   "name": "Causal mask",
+   "text": "Lets query i read only keys at positions up to i.",
+   "see": "ATTENTION/05",
+   "in": ["ATTENTION/01", "ATTENTION/02", "ATTENTION/03", "ATTENTION/03-2", "ATTENTION/03-3", "ATTENTION/04", "ATTENTION/05", "ATTENTION/06", "ATTENTION/07", "ATTENTION/08", "ATTENTION/09", "ATTENTION/09-2", "ATTENTION/10", "ATTENTION/11", "ATTENTION/11-2", "PRACTICE/01", "SOLUTIONS/01", "RECALL/01", "RECALL/02"]
+  },
+  {
+   "match": ["mask"],
+   "name": "Mask",
+   "text": "Says which keys each query may read. True means visible.",
+   "see": "ATTENTION/03-3",
+   "in": ["ATTENTION/01", "ATTENTION/02", "ATTENTION/03", "ATTENTION/03-2", "ATTENTION/03-3", "ATTENTION/04", "ATTENTION/05", "ATTENTION/06", "ATTENTION/07", "ATTENTION/08", "ATTENTION/09", "ATTENTION/09-2", "ATTENTION/10", "ATTENTION/11", "ATTENTION/11-2", "PRACTICE/01", "SOLUTIONS/01", "RECALL/01", "RECALL/02", "RECURRENCE/06"]
+  },
+  {
+   "match": ["equivariance", "equivariant"],
+   "name": "Equivariance",
+   "text": "Reordering the input reorders the output in the same way.",
+   "see": "ATTENTION/05",
+   "in": ["ATTENTION/01", "ATTENTION/02", "ATTENTION/03", "ATTENTION/03-2", "ATTENTION/03-3", "ATTENTION/04", "ATTENTION/05", "ATTENTION/06", "ATTENTION/07", "ATTENTION/08", "ATTENTION/09", "ATTENTION/09-2", "ATTENTION/10", "ATTENTION/11", "ATTENTION/11-2", "PRACTICE/01", "SOLUTIONS/01", "RECALL/01", "RECALL/02"]
+  },
+  {
+   "match": ["invariance", "invariant"],
+   "name": "Invariance",
+   "text": "Reordering the input leaves the output unchanged.",
+   "see": "ATTENTION/05",
+   "in": ["ATTENTION/01", "ATTENTION/02", "ATTENTION/03", "ATTENTION/03-2", "ATTENTION/03-3", "ATTENTION/04", "ATTENTION/05", "ATTENTION/06", "ATTENTION/07", "ATTENTION/08", "ATTENTION/09", "ATTENTION/09-2", "ATTENTION/10", "ATTENTION/11", "ATTENTION/11-2", "PRACTICE/01", "SOLUTIONS/01", "RECALL/01", "RECALL/02"]
+  },
+  {
+   "match": ["temperature", "temperatures"],
+   "name": "Temperature",
+   "text": "Divides every score before softmax. Lower values sharpen the weights.",
+   "see": "ATTENTION/09",
+   "in": ["ATTENTION/01", "ATTENTION/02", "ATTENTION/03", "ATTENTION/03-2", "ATTENTION/03-3", "ATTENTION/04", "ATTENTION/05", "ATTENTION/06", "ATTENTION/07", "ATTENTION/08", "ATTENTION/09", "ATTENTION/09-2", "ATTENTION/10", "ATTENTION/11", "ATTENTION/11-2", "PRACTICE/01", "SOLUTIONS/01", "RECALL/01", "RECALL/02"]
+  },
+  {
+   "match": ["residual"],
+   "name": "Residual update",
+   "text": "Adds the new read to the state that went in.",
+   "see": "ATTENTION/07",
+   "in": ["ATTENTION/07", "RECALL/02"]
+  },
+  {
+   "match": ["jacobian", "jacobians"],
+   "name": "Jacobian",
+   "text": "The matrix of slopes, one for each output and input pair.",
+   "see": "ATTENTION/09",
+   "in": ["ATTENTION/01", "ATTENTION/02", "ATTENTION/03", "ATTENTION/03-2", "ATTENTION/03-3", "ATTENTION/04", "ATTENTION/05", "ATTENTION/06", "ATTENTION/07", "ATTENTION/08", "ATTENTION/09", "ATTENTION/09-2", "ATTENTION/10", "ATTENTION/11", "ATTENTION/11-2", "PRACTICE/01", "SOLUTIONS/01", "RECALL/01", "RECALL/02", "RECURRENCE/08-2"]
+  },
+  {
+   "match": ["covariance", "covariances"],
+   "name": "Covariance",
+   "text": "Shows how much each pair of centered coordinates varies together.",
+   "see": "ATTENTION/08",
+   "in": ["ATTENTION/01", "ATTENTION/02", "ATTENTION/03", "ATTENTION/03-2", "ATTENTION/03-3", "ATTENTION/04", "ATTENTION/05", "ATTENTION/06", "ATTENTION/07", "ATTENTION/08", "ATTENTION/09", "ATTENTION/09-2", "ATTENTION/10", "ATTENTION/11", "ATTENTION/11-2", "PRACTICE/01", "SOLUTIONS/01", "RECALL/01", "RECALL/02"]
+  },
+  {
+   "match": ["trace"],
+   "name": "Trace",
+   "text": "The sum of the diagonal entries. Cyclic reordering of a product leaves it fixed.",
+   "see": "ATTENTION/08",
+   "in": ["ATTENTION/01", "ATTENTION/02", "ATTENTION/03", "ATTENTION/03-2", "ATTENTION/03-3", "ATTENTION/04", "ATTENTION/05", "ATTENTION/06", "ATTENTION/07", "ATTENTION/08", "ATTENTION/09", "ATTENTION/09-2", "ATTENTION/10", "ATTENTION/11", "ATTENTION/11-2", "PRACTICE/01", "SOLUTIONS/01", "RECALL/01", "RECALL/02"]
+  },
+  {
+   "match": ["forward euler"],
+   "name": "Forward Euler",
+   "text": "Follow the current velocity for one short step, then recompute it.",
+   "see": "ATTENTION/07",
+   "in": ["ATTENTION/01", "ATTENTION/02", "ATTENTION/03", "ATTENTION/03-2", "ATTENTION/03-3", "ATTENTION/04", "ATTENTION/05", "ATTENTION/06", "ATTENTION/07", "ATTENTION/08", "ATTENTION/09", "ATTENTION/09-2", "ATTENTION/10", "ATTENTION/11", "ATTENTION/11-2", "PRACTICE/01", "SOLUTIONS/01", "RECALL/01", "RECALL/02"]
+  },
+  {
+   "match": ["lipschitz"],
+   "name": "Lipschitz",
+   "text": "A change in the input changes the output by at most a fixed multiple.",
+   "see": "ATTENTION/11",
+   "in": ["ATTENTION/01", "ATTENTION/02", "ATTENTION/03", "ATTENTION/03-2", "ATTENTION/03-3", "ATTENTION/04", "ATTENTION/05", "ATTENTION/06", "ATTENTION/07", "ATTENTION/08", "ATTENTION/09", "ATTENTION/09-2", "ATTENTION/10", "ATTENTION/11", "ATTENTION/11-2", "PRACTICE/01", "SOLUTIONS/01", "RECALL/01", "RECALL/02"]
+  },
+  {
+   "match": ["recurrent neural network"],
+   "name": "Recurrent network",
+   "text": "Reads a sequence one step at a time and reuses the same weights.",
+   "see": "RECURRENCE/01",
+   "in": ["RECURRENCE/01"]
+  },
+  {
+   "match": ["backpropagation through time", "bptt"],
+   "name": "BPTT",
+   "text": "The chain rule run backwards through every step of the unrolled network.",
+   "see": "RECURRENCE/02",
+   "in": ["RECURRENCE/02"]
+  },
+  {
+   "match": ["truncate"],
+   "name": "Truncation",
+   "text": "Stops the backward pass early, so earlier steps send no gradient.",
+   "see": "RECURRENCE/02",
+   "in": ["RECURRENCE/02"]
+  },
+  {
+   "match": ["residual"],
+   "name": "Residual",
+   "text": "The prediction minus the target.",
+   "see": "RECURRENCE/02",
+   "in": ["RECURRENCE/02", "RECURRENCE/SOLUTIONS"]
+  },
+  {
+   "match": ["long short-term memory network", "lstm"],
+   "name": "LSTM",
+   "text": "A recurrent cell with a cell state and a hidden state, controlled by three gates.",
+   "see": "RECURRENCE/03",
+   "in": ["RECURRENCE/03", "RECURRENCE/09", "RECURRENCE/PRACTICE", "RECURRENCE/RECALL"]
+  },
+  {
+   "match": ["gru"],
+   "name": "GRU",
+   "text": "Gated recurrent unit. It has one state, an update gate and a reset gate.",
+   "see": "RECURRENCE/03",
+   "in": ["RECURRENCE/03", "RECURRENCE/09-2", "RECURRENCE/RECALL"]
+  },
+  {
+   "match": ["affine map"],
+   "name": "Affine map",
+   "text": "A matrix product plus a bias.",
+   "see": "RECURRENCE/03",
+   "in": ["RECURRENCE/03"]
+  },
+  {
+   "match": ["candidate"],
+   "name": "Candidate",
+   "text": "New content proposed for the state, before a gate decides how much enters.",
+   "see": "RECURRENCE/03",
+   "in": ["RECURRENCE/SOLUTIONS", "RECURRENCE/RECALL"]
+  },
+  {
+   "match": ["forget gate", "forget gates"],
+   "name": "Forget gate",
+   "text": "Controls how much old cell content stays.",
+   "see": "RECURRENCE/03",
+   "in": ["RECURRENCE/SOLUTIONS", "RECURRENCE/RECALL"]
+  },
+  {
+   "match": ["input gate"],
+   "name": "Input gate",
+   "text": "Controls how much new content enters the cell.",
+   "see": "RECURRENCE/03",
+   "in": ["RECURRENCE/RECALL"]
+  },
+  {
+   "match": ["output gate"],
+   "name": "Output gate",
+   "text": "Controls how much cell content the hidden state shows.",
+   "see": "RECURRENCE/03",
+   "in": ["RECURRENCE/RECALL"]
+  },
+  {
+   "match": ["reset gate"],
+   "name": "Reset gate",
+   "text": "Controls how much old state enters the GRU's candidate.",
+   "see": "RECURRENCE/03",
+   "in": ["RECURRENCE/RECALL"]
+  },
+  {
+   "match": ["encoder"],
+   "name": "Encoder",
+   "text": "The network that reads the source.",
+   "see": "RECURRENCE/04",
+   "in": ["RECURRENCE/04", "RECURRENCE/06", "RECURRENCE/07"]
+  },
+  {
+   "match": ["decoder"],
+   "name": "Decoder",
+   "text": "The network that writes the output, one symbol at a time.",
+   "see": "RECURRENCE/04",
+   "in": ["RECURRENCE/04", "RECURRENCE/05", "RECURRENCE/06", "RECURRENCE/10", "RECURRENCE/PRACTICE", "RECURRENCE/SOLUTIONS", "RECURRENCE/RECALL"]
+  },
+  {
+   "match": ["teacher forcing"],
+   "name": "Teacher forcing",
+   "text": "Training with the recorded previous symbol instead of the model's own.",
+   "see": "RECURRENCE/04",
+   "in": ["RECURRENCE/04", "RECURRENCE/RECALL"]
+  },
+  {
+   "match": ["priors"],
+   "name": "Priors",
+   "text": "How likely each message is before the decoder sees anything.",
+   "see": "RECURRENCE/04",
+   "in": ["RECURRENCE/04"]
+  },
+  {
+   "match": ["additive attention"],
+   "name": "Additive attention",
+   "text": "Adds the projected query and key, applies tanh, then forms one score.",
+   "see": "RECURRENCE/05",
+   "in": ["RECURRENCE/05"]
+  },
+  {
+   "match": ["causality"],
+   "name": "Causality",
+   "text": "An output may depend only on earlier outputs, never on later ones.",
+   "see": "RECURRENCE/06",
+   "in": ["RECURRENCE/06"]
+  },
+  {
+   "match": ["outer product"],
+   "name": "Outer product",
+   "text": "A column times a row. It has one entry for every pair.",
+   "see": "RECURRENCE/08",
+   "in": ["RECURRENCE/08"]
+  },
+  {
+   "match": ["preactivation"],
+   "name": "Preactivation",
+   "text": "The number that enters the activation function.",
+   "see": "RECURRENCE/08",
+   "in": ["RECURRENCE/08", "RECURRENCE/08-2"]
+  },
+  {
+   "match": ["largest singular value"],
+   "name": "Largest singular value",
+   "text": "The most that a matrix can stretch any vector.",
+   "see": "RECURRENCE/08-2",
+   "in": ["RECURRENCE/08-2"]
+  },
+  {
+   "match": ["eigenvalues"],
+   "name": "Eigenvalues",
+   "text": "Factors by which a matrix scales the directions it leaves unturned.",
+   "see": "RECURRENCE/08-2",
+   "in": ["RECURRENCE/08-2"]
+  },
+  {
+   "match": ["bilinear score"],
+   "name": "Bilinear score",
+   "text": "A query times a matrix times a key, giving one number.",
+   "see": "RECURRENCE/10",
+   "in": ["RECURRENCE/10"]
+  },
+  {
+   "match": ["detaching"],
+   "name": "Detaching",
+   "text": "Treats a state as a constant, so no gradient passes back through it.",
+   "see": "RECURRENCE/02",
+   "in": ["RECURRENCE/RECALL"]
+  }
+ ]
+}

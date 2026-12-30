@@ -4,6 +4,7 @@ import json
 from collections import defaultdict
 from html import escape
 from pathlib import Path
+from typing import NamedTuple
 
 import pymupdf as pdf
 
@@ -139,8 +140,18 @@ def index_links(lessons, pages, available, folder):
 TEAL = (0, .39, .37)
 
 
+class Copy(NamedTuple):
+    """One page of the reader's own book. Drive opens at page 1, a local copy at the page."""
+    drive: str
+    page: str
+    local: str
+
+
 def footer(page, items):
+    """Print the links. A private source also shows its PDF page, linked to a local copy."""
     x, y = 47, 698
+    if any(isinstance(dest, Copy) for _, dest in items):
+        page.insert_text((x, y+11), "PDF page, on this PC", fontsize=6.6, color=TEAL)
     for label, dest in items:
         size = 9.3
         width = pdf.get_text_length(label, fontname="hebo", fontsize=size)
@@ -148,7 +159,15 @@ def footer(page, items):
             raise ValueError(f"Link overflow on {page.number+1}: {label}")
         page.insert_text((x, y), label, fontsize=size, fontname="hebo", color=TEAL)
         page.draw_line((x, y+2.3), (x+width, y+2.3), color=TEAL, width=.55)
-        page.insert_link(dict(action(dest), **{"from": pdf.Rect(x-3, y-13, x+width+3, y+6)}))
+        copy = dest if isinstance(dest, Copy) else None
+        page.insert_link(dict(action(copy.drive if copy else dest),
+                              **{"from": pdf.Rect(x-3, y-13, x+width+3, y+3.5)}))
+        if copy:
+            left = x+width - pdf.get_text_length(copy.page, fontname="hebo", fontsize=7.6)
+            page.insert_text((left, y+11.5), copy.page, fontsize=7.6, fontname="hebo", color=TEAL)
+            if copy.local:
+                page.insert_link({"kind": pdf.LINK_URI, "uri": copy.local,
+                                  "from": pdf.Rect(left-3, y+4, x+width+3, y+14)})
         x += width+13
 
 
@@ -167,18 +186,27 @@ def source_items(records, available, *, resolve=None):
             yield prefix + ", ".join(numbers), dest
 
 
-def link_document(doc, tags, pages, lessons, available):
+def goal_page(lesson, pages, tags, local):
+    """Open a lesson in this PDF when it is there, otherwise in the full book."""
+    n = pages[lesson][0]
+    if len(tags) >= n and tags[n-1] == lesson:
+        return n
+    return ("book-local.pdf", n) if local else RAW + f"docs/book.pdf#page={n}"
+
+
+def link_document(doc, tags, pages, lessons, available, resolve=None, equations=None):
     """Use visible labels for every target, including exact pages in another PDF."""
-    local = bool(available)
+    from scripts.links import link_note, link_pdf, passages  # It reads the source tables defined above.
+    local, known = bool(available), passages()
     index = {r["source"] + ":" + r["printed_page"]: r
              for records in lessons.values() for r in records}
     for page, tag in zip(doc, tags, strict=True):
-        items = []
+        items, sources = [], []
         # Continuations share the evidence of their opening page.
         tag = tag.partition("-")[0]
         if tag in lessons:
             items.append(("Passage notes", REPO + "docs/references.md#" + section(tag)))
-            items.extend(source_items(lessons[tag], available))
+            sources = lessons[tag]
         elif tag == "INTRODUCTION":
             items = [("First lesson", pages[STARTS[0]][0]),
                      ("Recall sheets", pages["RECALL/01"][0]),
@@ -190,12 +218,7 @@ def link_document(doc, tags, pages, lessons, available):
                         if abs(s["size"]-12.2) < .1 and "Bold" in s["font"]]
             for span, lesson in zip(headings, topics, strict=True):
                 n = pages[lesson][0]
-                if len(doc) >= n and tags[n-1] == lesson:
-                    dest = n
-                elif local:
-                    dest = ("book-local.pdf", n)
-                else:
-                    dest = RAW + f"docs/book.pdf#page={n}"
+                dest = goal_page(lesson, pages, tags, local)
                 box = pdf.Rect(span["bbox"])
                 label = f"p. {n}"
                 right = 493
@@ -207,7 +230,7 @@ def link_document(doc, tags, pages, lessons, available):
                 page.draw_line((left, y+2), (right, y+2), color=TEAL, width=.55)
                 page.insert_link(dict(action(dest), **{"from": pdf.Rect(box.x0, box.y0, right, box.y1+2)}))
             items = [("Source index", REPO+"docs/references.md")]
-            items.extend(source_items([index[key] for key in RECALL_SOURCES[tag]], available))
+            sources = [index[key] for key in RECALL_SOURCES[tag]]
         else:
             for i, pair in enumerate(EXERCISES):
                 if tag in pair:
@@ -220,6 +243,11 @@ def link_document(doc, tags, pages, lessons, available):
                     else:
                         items.append(("Introduction", pages["INTRODUCTION"][0]))
                     break
+        # The review and the local copies open lessons in the full book.
+        link_pdf(page, tag, pages, lambda goal: goal_page(goal, pages, tags, local), equations)
+        if resolve:  # The private copy also links the pages named in the source note.
+            sources = sources + link_note(page, known, resolve)
+        items.extend(source_items(sources, available, resolve=resolve))
         if not items:
             raise ValueError(f"Missing navigation for {tag}")
         footer(page, items)

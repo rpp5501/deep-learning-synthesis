@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from figures.attention import INK, TEAL, PALE
 from figures import attention, decoding, lessons as diagrams, predictions, transformer, stability, inference
+from scripts import equations, glossary, pdf_glossary
 from scripts.references import BOOKS, MANIFEST, index_links, link_document, reading_map
 from scripts.sources import verify
 
@@ -72,7 +73,9 @@ def lines(paragraph, width, size, serif):
         yield line
 
 
-def render(page, number, edition):
+def render(page, number, edition, numbers=()):
+    """Draw one page. The numbers belong to its displayed equations, in order."""
+    numbers = iter(numbers)
     tag, title = re.fullmatch(r"\\lesson\{(.+?)\}\{(.+?)\}", page[0]).groups()
     fig = Figure(figsize=(W/72, H/72), dpi=72)
 
@@ -125,7 +128,13 @@ def render(page, number, edition):
             fig.axes[-1].axis("off")
             top += h + 10
         elif kind == "equation":
-            label(W/2, top+2, s, 13, center=True)
+            mark = f"({next(numbers)})"
+            room = extent(mark, 9.5, False, True)
+            span, height, descent = METRICS.get_text_width_height_descent(
+                s, FontProperties(family="DejaVu Sans", size=13), ismath=True)
+            # Center the formula unless a long one would touch its number.
+            label(min(W/2, LEFT+WIDTH-room-6-span/2), top+2, s, 13, center=True)
+            label(LEFT+WIDTH-room, top+2+height-descent-9.5, mark, 9.5, "#41576a", serif=True)
             # Large operators put their bounds above and below the baseline.
             if r"\sum" in s or r"\prod" in s:
                 top += 49 if r"\sum" in s else 48
@@ -174,17 +183,34 @@ def contents(edition):
     return result
 
 
-def offline(edition, pages, lessons, available):
+def offline(edition, pages, lessons, available, book, linked=False):
     current = contents(edition)
     draft = OUT / f"{edition}.draft.pdf"
     with PdfPages(draft, metadata={"Title": "Deep Learning  /  Attention  /  " + edition}) as pdf:
-        for n, page in enumerate(read_pages(edition), 1):
-            figure, _ = render(page, n, edition)
+        listed = list(read_pages(edition))
+        index = equations.numbers(listed)
+        for n, (page, tag) in enumerate(zip(listed, current, strict=True), 1):
+            figure, _ = render(page, n, edition, index[tag])
             pdf.savefig(figure, dpi=240)
-    for suffix, copies in [("", set())] + ([("-local", available)] if available else []):
+    versions = [("", set())]
+    if available:
+        versions.append(("-local", available))
+    if linked:
+        versions.append(("-glossary", set()))
+    for suffix, copies in versions:
+        # Reopen the draft each time. Saving merges equal links on different pages.
         with pymupdf.open(draft) as doc:
             doc.set_toc([[1, title, n] for n, title in current.values()])
-            link_document(doc, list(current), pages, lessons, copies)
+            resolve = None
+            if suffix == "-glossary":
+                from scripts import compact  # It reads this module.
+                ids = compact.drive_sources()
+                resolve = compact.own_copy(ids) if ids else None
+            link_document(doc, list(current), pages, lessons, copies, resolve, book)
+            if suffix == "-glossary":
+                titles = {tag: title for tag, (_, title) in current.items()}
+                print("%d glossary entries on %d extra pages" %
+                      pdf_glossary.add(doc, titles, glossary.load()))
             doc.save(OUT / f"{edition}{suffix}.pdf", deflate=True, garbage=3)
     draft.unlink()
     print(edition, len(current), "pages")
@@ -196,7 +222,11 @@ if __name__ == "__main__":
     mode.add_argument("--pandoc", action="store_true", help="Offline HTML with MathML via Pandoc")
     mode.add_argument("--latex", action="store_true", help="Use Tectonic without PDF navigation")
     mode.add_argument("--local-links", action="store_true", help="Also link to books in sources/")
+    parser.add_argument("--glossary", action="store_true",
+                        help="Also save PDF copies whose symbols open a glossary at the back")
     args = parser.parse_args()
+    if args.glossary and (args.pandoc or args.latex):
+        parser.error("--glossary applies to the portable PDFs. The HTML always has definitions.")
     OUT.mkdir(exist_ok=True)
     available = set()
     if args.local_links:
@@ -211,6 +241,8 @@ if __name__ == "__main__":
         if not available:
             parser.error("No books in sources/. Omit --local-links for public links.")
     pages, lessons = contents("book"), reading_map()
+    book = equations.numbers(read_pages("book"))
+    glossary.check(glossary.load(), pages)
     index_links(lessons, pages, available, OUT)
     plotters = {"attention": attention.plot, "decoding": decoding.plot, "lessons": diagrams.plot,
                 "predictions": predictions.plot, "transformer": transformer.plot,
@@ -221,11 +253,11 @@ if __name__ == "__main__":
     for edition in ("book", "review"):
         if args.pandoc:
             from scripts.pandoc_html import export
-            export(edition, read_pages(edition), contents(edition), pages, lessons, OUT)
+            export(edition, read_pages(edition), contents(edition), pages, lessons, OUT, book)
         elif args.latex:
             # Keep native drafts separate from reviewed, linked portable editions.
             native = OUT / "latex"
             native.mkdir(exist_ok=True)
             subprocess.run(["tectonic", "--outdir", str(native), edition+".tex"], cwd=ROOT, check=True)
         else:
-            offline(edition, pages, lessons, available)
+            offline(edition, pages, lessons, available, book, args.glossary)

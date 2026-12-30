@@ -68,6 +68,6 @@ aside strong{color:#854326}
 aside details{font-size:.96em}
 @media print{
  aside{display:none}
- p:has(+p>math[display=block]){break-after:avoid}
+ p:has(+p math[display=block]){break-after:avoid}
  article:has(footer a[href^="#p"]):not(#p1):not(.separate){break-inside:avoid}
 }

@@ -18,6 +18,9 @@ p {margin:.67em 0}
 blockquote {background:#ecf5f3; padding:.21em 1em; border-left:4px solid #00716b;
             margin:1.3em 0; font-size:.95em}
 math {font-family:"Cambria Math","STIX Two Math","Latin Modern Math",math}
+.equation {display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; column-gap:.5em}
+.eq-number {color:inherit; opacity:.7; font-size:.9em; text-decoration:none}
+.eq-number:hover,.eq-number:focus {opacity:1; text-decoration:underline}
 math[display="block"] {display:block math; margin:1em auto; padding:.2em 0;
                         font-size:1.12em; overflow:visible}
 img {display:block; width:100%; height:auto; margin:1em auto}

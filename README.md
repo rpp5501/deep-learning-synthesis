@@ -89,6 +89,26 @@ The exporter expands the lesson macros and checks the number of formulas, headin
 
 Choose Light, Dark mode, Nord Grey or Neon from the Theme selector in the contents panel of either HTML edition or the compact interactive edition. The setting is remembered where browser storage is available. Figures keep their original colors on white in dark themes; printing always uses the light layout.
 
+## Hover definitions
+
+In either HTML edition or the interactive edition, point at a symbol such as $d_k$ or a dotted word to read its meaning on that page. Tap on a phone, or use Tab to reach the dotted words. Escape closes the box. Each covered page ends with the same definitions in a list, so nothing depends on hovering.
+
+Edit the definitions in `config/glossary.json`, never in the lessons. Each entry lists the pages where a symbol keeps that meaning, since `p`, `L` and `T` change between arguments. Run `python -m scripts.glossary` after an HTML build to list symbols without a definition. So far they cover the attention and recurrence lessons with their practice and recall, 35 of 130 pages.
+
+For a PDF, run `python scripts/build.py --glossary` and open `build/book-glossary.pdf`. Click a symbol or a term to open its entry in the glossary at the back. Click the entry to return to the line you were reading. The glossary groups its entries by lesson page and appears in the PDF bookmarks.
+
+With `private/drive-sources.json` present, the book links in that PDF open Drive. The PDF page to enter there is printed under each footer link and opens the copy in `sources/` at that page. Such a PDF is private. The standard PDFs have neither a glossary nor private links.
+
+## Equation numbers
+
+Both builds number the displayed equations. Numbers restart with each lesson and continue across its extra pages. In the text, write "Eq. (2)" for an equation of the same lesson and "Attention 03, Eq. (2)" for another. The builds link both forms and stop if the equation is missing. In HTML, click a number to get a link to that equation. Source notes keep the books' own numbers, such as "Eq. 12.14". Native LaTeX drafts are not numbered.
+
+## Lesson and source links
+
+Write lesson references as plain text, such as Attention 07 or Lab 03. Both builds link them, and the HTML editions preview the lesson on hover. A reference to a missing lesson stops the build. Page numbers in the source notes link to the cited page, using the offset of the nearest reviewed passage.
+
+Google Drive ignores page numbers in links and opens at page 1, as tested on 30 December 2026. The private interactive edition therefore opens the PDFs in `sources/` when read from disk, and keeps Drive as a second choice that copies the page number. To build it on another machine, put the folder address, such as `file:///C:/books/`, in `private/local-sources.txt`.
+
 ## Compact annotated textbook
 
 After both public builds, run `python -m scripts.compact` from the root. This optional step uses a local Chromium browser for print layout. Set `BOOK_BROWSER` to its executable if detection fails. The checked build used Edge on Windows with Times New Roman, Arial and Cambria Math. Fonts and browser versions can change page breaks.
@@ -100,7 +120,7 @@ Both editions use the lesson order in `book.tex`. Edit the original study prompt
 
 In the interactive edition, drag the divider beside Contents to adjust the sidebar width. Use left/right arrows while the divider has focus, or double-click it to reset. The browser remembers the chosen width when local storage is available. On narrow screens Contents remains a collapsible menu.
 
-For the private Drive edition, create `private/drive-sources.json` with each key from `config/sources.json` mapped to the file ID of the matching PDF in your Drive. Confirm the Drive checksum against the reviewed local edition pin before using it. The compact build uses those IDs and the physical PDF page numbers from the passage table for source footers and the expanded notes. No private IDs belong in Git. The Drive viewer may ignore PDF page fragments; the expanded notes show the physical page number and include a direct PDF-view alternative that may download the file. With no mapping, the same build uses public URLs.
+For the private Drive edition, create `private/drive-sources.json` with each key from `config/sources.json` mapped to the file ID of the matching PDF in your Drive. Confirm the Drive checksum against the reviewed local edition pin before using it. The compact build uses those IDs and the physical PDF page numbers from the passage table for source footers and the expanded notes. No private IDs belong in Git. The Drive viewer ignores PDF page fragments; the expanded notes show the physical page number and include a direct PDF-view alternative that may download the file. With no mapping, the same build uses public URLs.
 
 ## Check the reasoning
 

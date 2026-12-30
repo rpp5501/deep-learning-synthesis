@@ -24,18 +24,47 @@ def check_pages(records):
             raise ValueError(f"Check rendered page for {key} p. {row['printed_page']}")
 
 
-def fingerprint():
-    """Bind the dated review to public inputs only, independent of OS newlines."""
+# These files decide how the book looks and links. Tests and navigation checks cover them.
+# Any other listed file, including a new script, counts as reviewed content.
+PRESENTATION = {f"scripts/{name}.py" for name in (
+    "audit", "build", "check_navigation", "compact", "equations", "glossary", "links",
+    "pandoc_html", "pdf_glossary", "references", "run_lab", "source_review", "sources")} | {"config/style.tex"}
+DEFINITIONS = "config/glossary.json"
+
+
+def digest(names):
+    """Hash public files, independent of OS newlines."""
+    result = hashlib.sha256()
+    for name in sorted(names):
+        result.update(name.encode() + b"\0")
+        result.update((ROOT / name).read_text(encoding="utf8").encode() + b"\0")
+    return result.hexdigest()
+
+
+def inputs():
+    """List the public files whose claims were compared with the sources."""
     files = {ROOT / name for name in ("book.tex", "review.tex", "knowledge/compact-notes.txt")}
     for pattern in ("volumes/**/*.tex", "exercises/*.tex", "knowledge/*.csv",
                     "config/*.json", "config/*.tex", "config/notation.yaml", "figures/*.py",
                     "notebooks/*.ipynb", "scripts/*.py"):
         files.update(ROOT.glob(pattern))
-    digest = hashlib.sha256()
-    for name in sorted(p.relative_to(ROOT).as_posix() for p in files):
-        digest.update(name.encode() + b"\0")
-        digest.update((ROOT / name).read_text(encoding="utf8").encode() + b"\0")
-    return digest.hexdigest()
+    return {p.relative_to(ROOT).as_posix() for p in files} - PRESENTATION - {DEFINITIONS}
+
+
+def fingerprint():
+    """Bind the dated review to those files and to the checked page offsets."""
+    offsets = json.dumps(OFFSETS, sort_keys=True)
+    return hashlib.sha256((digest(inputs()) + offsets).encode()).hexdigest()
+
+
+def pending(review):
+    """Name evidence that is still missing. The manuscript's review does not cover it."""
+    entry = review["definitions"]
+    if entry["status"] != "compared with sources":
+        return "The pop-up definitions have not been compared with the sources."
+    if entry["inputs"] != digest([DEFINITIONS]):
+        return "The pop-up definitions changed after their comparison with the sources."
+    return ""
 
 
 def check_review(review):
@@ -58,6 +87,9 @@ def check_review(review):
 
 
 if __name__ == "__main__":
-    print("Public inputs", fingerprint(), flush=True)
-    check_review(json.loads((ROOT / "knowledge/source-review.json").read_text(encoding="utf8")))
+    print("Public inputs", fingerprint(), "Definitions", digest([DEFINITIONS]), flush=True)
+    ledger = json.loads((ROOT / "knowledge/source-review.json").read_text(encoding="utf8"))
+    check_review(ledger)
     print(f"Current rendered review records for {len(PARTS)} parts")
+    if pending(ledger):
+        raise SystemExit("Pending: " + pending(ledger))

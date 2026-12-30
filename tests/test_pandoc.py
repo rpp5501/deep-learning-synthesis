@@ -21,6 +21,7 @@ def test_math_and_navigation(tmp_path):
     export("book", blocks, pages, pages, {}, tmp_path)
     html = (tmp_path / "book.html").read_text(encoding="utf8")
     assert html.count("<math ") == 2
+    assert html.count('<span class="equation" id="eq-solutions-01-1">') == 1 and ">(1)</a>" in html
     assert 'href="#p2">Worked solutions' in html
     assert 'href="#p1">Questions' in html
     assert "Try it</h2>" in html and "<blockquote>" in html

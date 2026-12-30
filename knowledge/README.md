@@ -48,6 +48,8 @@ For each changed lesson compare the rendered, versioned originals and applicable
 
 Record each part, date, evidence heading and passage count in [the review ledger](source-review.json). Leave any unfinished review pending. Run `python -m scripts.source_review` and record the displayed public input digest only after reviewing the changes since the last accepted digest. Unchanged passages can retain their earlier evidence. Rebuild the reading guide and rerun the tests, labs, builds and navigation checks.
 
+The digest covers the manuscript, exercises, passage tables, figures, labs and the scripts that labs import. It leaves out the files listed as presentation in the checker, such as the PDF and HTML renderers. A new script counts as content until someone lists it there. The definitions in `config/glossary.json` make claims too, so the ledger tracks them separately. Set their status to `compared with sources` and record their digest only after that comparison.
+
 CI rejects missing, pending or stale evidence. A matching digest identifies the reviewed inputs. The reviewer remains responsible for the comparison. Never commit private files, fingerprints of source copies or extracts.
 
 ## Limits of the map

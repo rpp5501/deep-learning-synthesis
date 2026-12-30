@@ -1,0 +1,34 @@
+/* Definitions, lesson previews and source pages. Formulas keep their spacing, so marks never add width. */
+dfn {font-style:normal; text-decoration:underline dotted #7fa9a5 1.5px;
+     text-underline-offset:.2em; cursor:help}
+[data-def] {cursor:help}
+math [data-def]:hover, math [data-def].defined {background:#d3e9e5; color:#00544f}
+dfn:focus-visible {outline:2px solid #006a64; outline-offset:2px}
+.symbols {margin-top:1.2em; font-size:.9em}
+.symbols summary {font-size:1em; color:#006a64}
+.symbols dl {margin:.5em 0; columns:19rem 2; column-gap:1.6rem}
+.symbols dl>div {display:grid; grid-template-columns:3.6rem 1fr; gap:.5rem;
+                 break-inside:avoid; padding:.18rem 0}
+.symbols dt {overflow-wrap:anywhere}
+.symbols dd {margin:0}
+.symbols .word dt {display:none}
+.symbols .word dd {grid-column:1/-1}
+.shape {white-space:nowrap; font-family:system-ui,sans-serif; font-size:.88em; opacity:.85}
+#definition {position:fixed; z-index:20; max-width:min(21rem,calc(100vw - 1rem));
+  padding:.6rem .8rem; background:#fff; color:#15334a; border:1px solid #006a64;
+  border-radius:5px; box-shadow:0 3px 14px #0003; font:.95rem/1.42 Georgia,serif}
+#definition[hidden] {display:none}
+#definition .shape {display:block; margin-top:.25rem}
+#definition p {margin:.35rem 0 0}
+#definition.preview {max-width:min(29rem,calc(100vw - 1rem)); max-height:60vh; overflow:hidden}
+#definition.preview math[display="block"] {margin:.3rem auto; font-size:1em}
+#definition .plain {text-decoration:none; cursor:inherit}
+.source-ref,.lesson-ref {text-underline-offset:.15em}
+em .source-ref {color:inherit}
+@media screen {
+ :root[data-theme]:not([data-theme="light"]) #definition {background:var(--theme-box);
+  color:var(--theme-ink); border-color:var(--theme-accent)}
+ :root[data-theme]:not([data-theme="light"]) math :is([data-def]:hover,[data-def].defined) {
+  background:var(--theme-accent); color:var(--theme-bg)}
+}
+@media print {.symbols,#definition {display:none} dfn {text-decoration:none}}

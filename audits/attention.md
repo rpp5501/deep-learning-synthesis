@@ -101,3 +101,23 @@ Pages 45–48 complete the two remaining block exercises in the M2 handoff. The 
 Local verification covered 94 tests, all five CPU labs, the coverage audit, 78 book and seven recall pages, Pandoc HTML and 321 navigation links. The opening still renders identically. The compact build has 60 pages, 78 bookmarks, 365 PDF links and 566 HTML links. Checked grayscale spreads and revised the compact breaks to keep the diagrams with their predictions. At 390 px in Edge, checked the input slider at zero, one and two, all 39 recall prompts, and the jumps from recall to pages 46–48. The local source verifier found no private PDFs. Native TeX, remote CI, other browsers and learner outcomes are outside this local evidence.
 
 Next, start M3 with two segmentations of one short corpus. Build reversible token IDs, state the unknown-token rule and compare length against embedding cost. Use Prince Figs. 12.8–9 and keep the corpus for the counting and generation lessons.
+
+## Definitions, 30 December 2026
+
+- Added definitions for the symbols and terms of the attention and recurrence lessons with their practice, solutions and recall, 35 of 130 pages. They live in `config/glossary.json`. No lesson text changed. Every symbol has one meaning per page, apart from the indices i, j, k, n and the differential d where they carry no other meaning.
+- The HTML shows them on hover. The optional PDF edition links each symbol to a glossary at the back, and each entry back to its line. Chrome followed both links. PDF pop-ups were tried and dropped, because Chrome fixes their size and color and covers the lines below. Chrome also ignores the form-field tooltips written by `pdfcomment`.
+- The private PDF opens book citations in Drive and prints the PDF page under each footer link. Chrome opened a local Bishop copy at PDF page 382 from that number. Drive itself opens at page 1.
+- Checked hover, Escape, keyboard focus and a 390 px touch screen in Chrome. The HTML prose and formulas and the standard PDF text match the build before the change, apart from equation numbers.
+- Open: the definitions were written from the lesson text. Nobody has compared them with the rendered sources. The ledger lists them as pending, and `python -m scripts.source_review` exits with an error until that comparison is recorded.
+
+## Equation numbers and review scope, 30 December 2026
+
+- Numbered all 153 displayed equations in both editions. No page overflowed and no other words changed. The PDFs in `docs/` are still the reviewed snapshots without numbers. Rebuild them before a release.
+- The source-review digest now covers claims only: manuscript, exercises, passage tables, figures, labs and the scripts that labs import. Renderers and link code are covered by tests and navigation checks. The old digest passed at 5c736e4. All 79 files in the new scope that existed there are byte-identical now. The eightieth, `figures/widgets.py`, holds seven interactive experiments and sixteen image descriptions moved unchanged from two renderers. The earlier rendered review therefore still applies to them.
+
+## Lesson and source links, 30 December 2026
+
+- Lesson and lab names in the text now link to their target in every edition. The HTML previews the opening paragraph and first formula of a lesson.
+- Page numbers in the source notes link to the cited physical page. Compared 72 distinct private link targets with the printed number on the rendered page of the reviewed copies. All agree.
+- Drive opened a 51-page public PDF at page 1 from both a `#page` and a `#:0.page` address. A local copy opened at the requested page in Chrome.
+- Rebuilt all editions and checked navigation.
