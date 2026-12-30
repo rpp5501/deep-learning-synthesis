@@ -44,14 +44,15 @@ def draw_symbol(page, name, x, y):
 
     def run(text, x, y, size, upright=False):
         for char in text:
-            face = {"ℓ": "ell", "𝟏": "one"}.get(char, "" if upright or not char.isalpha() else "i")
+            face = {"ℓ": "ell", "𝟏": "one", "𝔼": "h"}.get(char, "" if upright or not char.isalpha() else "i")
             x = put(page, x, y, "1" if char == "𝟏" else char, face, size, TEAL)
         return x
 
     end = run(letter.removeprefix("rm:"), x, y, 10.5, upright)
     if bar:
         page.draw_line((x+1, y-8), (end, y-8), color=TEAL, width=.5)
-    return max(run(below, end+.4, y+2.4, 7), run(above, end+.6, y-4.4, 7))
+    small = 7 if len(below) < 9 else 5  # A worded subscript has to clear the definition.
+    return max(run(below, end+.4, y+2.4, small), run(above, end+.6, y-4.4, 7))
 
 
 def wrap(entry, width):

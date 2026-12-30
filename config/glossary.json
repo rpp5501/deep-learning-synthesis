@@ -1,6 +1,6 @@
 {
  "about": "Hover definitions. Each symbol lists the pages on which it has this meaning.",
- "ignore": ["e", "d", "∂", "i", "j", "n", "k"],
+ "ignore": ["e", "d", "∂", "i", "j", "n", "k", "π", "qeimθ¯"],
  "symbols": [
   {
    "match": ["X"],
@@ -75,7 +75,7 @@
    "name": "One attention weight",
    "text": "The share of value j in the answer to query i.",
    "see": "ATTENTION/02",
-   "in": ["ATTENTION/02", "ATTENTION/03-3", "RECALL/01", "RECURRENCE/05"]
+   "in": ["ATTENTION/02", "ATTENTION/03-3", "RECALL/01", "RECURRENCE/05", "BLOCKS/10", "BLOCKS/12-2", "BLOCKS/RECALL", "DECODING/05"]
   },
   {
    "match": ["A_iℓ"],
@@ -132,14 +132,14 @@
    "name": "Query and key width",
    "text": "The number of features in each query and each key.",
    "see": "ATTENTION/03",
-   "in": ["ATTENTION/03", "ATTENTION/03-3", "ATTENTION/04", "ATTENTION/07", "ATTENTION/08", "ATTENTION/10", "RECALL/01"]
+   "in": ["ATTENTION/03", "ATTENTION/03-3", "ATTENTION/04", "ATTENTION/07", "ATTENTION/08", "ATTENTION/10", "RECALL/01", "BLOCKS/01", "BLOCKS/10", "BLOCKS/12", "DECODING/03", "DECODING/04", "TILES/04", "TILES/05", "RECALL/05", "PREDICTIONS/05", "DECODER/03"]
   },
   {
    "match": ["d_v"],
    "name": "Value width",
    "text": "The number of features in each value and each read.",
    "see": "ATTENTION/03",
-   "in": ["ATTENTION/03", "ATTENTION/03-3"]
+   "in": ["ATTENTION/03", "ATTENTION/03-3", "BLOCKS/01", "BLOCKS/02", "BLOCKS/03", "BLOCKS/12", "BLOCKS/RECALL", "DECODING/03", "TILES/01", "TILES/04", "TILES/06", "RECALL/05"]
   },
   {
    "match": ["p"],
@@ -250,14 +250,14 @@
    "name": "Key scale",
    "text": "The square root of 2, multiplied by ln 2. It scales the keys.",
    "see": "ATTENTION/03-2",
-   "in": ["ATTENTION/03-2"]
+   "in": ["ATTENTION/03-2", "BLOCKS/11"]
   },
   {
    "match": ["a"],
    "name": "Outer weight",
    "text": "The weight on each of the two outer records. The middle one gets 1 - 2a.",
    "see": "ATTENTION/03-2",
-   "in": ["ATTENTION/03-2", "ATTENTION/09-2"]
+   "in": ["ATTENTION/03-2", "ATTENTION/09-2", "RECALL/06"]
   },
   {
    "match": ["U"],
@@ -618,7 +618,7 @@
    "text": "The expected outer product of the centered query with itself.",
    "shape": "d_k × d_k",
    "see": "ATTENTION/08",
-   "in": ["ATTENTION/08"]
+   "in": ["ATTENTION/08", "RECALL/06"]
   },
   {
    "match": ["Σ_k"],
@@ -626,7 +626,7 @@
    "text": "The expected outer product of the centered key with itself.",
    "shape": "d_k × d_k",
    "see": "ATTENTION/08",
-   "in": ["ATTENTION/08"]
+   "in": ["ATTENTION/08", "RECALL/06"]
   },
   {
    "match": ["Σ_x"],
@@ -668,7 +668,7 @@
    "name": "Temperature",
    "text": "Divides every score before softmax. Lower values sharpen the weights.",
    "see": "ATTENTION/09",
-   "in": ["ATTENTION/09", "ATTENTION/09-2"]
+   "in": ["ATTENTION/09", "ATTENTION/09-2", "RECALL/06"]
   },
   {
    "match": ["u_i", "u_j", "u_1", "u_m"],
@@ -724,7 +724,7 @@
    "name": "Kronecker delta",
    "text": "One when i equals j, zero otherwise.",
    "see": "ATTENTION/09",
-   "in": ["ATTENTION/09"]
+   "in": ["ATTENTION/09", "BLOCKS/12-2"]
   },
   {
    "match": ["J"],
@@ -1908,6 +1908,3421 @@
    "text": "The outer weights before normalizing, 2 to the power 3/5.",
    "see": "RECURRENCE/SOLUTIONS",
    "in": ["RECURRENCE/SOLUTIONS"]
+  },
+  {
+   "match": ["X"],
+   "name": "Token rows",
+   "text": "The tokens, one per row.",
+   "shape": "N × D",
+   "see": "BLOCKS/01",
+   "in": ["BLOCKS/01", "BLOCKS/02", "BLOCKS/03", "BLOCKS/04", "BLOCKS/05", "BLOCKS/06", "BLOCKS/08-2", "BLOCKS/11", "BLOCKS/SOLUTIONS", "BLOCKS/RECALL"]
+  },
+  {
+   "match": ["N"],
+   "name": "Number of tokens",
+   "text": "Every token is one row.",
+   "see": "BLOCKS/01",
+   "in": ["BLOCKS/01", "BLOCKS/02", "BLOCKS/03", "BLOCKS/05", "BLOCKS/10", "BLOCKS/12-2", "BLOCKS/RECALL"]
+  },
+  {
+   "match": ["D"],
+   "name": "Model width",
+   "text": "The number of features in each token.",
+   "see": "BLOCKS/01",
+   "in": ["BLOCKS/01", "BLOCKS/02", "BLOCKS/04", "BLOCKS/05", "BLOCKS/09", "BLOCKS/10", "BLOCKS/12", "BLOCKS/12-2", "BLOCKS/12-3", "BLOCKS/RECALL"]
+  },
+  {
+   "match": ["H"],
+   "name": "Number of heads",
+   "text": "Heads read the same tokens and their answers are joined.",
+   "see": "BLOCKS/02",
+   "in": ["BLOCKS/02", "BLOCKS/03", "BLOCKS/10", "BLOCKS/12", "BLOCKS/RECALL"]
+  },
+  {
+   "match": ["h"],
+   "name": "Head index",
+   "text": "Counts the heads.",
+   "see": "BLOCKS/03",
+   "in": ["BLOCKS/03", "BLOCKS/12-2"]
+  },
+  {
+   "match": ["V"],
+   "name": "Values",
+   "text": "The column (2, 4, 6), which both heads share.",
+   "shape": "3 × 1",
+   "see": "BLOCKS/01",
+   "in": ["BLOCKS/01"]
+  },
+  {
+   "match": ["Q_1", "Q_2"],
+   "name": "Queries of one head",
+   "text": "Head one asks with the tokens themselves. Head two asks with zeros.",
+   "see": "BLOCKS/01",
+   "in": ["BLOCKS/01"]
+  },
+  {
+   "match": ["Q_h"],
+   "name": "Queries of head h",
+   "text": "One row per token.",
+   "shape": "N × d_k",
+   "see": "BLOCKS/01",
+   "in": ["BLOCKS/01", "BLOCKS/11"]
+  },
+  {
+   "match": ["K_h"],
+   "name": "Keys of head h",
+   "text": "One row per token.",
+   "shape": "N × d_k",
+   "see": "BLOCKS/01",
+   "in": ["BLOCKS/01", "BLOCKS/11"]
+  },
+  {
+   "match": ["V_h"],
+   "name": "Values of head h",
+   "text": "One row per token.",
+   "shape": "N × d_v",
+   "see": "BLOCKS/11",
+   "in": ["BLOCKS/11"]
+  },
+  {
+   "match": ["A_h"],
+   "name": "Weights of head h",
+   "text": "Softmax of that head's scores. Each row sums to one.",
+   "shape": "N × N",
+   "see": "BLOCKS/01",
+   "in": ["BLOCKS/01", "BLOCKS/03", "BLOCKS/11"]
+  },
+  {
+   "match": ["Y_h"],
+   "name": "Reads of head h",
+   "text": "One row per query, a weighted mean of that head's values.",
+   "shape": "N × d_v",
+   "see": "BLOCKS/01",
+   "in": ["BLOCKS/01", "BLOCKS/02", "BLOCKS/03", "BLOCKS/11"]
+  },
+  {
+   "match": ["Y_1", "Y_2"],
+   "name": "Reads of one head",
+   "text": "One answer per token, from the first or the second head.",
+   "shape": "3 × 1",
+   "see": "BLOCKS/01",
+   "in": ["BLOCKS/01", "BLOCKS/02"]
+  },
+  {
+   "match": ["W_h^V"],
+   "name": "Value projection of head h",
+   "text": "Learned matrix that turns token features into values.",
+   "shape": "D × d_v",
+   "see": "BLOCKS/01",
+   "in": ["BLOCKS/01", "BLOCKS/03", "BLOCKS/12-2", "BLOCKS/RECALL"]
+  },
+  {
+   "match": ["W^O"],
+   "name": "Output projection",
+   "text": "Learned matrix that mixes the joined reads of all heads.",
+   "shape": "H d_v × D",
+   "see": "BLOCKS/02",
+   "in": ["BLOCKS/02", "BLOCKS/03", "BLOCKS/11", "BLOCKS/12-2"]
+  },
+  {
+   "match": ["u"],
+   "name": "First head's read",
+   "text": "The first entry of a joined row.",
+   "see": "BLOCKS/02",
+   "in": ["BLOCKS/02", "BLOCKS/11", "BLOCKS/PRACTICE", "BLOCKS/SOLUTIONS"]
+  },
+  {
+   "match": ["v"],
+   "name": "Second head's read",
+   "text": "The second entry of a joined row.",
+   "see": "BLOCKS/02",
+   "in": ["BLOCKS/02", "BLOCKS/11", "BLOCKS/PRACTICE", "BLOCKS/SOLUTIONS"]
+  },
+  {
+   "match": ["M"],
+   "name": "Attention update",
+   "text": "The joined reads after the output projection, one row per token.",
+   "shape": "N × D",
+   "see": "BLOCKS/02",
+   "in": ["BLOCKS/02", "BLOCKS/03", "BLOCKS/04", "BLOCKS/05", "BLOCKS/06"]
+  },
+  {
+   "match": ["O_h"],
+   "name": "Output block of head h",
+   "text": "The rows of the output projection that multiply this head's reads.",
+   "shape": "d_v × D",
+   "see": "BLOCKS/03",
+   "in": ["BLOCKS/03", "BLOCKS/12-2", "BLOCKS/RECALL"]
+  },
+  {
+   "match": ["B_h"],
+   "name": "Combined map of head h",
+   "text": "Its value projection times its output block.",
+   "shape": "D × D",
+   "see": "BLOCKS/03",
+   "in": ["BLOCKS/03", "BLOCKS/RECALL"]
+  },
+  {
+   "match": ["B_1", "B_2"],
+   "name": "Combined map of one head",
+   "text": "Its value projection times its output block.",
+   "shape": "D × D",
+   "see": "BLOCKS/03",
+   "in": ["BLOCKS/03", "BLOCKS/RECALL"]
+  },
+  {
+   "match": ["H_h"],
+   "name": "Bishop's head output",
+   "text": "Bishop and Bishop's symbol. It already contains the values.",
+   "see": "BLOCKS/03",
+   "in": ["BLOCKS/03"]
+  },
+  {
+   "match": ["R"],
+   "name": "Change of basis",
+   "text": "Any invertible matrix. The output block absorbs its inverse.",
+   "shape": "d_v × d_v",
+   "see": "BLOCKS/03",
+   "in": ["BLOCKS/03"]
+  },
+  {
+   "match": ["A_1", "A_2"],
+   "name": "Weights of one head",
+   "text": "Each row sums to one.",
+   "shape": "N × N",
+   "see": "BLOCKS/03",
+   "in": ["BLOCKS/03"]
+  },
+  {
+   "match": ["A"],
+   "name": "Shared weights",
+   "text": "The attention map that both heads use.",
+   "shape": "N × N",
+   "see": "BLOCKS/03",
+   "in": ["BLOCKS/03", "BLOCKS/PRACTICE", "BLOCKS/SOLUTIONS", "BLOCKS/RECALL"]
+  },
+  {
+   "match": ["I_2"],
+   "name": "Identity",
+   "text": "Ones on the diagonal, zeros elsewhere.",
+   "shape": "2 × 2",
+   "see": "BLOCKS/03",
+   "in": ["BLOCKS/03"]
+  },
+  {
+   "match": ["U"],
+   "name": "Residual sum",
+   "text": "The tokens plus the attention update.",
+   "shape": "N × D",
+   "see": "BLOCKS/04",
+   "in": ["BLOCKS/04"]
+  },
+  {
+   "match": ["u"],
+   "name": "One token",
+   "text": "A single row of the residual sum.",
+   "shape": "1 × D",
+   "see": "BLOCKS/04",
+   "in": ["BLOCKS/04"]
+  },
+  {
+   "match": ["μ", "μ_n", "μ_i"],
+   "name": "Row mean",
+   "text": "The mean over the features of one token.",
+   "see": "BLOCKS/04",
+   "in": ["BLOCKS/04"]
+  },
+  {
+   "match": ["u_j"],
+   "name": "Feature j",
+   "text": "One entry of the token.",
+   "see": "BLOCKS/04",
+   "in": ["BLOCKS/04"]
+  },
+  {
+   "match": ["s"],
+   "name": "Row deviation",
+   "text": "Its square is the variance over the features of one token.",
+   "see": "BLOCKS/04",
+   "in": ["BLOCKS/04"]
+  },
+  {
+   "match": ["γ_j"],
+   "name": "Gain",
+   "text": "Learned factor for feature j, shared by all tokens.",
+   "see": "BLOCKS/04",
+   "in": ["BLOCKS/04"]
+  },
+  {
+   "match": ["β_j"],
+   "name": "Offset",
+   "text": "Learned shift for feature j, shared by all tokens.",
+   "see": "BLOCKS/04",
+   "in": ["BLOCKS/04"]
+  },
+  {
+   "match": ["ϵ", "ε"],
+   "name": "Stabilizer",
+   "text": "A small positive number that keeps the denominator above zero.",
+   "see": "BLOCKS/04",
+   "in": ["BLOCKS/04", "BLOCKS/07", "BLOCKS/08", "BLOCKS/09", "BLOCKS/11", "BLOCKS/PRACTICE", "BLOCKS/RECALL"]
+  },
+  {
+   "match": ["L"],
+   "name": "Layer normalization",
+   "text": "Centers and rescales each token on its own, then applies gain and offset.",
+   "see": "BLOCKS/04",
+   "in": ["BLOCKS/04", "BLOCKS/07", "BLOCKS/08", "BLOCKS/09", "BLOCKS/PRACTICE", "BLOCKS/RECALL"]
+  },
+  {
+   "match": ["L_1", "L_2"],
+   "name": "One layer normalization",
+   "text": "The first or second one in the block. Each has its own gain and offset.",
+   "see": "BLOCKS/05",
+   "in": ["BLOCKS/05", "BLOCKS/06", "BLOCKS/11"]
+  },
+  {
+   "match": ["a"],
+   "name": "First feature",
+   "text": "The first entry of a row of width two.",
+   "see": "BLOCKS/04",
+   "in": ["BLOCKS/04", "BLOCKS/PRACTICE"]
+  },
+  {
+   "match": ["b"],
+   "name": "Second feature",
+   "text": "The second entry of a row of width two.",
+   "see": "BLOCKS/04",
+   "in": ["BLOCKS/04", "BLOCKS/PRACTICE"]
+  },
+  {
+   "match": ["g"],
+   "name": "Gap",
+   "text": "The second feature minus the first.",
+   "see": "BLOCKS/04",
+   "in": ["BLOCKS/04"]
+  },
+  {
+   "match": ["Z"],
+   "name": "Normalized rows",
+   "text": "What the feed-forward network receives, one row per token.",
+   "shape": "N × D",
+   "see": "BLOCKS/05",
+   "in": ["BLOCKS/05"]
+  },
+  {
+   "match": ["Z_3"],
+   "name": "Third row of Z",
+   "text": "Editing it changes only the third output of the feed-forward step.",
+   "see": "BLOCKS/05",
+   "in": ["BLOCKS/05"]
+  },
+  {
+   "match": ["X_3"],
+   "name": "Third token",
+   "text": "Editing it can change every row, because attention mixes tokens.",
+   "see": "BLOCKS/05",
+   "in": ["BLOCKS/05"]
+  },
+  {
+   "match": ["z"],
+   "name": "One row of Z",
+   "text": "The input to the shared network.",
+   "shape": "1 × D",
+   "see": "BLOCKS/05",
+   "in": ["BLOCKS/05"]
+  },
+  {
+   "match": ["m"],
+   "name": "Hidden width",
+   "text": "The number of units inside the feed-forward network.",
+   "see": "BLOCKS/05",
+   "in": ["BLOCKS/05", "BLOCKS/12", "BLOCKS/12-3", "BLOCKS/RECALL"]
+  },
+  {
+   "match": ["F"],
+   "name": "Feed-forward network",
+   "text": "One small network, applied to each row separately.",
+   "see": "BLOCKS/05",
+   "in": ["BLOCKS/05", "BLOCKS/06", "BLOCKS/11", "BLOCKS/PRACTICE"]
+  },
+  {
+   "match": ["W_1"],
+   "name": "Input weights",
+   "text": "Learned matrix that expands a row to the hidden width.",
+   "shape": "D × m",
+   "see": "BLOCKS/05",
+   "in": ["BLOCKS/05"]
+  },
+  {
+   "match": ["b_1"],
+   "name": "Hidden bias",
+   "text": "One learned offset per hidden unit.",
+   "shape": "1 × m",
+   "see": "BLOCKS/05",
+   "in": ["BLOCKS/05"]
+  },
+  {
+   "match": ["W_2"],
+   "name": "Output weights",
+   "text": "Learned matrix that returns to the model width.",
+   "shape": "m × D",
+   "see": "BLOCKS/05",
+   "in": ["BLOCKS/05"]
+  },
+  {
+   "match": ["b_2"],
+   "name": "Output bias",
+   "text": "One learned offset per feature.",
+   "shape": "1 × D",
+   "see": "BLOCKS/05",
+   "in": ["BLOCKS/05"]
+  },
+  {
+   "match": ["t"],
+   "name": "Size of a normalized feature",
+   "text": "The number 7 divided by the square root of 50.",
+   "see": "BLOCKS/05",
+   "in": ["BLOCKS/05"]
+  },
+  {
+   "match": ["T"],
+   "name": "Block output",
+   "text": "The state that the next block receives.",
+   "shape": "N × D",
+   "see": "BLOCKS/06",
+   "in": ["BLOCKS/06"]
+  },
+  {
+   "match": ["Z"],
+   "name": "State between the branches",
+   "text": "The result of the attention branch, before the feed-forward branch.",
+   "shape": "N × D",
+   "see": "BLOCKS/06",
+   "in": ["BLOCKS/06"]
+  },
+  {
+   "match": ["Z_1"],
+   "name": "First row of Z",
+   "text": "The first token between the two branches.",
+   "see": "BLOCKS/06",
+   "in": ["BLOCKS/06"]
+  },
+  {
+   "match": ["r"],
+   "name": "Normalized size",
+   "text": "The number 1 divided by the square root of 2.",
+   "see": "BLOCKS/06",
+   "in": ["BLOCKS/06", "BLOCKS/08-2"]
+  },
+  {
+   "match": ["u"],
+   "name": "Selective head's read",
+   "text": "What the first head returns at token one, now from normalized values.",
+   "see": "BLOCKS/06",
+   "in": ["BLOCKS/06", "BLOCKS/08-2"]
+  },
+  {
+   "match": ["X"],
+   "name": "State",
+   "text": "The token rows that enter the step.",
+   "shape": "N × D",
+   "see": "BLOCKS/07",
+   "in": ["BLOCKS/07"]
+  },
+  {
+   "match": ["C"],
+   "name": "Row shift",
+   "text": "Constant across each row, but free to differ from row to row.",
+   "shape": "N × D",
+   "see": "BLOCKS/07",
+   "in": ["BLOCKS/07"]
+  },
+  {
+   "match": ["G"],
+   "name": "Branch",
+   "text": "The attention or feed-forward step beside the skip path.",
+   "see": "BLOCKS/07",
+   "in": ["BLOCKS/07", "BLOCKS/RECALL"]
+  },
+  {
+   "match": ["P"],
+   "name": "Pre-LN step",
+   "text": "Adds the branch of the normalized state to the state itself.",
+   "see": "BLOCKS/07",
+   "in": ["BLOCKS/07"]
+  },
+  {
+   "match": ["J_P"],
+   "name": "Jacobian of the Pre-LN step",
+   "text": "The skip path contributes its identity term.",
+   "see": "BLOCKS/07",
+   "in": ["BLOCKS/07"]
+  },
+  {
+   "match": ["J_post"],
+   "name": "Jacobian of the Post-LN step",
+   "text": "The normalization multiplies the skip path too.",
+   "see": "BLOCKS/07",
+   "in": ["BLOCKS/07"]
+  },
+  {
+   "match": ["J_G"],
+   "name": "Jacobian of the branch",
+   "text": "How a small change in its input changes its update.",
+   "see": "BLOCKS/07",
+   "in": ["BLOCKS/07"]
+  },
+  {
+   "match": ["J_L"],
+   "name": "Jacobian of the normalization",
+   "text": "It sends every constant shift of a row to zero.",
+   "see": "BLOCKS/07",
+   "in": ["BLOCKS/07"]
+  },
+  {
+   "match": ["I"],
+   "name": "Identity",
+   "text": "Ones on the diagonal, zeros elsewhere.",
+   "see": "BLOCKS/07",
+   "in": ["BLOCKS/07", "BLOCKS/09"]
+  },
+  {
+   "match": ["z"],
+   "name": "Normalized row",
+   "text": "The input to the example branch, which returns minus half of it.",
+   "see": "BLOCKS/07",
+   "in": ["BLOCKS/07"]
+  },
+  {
+   "match": ["v"],
+   "name": "Centered direction",
+   "text": "The perturbation (1, -1), whose features average to zero.",
+   "see": "BLOCKS/07",
+   "in": ["BLOCKS/07"]
+  },
+  {
+   "match": ["a"],
+   "name": "Size of the perturbation",
+   "text": "How far the row moves along the chosen direction.",
+   "see": "BLOCKS/07",
+   "in": ["BLOCKS/07", "BLOCKS/SOLUTIONS"]
+  },
+  {
+   "match": ["x"],
+   "name": "Residual row",
+   "text": "One token's state before the two heads write to it.",
+   "shape": "1 × D",
+   "see": "BLOCKS/08",
+   "in": ["BLOCKS/08"]
+  },
+  {
+   "match": ["u"],
+   "name": "Selective head's read",
+   "text": "This head writes it equally to both features.",
+   "see": "BLOCKS/08",
+   "in": ["BLOCKS/08"]
+  },
+  {
+   "match": ["v"],
+   "name": "Uniform head's read",
+   "text": "This head writes it with opposite signs to the two features.",
+   "see": "BLOCKS/08",
+   "in": ["BLOCKS/08"]
+  },
+  {
+   "match": ["x"],
+   "name": "One token",
+   "text": "A single token, as a column.",
+   "shape": "D × 1",
+   "see": "BLOCKS/09",
+   "in": ["BLOCKS/09"]
+  },
+  {
+   "match": ["C"],
+   "name": "Centering matrix",
+   "text": "Subtracts the mean of the features from each feature.",
+   "shape": "D × D",
+   "see": "BLOCKS/09",
+   "in": ["BLOCKS/09"]
+  },
+  {
+   "match": ["z"],
+   "name": "Centered token",
+   "text": "The token after its mean is removed.",
+   "shape": "D × 1",
+   "see": "BLOCKS/09",
+   "in": ["BLOCKS/09"]
+  },
+  {
+   "match": ["r"],
+   "name": "Row scale",
+   "text": "The square root of the variance plus the stabilizer.",
+   "see": "BLOCKS/09",
+   "in": ["BLOCKS/09"]
+  },
+  {
+   "match": ["v"],
+   "name": "Perturbation",
+   "text": "A small change in the token.",
+   "shape": "D × 1",
+   "see": "BLOCKS/09",
+   "in": ["BLOCKS/09"]
+  },
+  {
+   "match": ["J"],
+   "name": "Jacobian of the normalization",
+   "text": "Turns a small change in the token into a change in its normalized row.",
+   "shape": "D × D",
+   "see": "BLOCKS/09",
+   "in": ["BLOCKS/09"]
+  },
+  {
+   "match": ["Q"],
+   "name": "Queries",
+   "text": "One row per token.",
+   "shape": "N × d_k",
+   "see": "BLOCKS/10",
+   "in": ["BLOCKS/10"]
+  },
+  {
+   "match": ["K"],
+   "name": "Keys",
+   "text": "One row per token.",
+   "shape": "N × d_k",
+   "see": "BLOCKS/10",
+   "in": ["BLOCKS/10"]
+  },
+  {
+   "match": ["R"],
+   "name": "Change of basis",
+   "text": "Any invertible matrix. The keys absorb its inverse transpose.",
+   "shape": "d_k × d_k",
+   "see": "BLOCKS/10",
+   "in": ["BLOCKS/10"]
+  },
+  {
+   "match": ["W^V"],
+   "name": "Value projection",
+   "text": "Learned matrix that every token shares.",
+   "shape": "D × d_v",
+   "see": "BLOCKS/10",
+   "in": ["BLOCKS/10", "BLOCKS/12-2", "BLOCKS/RECALL"]
+  },
+  {
+   "match": ["O"],
+   "name": "Output projection",
+   "text": "Learned matrix that returns a read to the model width.",
+   "shape": "d_v × D",
+   "see": "BLOCKS/10",
+   "in": ["BLOCKS/10"]
+  },
+  {
+   "match": ["K_1", "K_2"],
+   "name": "Keys of one head",
+   "text": "Head two doubles the first coordinate of head one's keys.",
+   "shape": "3 × 2",
+   "see": "BLOCKS/11",
+   "in": ["BLOCKS/11"]
+  },
+  {
+   "match": ["Q_1", "Q_2"],
+   "name": "Queries of one head",
+   "text": "Head two swaps the two columns that head one uses.",
+   "shape": "3 × 2",
+   "see": "BLOCKS/11",
+   "in": ["BLOCKS/11"]
+  },
+  {
+   "match": ["V_1", "V_2"],
+   "name": "Values of one head",
+   "text": "Each head has its own value column.",
+   "shape": "3 × 1",
+   "see": "BLOCKS/11",
+   "in": ["BLOCKS/11"]
+  },
+  {
+   "match": ["t"],
+   "name": "Size of a normalized feature",
+   "text": "The number 5 divided by the square root of 26.",
+   "see": "BLOCKS/11",
+   "in": ["BLOCKS/11", "BLOCKS/RECALL"]
+  },
+  {
+   "match": ["z"],
+   "name": "Normalized row",
+   "text": "The first token after the first normalization.",
+   "shape": "1 × 2",
+   "see": "BLOCKS/11",
+   "in": ["BLOCKS/11"]
+  },
+  {
+   "match": ["P_att"],
+   "name": "Attention parameters",
+   "text": "Projections of all heads plus the output projection.",
+   "see": "BLOCKS/12",
+   "in": ["BLOCKS/12"]
+  },
+  {
+   "match": ["P_F"],
+   "name": "Feed-forward parameters",
+   "text": "Weights and biases of the two-layer network.",
+   "see": "BLOCKS/12",
+   "in": ["BLOCKS/12"]
+  },
+  {
+   "match": ["P_L"],
+   "name": "Normalization parameters",
+   "text": "Gains and offsets of both normalizations.",
+   "see": "BLOCKS/12",
+   "in": ["BLOCKS/12"]
+  },
+  {
+   "match": ["P"],
+   "name": "Total parameters",
+   "text": "The learned numbers in the table and the block.",
+   "see": "BLOCKS/12",
+   "in": ["BLOCKS/12"]
+  },
+  {
+   "match": ["x"],
+   "name": "All tokens in one row",
+   "text": "The token rows laid end to end.",
+   "shape": "1 × ND",
+   "see": "BLOCKS/12-2",
+   "in": ["BLOCKS/12-2"]
+  },
+  {
+   "match": ["x_1", "x_N", "x_j"],
+   "name": "One token",
+   "text": "A single row of the input.",
+   "shape": "1 × D",
+   "see": "BLOCKS/12-2",
+   "in": ["BLOCKS/12-2"]
+  },
+  {
+   "match": ["v_1"],
+   "name": "First value",
+   "text": "The first token after the value projection.",
+   "see": "BLOCKS/12-2",
+   "in": ["BLOCKS/12-2"]
+  },
+  {
+   "match": ["y_1", "y_i"],
+   "name": "One read",
+   "text": "The weighted sum of the values for that query.",
+   "see": "BLOCKS/12-2",
+   "in": ["BLOCKS/12-2"]
+  },
+  {
+   "match": ["I_D"],
+   "name": "Identity",
+   "text": "Ones on the diagonal, zeros elsewhere.",
+   "shape": "D × D",
+   "see": "BLOCKS/12-2",
+   "in": ["BLOCKS/12-2"]
+  },
+  {
+   "match": ["r_i"],
+   "name": "Residual row i",
+   "text": "Token i plus the projected reads of all heads.",
+   "shape": "1 × D",
+   "see": "BLOCKS/12-2",
+   "in": ["BLOCKS/12-2"]
+  },
+  {
+   "match": ["B_ji"],
+   "name": "Block from input j to output i",
+   "text": "Everything that token j contributes to row i, with the weights frozen.",
+   "shape": "D × D",
+   "see": "BLOCKS/12-2",
+   "in": ["BLOCKS/12-2"]
+  },
+  {
+   "match": ["A_h,ij"],
+   "name": "One weight of head h",
+   "text": "The share of value j in that head's answer to query i.",
+   "see": "BLOCKS/12-2",
+   "in": ["BLOCKS/12-2"]
+  },
+  {
+   "match": ["c"],
+   "name": "Output weight",
+   "text": "The factor by which the hidden unit writes to the first feature.",
+   "see": "BLOCKS/PRACTICE",
+   "in": ["BLOCKS/PRACTICE", "BLOCKS/SOLUTIONS"]
+  },
+  {
+   "match": ["z"],
+   "name": "Normalized row",
+   "text": "The pair (-t, t) that enters the network.",
+   "see": "BLOCKS/PRACTICE",
+   "in": ["BLOCKS/PRACTICE"]
+  },
+  {
+   "match": ["t"],
+   "name": "Size of a normalized feature",
+   "text": "Any positive number.",
+   "see": "BLOCKS/PRACTICE",
+   "in": ["BLOCKS/PRACTICE", "BLOCKS/SOLUTIONS"]
+  },
+  {
+   "match": ["P"],
+   "name": "Residual step",
+   "text": "Subtracts half of the normalized row from the row.",
+   "see": "BLOCKS/PRACTICE",
+   "in": ["BLOCKS/PRACTICE", "BLOCKS/SOLUTIONS"]
+  },
+  {
+   "match": ["x"],
+   "name": "One token",
+   "text": "A row of two features.",
+   "see": "BLOCKS/PRACTICE",
+   "in": ["BLOCKS/PRACTICE"]
+  },
+  {
+   "match": ["w"],
+   "name": "Constant direction",
+   "text": "The row (1, 1), which the normalization removes.",
+   "see": "BLOCKS/SOLUTIONS",
+   "in": ["BLOCKS/SOLUTIONS"]
+  },
+  {
+   "match": ["m"],
+   "name": "Query position",
+   "text": "Counts places in the sequence from zero.",
+   "see": "POSITION/01",
+   "in": ["POSITION/01", "POSITION/02", "DECODING/04", "RECALL/05"]
+  },
+  {
+   "match": ["n"],
+   "name": "Key position",
+   "text": "Counts places in the sequence from zero.",
+   "see": "POSITION/01",
+   "in": ["POSITION/01", "POSITION/02", "DECODING/04", "RECALL/05"]
+  },
+  {
+   "match": ["x_m", "x_n"],
+   "name": "Token content",
+   "text": "What the token says, before any position is added.",
+   "see": "POSITION/01",
+   "in": ["POSITION/01"]
+  },
+  {
+   "match": ["p_m", "p_n"],
+   "name": "Position vector",
+   "text": "The address added to the token at that position.",
+   "see": "POSITION/01",
+   "in": ["POSITION/01"]
+  },
+  {
+   "match": ["p_m+t"],
+   "name": "Shifted position vector",
+   "text": "The address t places later. A fixed rotation produces it.",
+   "see": "POSITION/01",
+   "in": ["POSITION/01"]
+  },
+  {
+   "match": ["L"],
+   "name": "Table length",
+   "text": "The number of positions that have a learned row.",
+   "see": "POSITION/01",
+   "in": ["POSITION/01"]
+  },
+  {
+   "match": ["D"],
+   "name": "Model width",
+   "text": "The number of features in each token.",
+   "see": "POSITION/01",
+   "in": ["POSITION/01"]
+  },
+  {
+   "match": ["θ"],
+   "name": "Rotation rate",
+   "text": "The angle by which one step along the sequence turns a feature pair.",
+   "see": "POSITION/01",
+   "in": ["POSITION/01", "POSITION/02", "DECODING/04", "RECALL/05"]
+  },
+  {
+   "match": ["t"],
+   "name": "Shift",
+   "text": "The number of positions moved.",
+   "see": "POSITION/01",
+   "in": ["POSITION/01"]
+  },
+  {
+   "match": ["R"],
+   "name": "Rotation",
+   "text": "Turns a feature pair counterclockwise by the given angle.",
+   "shape": "2 × 2",
+   "see": "POSITION/01",
+   "in": ["POSITION/01", "POSITION/02", "RECALL/05"]
+  },
+  {
+   "match": ["a"],
+   "name": "First coordinate",
+   "text": "The first number of a feature pair.",
+   "see": "POSITION/02",
+   "in": ["POSITION/02", "DECODING/04"]
+  },
+  {
+   "match": ["b"],
+   "name": "Second coordinate",
+   "text": "The second number of a feature pair.",
+   "see": "POSITION/02",
+   "in": ["POSITION/02", "DECODING/04"]
+  },
+  {
+   "match": ["a"],
+   "name": "Angle",
+   "text": "The amount of rotation.",
+   "see": "POSITION/01",
+   "in": ["POSITION/01"]
+  },
+  {
+   "match": ["q"],
+   "name": "Query",
+   "text": "One projected question, before its rotation.",
+   "see": "POSITION/02",
+   "in": ["POSITION/02", "DECODING/04", "PRACTICE/04", "RECALL/05"]
+  },
+  {
+   "match": ["k"],
+   "name": "Key",
+   "text": "One projected key, before its rotation.",
+   "see": "POSITION/02",
+   "in": ["POSITION/02", "DECODING/04", "PRACTICE/04", "RECALL/05"]
+  },
+  {
+   "match": ["X"],
+   "name": "Token rows",
+   "text": "The three tokens, one per row.",
+   "shape": "3 × 2",
+   "see": "POSITION/03",
+   "in": ["POSITION/03"]
+  },
+  {
+   "match": ["Q"],
+   "name": "Queries",
+   "text": "The token rows themselves, before rotation.",
+   "shape": "3 × 2",
+   "see": "POSITION/03",
+   "in": ["POSITION/03"]
+  },
+  {
+   "match": ["K"],
+   "name": "Keys",
+   "text": "The token rows, scaled so that the scores are multiples of ln 2.",
+   "shape": "3 × 2",
+   "see": "POSITION/03",
+   "in": ["POSITION/03"]
+  },
+  {
+   "match": ["y_3"],
+   "name": "Last read",
+   "text": "The answer to the third query, which sees every key.",
+   "see": "POSITION/03",
+   "in": ["POSITION/03"]
+  },
+  {
+   "match": ["y"],
+   "name": "Read",
+   "text": "One answer. Its subscript counts records from one.",
+   "see": "POSITION/03",
+   "in": ["POSITION/03"]
+  },
+  {
+   "match": ["Y_causal"],
+   "name": "Causal reads",
+   "text": "The three answers without positions.",
+   "see": "POSITION/03",
+   "in": ["POSITION/03"]
+  },
+  {
+   "match": ["Y_causal+rotary"],
+   "name": "Causal reads with rotation",
+   "text": "The three answers after queries and keys are rotated.",
+   "see": "POSITION/03",
+   "in": ["POSITION/03"]
+  },
+  {
+   "match": ["P"],
+   "name": "Prefix length",
+   "text": "The number of tokens already stored.",
+   "see": "DECODING/02",
+   "in": ["DECODING/02", "DECODING/05", "RECALL/05"]
+  },
+  {
+   "match": ["C"],
+   "name": "Number of new tokens",
+   "text": "The tokens appended in one call.",
+   "see": "DECODING/02",
+   "in": ["DECODING/02", "RECALL/05"]
+  },
+  {
+   "match": ["i"],
+   "name": "New query index",
+   "text": "Counts the new queries from zero.",
+   "see": "DECODING/02",
+   "in": ["DECODING/02", "DECODING/05", "RECALL/05"]
+  },
+  {
+   "match": ["j"],
+   "name": "Key index",
+   "text": "Counts stored and new keys together, from zero.",
+   "see": "DECODING/02",
+   "in": ["DECODING/02", "DECODING/05", "RECALL/05"]
+  },
+  {
+   "match": ["T"],
+   "name": "Number of steps",
+   "text": "Tokens are generated one per step.",
+   "see": "DECODING/02",
+   "in": ["DECODING/02", "DECODING/06"]
+  },
+  {
+   "match": ["t"],
+   "name": "Current step",
+   "text": "The prefix has this many tokens, counting the new one.",
+   "see": "DECODING/02",
+   "in": ["DECODING/02", "DECODING/06"]
+  },
+  {
+   "match": ["B"],
+   "name": "Batch size",
+   "text": "The number of sequences stored at once.",
+   "see": "DECODING/03",
+   "in": ["DECODING/03", "RECALL/05"]
+  },
+  {
+   "match": ["L"],
+   "name": "Number of layers",
+   "text": "Every layer keeps its own cache.",
+   "see": "DECODING/03",
+   "in": ["DECODING/03", "RECALL/05"]
+  },
+  {
+   "match": ["T"],
+   "name": "Stored tokens",
+   "text": "The number of positions held for each sequence.",
+   "see": "DECODING/03",
+   "in": ["DECODING/03", "RECALL/05"]
+  },
+  {
+   "match": ["G"],
+   "name": "Key-value heads",
+   "text": "The number of distinct key and value heads in each layer.",
+   "see": "DECODING/03",
+   "in": ["DECODING/03", "RECALL/05"]
+  },
+  {
+   "match": ["H"],
+   "name": "Query heads",
+   "text": "The number of heads that ask questions.",
+   "see": "DECODING/03",
+   "in": ["DECODING/03"]
+  },
+  {
+   "match": ["b"],
+   "name": "Bytes per element",
+   "text": "Two for 16-bit numbers, four for 32-bit numbers.",
+   "see": "DECODING/03",
+   "in": ["DECODING/03", "RECALL/05"]
+  },
+  {
+   "match": ["α"],
+   "name": "Angle",
+   "text": "The amount of rotation.",
+   "see": "DECODING/04",
+   "in": ["DECODING/04"]
+  },
+  {
+   "match": ["i"],
+   "name": "Imaginary unit",
+   "text": "Its square is -1. Multiplying by it makes a quarter turn.",
+   "see": "DECODING/04",
+   "in": ["DECODING/04"]
+  },
+  {
+   "match": ["q‾"],
+   "name": "Conjugate of q",
+   "text": "The same number with its imaginary part reversed.",
+   "see": "DECODING/04",
+   "in": ["DECODING/04"]
+  },
+  {
+   "match": ["j"],
+   "name": "Pair index",
+   "text": "Counts the feature pairs from zero.",
+   "see": "DECODING/04",
+   "in": ["DECODING/04"]
+  },
+  {
+   "match": ["θ_j"],
+   "name": "Rate of pair j",
+   "text": "Later pairs turn more slowly.",
+   "see": "DECODING/04",
+   "in": ["DECODING/04"]
+  },
+  {
+   "match": ["ω"],
+   "name": "Base rate",
+   "text": "The rate of the first and fastest pair.",
+   "see": "DECODING/04",
+   "in": ["DECODING/04"]
+  },
+  {
+   "match": ["x"],
+   "name": "Content",
+   "text": "The token's features.",
+   "see": "DECODING/04",
+   "in": ["DECODING/04"]
+  },
+  {
+   "match": ["p"],
+   "name": "Position features",
+   "text": "The sine and cosine pairs for one position.",
+   "see": "DECODING/04",
+   "in": ["DECODING/04"]
+  },
+  {
+   "match": ["W_x"],
+   "name": "Content weights",
+   "text": "The part of the projection that reads content.",
+   "see": "DECODING/04",
+   "in": ["DECODING/04"]
+  },
+  {
+   "match": ["W_p"],
+   "name": "Position weights",
+   "text": "The part of the projection that reads position.",
+   "see": "DECODING/04",
+   "in": ["DECODING/04"]
+  },
+  {
+   "match": ["L"],
+   "name": "Loss",
+   "text": "The number being differentiated.",
+   "see": "DECODING/05",
+   "in": ["DECODING/05", "TILES/05"]
+  },
+  {
+   "match": ["g_i"],
+   "name": "Upstream gradient",
+   "text": "How the loss changes with output i.",
+   "see": "DECODING/05",
+   "in": ["DECODING/05", "TILES/05", "RECALL/07"]
+  },
+  {
+   "match": ["g_1"],
+   "name": "Second upstream gradient",
+   "text": "Zero here, because the loss reads only the first new output.",
+   "see": "DECODING/05",
+   "in": ["DECODING/05"]
+  },
+  {
+   "match": ["c"],
+   "name": "Bytes per token",
+   "text": "Keys and values of one token, over all layers.",
+   "see": "DECODING/06",
+   "in": ["DECODING/06"]
+  },
+  {
+   "match": ["y"],
+   "name": "Read",
+   "text": "The weighted mean of all visible values.",
+   "see": "TILES/01",
+   "in": ["TILES/01", "TILES/SOLUTIONS"]
+  },
+  {
+   "match": ["s_j"],
+   "name": "Score j",
+   "text": "How well key j matches the query, before softmax.",
+   "see": "TILES/01",
+   "in": ["TILES/01", "TILES/02"]
+  },
+  {
+   "match": ["v_j"],
+   "name": "Value j",
+   "text": "The vector that record j contributes.",
+   "see": "TILES/01",
+   "in": ["TILES/01", "TILES/05", "TILES/06", "RECALL/07"]
+  },
+  {
+   "match": ["I"],
+   "name": "Visible keys",
+   "text": "Any nonempty set of keys that this query may read.",
+   "see": "TILES/01",
+   "in": ["TILES/01"]
+  },
+  {
+   "match": ["m"],
+   "name": "Saved maximum",
+   "text": "The largest score seen so far. All weights are measured from it.",
+   "see": "TILES/01",
+   "in": ["TILES/01", "TILES/02", "TILES/03", "TILES/SOLUTIONS", "RECALL/07"]
+  },
+  {
+   "match": ["d"],
+   "name": "Shifted mass",
+   "text": "The sum of the exponentials after the maximum is subtracted.",
+   "see": "TILES/01",
+   "in": ["TILES/01", "TILES/02", "TILES/03", "TILES/SOLUTIONS", "RECALL/07"]
+  },
+  {
+   "match": ["z"],
+   "name": "Shifted value sum",
+   "text": "The weighted sum of values. Divided by the mass it gives the read.",
+   "see": "TILES/01",
+   "in": ["TILES/01", "TILES/02", "TILES/03", "TILES/SOLUTIONS", "RECALL/07"]
+  },
+  {
+   "match": ["s"],
+   "name": "New score",
+   "text": "The score of the key that arrives next.",
+   "see": "TILES/02",
+   "in": ["TILES/02"]
+  },
+  {
+   "match": ["v"],
+   "name": "New value",
+   "text": "The value that arrives with the new key.",
+   "see": "TILES/02",
+   "in": ["TILES/02"]
+  },
+  {
+   "match": ["a"],
+   "name": "Old scale factor",
+   "text": "Converts the stored sums to the new maximum.",
+   "see": "TILES/02",
+   "in": ["TILES/02"]
+  },
+  {
+   "match": ["b"],
+   "name": "New weight",
+   "text": "The new key's exponential, measured from the new maximum.",
+   "see": "TILES/02",
+   "in": ["TILES/02"]
+  },
+  {
+   "match": ["m_A", "m_B"],
+   "name": "One worker's maximum",
+   "text": "The largest score in that worker's part.",
+   "see": "TILES/03",
+   "in": ["TILES/03"]
+  },
+  {
+   "match": ["d_A", "d_B"],
+   "name": "One worker's mass",
+   "text": "Measured from that worker's own maximum.",
+   "see": "TILES/03",
+   "in": ["TILES/03"]
+  },
+  {
+   "match": ["z_A", "z_B"],
+   "name": "One worker's value sum",
+   "text": "Measured from that worker's own maximum.",
+   "see": "TILES/03",
+   "in": ["TILES/03"]
+  },
+  {
+   "match": ["a"],
+   "name": "First scale factor",
+   "text": "Converts worker A's sums to the common maximum.",
+   "see": "TILES/03",
+   "in": ["TILES/03"]
+  },
+  {
+   "match": ["b"],
+   "name": "Second scale factor",
+   "text": "Converts worker B's sums to the common maximum.",
+   "see": "TILES/03",
+   "in": ["TILES/03"]
+  },
+  {
+   "match": ["r"],
+   "name": "Query rows per tile",
+   "text": "The height of one score tile.",
+   "see": "TILES/04",
+   "in": ["TILES/04", "RECALL/07"]
+  },
+  {
+   "match": ["c"],
+   "name": "Keys per tile",
+   "text": "The width of one score tile.",
+   "see": "TILES/04",
+   "in": ["TILES/04", "RECALL/07"]
+  },
+  {
+   "match": ["N"],
+   "name": "Number of queries",
+   "text": "The number of rows in the full score matrix.",
+   "see": "TILES/04",
+   "in": ["TILES/04", "TILES/06"]
+  },
+  {
+   "match": ["M"],
+   "name": "Number of records",
+   "text": "The number of keys, equal to the number of values.",
+   "see": "TILES/04",
+   "in": ["TILES/04", "TILES/06"]
+  },
+  {
+   "match": ["m_i"],
+   "name": "Saved maximum of row i",
+   "text": "The largest visible score in the entire row.",
+   "see": "TILES/05",
+   "in": ["TILES/05", "RECALL/07"]
+  },
+  {
+   "match": ["d_i"],
+   "name": "Shifted mass of row i",
+   "text": "The denominator, measured from that maximum.",
+   "see": "TILES/05",
+   "in": ["TILES/05", "RECALL/07"]
+  },
+  {
+   "match": ["y_i"],
+   "name": "Read i",
+   "text": "The answer to query i.",
+   "see": "TILES/05",
+   "in": ["TILES/05", "TILES/06", "RECALL/07"]
+  },
+  {
+   "match": ["p_ij"],
+   "name": "One probability",
+   "text": "The weight of value j in the answer to query i.",
+   "see": "TILES/05",
+   "in": ["TILES/05", "RECALL/07"]
+  },
+  {
+   "match": ["s_ij"],
+   "name": "One score",
+   "text": "How well query i matches key j, before softmax.",
+   "see": "TILES/05",
+   "in": ["TILES/05", "RECALL/07"]
+  },
+  {
+   "match": ["E_ij"],
+   "name": "Score gradient",
+   "text": "How the loss changes with one score.",
+   "see": "TILES/05",
+   "in": ["TILES/05"]
+  },
+  {
+   "match": ["E"],
+   "name": "Score gradients",
+   "text": "One entry for each query and key.",
+   "shape": "N × M",
+   "see": "TILES/05",
+   "in": ["TILES/05"]
+  },
+  {
+   "match": ["S"],
+   "name": "Scores",
+   "text": "Row i compares query i with every key.",
+   "shape": "N × M",
+   "see": "TILES/05",
+   "in": ["TILES/05"]
+  },
+  {
+   "match": ["Q"],
+   "name": "Queries",
+   "text": "One row per query.",
+   "shape": "N × d_k",
+   "see": "TILES/05",
+   "in": ["TILES/05"]
+  },
+  {
+   "match": ["K"],
+   "name": "Keys",
+   "text": "One row per record.",
+   "shape": "M × d_k",
+   "see": "TILES/05",
+   "in": ["TILES/05"]
+  },
+  {
+   "match": ["G"],
+   "name": "Upstream gradients",
+   "text": "How the loss changes with each read, one row per query.",
+   "shape": "N × d_v",
+   "see": "TILES/05",
+   "in": ["TILES/05"]
+  },
+  {
+   "match": ["A"],
+   "name": "Attention weights",
+   "text": "Each row sums to one over the visible keys.",
+   "shape": "N × M",
+   "see": "TILES/05",
+   "in": ["TILES/05"]
+  },
+  {
+   "match": ["a_i"],
+   "name": "Query features",
+   "text": "A column of nonnegative similarity features for query i.",
+   "shape": "r × 1",
+   "see": "TILES/06",
+   "in": ["TILES/06"]
+  },
+  {
+   "match": ["b_j"],
+   "name": "Key features",
+   "text": "A column of similarity features for key j.",
+   "shape": "r × 1",
+   "see": "TILES/06",
+   "in": ["TILES/06"]
+  },
+  {
+   "match": ["r"],
+   "name": "Feature width",
+   "text": "The length of the query and key feature columns.",
+   "see": "TILES/06",
+   "in": ["TILES/06"]
+  },
+  {
+   "match": ["g"],
+   "name": "Feature map",
+   "text": "Turns a query or key into its similarity feature.",
+   "see": "TILES/06",
+   "in": ["TILES/06"]
+  },
+  {
+   "match": ["x"],
+   "name": "Query or key",
+   "text": "The number given to the feature map.",
+   "see": "TILES/06",
+   "in": ["TILES/06"]
+  },
+  {
+   "match": ["P"],
+   "name": "Prefix length",
+   "text": "The number of tokens stored before the append.",
+   "see": "TILES/SOLUTIONS",
+   "in": ["TILES/SOLUTIONS"]
+  },
+  {
+   "match": ["i"],
+   "name": "Query index",
+   "text": "Counts the new queries from zero.",
+   "see": "TILES/SOLUTIONS",
+   "in": ["TILES/SOLUTIONS"]
+  },
+  {
+   "match": ["M"],
+   "name": "New maximum",
+   "text": "The larger maximum after more keys arrive.",
+   "see": "RECALL/07",
+   "in": ["RECALL/07"]
+  },
+  {
+   "match": ["q"],
+   "name": "Query",
+   "text": "A random column with mean zero.",
+   "see": "RECALL/06",
+   "in": ["RECALL/06"]
+  },
+  {
+   "match": ["k"],
+   "name": "Key",
+   "text": "A random column with mean zero.",
+   "see": "RECALL/06",
+   "in": ["RECALL/06"]
+  },
+  {
+   "match": ["J"],
+   "name": "Softmax Jacobian",
+   "text": "How the weights change with the scores.",
+   "see": "RECALL/06",
+   "in": ["RECALL/06"]
+  },
+  {
+   "match": ["p"],
+   "name": "Attention weights",
+   "text": "A column of nonnegative weights that sum to one.",
+   "see": "RECALL/06",
+   "in": ["RECALL/06"]
+  },
+  {
+   "match": ["v_3"],
+   "name": "Last value",
+   "text": "The value of the third record.",
+   "see": "RECALL/06",
+   "in": ["RECALL/06"]
+  },
+  {
+   "match": ["h"],
+   "name": "Step size",
+   "text": "The length of one Euler step.",
+   "see": "RECALL/06",
+   "in": ["RECALL/06"]
+  },
+  {
+   "match": ["L"],
+   "name": "Lipschitz constant",
+   "text": "The most by which the field can magnify a gap between two states.",
+   "see": "RECALL/06",
+   "in": ["RECALL/06"]
+  },
+  {
+   "match": ["J_2", "J_3"],
+   "name": "Jacobian of step 2 or 3",
+   "text": "How a small change in the previous state changes that state.",
+   "see": "RECALL/06",
+   "in": ["RECALL/06"]
+  },
+  {
+   "match": ["u"],
+   "name": "Selective head's read",
+   "text": "This head writes it equally to both features.",
+   "see": "RECALL/06",
+   "in": ["RECALL/06"]
+  },
+  {
+   "match": ["ϵ", "ε"],
+   "name": "Stabilizer",
+   "text": "A small positive number that keeps the denominator above zero.",
+   "see": "RECALL/06",
+   "in": ["RECALL/06"]
+  },
+  {
+   "match": ["r"],
+   "name": "Row scale",
+   "text": "The square root of the variance plus the stabilizer.",
+   "see": "RECALL/06",
+   "in": ["RECALL/06"]
+  },
+  {
+   "match": ["E"],
+   "name": "Embedding table",
+   "text": "One learned row for each word or character.",
+   "shape": "6 × 8",
+   "see": "PREDICTIONS/01",
+   "in": ["PREDICTIONS/01", "PREDICTIONS/RECALL"]
+  },
+  {
+   "match": ["U"],
+   "name": "One-hot rows",
+   "text": "Each row has a single one, which selects a row of the table.",
+   "shape": "2 × 6",
+   "see": "PREDICTIONS/01",
+   "in": ["PREDICTIONS/01", "PREDICTIONS/RECALL"]
+  },
+  {
+   "match": ["X"],
+   "name": "Embedded tokens",
+   "text": "One feature row per token.",
+   "shape": "2 × 8",
+   "see": "PREDICTIONS/01",
+   "in": ["PREDICTIONS/01", "PREDICTIONS/RECALL"]
+  },
+  {
+   "match": ["c_w"],
+   "name": "Count of word w",
+   "text": "How often the word occurs.",
+   "see": "PREDICTIONS/02",
+   "in": ["PREDICTIONS/02"]
+  },
+  {
+   "match": ["w"],
+   "name": "Word",
+   "text": "Any word in the vocabulary.",
+   "see": "PREDICTIONS/02",
+   "in": ["PREDICTIONS/02"]
+  },
+  {
+   "match": ["C"],
+   "name": "Total count",
+   "text": "The number of words observed.",
+   "see": "PREDICTIONS/02",
+   "in": ["PREDICTIONS/02"]
+  },
+  {
+   "match": ["p"],
+   "name": "Word distribution",
+   "text": "One probability per word, the same at every position.",
+   "see": "PREDICTIONS/02",
+   "in": ["PREDICTIONS/02"]
+  },
+  {
+   "match": ["p_w"],
+   "name": "Probability of word w",
+   "text": "The fit sets it to the share of the counts.",
+   "see": "PREDICTIONS/02",
+   "in": ["PREDICTIONS/02"]
+  },
+  {
+   "match": ["λ"],
+   "name": "Lagrange multiplier",
+   "text": "Enforces that the probabilities sum to one.",
+   "see": "PREDICTIONS/02",
+   "in": ["PREDICTIONS/02"]
+  },
+  {
+   "match": ["K"],
+   "name": "Number of symbols",
+   "text": "Ordinary symbols, without STOP.",
+   "see": "PREDICTIONS/02-2",
+   "in": ["PREDICTIONS/02-2"]
+  },
+  {
+   "match": ["n"],
+   "name": "Position or order",
+   "text": "A position in the message, or the span of an n-gram model.",
+   "see": "PREDICTIONS/02-2",
+   "in": ["PREDICTIONS/02-2"]
+  },
+  {
+   "match": ["T"],
+   "name": "Last position",
+   "text": "The length up to which the table must reach.",
+   "see": "PREDICTIONS/02-2",
+   "in": ["PREDICTIONS/02-2"]
+  },
+  {
+   "match": ["C"],
+   "name": "Pair count",
+   "text": "How often a history was followed by a given word.",
+   "see": "PREDICTIONS/02-2",
+   "in": ["PREDICTIONS/02-2"]
+  },
+  {
+   "match": ["h"],
+   "name": "History",
+   "text": "The preceding symbols that the model may use.",
+   "see": "PREDICTIONS/02-2",
+   "in": ["PREDICTIONS/02-2"]
+  },
+  {
+   "match": ["w"],
+   "name": "Next word",
+   "text": "The word whose probability we want.",
+   "see": "PREDICTIONS/02-2",
+   "in": ["PREDICTIONS/02-2"]
+  },
+  {
+   "match": ["p"],
+   "name": "Conditional probability",
+   "text": "The chance of the next word, given the history.",
+   "see": "PREDICTIONS/02-2",
+   "in": ["PREDICTIONS/02-2"]
+  },
+  {
+   "match": ["u"],
+   "name": "Any successor",
+   "text": "Runs over all words that can follow the history.",
+   "see": "PREDICTIONS/02-2",
+   "in": ["PREDICTIONS/02-2"]
+  },
+  {
+   "match": ["k"],
+   "name": "Number of further draws",
+   "text": "How many more words have been sampled.",
+   "see": "PREDICTIONS/02-2",
+   "in": ["PREDICTIONS/02-2", "PREDICTIONS/PRACTICE", "PREDICTIONS/SOLUTIONS", "PREDICTIONS/RECALL"]
+  },
+  {
+   "match": ["i"],
+   "name": "Query position",
+   "text": "The place in the message that makes a prediction.",
+   "see": "PREDICTIONS/03",
+   "in": ["PREDICTIONS/03"]
+  },
+  {
+   "match": ["j"],
+   "name": "Key position",
+   "text": "The place in the message that may be read.",
+   "see": "PREDICTIONS/03",
+   "in": ["PREDICTIONS/03"]
+  },
+  {
+   "match": ["x_1", "x_T", "x_t"],
+   "name": "One symbol",
+   "text": "The symbol at that position of the message.",
+   "see": "PREDICTIONS/03-2",
+   "in": ["PREDICTIONS/03-2"]
+  },
+  {
+   "match": ["x_T+1"],
+   "name": "Final symbol",
+   "text": "Always STOP.",
+   "see": "PREDICTIONS/03-2",
+   "in": ["PREDICTIONS/03-2"]
+  },
+  {
+   "match": ["x_<t"],
+   "name": "Prefix",
+   "text": "The symbols before position t.",
+   "see": "PREDICTIONS/03-2",
+   "in": ["PREDICTIONS/03-2"]
+  },
+  {
+   "match": ["p"],
+   "name": "Probability",
+   "text": "The model's probability of a message or of its next symbol.",
+   "see": "PREDICTIONS/03-2",
+   "in": ["PREDICTIONS/03-2"]
+  },
+  {
+   "match": ["t"],
+   "name": "Position",
+   "text": "Counts the symbols of the message, with STOP last.",
+   "see": "PREDICTIONS/03-2",
+   "in": ["PREDICTIONS/03-2"]
+  },
+  {
+   "match": ["T"],
+   "name": "Message length",
+   "text": "The number of symbols before STOP.",
+   "see": "PREDICTIONS/03-2",
+   "in": ["PREDICTIONS/03-2"]
+  },
+  {
+   "match": ["c"],
+   "name": "Correct class",
+   "text": "The class of the recorded next symbol.",
+   "see": "PREDICTIONS/03-2",
+   "in": ["PREDICTIONS/03-2"]
+  },
+  {
+   "match": ["p_c"],
+   "name": "Probability of the answer",
+   "text": "What the model gave the recorded next symbol.",
+   "see": "PREDICTIONS/03-2",
+   "in": ["PREDICTIONS/03-2"]
+  },
+  {
+   "match": ["z_c"],
+   "name": "Logit of the answer",
+   "text": "The unnormalized score of the correct class.",
+   "see": "PREDICTIONS/03-2",
+   "in": ["PREDICTIONS/03-2"]
+  },
+  {
+   "match": ["z_j"],
+   "name": "Logit of class j",
+   "text": "An unnormalized score. Softmax turns it into a probability.",
+   "see": "PREDICTIONS/03-2",
+   "in": ["PREDICTIONS/03-2"]
+  },
+  {
+   "match": ["a"],
+   "name": "Largest logit",
+   "text": "Subtracting it keeps every exponential at most one.",
+   "see": "PREDICTIONS/03-2",
+   "in": ["PREDICTIONS/03-2"]
+  },
+  {
+   "match": ["M"],
+   "name": "Number of scored targets",
+   "text": "Every word and every STOP, without padding.",
+   "see": "PREDICTIONS/03-2",
+   "in": ["PREDICTIONS/03-2"]
+  },
+  {
+   "match": ["L"],
+   "name": "Mean loss",
+   "text": "The average cost per scored target, in nats.",
+   "see": "PREDICTIONS/03-2",
+   "in": ["PREDICTIONS/03-2"]
+  },
+  {
+   "match": ["a"],
+   "name": "Probability of go",
+   "text": "What the model predicts after the first go.",
+   "see": "PREDICTIONS/03-3",
+   "in": ["PREDICTIONS/03-3"]
+  },
+  {
+   "match": ["b"],
+   "name": "Probability of STOP",
+   "text": "What the model predicts after the first go.",
+   "see": "PREDICTIONS/03-3",
+   "in": ["PREDICTIONS/03-3"]
+  },
+  {
+   "match": ["c"],
+   "name": "Probability of home",
+   "text": "What the model predicts after the first go.",
+   "see": "PREDICTIONS/03-3",
+   "in": ["PREDICTIONS/03-3"]
+  },
+  {
+   "match": ["L"],
+   "name": "Step budget",
+   "text": "The largest number of draws allowed.",
+   "see": "PREDICTIONS/04",
+   "in": ["PREDICTIONS/04"]
+  },
+  {
+   "match": ["p"],
+   "name": "Next-word probabilities",
+   "text": "One probability per class for the current prefix.",
+   "see": "PREDICTIONS/04",
+   "in": ["PREDICTIONS/04"]
+  },
+  {
+   "match": ["u"],
+   "name": "Uniform draw",
+   "text": "A random number from 0 up to, but not including, 1.",
+   "see": "PREDICTIONS/04",
+   "in": ["PREDICTIONS/04"]
+  },
+  {
+   "match": ["k"],
+   "name": "Chosen class",
+   "text": "The first class whose cumulative probability exceeds the draw.",
+   "see": "PREDICTIONS/04",
+   "in": ["PREDICTIONS/04"]
+  },
+  {
+   "match": ["h_0"],
+   "name": "Starting state",
+   "text": "The recurrent state before START is read.",
+   "see": "PREDICTIONS/04",
+   "in": ["PREDICTIONS/04"]
+  },
+  {
+   "match": ["h_t"],
+   "name": "State at step t",
+   "text": "The recurrent state from which the logits are read.",
+   "see": "PREDICTIONS/04",
+   "in": ["PREDICTIONS/04"]
+  },
+  {
+   "match": ["h_t−1"],
+   "name": "Previous state",
+   "text": "The recurrent state one step earlier.",
+   "see": "PREDICTIONS/04",
+   "in": ["PREDICTIONS/04"]
+  },
+  {
+   "match": ["t"],
+   "name": "Step",
+   "text": "Counts the tokens read so far.",
+   "see": "PREDICTIONS/04",
+   "in": ["PREDICTIONS/04"]
+  },
+  {
+   "match": ["p"],
+   "name": "Conditional probability",
+   "text": "The chance of the second symbol, given the first.",
+   "see": "PREDICTIONS/04-2",
+   "in": ["PREDICTIONS/04-2"]
+  },
+  {
+   "match": ["A"],
+   "name": "First symbol",
+   "text": "One of the two symbols the receiver allows.",
+   "see": "PREDICTIONS/04-2",
+   "in": ["PREDICTIONS/04-2"]
+  },
+  {
+   "match": ["B"],
+   "name": "Second symbol",
+   "text": "One of the two symbols the receiver allows.",
+   "see": "PREDICTIONS/04-2",
+   "in": ["PREDICTIONS/04-2"]
+  },
+  {
+   "match": ["q"],
+   "name": "Chance of A first",
+   "text": "The probability of the first fork, now free to move.",
+   "see": "PREDICTIONS/04-2",
+   "in": ["PREDICTIONS/04-2"]
+  },
+  {
+   "match": ["i"],
+   "name": "Query position",
+   "text": "The target position that is reading.",
+   "see": "PREDICTIONS/05",
+   "in": ["PREDICTIONS/05"]
+  },
+  {
+   "match": ["N"],
+   "name": "Target length",
+   "text": "The number of rows that ask questions.",
+   "see": "PREDICTIONS/05",
+   "in": ["PREDICTIONS/05"]
+  },
+  {
+   "match": ["M"],
+   "name": "Source length",
+   "text": "The number of rows that can be read.",
+   "see": "PREDICTIONS/05",
+   "in": ["PREDICTIONS/05"]
+  },
+  {
+   "match": ["R"],
+   "name": "Target states",
+   "text": "One row per target position, after masked self-attention.",
+   "shape": "N × D",
+   "see": "PREDICTIONS/05",
+   "in": ["PREDICTIONS/05"]
+  },
+  {
+   "match": ["S"],
+   "name": "Source states",
+   "text": "One row per source position, from the encoder.",
+   "shape": "M × D",
+   "see": "PREDICTIONS/05",
+   "in": ["PREDICTIONS/05"]
+  },
+  {
+   "match": ["Q"],
+   "name": "Queries",
+   "text": "Projected target states.",
+   "shape": "N × d_k",
+   "see": "PREDICTIONS/05",
+   "in": ["PREDICTIONS/05"]
+  },
+  {
+   "match": ["K"],
+   "name": "Keys",
+   "text": "Projected source states.",
+   "shape": "M × d_k",
+   "see": "PREDICTIONS/05",
+   "in": ["PREDICTIONS/05"]
+  },
+  {
+   "match": ["V"],
+   "name": "Values",
+   "text": "Projected source states.",
+   "shape": "M × d_v",
+   "see": "PREDICTIONS/05",
+   "in": ["PREDICTIONS/05"]
+  },
+  {
+   "match": ["Y"],
+   "name": "Reads",
+   "text": "One read per target position.",
+   "shape": "N × d_v",
+   "see": "PREDICTIONS/05",
+   "in": ["PREDICTIONS/05"]
+  },
+  {
+   "match": ["W^Q"],
+   "name": "Query projection",
+   "text": "Learned matrix applied to the target states.",
+   "shape": "D × d_k",
+   "see": "PREDICTIONS/05",
+   "in": ["PREDICTIONS/05"]
+  },
+  {
+   "match": ["W^K"],
+   "name": "Key projection",
+   "text": "Learned matrix applied to the source states.",
+   "shape": "D × d_k",
+   "see": "PREDICTIONS/05",
+   "in": ["PREDICTIONS/05"]
+  },
+  {
+   "match": ["W^V"],
+   "name": "Value projection",
+   "text": "Learned matrix applied to the source states.",
+   "shape": "D × d_v",
+   "see": "PREDICTIONS/05",
+   "in": ["PREDICTIONS/05"]
+  },
+  {
+   "match": ["r"],
+   "name": "Repeat probability",
+   "text": "The chance that the transmitter sends go once more.",
+   "see": "PREDICTIONS/PRACTICE",
+   "in": ["PREDICTIONS/PRACTICE", "PREDICTIONS/SOLUTIONS"]
+  },
+  {
+   "match": ["q"],
+   "name": "Chance of X first",
+   "text": "The probability of the first symbol of the code.",
+   "see": "PREDICTIONS/PRACTICE",
+   "in": ["PREDICTIONS/PRACTICE", "PREDICTIONS/SOLUTIONS"]
+  },
+  {
+   "match": ["ϵ", "ε"],
+   "name": "Least stop probability",
+   "text": "Every reachable context stops with at least this chance.",
+   "see": "PREDICTIONS/RECALL",
+   "in": ["PREDICTIONS/RECALL"]
+  },
+  {
+   "match": ["x_0", "x_1"],
+   "name": "One input row",
+   "text": "Row 0 is START and row 1 is the first go.",
+   "shape": "1 × 4",
+   "see": "DECODER/01",
+   "in": ["DECODER/01"]
+  },
+  {
+   "match": ["x_1"],
+   "name": "Row of the first go",
+   "text": "The row before the block, which the skip keeps.",
+   "shape": "1 × 4",
+   "see": "DECODER/02",
+   "in": ["DECODER/02"]
+  },
+  {
+   "match": ["a"],
+   "name": "Normalization factor",
+   "text": "1 divided by the square root of 1.00001.",
+   "see": "DECODER/01",
+   "in": ["DECODER/01", "DECODER/02", "DECODER/RECALL"]
+  },
+  {
+   "match": ["r"],
+   "name": "Row after attention",
+   "text": "The original row plus the projected read.",
+   "shape": "1 × 4",
+   "see": "DECODER/02",
+   "in": ["DECODER/02", "DECODER/SOLUTIONS"]
+  },
+  {
+   "match": ["N"],
+   "name": "Normalization",
+   "text": "Subtracts the mean of the four features and divides by their spread.",
+   "see": "DECODER/02",
+   "in": ["DECODER/02"]
+  },
+  {
+   "match": ["N"],
+   "name": "Normalization",
+   "text": "Centers and rescales each row, with a learned gain and offset per feature.",
+   "see": "DECODER/04",
+   "in": ["DECODER/04"]
+  },
+  {
+   "match": ["u"],
+   "name": "Normalized row",
+   "text": "The input of the feed-forward network.",
+   "shape": "1 × 4",
+   "see": "DECODER/02",
+   "in": ["DECODER/02", "DECODER/SOLUTIONS"]
+  },
+  {
+   "match": ["u_1"],
+   "name": "First normalized feature",
+   "text": "The only one that the hand-set network uses.",
+   "see": "DECODER/02",
+   "in": ["DECODER/02"]
+  },
+  {
+   "match": ["h"],
+   "name": "Row after the block",
+   "text": "The row after attention plus the feed-forward update.",
+   "shape": "1 × 4",
+   "see": "DECODER/02",
+   "in": ["DECODER/02", "DECODER/SOLUTIONS"]
+  },
+  {
+   "match": ["z"],
+   "name": "Logits",
+   "text": "Unnormalized scores for go, home and STOP, in that order.",
+   "shape": "1 × 3",
+   "see": "DECODER/02",
+   "in": ["DECODER/02", "DECODER/05"]
+  },
+  {
+   "match": ["p"],
+   "name": "Next-word probabilities",
+   "text": "The softmax of the logits: go, home, STOP.",
+   "shape": "1 × 3",
+   "see": "DECODER/02",
+   "in": ["DECODER/02", "DECODER/05"]
+  },
+  {
+   "match": ["p_2"],
+   "name": "Probability of home",
+   "text": "The second of the three probabilities.",
+   "see": "DECODER/02",
+   "in": ["DECODER/02"]
+  },
+  {
+   "match": ["h_0", "h_i", "h_j"],
+   "name": "State",
+   "text": "What the writer has computed at that step. It serves as key and value.",
+   "see": "DECODER/03",
+   "in": ["DECODER/03"]
+  },
+  {
+   "match": ["i"],
+   "name": "Current step",
+   "text": "The step whose next word we predict.",
+   "see": "DECODER/03",
+   "in": ["DECODER/03", "DECODER/RECALL"]
+  },
+  {
+   "match": ["j"],
+   "name": "Earlier step",
+   "text": "Runs over all steps up to the current one.",
+   "see": "DECODER/03",
+   "in": ["DECODER/03"]
+  },
+  {
+   "match": ["s_ij"],
+   "name": "Score",
+   "text": "How well state j matches the present state.",
+   "see": "DECODER/03",
+   "in": ["DECODER/03"]
+  },
+  {
+   "match": ["s_i,0:i+1"],
+   "name": "Visible scores",
+   "text": "The scores of the present state against steps 0 through i.",
+   "see": "DECODER/03",
+   "in": ["DECODER/03"]
+  },
+  {
+   "match": ["W"],
+   "name": "Bilinear weight",
+   "text": "Learned matrix that compares two states. A single number in the example.",
+   "see": "DECODER/03",
+   "in": ["DECODER/03"]
+  },
+  {
+   "match": ["p_ij"],
+   "name": "Attention weight",
+   "text": "The share of state j in the read at step i.",
+   "see": "DECODER/03",
+   "in": ["DECODER/03"]
+  },
+  {
+   "match": ["c_i"],
+   "name": "Read",
+   "text": "The weighted mean of all states up to step i.",
+   "see": "DECODER/03",
+   "in": ["DECODER/03"]
+  },
+  {
+   "match": ["W^Q"],
+   "name": "Query projection",
+   "text": "Learned matrix that makes queries.",
+   "shape": "D × d_k",
+   "see": "DECODER/03",
+   "in": ["DECODER/03", "DECODER/04"]
+  },
+  {
+   "match": ["W^K"],
+   "name": "Key projection",
+   "text": "Learned matrix that makes keys.",
+   "shape": "D × d_k",
+   "see": "DECODER/03",
+   "in": ["DECODER/03", "DECODER/04"]
+  },
+  {
+   "match": ["W^V"],
+   "name": "Value projection",
+   "text": "Learned matrix that makes values.",
+   "shape": "D × d_v",
+   "see": "DECODER/04",
+   "in": ["DECODER/04"]
+  },
+  {
+   "match": ["X"],
+   "name": "Content rows",
+   "text": "One row per token, without its position.",
+   "shape": "N × D",
+   "see": "DECODER/04",
+   "in": ["DECODER/04"]
+  },
+  {
+   "match": ["Π"],
+   "name": "Position rows",
+   "text": "One row per position.",
+   "shape": "N × D",
+   "see": "DECODER/04",
+   "in": ["DECODER/04"]
+  },
+  {
+   "match": ["S"],
+   "name": "Content plus position",
+   "text": "The rows that make queries and keys.",
+   "shape": "N × D",
+   "see": "DECODER/04",
+   "in": ["DECODER/04"]
+  },
+  {
+   "match": ["Ω_k"],
+   "name": "Key projection, columns",
+   "text": "Prince's form of the key projection. It acts from the left.",
+   "shape": "d_k × D",
+   "see": "DECODER/04",
+   "in": ["DECODER/04"]
+  },
+  {
+   "match": ["Q"],
+   "name": "Queries",
+   "text": "One row per token, content and position mixed.",
+   "shape": "N × d_k",
+   "see": "DECODER/04",
+   "in": ["DECODER/04"]
+  },
+  {
+   "match": ["K"],
+   "name": "Keys",
+   "text": "One row per token, content and position mixed.",
+   "shape": "N × d_k",
+   "see": "DECODER/04",
+   "in": ["DECODER/04"]
+  },
+  {
+   "match": ["V"],
+   "name": "Values",
+   "text": "One row per token, made from content alone.",
+   "shape": "N × d_v",
+   "see": "DECODER/04",
+   "in": ["DECODER/04"]
+  },
+  {
+   "match": ["b^Q", "b^K", "b^V"],
+   "name": "Bias row",
+   "text": "A learned row added to every projected row.",
+   "see": "DECODER/04",
+   "in": ["DECODER/04"]
+  },
+  {
+   "match": ["w"],
+   "name": "Second weight",
+   "text": "The share of the second value in the last read.",
+   "see": "DECODER/04",
+   "in": ["DECODER/04"]
+  },
+  {
+   "match": ["c"],
+   "name": "Correct class",
+   "text": "The class of the recorded next word.",
+   "see": "DECODER/05",
+   "in": ["DECODER/05"]
+  },
+  {
+   "match": ["j"],
+   "name": "Class index",
+   "text": "Counts the possible answers.",
+   "see": "DECODER/05",
+   "in": ["DECODER/05"]
+  },
+  {
+   "match": ["z_1", "z_2", "z_3", "z_j"],
+   "name": "One logit",
+   "text": "The unnormalized score of one class.",
+   "see": "DECODER/05",
+   "in": ["DECODER/05"]
+  },
+  {
+   "match": ["z_c"],
+   "name": "Logit of the answer",
+   "text": "The unnormalized score of the correct class.",
+   "see": "DECODER/05",
+   "in": ["DECODER/05"]
+  },
+  {
+   "match": ["p_j"],
+   "name": "Probability of class j",
+   "text": "The softmax of the logits.",
+   "see": "DECODER/05",
+   "in": ["DECODER/05"]
+  },
+  {
+   "match": ["X"],
+   "name": "Block input",
+   "text": "One row per token.",
+   "shape": "N × 8",
+   "see": "DECODER/05",
+   "in": ["DECODER/05"]
+  },
+  {
+   "match": ["R"],
+   "name": "After attention",
+   "text": "The block input plus the attention output.",
+   "shape": "N × 8",
+   "see": "DECODER/05",
+   "in": ["DECODER/05"]
+  },
+  {
+   "match": ["H"],
+   "name": "Block output",
+   "text": "The rows after both branches.",
+   "shape": "N × 8",
+   "see": "DECODER/05",
+   "in": ["DECODER/05"]
+  },
+  {
+   "match": ["N_1", "N_2"],
+   "name": "Normalization",
+   "text": "One learned layer normalization before each branch.",
+   "see": "DECODER/05",
+   "in": ["DECODER/05"]
+  },
+  {
+   "match": ["U"],
+   "name": "Input weights",
+   "text": "Learned matrix from the features to the hidden units.",
+   "shape": "8 × 16",
+   "see": "DECODER/05",
+   "in": ["DECODER/05"]
+  },
+  {
+   "match": ["D_f"],
+   "name": "Output weights",
+   "text": "Learned matrix from the hidden units back to the features.",
+   "shape": "16 × 8",
+   "see": "DECODER/05",
+   "in": ["DECODER/05"]
+  },
+  {
+   "match": ["P"],
+   "name": "Prefix length",
+   "text": "The number of tokens already stored.",
+   "see": "DECODER/06",
+   "in": ["DECODER/06", "DECODER/RECALL"]
+  },
+  {
+   "match": ["C"],
+   "name": "Number of new tokens",
+   "text": "The tokens received in this call.",
+   "see": "DECODER/06",
+   "in": ["DECODER/06"]
+  },
+  {
+   "match": ["i"],
+   "name": "New row",
+   "text": "Counts the new queries from zero.",
+   "see": "DECODER/06",
+   "in": ["DECODER/06"]
+  },
+  {
+   "match": ["j"],
+   "name": "Key position",
+   "text": "Counts stored and new keys together, from zero.",
+   "see": "DECODER/06",
+   "in": ["DECODER/06"]
+  },
+  {
+   "match": ["s"],
+   "name": "Position of the edit",
+   "text": "Rows before this position keep their cache entries.",
+   "see": "DECODER/07",
+   "in": ["DECODER/07"]
+  },
+  {
+   "match": ["D"],
+   "name": "Model width",
+   "text": "The number of features in each row.",
+   "see": "DECODER/08",
+   "in": ["DECODER/08"]
+  },
+  {
+   "match": ["F"],
+   "name": "Hidden width",
+   "text": "The number of units inside the feed-forward network.",
+   "see": "DECODER/08",
+   "in": ["DECODER/08"]
+  },
+  {
+   "match": ["L"],
+   "name": "Number of blocks",
+   "text": "Each block keeps its own cache.",
+   "see": "DECODER/08",
+   "in": ["DECODER/08", "DECODER/RECALL"]
+  },
+  {
+   "match": ["B"],
+   "name": "Batch size",
+   "text": "The number of messages stored at once.",
+   "see": "DECODER/08",
+   "in": ["DECODER/08", "DECODER/RECALL"]
+  },
+  {
+   "match": ["H"],
+   "name": "Number of heads",
+   "text": "Each head keeps its own keys and values.",
+   "see": "DECODER/08",
+   "in": ["DECODER/08", "DECODER/RECALL"]
+  },
+  {
+   "match": ["T"],
+   "name": "Stored tokens",
+   "text": "The number of positions held for each message.",
+   "see": "DECODER/08",
+   "in": ["DECODER/08", "DECODER/RECALL"]
+  },
+  {
+   "match": ["d"],
+   "name": "Head width",
+   "text": "Model width divided by the number of heads.",
+   "see": "DECODER/08",
+   "in": ["DECODER/08", "DECODER/RECALL"]
+  },
+  {
+   "match": ["b"],
+   "name": "Bytes per entry",
+   "text": "Eight for the 64-bit numbers used here.",
+   "see": "DECODER/08",
+   "in": ["DECODER/08", "DECODER/RECALL"]
+  },
+  {
+   "match": ["D"],
+   "name": "Model width",
+   "text": "The number of features in each row, two per rotation rate.",
+   "see": "STABILITY/01",
+   "in": ["STABILITY/01"]
+  },
+  {
+   "match": ["j"],
+   "name": "Pair index",
+   "text": "Counts the feature pairs from zero.",
+   "see": "STABILITY/01",
+   "in": ["STABILITY/01"]
+  },
+  {
+   "match": ["θ_j"],
+   "name": "Rate of pair j",
+   "text": "The angle by which that pair turns per position, in radians.",
+   "see": "STABILITY/01",
+   "in": ["STABILITY/01"]
+  },
+  {
+   "match": ["m"],
+   "name": "Position",
+   "text": "Counts places in the message from zero.",
+   "see": "STABILITY/01",
+   "in": ["STABILITY/01", "STABILITY/02", "STABILITY/03"]
+  },
+  {
+   "match": ["X"],
+   "name": "Content rows",
+   "text": "One row per token.",
+   "shape": "16 × 8",
+   "see": "STABILITY/01",
+   "in": ["STABILITY/01"]
+  },
+  {
+   "match": ["Π"],
+   "name": "Position rows",
+   "text": "One row per position.",
+   "shape": "16 × 8",
+   "see": "STABILITY/01",
+   "in": ["STABILITY/01"]
+  },
+  {
+   "match": ["x"],
+   "name": "Word vector",
+   "text": "The same for every copy of go.",
+   "shape": "1 × 2",
+   "see": "STABILITY/02",
+   "in": ["STABILITY/02"]
+  },
+  {
+   "match": ["p_m"],
+   "name": "Position vector",
+   "text": "The address of seat m, a quarter turn per seat.",
+   "shape": "1 × 2",
+   "see": "STABILITY/02",
+   "in": ["STABILITY/02"]
+  },
+  {
+   "match": ["u_m"],
+   "name": "Word plus position",
+   "text": "The row that enters attention at seat m.",
+   "shape": "1 × 2",
+   "see": "STABILITY/02",
+   "in": ["STABILITY/02"]
+  },
+  {
+   "match": ["s_0", "s_1"],
+   "name": "Score",
+   "text": "The later word's score for the earlier (0) or later (1) key.",
+   "see": "STABILITY/02",
+   "in": ["STABILITY/02"]
+  },
+  {
+   "match": ["p_0", "p_1"],
+   "name": "Attention weight",
+   "text": "The share of the earlier (0) or later (1) key.",
+   "see": "STABILITY/02",
+   "in": ["STABILITY/02"]
+  },
+  {
+   "match": ["R"],
+   "name": "Rotation",
+   "text": "Turns a feature pair counterclockwise by the given angle.",
+   "shape": "2 × 2",
+   "see": "STABILITY/03",
+   "in": ["STABILITY/03"]
+  },
+  {
+   "match": ["θ"],
+   "name": "Rotation rate",
+   "text": "The angle turned per position.",
+   "see": "STABILITY/03",
+   "in": ["STABILITY/03"]
+  },
+  {
+   "match": ["q"],
+   "name": "Query",
+   "text": "One projected question, before its rotation.",
+   "see": "STABILITY/03",
+   "in": ["STABILITY/03", "STABILITY/07"]
+  },
+  {
+   "match": ["k"],
+   "name": "Key",
+   "text": "One projected key, before its rotation.",
+   "see": "STABILITY/03",
+   "in": ["STABILITY/03"]
+  },
+  {
+   "match": ["n"],
+   "name": "Key position",
+   "text": "Counts places in the message from zero.",
+   "see": "STABILITY/03",
+   "in": ["STABILITY/03"]
+  },
+  {
+   "match": ["L"],
+   "name": "Original length",
+   "text": "The number of positions used in training. L' is the new length.",
+   "see": "STABILITY/03",
+   "in": ["STABILITY/03", "STABILITY/RECALL"]
+  },
+  {
+   "match": ["x"],
+   "name": "Feature row",
+   "text": "The numbers that are normalized together.",
+   "shape": "1 × D",
+   "see": "STABILITY/04",
+   "in": ["STABILITY/04", "STABILITY/05"]
+  },
+  {
+   "match": ["N"],
+   "name": "Layer normalization",
+   "text": "Subtracts the row's mean and divides by its spread.",
+   "see": "STABILITY/04",
+   "in": ["STABILITY/04", "STABILITY/05"]
+  },
+  {
+   "match": ["a"],
+   "name": "Normalized size",
+   "text": "The value that 6 takes after normalization, about 1.225.",
+   "see": "STABILITY/04",
+   "in": ["STABILITY/04"]
+  },
+  {
+   "match": ["F"],
+   "name": "Branch",
+   "text": "A rule applied to one row, here a copy of one feature.",
+   "see": "STABILITY/04",
+   "in": ["STABILITY/04"]
+  },
+  {
+   "match": ["u"],
+   "name": "Branch input",
+   "text": "Any row given to the branch.",
+   "see": "STABILITY/04",
+   "in": ["STABILITY/04"]
+  },
+  {
+   "match": ["u_1"],
+   "name": "First feature",
+   "text": "The one that the branch copies into the middle.",
+   "see": "STABILITY/04",
+   "in": ["STABILITY/04"]
+  },
+  {
+   "match": ["D"],
+   "name": "Row width",
+   "text": "The number of features in the row.",
+   "see": "STABILITY/05",
+   "in": ["STABILITY/05"]
+  },
+  {
+   "match": ["μ"],
+   "name": "Row mean",
+   "text": "The average of the row's features.",
+   "see": "STABILITY/05",
+   "in": ["STABILITY/05"]
+  },
+  {
+   "match": ["v"],
+   "name": "Row variance",
+   "text": "The mean squared distance of the features from their mean.",
+   "see": "STABILITY/05",
+   "in": ["STABILITY/05"]
+  },
+  {
+   "match": ["ϵ", "ε"],
+   "name": "Stabilizer",
+   "text": "A small number, at least zero, added before the square root.",
+   "see": "STABILITY/05",
+   "in": ["STABILITY/05", "STABILITY/PRACTICE", "STABILITY/RECALL"]
+  },
+  {
+   "match": ["M"],
+   "name": "RMSNorm",
+   "text": "Divides by the root mean square and keeps the mean.",
+   "see": "STABILITY/05",
+   "in": ["STABILITY/05"]
+  },
+  {
+   "match": ["c"],
+   "name": "Scale",
+   "text": "A positive factor applied to the whole row.",
+   "see": "STABILITY/05",
+   "in": ["STABILITY/05", "STABILITY/RECALL"]
+  },
+  {
+   "match": ["M_ϵ", "M_ϵ/c2", "M_ε", "M_ε/c"],
+   "name": "RMSNorm, stabilizer shown",
+   "text": "The subscript is the stabilizer used.",
+   "see": "STABILITY/05",
+   "in": ["STABILITY/05"]
+  },
+  {
+   "match": ["N_ϵ", "N_ϵ/c2", "N_ε", "N_ε/c"],
+   "name": "Layer normalization, stabilizer shown",
+   "text": "The subscript is the stabilizer used.",
+   "see": "STABILITY/05",
+   "in": ["STABILITY/05"]
+  },
+  {
+   "match": ["X"],
+   "name": "Records",
+   "text": "One record per row, one instrument per column.",
+   "shape": "4 × 3",
+   "see": "STABILITY/06",
+   "in": ["STABILITY/06"]
+  },
+  {
+   "match": ["Z"],
+   "name": "Normalized inputs",
+   "text": "The records after row or column normalization.",
+   "shape": "4 × 3",
+   "see": "STABILITY/06",
+   "in": ["STABILITY/06"]
+  },
+  {
+   "match": ["Z_ij"],
+   "name": "One normalized input",
+   "text": "Record i, instrument j.",
+   "see": "STABILITY/06",
+   "in": ["STABILITY/06"]
+  },
+  {
+   "match": ["j"],
+   "name": "Feature index",
+   "text": "Counts the instruments.",
+   "see": "STABILITY/06",
+   "in": ["STABILITY/06"]
+  },
+  {
+   "match": ["γ_j", "γ"],
+   "name": "Gain",
+   "text": "A learned factor for one feature, shared by all records.",
+   "see": "STABILITY/06",
+   "in": ["STABILITY/06"]
+  },
+  {
+   "match": ["β_j", "β"],
+   "name": "Offset",
+   "text": "A learned constant for one feature, shared by all records.",
+   "see": "STABILITY/06",
+   "in": ["STABILITY/06"]
+  },
+  {
+   "match": ["z"],
+   "name": "Normalized column",
+   "text": "The first instrument over all four records.",
+   "shape": "4 × 1",
+   "see": "STABILITY/06",
+   "in": ["STABILITY/06"]
+  },
+  {
+   "match": ["y"],
+   "name": "Target column",
+   "text": "The original readings of the first instrument.",
+   "shape": "4 × 1",
+   "see": "STABILITY/06",
+   "in": ["STABILITY/06"]
+  },
+  {
+   "match": ["y‾"],
+   "name": "Target mean",
+   "text": "The average of the four targets.",
+   "see": "STABILITY/06",
+   "in": ["STABILITY/06"]
+  },
+  {
+   "match": ["d_k"],
+   "name": "Key width",
+   "text": "The number of features in a query or key.",
+   "see": "STABILITY/07",
+   "in": ["STABILITY/07"]
+  },
+  {
+   "match": ["k_j"],
+   "name": "Key j",
+   "text": "The key of record j.",
+   "see": "STABILITY/07",
+   "in": ["STABILITY/07"]
+  },
+  {
+   "match": ["s_j"],
+   "name": "Score j",
+   "text": "The cosine between the query and key j, times the scale.",
+   "see": "STABILITY/07",
+   "in": ["STABILITY/07"]
+  },
+  {
+   "match": ["g"],
+   "name": "Scale",
+   "text": "A positive factor that sets how sharp the attention can be.",
+   "see": "STABILITY/07",
+   "in": ["STABILITY/07", "STABILITY/08", "STABILITY/10", "STABILITY/PRACTICE", "STABILITY/SOLUTIONS", "STABILITY/CHECKS"]
+  },
+  {
+   "match": ["M"],
+   "name": "Number of visible keys",
+   "text": "The keys that share the attention of this query.",
+   "see": "STABILITY/07",
+   "in": ["STABILITY/07", "STABILITY/08", "STABILITY/CHECKS"]
+  },
+  {
+   "match": ["p_max"],
+   "name": "Largest weight",
+   "text": "The biggest share that any one key can receive.",
+   "see": "STABILITY/07",
+   "in": ["STABILITY/07"]
+  },
+  {
+   "match": ["D"],
+   "name": "Dimension",
+   "text": "The number of coordinates of each direction.",
+   "see": "STABILITY/08",
+   "in": ["STABILITY/08", "STABILITY/CHECKS"]
+  },
+  {
+   "match": ["a"],
+   "name": "First direction",
+   "text": "A unit vector, uniform on the sphere.",
+   "see": "STABILITY/08",
+   "in": ["STABILITY/08"]
+  },
+  {
+   "match": ["b"],
+   "name": "Second direction",
+   "text": "A unit vector, uniform on the sphere and independent of the first.",
+   "see": "STABILITY/08",
+   "in": ["STABILITY/08"]
+  },
+  {
+   "match": ["u_1", "u_2", "u_D", "u_i"],
+   "name": "Basis vector",
+   "text": "One of D perpendicular unit vectors. The first is a itself.",
+   "see": "STABILITY/08",
+   "in": ["STABILITY/08"]
+  },
+  {
+   "match": ["c_1", "c_D", "c_i"],
+   "name": "Coefficient",
+   "text": "The second direction's coordinate along one basis vector.",
+   "see": "STABILITY/08",
+   "in": ["STABILITY/08"]
+  },
+  {
+   "match": ["𝔼"],
+   "name": "Expectation",
+   "text": "The mean over the random directions.",
+   "see": "STABILITY/08",
+   "in": ["STABILITY/08"]
+  },
+  {
+   "match": ["t"],
+   "name": "Threshold",
+   "text": "The absolute cosine we ask about.",
+   "see": "STABILITY/08",
+   "in": ["STABILITY/08", "STABILITY/CHECKS"]
+  },
+  {
+   "match": ["t"],
+   "name": "Gate input",
+   "text": "The number that sets the multiplier.",
+   "see": "STABILITY/09",
+   "in": ["STABILITY/09", "STABILITY/PRACTICE", "STABILITY/SOLUTIONS"]
+  },
+  {
+   "match": ["v"],
+   "name": "Signal",
+   "text": "The number that the gate multiplies.",
+   "see": "STABILITY/09",
+   "in": ["STABILITY/09", "STABILITY/PRACTICE", "STABILITY/SOLUTIONS"]
+  },
+  {
+   "match": ["s"],
+   "name": "SiLU",
+   "text": "The gate's multiplier. Negative for negative inputs.",
+   "see": "STABILITY/09",
+   "in": ["STABILITY/09"]
+  },
+  {
+   "match": ["X"],
+   "name": "Input rows",
+   "text": "One row per token.",
+   "shape": "T × D",
+   "see": "STABILITY/09",
+   "in": ["STABILITY/09"]
+  },
+  {
+   "match": ["T"],
+   "name": "Number of tokens",
+   "text": "The number of rows.",
+   "see": "STABILITY/09",
+   "in": ["STABILITY/09"]
+  },
+  {
+   "match": ["D"],
+   "name": "Model width",
+   "text": "The number of features in each row.",
+   "see": "STABILITY/09",
+   "in": ["STABILITY/09"]
+  },
+  {
+   "match": ["G"],
+   "name": "Gate weights",
+   "text": "Learned matrix that makes the gate inputs.",
+   "shape": "D × F",
+   "see": "STABILITY/09",
+   "in": ["STABILITY/09"]
+  },
+  {
+   "match": ["U"],
+   "name": "Signal weights",
+   "text": "Learned matrix that makes the signals.",
+   "shape": "D × F",
+   "see": "STABILITY/09",
+   "in": ["STABILITY/09"]
+  },
+  {
+   "match": ["F"],
+   "name": "Gated hidden width",
+   "text": "The number of gated units.",
+   "see": "STABILITY/09",
+   "in": ["STABILITY/09"]
+  },
+  {
+   "match": ["W"],
+   "name": "Output weights",
+   "text": "Learned matrix from the hidden units back to the features.",
+   "shape": "F × D",
+   "see": "STABILITY/09",
+   "in": ["STABILITY/09"]
+  },
+  {
+   "match": ["Y"],
+   "name": "Branch output",
+   "text": "One row per token.",
+   "shape": "T × D",
+   "see": "STABILITY/09",
+   "in": ["STABILITY/09"]
+  },
+  {
+   "match": ["F_0"],
+   "name": "Ordinary hidden width",
+   "text": "The number of units in the branch without a gate.",
+   "see": "STABILITY/09",
+   "in": ["STABILITY/09"]
+  },
+  {
+   "match": ["y"],
+   "name": "Unit output",
+   "text": "The signal times the multiplier.",
+   "see": "STABILITY/PRACTICE",
+   "in": ["STABILITY/PRACTICE"]
+  },
+  {
+   "match": ["q"],
+   "name": "Query",
+   "text": "One question asked of the stored keys.",
+   "see": "INFERENCE/01",
+   "in": ["INFERENCE/01", "INFERENCE/04", "INFERENCE/05", "INFERENCE/07", "INFERENCE/09", "INFERENCE/10", "INFERENCE/PRACTICE", "INFERENCE/SOLUTIONS", "INFERENCE/RECALL"]
+  },
+  {
+   "match": ["y_+"],
+   "name": "First head's read",
+   "text": "The answer when the query is 1.",
+   "see": "INFERENCE/01",
+   "in": ["INFERENCE/01"]
+  },
+  {
+   "match": ["y_−"],
+   "name": "Second head's read",
+   "text": "The answer when the query is -1.",
+   "see": "INFERENCE/01",
+   "in": ["INFERENCE/01"]
+  },
+  {
+   "match": ["H"],
+   "name": "Number of query heads",
+   "text": "The heads that ask questions.",
+   "see": "INFERENCE/02",
+   "in": ["INFERENCE/02", "INFERENCE/RECALL"]
+  },
+  {
+   "match": ["G"],
+   "name": "Number of groups",
+   "text": "The number of key and value lists stored.",
+   "see": "INFERENCE/02",
+   "in": ["INFERENCE/02", "INFERENCE/05", "INFERENCE/RECALL"]
+  },
+  {
+   "match": ["s"],
+   "name": "Heads per group",
+   "text": "The number of query heads that share one list.",
+   "see": "INFERENCE/02",
+   "in": ["INFERENCE/02"]
+  },
+  {
+   "match": ["h"],
+   "name": "Head index",
+   "text": "Counts the query heads from zero.",
+   "see": "INFERENCE/02",
+   "in": ["INFERENCE/02"]
+  },
+  {
+   "match": ["g"],
+   "name": "Group index",
+   "text": "The list that head h reads, counted from zero.",
+   "see": "INFERENCE/02",
+   "in": ["INFERENCE/02"]
+  },
+  {
+   "match": ["C"],
+   "name": "New rows",
+   "text": "The number of new queries in each head.",
+   "see": "INFERENCE/02",
+   "in": ["INFERENCE/02", "INFERENCE/06", "INFERENCE/RECALL"]
+  },
+  {
+   "match": ["T"],
+   "name": "Total positions",
+   "text": "Stored and new rows together.",
+   "see": "INFERENCE/02",
+   "in": ["INFERENCE/02", "INFERENCE/06", "INFERENCE/RECALL"]
+  },
+  {
+   "match": ["Q_h"],
+   "name": "Queries of head h",
+   "text": "One row per new position.",
+   "shape": "C × d_k",
+   "see": "INFERENCE/02",
+   "in": ["INFERENCE/02"]
+  },
+  {
+   "match": ["K_g"],
+   "name": "Keys of group g",
+   "text": "One row per position.",
+   "shape": "T × d_k",
+   "see": "INFERENCE/02",
+   "in": ["INFERENCE/02"]
+  },
+  {
+   "match": ["V_g"],
+   "name": "Values of group g",
+   "text": "One row per position.",
+   "shape": "T × d_v",
+   "see": "INFERENCE/02",
+   "in": ["INFERENCE/02"]
+  },
+  {
+   "match": ["Y_h"],
+   "name": "Reads of head h",
+   "text": "One row per new position.",
+   "shape": "C × d_v",
+   "see": "INFERENCE/02",
+   "in": ["INFERENCE/02"]
+  },
+  {
+   "match": ["d_k"],
+   "name": "Query and key width",
+   "text": "The number of features in one query or key.",
+   "see": "INFERENCE/02",
+   "in": ["INFERENCE/02", "INFERENCE/04", "INFERENCE/05", "INFERENCE/PRACTICE", "INFERENCE/RECALL"]
+  },
+  {
+   "match": ["d_v"],
+   "name": "Value width",
+   "text": "The number of features in one value.",
+   "see": "INFERENCE/02",
+   "in": ["INFERENCE/02", "INFERENCE/04", "INFERENCE/05", "INFERENCE/06", "INFERENCE/10", "INFERENCE/PRACTICE", "INFERENCE/RECALL", "INFERENCE/CHECKS"]
+  },
+  {
+   "match": ["B"],
+   "name": "Batch size",
+   "text": "The number of sequences stored at once.",
+   "see": "INFERENCE/02",
+   "in": ["INFERENCE/02", "INFERENCE/RECALL"]
+  },
+  {
+   "match": ["L"],
+   "name": "Number of layers",
+   "text": "Every layer keeps its own cache.",
+   "see": "INFERENCE/02",
+   "in": ["INFERENCE/02", "INFERENCE/RECALL"]
+  },
+  {
+   "match": ["L"],
+   "name": "Number of layers",
+   "text": "Each further layer lets information travel one more window.",
+   "see": "INFERENCE/07",
+   "in": ["INFERENCE/07", "INFERENCE/CHECKS"]
+  },
+  {
+   "match": ["b"],
+   "name": "Bytes per scalar",
+   "text": "Two for 16-bit numbers, eight for 64-bit numbers.",
+   "see": "INFERENCE/02",
+   "in": ["INFERENCE/02", "INFERENCE/RECALL"]
+  },
+  {
+   "match": ["P"],
+   "name": "Saved rows",
+   "text": "The number of positions already stored.",
+   "see": "INFERENCE/03",
+   "in": ["INFERENCE/03", "INFERENCE/RECALL"]
+  },
+  {
+   "match": ["i"],
+   "name": "New query",
+   "text": "Counts the queries of the new packet from zero.",
+   "see": "INFERENCE/03",
+   "in": ["INFERENCE/03", "INFERENCE/RECALL"]
+  },
+  {
+   "match": ["j"],
+   "name": "Key position",
+   "text": "Counts stored and new keys together, from zero.",
+   "see": "INFERENCE/03",
+   "in": ["INFERENCE/03"]
+  },
+  {
+   "match": ["j"],
+   "name": "Row number",
+   "text": "Counts the records from zero.",
+   "see": "INFERENCE/04",
+   "in": ["INFERENCE/04", "INFERENCE/PRACTICE"]
+  },
+  {
+   "match": ["c_j"],
+   "name": "Latent row",
+   "text": "What is stored for record j. Key and value are both computed from it.",
+   "see": "INFERENCE/04",
+   "in": ["INFERENCE/04", "INFERENCE/05"]
+  },
+  {
+   "match": ["Z"],
+   "name": "Latent rows",
+   "text": "One stored row per record.",
+   "shape": "T × r",
+   "see": "INFERENCE/04",
+   "in": ["INFERENCE/04", "INFERENCE/RECALL"]
+  },
+  {
+   "match": ["U"],
+   "name": "Key expansion",
+   "text": "Turns a latent row into a key.",
+   "shape": "r × d_k",
+   "see": "INFERENCE/04",
+   "in": ["INFERENCE/04", "INFERENCE/05", "INFERENCE/RECALL"]
+  },
+  {
+   "match": ["W"],
+   "name": "Value expansion",
+   "text": "Turns a latent row into a value.",
+   "shape": "r × d_v",
+   "see": "INFERENCE/04",
+   "in": ["INFERENCE/04", "INFERENCE/RECALL"]
+  },
+  {
+   "match": ["K"],
+   "name": "Keys",
+   "text": "One row per record.",
+   "shape": "T × d_k",
+   "see": "INFERENCE/04",
+   "in": ["INFERENCE/04", "INFERENCE/RECALL"]
+  },
+  {
+   "match": ["V"],
+   "name": "Values",
+   "text": "One row per record.",
+   "shape": "T × d_v",
+   "see": "INFERENCE/04",
+   "in": ["INFERENCE/04", "INFERENCE/RECALL"]
+  },
+  {
+   "match": ["T"],
+   "name": "Number of records",
+   "text": "The number of stored rows.",
+   "see": "INFERENCE/04",
+   "in": ["INFERENCE/04"]
+  },
+  {
+   "match": ["r"],
+   "name": "Latent width",
+   "text": "The number of scalars stored per record.",
+   "see": "INFERENCE/04",
+   "in": ["INFERENCE/04", "INFERENCE/05", "INFERENCE/RECALL"]
+  },
+  {
+   "match": ["a"],
+   "name": "Weight row",
+   "text": "The attention weights of one query.",
+   "shape": "1 × T",
+   "see": "INFERENCE/04",
+   "in": ["INFERENCE/04", "INFERENCE/RECALL"]
+  },
+  {
+   "match": ["i"],
+   "name": "Query position",
+   "text": "The place of the query in the sequence.",
+   "see": "INFERENCE/05",
+   "in": ["INFERENCE/05"]
+  },
+  {
+   "match": ["j"],
+   "name": "Key position",
+   "text": "The place of the key in the sequence.",
+   "see": "INFERENCE/05",
+   "in": ["INFERENCE/05"]
+  },
+  {
+   "match": ["R_i", "R_j"],
+   "name": "Rotation at one position",
+   "text": "An orthogonal matrix set by the position.",
+   "see": "INFERENCE/05",
+   "in": ["INFERENCE/05"]
+  },
+  {
+   "match": ["q_h"],
+   "name": "Content query",
+   "text": "The part of head h's query that ignores position.",
+   "shape": "1 × d_k",
+   "see": "INFERENCE/05",
+   "in": ["INFERENCE/05"]
+  },
+  {
+   "match": ["u_hi"],
+   "name": "Positional query",
+   "text": "The rotated part of head h's query at position i.",
+   "shape": "1 × d_R",
+   "see": "INFERENCE/05",
+   "in": ["INFERENCE/05"]
+  },
+  {
+   "match": ["p_j"],
+   "name": "Positional key",
+   "text": "A rotated key stored beside the latent row and shared by all heads.",
+   "shape": "1 × d_R",
+   "see": "INFERENCE/05",
+   "in": ["INFERENCE/05"]
+  },
+  {
+   "match": ["d_R"],
+   "name": "Positional key width",
+   "text": "The number of rotated scalars stored per token.",
+   "see": "INFERENCE/05",
+   "in": ["INFERENCE/05", "INFERENCE/RECALL"]
+  },
+  {
+   "match": ["s_hij"],
+   "name": "Score",
+   "text": "How well head h's query at position i matches key j.",
+   "see": "INFERENCE/05",
+   "in": ["INFERENCE/05"]
+  },
+  {
+   "match": ["U_h"],
+   "name": "Key expansion of head h",
+   "text": "Turns a latent row into this head's content key.",
+   "shape": "r × d_k",
+   "see": "INFERENCE/05",
+   "in": ["INFERENCE/05"]
+  },
+  {
+   "match": ["a"],
+   "name": "Queries per tile",
+   "text": "The height of one score tile.",
+   "see": "INFERENCE/06",
+   "in": ["INFERENCE/06", "INFERENCE/CHECKS"]
+  },
+  {
+   "match": ["b"],
+   "name": "Keys per tile",
+   "text": "The width of one score tile.",
+   "see": "INFERENCE/06",
+   "in": ["INFERENCE/06", "INFERENCE/CHECKS"]
+  },
+  {
+   "match": ["i"],
+   "name": "Query position",
+   "text": "The row of the pattern, counted from zero.",
+   "see": "INFERENCE/07",
+   "in": ["INFERENCE/07"]
+  },
+  {
+   "match": ["j"],
+   "name": "Key position",
+   "text": "The column of the pattern, counted from zero.",
+   "see": "INFERENCE/07",
+   "in": ["INFERENCE/07"]
+  },
+  {
+   "match": ["w"],
+   "name": "Window width",
+   "text": "The number of keys each query may read, the current one included.",
+   "see": "INFERENCE/07",
+   "in": ["INFERENCE/07", "INFERENCE/CHECKS"]
+  },
+  {
+   "match": ["X"],
+   "name": "Patch features",
+   "text": "One row per patch, one column per channel.",
+   "shape": "P × D",
+   "see": "INFERENCE/08",
+   "in": ["INFERENCE/08"]
+  },
+  {
+   "match": ["P"],
+   "name": "Number of patches",
+   "text": "256 for a 16 by 16 array.",
+   "see": "INFERENCE/08",
+   "in": ["INFERENCE/08", "INFERENCE/CHECKS"]
+  },
+  {
+   "match": ["D"],
+   "name": "Number of channels",
+   "text": "The number of features in each patch.",
+   "see": "INFERENCE/08",
+   "in": ["INFERENCE/08", "INFERENCE/CHECKS"]
+  },
+  {
+   "match": ["g"],
+   "name": "Channels per group",
+   "text": "Only channels in the same group are mixed.",
+   "see": "INFERENCE/08",
+   "in": ["INFERENCE/08", "INFERENCE/CHECKS"]
+  },
+  {
+   "match": ["k_j"],
+   "name": "Stored key",
+   "text": "The measurements of specimen j.",
+   "see": "INFERENCE/09",
+   "in": ["INFERENCE/09"]
+  },
+  {
+   "match": ["k_j"],
+   "name": "Key j",
+   "text": "The key of record j.",
+   "see": "INFERENCE/CHECKS",
+   "in": ["INFERENCE/CHECKS"]
+  },
+  {
+   "match": ["v_j"],
+   "name": "Stored value",
+   "text": "The label of specimen j, as a one-hot row.",
+   "see": "INFERENCE/09",
+   "in": ["INFERENCE/09"]
+  },
+  {
+   "match": ["v_j"],
+   "name": "Value j",
+   "text": "The row stored with key j.",
+   "see": "INFERENCE/CHECKS",
+   "in": ["INFERENCE/CHECKS"]
+  },
+  {
+   "match": ["σ"],
+   "name": "Kernel width",
+   "text": "The distance over which a match loses its strength.",
+   "see": "INFERENCE/09",
+   "in": ["INFERENCE/09", "INFERENCE/PRACTICE", "INFERENCE/CHECKS"]
+  },
+  {
+   "match": ["w_j"],
+   "name": "Vote of specimen j",
+   "text": "Close to 1 for a near match and to 0 for a distant one.",
+   "see": "INFERENCE/09",
+   "in": ["INFERENCE/09"]
+  },
+  {
+   "match": ["y"],
+   "name": "Read",
+   "text": "The share of the vote for each class.",
+   "see": "INFERENCE/09",
+   "in": ["INFERENCE/09"]
+  },
+  {
+   "match": ["j"],
+   "name": "Specimen index",
+   "text": "Counts the stored leaves.",
+   "see": "INFERENCE/09",
+   "in": ["INFERENCE/09"]
+  },
+  {
+   "match": ["s_j"],
+   "name": "Score j",
+   "text": "The softmax of these scores gives the Gaussian weights.",
+   "see": "INFERENCE/09",
+   "in": ["INFERENCE/09"]
+  },
+  {
+   "match": ["b"],
+   "name": "Bias",
+   "text": "A constant added to every class score.",
+   "see": "INFERENCE/09",
+   "in": ["INFERENCE/09"]
+  },
+  {
+   "match": ["x"],
+   "name": "Feature input",
+   "text": "A query or key, at least zero.",
+   "see": "INFERENCE/10",
+   "in": ["INFERENCE/10"]
+  },
+  {
+   "match": ["ϕ"],
+   "name": "Feature map",
+   "text": "Turns a number into a column of scaled powers.",
+   "shape": "r × 1",
+   "see": "INFERENCE/10",
+   "in": ["INFERENCE/10", "INFERENCE/CHECKS"]
+  },
+  {
+   "match": ["j"],
+   "name": "Power",
+   "text": "Runs from 0 up to the degree.",
+   "see": "INFERENCE/10",
+   "in": ["INFERENCE/10"]
+  },
+  {
+   "match": ["m"],
+   "name": "Degree",
+   "text": "The highest power that is kept.",
+   "see": "INFERENCE/10",
+   "in": ["INFERENCE/10"]
+  },
+  {
+   "match": ["k"],
+   "name": "New key",
+   "text": "The key that arrives next.",
+   "see": "INFERENCE/10",
+   "in": ["INFERENCE/10"]
+  },
+  {
+   "match": ["v"],
+   "name": "New value",
+   "text": "The value row that arrives with it.",
+   "shape": "1 × d_v",
+   "see": "INFERENCE/10",
+   "in": ["INFERENCE/10"]
+  },
+  {
+   "match": ["S"],
+   "name": "Feature-weighted values",
+   "text": "A running sum of feature column times value row.",
+   "shape": "r × d_v",
+   "see": "INFERENCE/10",
+   "in": ["INFERENCE/10", "INFERENCE/SOLUTIONS", "INFERENCE/CHECKS"]
+  },
+  {
+   "match": ["z"],
+   "name": "Feature sum",
+   "text": "A running sum of the key features. It gives the mass.",
+   "shape": "r × 1",
+   "see": "INFERENCE/10",
+   "in": ["INFERENCE/10", "INFERENCE/SOLUTIONS", "INFERENCE/CHECKS"]
+  },
+  {
+   "match": ["y"],
+   "name": "Read",
+   "text": "The value sum divided by the mass, for one query.",
+   "shape": "1 × d_v",
+   "see": "INFERENCE/10",
+   "in": ["INFERENCE/10"]
+  },
+  {
+   "match": ["r"],
+   "name": "Number of features",
+   "text": "One more than the degree.",
+   "see": "INFERENCE/10",
+   "in": ["INFERENCE/10", "INFERENCE/CHECKS"]
+  },
+  {
+   "match": ["a"],
+   "name": "Weight of the first key",
+   "text": "Its share before the deletion.",
+   "see": "INFERENCE/SOLUTIONS",
+   "in": ["INFERENCE/SOLUTIONS"]
+  },
+  {
+   "match": ["u"],
+   "name": "Read after deletion",
+   "text": "The weighted mean of the other two values.",
+   "see": "INFERENCE/SOLUTIONS",
+   "in": ["INFERENCE/SOLUTIONS"]
+  },
+  {
+   "match": ["v_0"],
+   "name": "First value",
+   "text": "The reading that the engineer wants to delete.",
+   "see": "INFERENCE/SOLUTIONS",
+   "in": ["INFERENCE/SOLUTIONS"]
+  },
+  {
+   "match": ["h_t"],
+   "name": "Receiver state",
+   "text": "What the receiver holds after symbol t.",
+   "see": "TRANSFER/PRACTICE",
+   "in": ["TRANSFER/PRACTICE"]
+  },
+  {
+   "match": ["h_t−1"],
+   "name": "Previous state",
+   "text": "What the receiver held one symbol earlier.",
+   "see": "TRANSFER/PRACTICE",
+   "in": ["TRANSFER/PRACTICE"]
+  },
+  {
+   "match": ["u_t"],
+   "name": "Input symbol",
+   "text": "The message's symbol at step t.",
+   "see": "TRANSFER/PRACTICE",
+   "in": ["TRANSFER/PRACTICE"]
+  },
+  {
+   "match": ["u", "v"],
+   "name": "Head coefficient",
+   "text": "Any number. It scales what that head writes.",
+   "see": "TRANSFER/PRACTICE",
+   "in": ["TRANSFER/PRACTICE"]
+  },
+  {
+   "match": ["v"],
+   "name": "Head coefficient",
+   "text": "Any number. It scales what the second head writes.",
+   "see": "TRANSFER/SOLUTIONS",
+   "in": ["TRANSFER/SOLUTIONS"]
+  },
+  {
+   "match": ["ϵ", "ε"],
+   "name": "Stabilizer",
+   "text": "A small positive number added before the square root.",
+   "see": "TRANSFER/PRACTICE",
+   "in": ["TRANSFER/PRACTICE"]
+  },
+  {
+   "match": ["a"],
+   "name": "Free change",
+   "text": "Any nonzero number gives another message with the same last state.",
+   "see": "TRANSFER/SOLUTIONS",
+   "in": ["TRANSFER/SOLUTIONS"]
   }
  ],
  "terms": [
@@ -1916,14 +5331,14 @@
    "name": "Query",
    "text": "The vector a position uses to ask what it should read.",
    "see": "ATTENTION/01",
-   "in": ["ATTENTION/01", "ATTENTION/02", "ATTENTION/03", "ATTENTION/03-2", "ATTENTION/03-3", "ATTENTION/04", "ATTENTION/05", "ATTENTION/06", "ATTENTION/07", "ATTENTION/08", "ATTENTION/09", "ATTENTION/09-2", "ATTENTION/10", "ATTENTION/11", "ATTENTION/11-2", "PRACTICE/01", "SOLUTIONS/01", "RECALL/01", "RECALL/02", "RECURRENCE/06", "RECURRENCE/07", "RECURRENCE/10", "RECURRENCE/10-2", "RECURRENCE/RECALL"]
+   "in": ["ATTENTION/01", "ATTENTION/02", "ATTENTION/03", "ATTENTION/03-2", "ATTENTION/03-3", "ATTENTION/04", "ATTENTION/05", "ATTENTION/06", "ATTENTION/07", "ATTENTION/08", "ATTENTION/09", "ATTENTION/09-2", "ATTENTION/10", "ATTENTION/11", "ATTENTION/11-2", "PRACTICE/01", "SOLUTIONS/01", "RECALL/01", "RECALL/02", "RECURRENCE/06", "RECURRENCE/07", "RECURRENCE/10", "RECURRENCE/10-2", "RECURRENCE/RECALL", "BLOCKS/01", "BLOCKS/10", "BLOCKS/11", "BLOCKS/12", "BLOCKS/12-2", "BLOCKS/12-3", "BLOCKS/PRACTICE", "BLOCKS/RECALL", "POSITION/01", "POSITION/02", "POSITION/03", "DECODING/01", "DECODING/02", "DECODING/03", "DECODING/04", "DECODING/05", "DECODING/06", "PRACTICE/04", "SOLUTIONS/04", "TILES/01", "TILES/02", "TILES/04", "TILES/05", "TILES/06", "TILES/PRACTICE", "TILES/SOLUTIONS", "PREDICTIONS/03", "PREDICTIONS/04", "PREDICTIONS/05", "RECALL/05", "RECALL/07", "PREDICTIONS/RECALL", "DECODER/01", "DECODER/03", "DECODER/04", "DECODER/06", "DECODER/07", "DECODER/08", "DECODER/PRACTICE", "DECODER/SOLUTIONS", "DECODER/RECALL", "STABILITY/07", "STABILITY/08", "STABILITY/PRACTICE", "STABILITY/SOLUTIONS", "STABILITY/CHECKS", "INFERENCE/01", "INFERENCE/02", "INFERENCE/03", "INFERENCE/04", "INFERENCE/05", "INFERENCE/06", "INFERENCE/07", "INFERENCE/08", "INFERENCE/09", "INFERENCE/PRACTICE", "INFERENCE/SOLUTIONS", "TRANSFER/PRACTICE", "TRANSFER/SOLUTIONS", "INFERENCE/RECALL", "INFERENCE/CHECKS"]
   },
   {
    "match": ["key", "keys"],
    "name": "Key",
    "text": "The vector that decides how well its record matches a query.",
    "see": "ATTENTION/01",
-   "in": ["ATTENTION/01", "ATTENTION/02", "ATTENTION/03", "ATTENTION/03-2", "ATTENTION/03-3", "ATTENTION/04", "ATTENTION/05", "ATTENTION/06", "ATTENTION/07", "ATTENTION/08", "ATTENTION/09", "ATTENTION/09-2", "ATTENTION/10", "ATTENTION/11", "ATTENTION/11-2", "PRACTICE/01", "SOLUTIONS/01", "RECALL/01", "RECALL/02", "RECURRENCE/05", "RECURRENCE/06", "RECURRENCE/07", "RECURRENCE/10", "RECURRENCE/10-2", "RECURRENCE/PRACTICE", "RECURRENCE/RECALL"]
+   "in": ["ATTENTION/01", "ATTENTION/02", "ATTENTION/03", "ATTENTION/03-2", "ATTENTION/03-3", "ATTENTION/04", "ATTENTION/05", "ATTENTION/06", "ATTENTION/07", "ATTENTION/08", "ATTENTION/09", "ATTENTION/09-2", "ATTENTION/10", "ATTENTION/11", "ATTENTION/11-2", "PRACTICE/01", "SOLUTIONS/01", "RECALL/01", "RECALL/02", "RECURRENCE/05", "RECURRENCE/06", "RECURRENCE/07", "RECURRENCE/10", "RECURRENCE/10-2", "RECURRENCE/PRACTICE", "RECURRENCE/RECALL", "BLOCKS/01", "BLOCKS/10", "BLOCKS/11", "BLOCKS/12", "BLOCKS/12-2", "BLOCKS/12-3", "BLOCKS/PRACTICE", "BLOCKS/RECALL", "POSITION/02", "POSITION/03", "DECODING/01", "DECODING/02", "DECODING/03", "DECODING/04", "DECODING/05", "DECODING/06", "PRACTICE/04", "SOLUTIONS/04", "TILES/01", "TILES/02", "TILES/03", "TILES/04", "TILES/05", "TILES/06", "TILES/PRACTICE", "TILES/SOLUTIONS", "PREDICTIONS/03", "PREDICTIONS/04", "PREDICTIONS/05", "RECALL/05", "RECALL/07", "PREDICTIONS/RECALL", "DECODER/01", "DECODER/03", "DECODER/04", "DECODER/06", "DECODER/07", "DECODER/08", "DECODER/PRACTICE", "DECODER/SOLUTIONS", "DECODER/RECALL", "STABILITY/02", "STABILITY/07", "STABILITY/08", "STABILITY/PRACTICE", "STABILITY/SOLUTIONS", "STABILITY/RECALL", "STABILITY/CHECKS", "INFERENCE/01", "INFERENCE/02", "INFERENCE/03", "INFERENCE/04", "INFERENCE/05", "INFERENCE/06", "INFERENCE/07", "INFERENCE/08", "INFERENCE/09", "INFERENCE/10", "INFERENCE/PRACTICE", "INFERENCE/SOLUTIONS", "TRANSFER/PRACTICE", "INFERENCE/RECALL", "INFERENCE/CHECKS"]
   },
   {
    "match": ["value", "values"],
@@ -1937,35 +5352,35 @@
    "name": "Softmax",
    "text": "Exponentiate the scores, then divide by their sum over the visible keys.",
    "see": "ATTENTION/02",
-   "in": ["ATTENTION/01", "ATTENTION/02", "ATTENTION/03", "ATTENTION/03-2", "ATTENTION/03-3", "ATTENTION/04", "ATTENTION/05", "ATTENTION/06", "ATTENTION/07", "ATTENTION/08", "ATTENTION/09", "ATTENTION/09-2", "ATTENTION/10", "ATTENTION/11", "ATTENTION/11-2", "PRACTICE/01", "SOLUTIONS/01", "RECALL/01", "RECALL/02", "RECURRENCE/04", "RECURRENCE/06", "RECURRENCE/RECALL"]
+   "in": ["ATTENTION/01", "ATTENTION/02", "ATTENTION/03", "ATTENTION/03-2", "ATTENTION/03-3", "ATTENTION/04", "ATTENTION/05", "ATTENTION/06", "ATTENTION/07", "ATTENTION/08", "ATTENTION/09", "ATTENTION/09-2", "ATTENTION/10", "ATTENTION/11", "ATTENTION/11-2", "PRACTICE/01", "SOLUTIONS/01", "RECALL/01", "RECALL/02", "RECURRENCE/04", "RECURRENCE/06", "RECURRENCE/RECALL", "TILES/05", "TILES/06", "PREDICTIONS/03-3", "RECALL/07", "DECODER/02", "DECODER/06", "DECODER/07", "DECODER/08", "DECODER/PRACTICE", "DECODER/SOLUTIONS", "STABILITY/07", "STABILITY/RECALL", "INFERENCE/05", "INFERENCE/06", "INFERENCE/08", "INFERENCE/09", "INFERENCE/CHECKS"]
   },
   {
    "match": ["cross-attention"],
    "name": "Cross-attention",
    "text": "Queries come from one sequence, keys and values from another.",
    "see": "ATTENTION/01",
-   "in": ["ATTENTION/01", "ATTENTION/02", "ATTENTION/03", "ATTENTION/03-2", "ATTENTION/03-3", "ATTENTION/04", "ATTENTION/05", "ATTENTION/06", "ATTENTION/07", "ATTENTION/08", "ATTENTION/09", "ATTENTION/09-2", "ATTENTION/10", "ATTENTION/11", "ATTENTION/11-2", "PRACTICE/01", "SOLUTIONS/01", "RECALL/01", "RECALL/02", "RECURRENCE/06"]
+   "in": ["ATTENTION/01", "ATTENTION/02", "ATTENTION/03", "ATTENTION/03-2", "ATTENTION/03-3", "ATTENTION/04", "ATTENTION/05", "ATTENTION/06", "ATTENTION/07", "ATTENTION/08", "ATTENTION/09", "ATTENTION/09-2", "ATTENTION/10", "ATTENTION/11", "ATTENTION/11-2", "PRACTICE/01", "SOLUTIONS/01", "RECALL/01", "RECALL/02", "RECURRENCE/06", "PREDICTIONS/05", "PREDICTIONS/05-2", "PREDICTIONS/RECALL"]
   },
   {
    "match": ["self-attention"],
    "name": "Self-attention",
    "text": "One sequence supplies the queries, keys and values.",
    "see": "ATTENTION/01",
-   "in": ["ATTENTION/01", "ATTENTION/02", "ATTENTION/03", "ATTENTION/03-2", "ATTENTION/03-3", "ATTENTION/04", "ATTENTION/05", "ATTENTION/06", "ATTENTION/07", "ATTENTION/08", "ATTENTION/09", "ATTENTION/09-2", "ATTENTION/10", "ATTENTION/11", "ATTENTION/11-2", "PRACTICE/01", "SOLUTIONS/01", "RECALL/01", "RECALL/02"]
+   "in": ["ATTENTION/01", "ATTENTION/02", "ATTENTION/03", "ATTENTION/03-2", "ATTENTION/03-3", "ATTENTION/04", "ATTENTION/05", "ATTENTION/06", "ATTENTION/07", "ATTENTION/08", "ATTENTION/09", "ATTENTION/09-2", "ATTENTION/10", "ATTENTION/11", "ATTENTION/11-2", "PRACTICE/01", "SOLUTIONS/01", "RECALL/01", "RECALL/02", "PREDICTIONS/05", "PREDICTIONS/RECALL"]
   },
   {
    "match": ["causal mask"],
    "name": "Causal mask",
    "text": "Lets query i read only keys at positions up to i.",
    "see": "ATTENTION/05",
-   "in": ["ATTENTION/01", "ATTENTION/02", "ATTENTION/03", "ATTENTION/03-2", "ATTENTION/03-3", "ATTENTION/04", "ATTENTION/05", "ATTENTION/06", "ATTENTION/07", "ATTENTION/08", "ATTENTION/09", "ATTENTION/09-2", "ATTENTION/10", "ATTENTION/11", "ATTENTION/11-2", "PRACTICE/01", "SOLUTIONS/01", "RECALL/01", "RECALL/02"]
+   "in": ["ATTENTION/01", "ATTENTION/02", "ATTENTION/03", "ATTENTION/03-2", "ATTENTION/03-3", "ATTENTION/04", "ATTENTION/05", "ATTENTION/06", "ATTENTION/07", "ATTENTION/08", "ATTENTION/09", "ATTENTION/09-2", "ATTENTION/10", "ATTENTION/11", "ATTENTION/11-2", "PRACTICE/01", "SOLUTIONS/01", "RECALL/01", "RECALL/02", "POSITION/03", "DECODING/01", "PRACTICE/04", "PREDICTIONS/03", "PREDICTIONS/PRACTICE", "PREDICTIONS/SOLUTIONS"]
   },
   {
    "match": ["mask"],
    "name": "Mask",
    "text": "Says which keys each query may read. True means visible.",
    "see": "ATTENTION/03-3",
-   "in": ["ATTENTION/01", "ATTENTION/02", "ATTENTION/03", "ATTENTION/03-2", "ATTENTION/03-3", "ATTENTION/04", "ATTENTION/05", "ATTENTION/06", "ATTENTION/07", "ATTENTION/08", "ATTENTION/09", "ATTENTION/09-2", "ATTENTION/10", "ATTENTION/11", "ATTENTION/11-2", "PRACTICE/01", "SOLUTIONS/01", "RECALL/01", "RECALL/02", "RECURRENCE/06"]
+   "in": ["ATTENTION/01", "ATTENTION/02", "ATTENTION/03", "ATTENTION/03-2", "ATTENTION/03-3", "ATTENTION/04", "ATTENTION/05", "ATTENTION/06", "ATTENTION/07", "ATTENTION/08", "ATTENTION/09", "ATTENTION/09-2", "ATTENTION/10", "ATTENTION/11", "ATTENTION/11-2", "PRACTICE/01", "SOLUTIONS/01", "RECALL/01", "RECALL/02", "RECURRENCE/06", "BLOCKS/01", "BLOCKS/10", "POSITION/03", "DECODING/01", "DECODING/02", "DECODING/05", "PRACTICE/04", "SOLUTIONS/04", "TILES/04", "TILES/05", "TILES/PRACTICE", "TILES/SOLUTIONS", "PREDICTIONS/03", "PREDICTIONS/05", "PREDICTIONS/05-2", "PREDICTIONS/PRACTICE", "PREDICTIONS/SOLUTIONS", "RECALL/05", "RECALL/07", "DECODER/06", "DECODER/PRACTICE", "DECODER/SOLUTIONS", "STABILITY/07", "INFERENCE/03", "INFERENCE/06", "INFERENCE/07", "TRANSFER/PRACTICE", "TRANSFER/SOLUTIONS", "INFERENCE/CHECKS"]
   },
   {
    "match": ["equivariance", "equivariant"],
@@ -2000,14 +5415,14 @@
    "name": "Jacobian",
    "text": "The matrix of slopes, one for each output and input pair.",
    "see": "ATTENTION/09",
-   "in": ["ATTENTION/01", "ATTENTION/02", "ATTENTION/03", "ATTENTION/03-2", "ATTENTION/03-3", "ATTENTION/04", "ATTENTION/05", "ATTENTION/06", "ATTENTION/07", "ATTENTION/08", "ATTENTION/09", "ATTENTION/09-2", "ATTENTION/10", "ATTENTION/11", "ATTENTION/11-2", "PRACTICE/01", "SOLUTIONS/01", "RECALL/01", "RECALL/02", "RECURRENCE/08-2"]
+   "in": ["ATTENTION/01", "ATTENTION/02", "ATTENTION/03", "ATTENTION/03-2", "ATTENTION/03-3", "ATTENTION/04", "ATTENTION/05", "ATTENTION/06", "ATTENTION/07", "ATTENTION/08", "ATTENTION/09", "ATTENTION/09-2", "ATTENTION/10", "ATTENTION/11", "ATTENTION/11-2", "PRACTICE/01", "SOLUTIONS/01", "RECALL/01", "RECALL/02", "RECURRENCE/08-2", "BLOCKS/07", "BLOCKS/09", "BLOCKS/PRACTICE"]
   },
   {
    "match": ["covariance", "covariances"],
    "name": "Covariance",
    "text": "Shows how much each pair of centered coordinates varies together.",
    "see": "ATTENTION/08",
-   "in": ["ATTENTION/01", "ATTENTION/02", "ATTENTION/03", "ATTENTION/03-2", "ATTENTION/03-3", "ATTENTION/04", "ATTENTION/05", "ATTENTION/06", "ATTENTION/07", "ATTENTION/08", "ATTENTION/09", "ATTENTION/09-2", "ATTENTION/10", "ATTENTION/11", "ATTENTION/11-2", "PRACTICE/01", "SOLUTIONS/01", "RECALL/01", "RECALL/02"]
+   "in": ["ATTENTION/01", "ATTENTION/02", "ATTENTION/03", "ATTENTION/03-2", "ATTENTION/03-3", "ATTENTION/04", "ATTENTION/05", "ATTENTION/06", "ATTENTION/07", "ATTENTION/08", "ATTENTION/09", "ATTENTION/09-2", "ATTENTION/10", "ATTENTION/11", "ATTENTION/11-2", "PRACTICE/01", "SOLUTIONS/01", "RECALL/01", "RECALL/02", "INFERENCE/SOLUTIONS"]
   },
   {
    "match": ["trace"],
@@ -2028,7 +5443,7 @@
    "name": "Lipschitz",
    "text": "A change in the input changes the output by at most a fixed multiple.",
    "see": "ATTENTION/11",
-   "in": ["ATTENTION/01", "ATTENTION/02", "ATTENTION/03", "ATTENTION/03-2", "ATTENTION/03-3", "ATTENTION/04", "ATTENTION/05", "ATTENTION/06", "ATTENTION/07", "ATTENTION/08", "ATTENTION/09", "ATTENTION/09-2", "ATTENTION/10", "ATTENTION/11", "ATTENTION/11-2", "PRACTICE/01", "SOLUTIONS/01", "RECALL/01", "RECALL/02"]
+   "in": ["ATTENTION/01", "ATTENTION/02", "ATTENTION/03", "ATTENTION/03-2", "ATTENTION/03-3", "ATTENTION/04", "ATTENTION/05", "ATTENTION/06", "ATTENTION/07", "ATTENTION/08", "ATTENTION/09", "ATTENTION/09-2", "ATTENTION/10", "ATTENTION/11", "ATTENTION/11-2", "PRACTICE/01", "SOLUTIONS/01", "RECALL/01", "RECALL/02", "RECALL/06"]
   },
   {
    "match": ["recurrent neural network"],
@@ -2077,7 +5492,7 @@
    "name": "Affine map",
    "text": "A matrix product plus a bias.",
    "see": "RECURRENCE/03",
-   "in": ["RECURRENCE/03"]
+   "in": ["RECURRENCE/03", "BLOCKS/10", "BLOCKS/11"]
   },
   {
    "match": ["candidate"],
@@ -2119,21 +5534,21 @@
    "name": "Encoder",
    "text": "The network that reads the source.",
    "see": "RECURRENCE/04",
-   "in": ["RECURRENCE/04", "RECURRENCE/06", "RECURRENCE/07"]
+   "in": ["RECURRENCE/04", "RECURRENCE/06", "RECURRENCE/07", "PRACTICE/04", "PREDICTIONS/05", "PREDICTIONS/05-2"]
   },
   {
    "match": ["decoder"],
    "name": "Decoder",
    "text": "The network that writes the output, one symbol at a time.",
    "see": "RECURRENCE/04",
-   "in": ["RECURRENCE/04", "RECURRENCE/05", "RECURRENCE/06", "RECURRENCE/10", "RECURRENCE/PRACTICE", "RECURRENCE/SOLUTIONS", "RECURRENCE/RECALL"]
+   "in": ["RECURRENCE/04", "RECURRENCE/05", "RECURRENCE/06", "RECURRENCE/10", "RECURRENCE/PRACTICE", "RECURRENCE/SOLUTIONS", "RECURRENCE/RECALL", "DECODING/01", "DECODING/03", "PRACTICE/04", "PREDICTIONS/03-3", "PREDICTIONS/04", "PREDICTIONS/05", "PREDICTIONS/05-2", "PREDICTIONS/PRACTICE", "DECODER/04", "DECODER/05", "DECODER/PRACTICE", "STABILITY/03", "STABILITY/10", "STABILITY/PRACTICE", "INFERENCE/01", "INFERENCE/02", "INFERENCE/03", "INFERENCE/PRACTICE", "INFERENCE/SOLUTIONS", "INFERENCE/RECALL"]
   },
   {
    "match": ["teacher forcing"],
    "name": "Teacher forcing",
    "text": "Training with the recorded previous symbol instead of the model's own.",
    "see": "RECURRENCE/04",
-   "in": ["RECURRENCE/04", "RECURRENCE/RECALL"]
+   "in": ["RECURRENCE/04", "RECURRENCE/RECALL", "PREDICTIONS/03"]
   },
   {
    "match": ["priors"],
@@ -2161,7 +5576,7 @@
    "name": "Outer product",
    "text": "A column times a row. It has one entry for every pair.",
    "see": "RECURRENCE/08",
-   "in": ["RECURRENCE/08"]
+   "in": ["RECURRENCE/08", "BLOCKS/03"]
   },
   {
    "match": ["preactivation"],
@@ -2182,7 +5597,7 @@
    "name": "Eigenvalues",
    "text": "Factors by which a matrix scales the directions it leaves unturned.",
    "see": "RECURRENCE/08-2",
-   "in": ["RECURRENCE/08-2"]
+   "in": ["RECURRENCE/08-2", "BLOCKS/PRACTICE", "BLOCKS/SOLUTIONS"]
   },
   {
    "match": ["bilinear score"],
@@ -2197,6 +5612,440 @@
    "text": "Treats a state as a constant, so no gradient passes back through it.",
    "see": "RECURRENCE/02",
    "in": ["RECURRENCE/RECALL"]
+  },
+  {
+   "match": ["head", "heads"],
+   "name": "Head",
+   "text": "One attention step with its own queries, keys and values.",
+   "see": "BLOCKS/01",
+   "in": ["BLOCKS/01", "BLOCKS/02", "BLOCKS/03", "BLOCKS/06", "BLOCKS/08", "BLOCKS/08-2", "BLOCKS/10", "BLOCKS/11", "BLOCKS/12", "BLOCKS/12-2", "BLOCKS/12-3", "BLOCKS/PRACTICE", "BLOCKS/SOLUTIONS", "BLOCKS/RECALL", "POSITION/01", "POSITION/02", "DECODING/02", "PREDICTIONS/03", "PREDICTIONS/03-3", "DECODER/01", "DECODER/02", "DECODER/03", "DECODER/04", "DECODER/05", "DECODER/PRACTICE", "DECODER/SOLUTIONS", "DECODER/RECALL", "STABILITY/03", "STABILITY/07", "TRANSFER/PRACTICE", "TRANSFER/SOLUTIONS"]
+  },
+  {
+   "match": ["residual", "residual sum", "residual sums", "residual stream"],
+   "name": "Residual stream",
+   "text": "The running state of each token. Every branch adds its update to it.",
+   "see": "BLOCKS/04",
+   "in": ["BLOCKS/04", "BLOCKS/05", "BLOCKS/06", "BLOCKS/07", "BLOCKS/08", "BLOCKS/08-2", "BLOCKS/12", "BLOCKS/PRACTICE", "BLOCKS/SOLUTIONS", "BLOCKS/RECALL", "DECODING/01", "DECODING/05", "RECALL/06", "DECODER/02", "DECODER/SOLUTIONS", "STABILITY/04", "TRANSFER/PRACTICE", "TRANSFER/SOLUTIONS"]
+  },
+  {
+   "match": ["skip path", "skip"],
+   "name": "Skip path",
+   "text": "Carries the state past a branch unchanged, so the branch only adds to it.",
+   "see": "BLOCKS/07",
+   "in": ["BLOCKS/07", "BLOCKS/12", "BLOCKS/12-2", "BLOCKS/RECALL"]
+  },
+  {
+   "match": ["layer normalization"],
+   "name": "Layer normalization",
+   "text": "Centers and rescales each token on its own.",
+   "see": "BLOCKS/04",
+   "in": ["BLOCKS/08-2", "STABILITY/04", "STABILITY/05", "STABILITY/06", "STABILITY/10", "STABILITY/PRACTICE", "STABILITY/RECALL", "STABILITY/CHECKS", "TRANSFER/PRACTICE"]
+  },
+  {
+   "match": ["feed-forward network", "feed-forward"],
+   "name": "Feed-forward network",
+   "text": "A small network that treats each token separately.",
+   "see": "BLOCKS/05",
+   "in": ["BLOCKS/08", "BLOCKS/12", "BLOCKS/12-3", "DECODING/01", "DECODER/07", "DECODER/08", "DECODER/PRACTICE", "STABILITY/10"]
+  },
+  {
+   "match": ["post-ln"],
+   "name": "Post-LN",
+   "text": "Normalizes after each residual addition.",
+   "see": "BLOCKS/05",
+   "in": ["BLOCKS/05", "BLOCKS/06", "BLOCKS/07", "BLOCKS/08", "BLOCKS/12", "BLOCKS/RECALL", "RECALL/06", "STABILITY/04", "STABILITY/RECALL"]
+  },
+  {
+   "match": ["pre-ln"],
+   "name": "Pre-LN",
+   "text": "Normalizes the input of each branch and leaves the residual stream alone.",
+   "see": "BLOCKS/06",
+   "in": ["BLOCKS/06", "BLOCKS/07", "BLOCKS/08-2", "BLOCKS/PRACTICE", "BLOCKS/SOLUTIONS", "BLOCKS/RECALL", "RECALL/06", "STABILITY/04", "STABILITY/RECALL"]
+  },
+  {
+   "match": ["rectifier", "relu"],
+   "name": "Rectifier",
+   "text": "Keeps positive numbers and replaces negative ones by zero.",
+   "see": "BLOCKS/05",
+   "in": ["BLOCKS/05", "BLOCKS/12"]
+  },
+  {
+   "match": ["rank"],
+   "name": "Rank",
+   "text": "The number of independent directions that a matrix can produce.",
+   "see": "BLOCKS/03",
+   "in": ["BLOCKS/03", "BLOCKS/RECALL"]
+  },
+  {
+   "match": ["singular values"],
+   "name": "Singular values",
+   "text": "The factors by which a matrix stretches its principal directions.",
+   "see": "BLOCKS/07",
+   "in": ["BLOCKS/07"]
+  },
+  {
+   "match": ["held-out examples"],
+   "name": "Held-out examples",
+   "text": "Data kept out of training and used only to judge the model.",
+   "see": "BLOCKS/03",
+   "in": ["BLOCKS/03"]
+  },
+  {
+   "match": ["dropout"],
+   "name": "Dropout",
+   "text": "Randomly removes entries during training only.",
+   "see": "BLOCKS/01",
+   "in": ["BLOCKS/01", "BLOCKS/11", "TILES/05"]
+  },
+  {
+   "match": ["ablate"],
+   "name": "Ablate",
+   "text": "Remove one part and measure what changes.",
+   "see": "BLOCKS/08-2",
+   "in": ["BLOCKS/08-2"]
+  },
+  {
+   "match": ["word pieces"],
+   "name": "Word pieces",
+   "text": "Word fragments, single letters or whole words. Each has a row in the table.",
+   "see": "BLOCKS/12-3",
+   "in": ["BLOCKS/12-3"]
+  },
+  {
+   "match": ["untied", "untying"],
+   "name": "Untied",
+   "text": "Uses a separate table instead of sharing the input one.",
+   "see": "BLOCKS/12-3",
+   "in": ["BLOCKS/12-3", "BLOCKS/PRACTICE", "BLOCKS/SOLUTIONS"]
+  },
+  {
+   "match": ["linear operator", "linear map"],
+   "name": "Linear map",
+   "text": "Doubling its input doubles its output, and sums pass through.",
+   "see": "BLOCKS/10",
+   "in": ["BLOCKS/10", "BLOCKS/12-2"]
+  },
+  {
+   "match": ["rotary position embedding", "rope"],
+   "name": "RoPE",
+   "text": "Rotary position embedding. Rotates queries and keys by angles set by their positions.",
+   "see": "POSITION/02",
+   "in": ["POSITION/02"]
+  },
+  {
+   "match": ["kv cache", "cache", "cached"],
+   "name": "Cache",
+   "text": "Keys and values kept from earlier tokens, so they need not be computed again.",
+   "see": "DECODING/01",
+   "in": ["DECODING/01", "DECODING/02", "DECODING/05", "DECODING/06", "PRACTICE/04", "SOLUTIONS/04", "PREDICTIONS/04", "DECODER/07", "DECODER/08", "DECODER/PRACTICE", "STABILITY/PRACTICE", "INFERENCE/03", "INFERENCE/06", "INFERENCE/PRACTICE", "INFERENCE/SOLUTIONS", "INFERENCE/RECALL", "INFERENCE/CHECKS"]
+  },
+  {
+   "match": ["prefix", "prefixes"],
+   "name": "Prefix",
+   "text": "The tokens that come before the current one.",
+   "see": "DECODING/01",
+   "in": ["POSITION/02", "DECODING/01", "DECODING/02", "DECODING/05", "DECODING/06", "SOLUTIONS/04", "TILES/06", "TILES/PRACTICE", "PREDICTIONS/03-2", "PREDICTIONS/03-3", "PREDICTIONS/04", "PREDICTIONS/04-2", "PREDICTIONS/PRACTICE", "RECALL/05", "PREDICTIONS/RECALL", "DECODER/05", "DECODER/08", "DECODER/PRACTICE", "DECODER/SOLUTIONS", "DECODER/RECALL", "INFERENCE/03", "INFERENCE/07", "INFERENCE/10", "TRANSFER/PRACTICE", "INFERENCE/RECALL"]
+  },
+  {
+   "match": ["padding"],
+   "name": "Padding",
+   "text": "Filler that makes sequences equally long. It must stay hidden.",
+   "see": "DECODING/02",
+   "in": ["DECODING/02", "TILES/PRACTICE", "PREDICTIONS/01", "PREDICTIONS/03-2", "PREDICTIONS/05", "PREDICTIONS/RECALL", "DECODER/08", "TRANSFER/PRACTICE", "TRANSFER/SOLUTIONS"]
+  },
+  {
+   "match": ["multi-query attention"],
+   "name": "Multi-query attention",
+   "text": "All query heads share one key head and one value head.",
+   "see": "DECODING/03",
+   "in": ["DECODING/03", "INFERENCE/02"]
+  },
+  {
+   "match": ["grouped-query attention", "grouped attention"],
+   "name": "Grouped-query attention",
+   "text": "Each group of query heads shares one key head and one value head.",
+   "see": "DECODING/03",
+   "in": ["DECODING/03", "PRACTICE/04", "INFERENCE/02"]
+  },
+  {
+   "match": ["payload"],
+   "name": "Payload",
+   "text": "The bytes of the stored numbers alone, without overhead.",
+   "see": "DECODING/03",
+   "in": ["DECODING/03", "DECODING/06", "SOLUTIONS/04", "RECALL/05", "DECODER/08", "DECODER/PRACTICE", "DECODER/SOLUTIONS", "DECODER/RECALL", "INFERENCE/02", "INFERENCE/PRACTICE", "INFERENCE/RECALL"]
+  },
+  {
+   "match": ["preallocation", "preallocated"],
+   "name": "Preallocation",
+   "text": "Reserves memory for every position before generation starts.",
+   "see": "DECODING/06",
+   "in": ["DECODING/02", "DECODER/08"]
+  },
+  {
+   "match": ["upstream derivative", "upstream gradient", "upstream gradients"],
+   "name": "Upstream gradient",
+   "text": "How the loss changes with an operation's output.",
+   "see": "DECODING/05",
+   "in": ["DECODING/05", "TILES/05", "TILES/PRACTICE", "RECALL/07"]
+  },
+  {
+   "match": ["tile", "tiles"],
+   "name": "Tile",
+   "text": "A small rectangle of scores, computed and then discarded.",
+   "see": "TILES/03",
+   "in": ["TILES/02", "TILES/03", "TILES/04", "TILES/05", "TILES/06", "TILES/PRACTICE", "TILES/SOLUTIONS", "RECALL/07", "INFERENCE/06", "INFERENCE/PRACTICE", "INFERENCE/CHECKS"]
+  },
+  {
+   "match": ["flashattention"],
+   "name": "FlashAttention",
+   "text": "Exact attention computed in tiles that fit in fast memory.",
+   "see": "TILES/04",
+   "in": ["TILES/04"]
+  },
+  {
+   "match": ["kernel"],
+   "name": "Kernel",
+   "text": "A function that scores how similar a query and a key are.",
+   "see": "TILES/06",
+   "in": ["TILES/06", "RECALL/07", "INFERENCE/09", "INFERENCE/CHECKS"]
+  },
+  {
+   "match": ["one-hot"],
+   "name": "One-hot",
+   "text": "A vector with a single one and zeros elsewhere.",
+   "see": "PREDICTIONS/01",
+   "in": ["PREDICTIONS/01", "PREDICTIONS/03-2", "PREDICTIONS/RECALL", "DECODER/RECALL", "INFERENCE/09"]
+  },
+  {
+   "match": ["embedding", "embeddings"],
+   "name": "Embedding",
+   "text": "A learned vector for each token.",
+   "see": "PREDICTIONS/01",
+   "in": ["DECODING/01", "PREDICTIONS/05", "PREDICTIONS/05-2", "PREDICTIONS/PRACTICE", "PREDICTIONS/RECALL", "DECODER/07"]
+  },
+  {
+   "match": ["log likelihood"],
+   "name": "Log likelihood",
+   "text": "The logarithm of the probability that the model gives the data.",
+   "see": "PREDICTIONS/02",
+   "in": ["PREDICTIONS/02"]
+  },
+  {
+   "match": ["bigram"],
+   "name": "Bigram",
+   "text": "A model that predicts the next word from the last one only.",
+   "see": "PREDICTIONS/02",
+   "in": ["PREDICTIONS/02", "PREDICTIONS/02-2", "PREDICTIONS/03-3", "PREDICTIONS/04", "PREDICTIONS/PRACTICE", "PREDICTIONS/RECALL"]
+  },
+  {
+   "match": ["marginal"],
+   "name": "Marginal",
+   "text": "A total over the possibilities that are not of interest.",
+   "see": "PREDICTIONS/02-2",
+   "in": ["PREDICTIONS/02-2", "PREDICTIONS/04-2"]
+  },
+  {
+   "match": ["logits", "logit"],
+   "name": "Logits",
+   "text": "Unnormalized scores. Softmax turns them into probabilities.",
+   "see": "PREDICTIONS/03",
+   "in": ["PREDICTIONS/03", "PREDICTIONS/03-2", "PREDICTIONS/03-3", "PREDICTIONS/04", "PREDICTIONS/05-2", "PREDICTIONS/PRACTICE", "PREDICTIONS/SOLUTIONS", "DECODER/02", "DECODER/03", "DECODER/05", "DECODER/06", "DECODER/07", "DECODER/PRACTICE", "DECODER/SOLUTIONS", "DECODER/RECALL", "STABILITY/10", "INFERENCE/03", "INFERENCE/RECALL"]
+  },
+  {
+   "match": ["cross-entropy"],
+   "name": "Cross-entropy",
+   "text": "The negative log of the probability given to the right answer.",
+   "see": "PREDICTIONS/03-2",
+   "in": ["PREDICTIONS/03-2"]
+  },
+  {
+   "match": ["perplexity"],
+   "name": "Perplexity",
+   "text": "The exponential of the mean loss. A uniform guess among n words scores n.",
+   "see": "PREDICTIONS/03-2",
+   "in": ["PREDICTIONS/03-2", "PREDICTIONS/RECALL"]
+  },
+  {
+   "match": ["nats", "nat"],
+   "name": "Nat",
+   "text": "The unit of a loss measured with natural logarithms. One bit is 0.693 nats.",
+   "see": "PREDICTIONS/03-2",
+   "in": ["PREDICTIONS/03-2", "PREDICTIONS/03-3", "PREDICTIONS/PRACTICE", "PREDICTIONS/SOLUTIONS", "DECODER/02", "DECODER/05", "STABILITY/10", "STABILITY/PRACTICE", "STABILITY/SOLUTIONS"]
+  },
+  {
+   "match": ["greedy decoding", "greedy"],
+   "name": "Greedy decoding",
+   "text": "Takes the most probable next symbol at every step.",
+   "see": "PREDICTIONS/04-2",
+   "in": ["PREDICTIONS/04-2", "PREDICTIONS/PRACTICE", "PREDICTIONS/SOLUTIONS"]
+  },
+  {
+   "match": ["masked prediction"],
+   "name": "Masked prediction",
+   "text": "Hides a word and predicts it from both sides.",
+   "see": "PREDICTIONS/05",
+   "in": ["PREDICTIONS/05", "PREDICTIONS/RECALL"]
+  },
+  {
+   "match": ["contrastive"],
+   "name": "Contrastive",
+   "text": "Learns by telling real examples from false ones.",
+   "see": "PREDICTIONS/05-2",
+   "in": ["PREDICTIONS/05-2"]
+  },
+  {
+   "match": ["readout"],
+   "name": "Readout",
+   "text": "The last linear map, from features to vocabulary logits.",
+   "see": "DECODER/02",
+   "in": ["DECODER/05", "DECODER/07", "DECODER/08"]
+  },
+  {
+   "match": ["bilinear score", "bilinear"],
+   "name": "Bilinear score",
+   "text": "A learned matrix between two rows. Linear in each of them.",
+   "see": "DECODER/03",
+   "in": ["DECODER/03"]
+  },
+  {
+   "match": ["rmsnorm"],
+   "name": "RMSNorm",
+   "text": "Divides a row by its root mean square. It does not subtract the mean.",
+   "see": "STABILITY/05",
+   "in": ["STABILITY/05", "STABILITY/10", "STABILITY/RECALL"]
+  },
+  {
+   "match": ["swiglu", "silu"],
+   "name": "SiLU and SwiGLU",
+   "text": "SiLU multiplies its input by a sigmoid. SwiGLU multiplies a second signal by SiLU.",
+   "see": "STABILITY/09",
+   "in": ["STABILITY/09"]
+  },
+  {
+   "match": ["stabilizer"],
+   "name": "Stabilizer",
+   "text": "A small number added before the square root, so the divisor is never zero.",
+   "see": "STABILITY/05",
+   "in": ["STABILITY/04", "STABILITY/05", "STABILITY/06", "STABILITY/PRACTICE", "STABILITY/SOLUTIONS", "STABILITY/RECALL", "STABILITY/CHECKS"]
+  },
+  {
+   "match": ["log odds", "odds"],
+   "name": "Log odds",
+   "text": "The logarithm of the ratio of two probabilities. Softmax makes it a score difference.",
+   "see": "STABILITY/02",
+   "in": ["STABILITY/02", "STABILITY/RECALL"]
+  },
+  {
+   "match": ["interpolate", "interpolation"],
+   "name": "Interpolation",
+   "text": "Squeezes more positions into the range seen in training.",
+   "see": "STABILITY/03",
+   "in": ["STABILITY/03", "STABILITY/RECALL"]
+  },
+  {
+   "match": ["extrapolate"],
+   "name": "Extrapolation",
+   "text": "Uses positions beyond the range seen in training.",
+   "see": "STABILITY/03",
+   "in": ["STABILITY/03"]
+  },
+  {
+   "match": ["cosine", "cosines"],
+   "name": "Cosine",
+   "text": "The dot product of two vectors after each is scaled to length one.",
+   "see": "STABILITY/07",
+   "in": ["STABILITY/08", "STABILITY/10", "STABILITY/PRACTICE", "STABILITY/RECALL", "STABILITY/CHECKS"]
+  },
+  {
+   "match": ["euclidean length", "unit length"],
+   "name": "Euclidean length",
+   "text": "The square root of the sum of squares.",
+   "see": "STABILITY/07",
+   "in": ["STABILITY/07"]
+  },
+  {
+   "match": ["held-out"],
+   "name": "Held-out",
+   "text": "Data kept away from training and used only for judging.",
+   "see": "STABILITY/PRACTICE",
+   "in": ["STABILITY/SOLUTIONS"]
+  },
+  {
+   "match": ["mha", "multi-head attention"],
+   "name": "MHA",
+   "text": "Multi-head attention. Every query head has its own key head and value head.",
+   "see": "INFERENCE/02",
+   "in": ["INFERENCE/02", "INFERENCE/RECALL"]
+  },
+  {
+   "match": ["mqa"],
+   "name": "MQA",
+   "text": "Multi-query attention. All query heads share one key head and one value head.",
+   "see": "INFERENCE/02",
+   "in": ["INFERENCE/02", "INFERENCE/RECALL"]
+  },
+  {
+   "match": ["gqa"],
+   "name": "GQA",
+   "text": "Grouped-query attention. Each group of query heads shares one key head and value head.",
+   "see": "INFERENCE/02",
+   "in": ["INFERENCE/02"]
+  },
+  {
+   "match": ["mla", "multi-head latent attention"],
+   "name": "MLA",
+   "text": "Multi-head latent attention. Stores a short row from which keys and values are computed.",
+   "see": "INFERENCE/05",
+   "in": ["INFERENCE/05"]
+  },
+  {
+   "match": ["rank"],
+   "name": "Rank",
+   "text": "The number of independent rows or columns of a matrix.",
+   "see": "INFERENCE/04",
+   "in": ["INFERENCE/04", "INFERENCE/RECALL"]
+  },
+  {
+   "match": ["window", "windows", "rolling"],
+   "name": "Window",
+   "text": "The few most recent or nearest positions that a query may read.",
+   "see": "INFERENCE/07",
+   "in": ["INFERENCE/07", "INFERENCE/08", "INFERENCE/PRACTICE", "INFERENCE/SOLUTIONS", "INFERENCE/CHECKS"]
+  },
+  {
+   "match": ["dilation", "stride"],
+   "name": "Dilation",
+   "text": "Reads every second or third position, so the window reaches farther.",
+   "see": "INFERENCE/07",
+   "in": ["INFERENCE/07", "INFERENCE/CHECKS"]
+  },
+  {
+   "match": ["patch", "patches"],
+   "name": "Patch",
+   "text": "A small square of an image, treated as one token.",
+   "see": "INFERENCE/08",
+   "in": ["INFERENCE/08", "INFERENCE/CHECKS"]
+  },
+  {
+   "match": ["rbf", "gaussian"],
+   "name": "Gaussian kernel",
+   "text": "A match that decays with the squared distance between query and key.",
+   "see": "INFERENCE/09",
+   "in": ["INFERENCE/09", "INFERENCE/PRACTICE", "INFERENCE/SOLUTIONS", "INFERENCE/CHECKS"]
+  },
+  {
+   "match": ["head", "heads"],
+   "name": "Head",
+   "text": "One attention step with its own queries. Several heads may share the same keys and values.",
+   "see": "DECODING/03",
+   "in": ["DECODING/03", "PRACTICE/04", "SOLUTIONS/04", "DECODER/08", "INFERENCE/01", "INFERENCE/02", "INFERENCE/03", "INFERENCE/04", "INFERENCE/05", "INFERENCE/08", "INFERENCE/10", "INFERENCE/PRACTICE", "INFERENCE/RECALL", "INFERENCE/CHECKS"]
+  },
+  {
+   "match": ["kv cache", "cache", "cached"],
+   "name": "Cache",
+   "text": "Numbers kept from earlier tokens, so they need not be computed again.",
+   "see": "INFERENCE/05",
+   "in": ["INFERENCE/05"]
   }
  ]
 }

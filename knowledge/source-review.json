@@ -1,8 +1,8 @@
 {
   "inputs": "293e7a4d07f452c531c321292a764059781521d82f6c4f69160b7c5bfa6c6fe8",
   "definitions": {
-    "status": "pending",
-    "inputs": ""
+    "status": "compared with books",
+    "inputs": "2781d68ccea36e23d3b6a63fadb77bba337c1e2d39a58bf599d7df0a21b500ca"
   },
   "papers": "source-review.md",
   "parts": {

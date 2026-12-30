@@ -202,6 +202,11 @@ def pdf_symbols(page):
         i += 1
         if text == "1" and "Bold" in font and "Serif" in font:
             text = "𝟏"
+        # An expectation is an upright E, or the double-struck letter of the STIX math font.
+        if text == "\ue156" or text == "E" and "Italic" not in font and near(i) and marks[i][0] == "[":
+            yield ("rm:E" if text == "E" else "𝔼", size, base,
+                   pymupdf.Rect(box.x0, base-.9*size, box.x1, base+.2*size))
+            continue
         greek = "\u0370" <= text <= "\u03ff" or text in "ℓ𝟏"
         if not (greek or ("Italic" in font and text.isalpha())):
             continue

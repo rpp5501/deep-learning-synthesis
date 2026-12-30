@@ -93,7 +93,7 @@ Choose Light, Dark mode, Nord Grey or Neon from the Theme selector in the conten
 
 In either HTML edition or the interactive edition, point at a symbol such as $d_k$ or a dotted word to read its meaning on that page. Tap on a phone, or use Tab to reach the dotted words. Escape closes the box. Each covered page ends with the same definitions in a list, so nothing depends on hovering.
 
-Edit the definitions in `config/glossary.json`, never in the lessons. Each entry lists the pages where a symbol keeps that meaning, since `p`, `L` and `T` change between arguments. Run `python -m scripts.glossary` after an HTML build to list symbols without a definition. So far they cover the attention and recurrence lessons with their practice and recall, 35 of 130 pages.
+Edit the definitions in `config/glossary.json`, never in the lessons. Each entry lists the pages where a symbol keeps that meaning, since `p`, `L` and `T` change between arguments. Run `python -m scripts.glossary` after an HTML build to list symbols without a definition. They cover every page except the introduction, which has no symbols.
 
 For a PDF, run `python scripts/build.py --glossary` and open `build/book-glossary.pdf`. Click a symbol or a term to open its entry in the glossary at the back. Click the entry to return to the line you were reading. The glossary groups its entries by lesson page and appears in the PDF bookmarks.
 

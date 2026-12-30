@@ -65,6 +65,18 @@ def test_pdf_reads_subscript_drawn_after_an_exponent():
         glossary.glyphs = original
 
 
+def test_pdf_reads_both_expectation_signs():
+    def mark(c, font, x):
+        return c, font, 13, 100, pymupdf.Rect(x, 87, x+8, 100)
+    marks = [mark("E", "DejaVuSerif", 10), mark("[", "DejaVuSerif", 18), mark("E", "DejaVuSerif", 60),
+             mark("x", "DejaVuSerif", 68), mark("\ue156", "STIXNonUnicode-Italic", 90)]
+    original, glossary.glyphs = glossary.glyphs, lambda page: iter(marks)
+    try:
+        assert [s[0] for s in glossary.pdf_symbols(None)] == ["rm:E", "𝔼"]
+    finally:
+        glossary.glyphs = original
+
+
 def test_pdf_terms_prefer_the_longest_name_and_cross_lines():
     with pymupdf.open() as doc:
         page = doc.new_page(width=540, height=720)

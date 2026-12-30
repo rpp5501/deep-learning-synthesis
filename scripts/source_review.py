@@ -60,11 +60,13 @@ def fingerprint():
 def pending(review):
     """Name evidence that is still missing. The manuscript's review does not cover it."""
     entry = review["definitions"]
-    if entry["status"] != "compared with sources":
-        return "The pop-up definitions have not been compared with the sources."
+    if entry["status"] == "pending":
+        return "The definitions have not been compared with the sources."
     if entry["inputs"] != digest([DEFINITIONS]):
-        return "The pop-up definitions changed after their comparison with the sources."
-    return ""
+        return "The definitions changed after their comparison with the sources."
+    if entry["status"] == "compared with books":
+        return "The definitions match the cited book pages. The cited papers still need rendered pages."
+    return "" if entry["status"] == "compared with sources" else "The definitions have an unknown status."
 
 
 def check_review(review):

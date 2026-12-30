@@ -46,6 +46,8 @@ def test_definitions_stay_open_until_compared():
     assert pending({"definitions": entry}) == ""
     assert "changed" in pending({"definitions": dict(entry, inputs="old")})
     assert "not been compared" in pending({"definitions": dict(entry, status="pending")})
+    assert "papers" in pending({"definitions": dict(entry, status="compared with books")})
+    assert "unknown" in pending({"definitions": dict(entry, status="done")})
 
 
 def test_page_offset_depends_on_chapter():

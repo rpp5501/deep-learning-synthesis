@@ -104,11 +104,11 @@ Next, start M3 with two segmentations of one short corpus. Build reversible toke
 
 ## Definitions, 30 December 2026
 
-- Added definitions for the symbols and terms of the attention and recurrence lessons with their practice, solutions and recall, 35 of 130 pages. They live in `config/glossary.json`. No lesson text changed. Every symbol has one meaning per page, apart from the indices i, j, k, n and the differential d where they carry no other meaning.
+- Added definitions for the symbols and terms on 129 of the 130 pages, all but the introduction. They live in `config/glossary.json`. No lesson text changed. Every symbol has one meaning per page, apart from the indices i, j, k, n and the differential d where they carry no other meaning.
 - The HTML shows them on hover. The optional PDF edition links each symbol to a glossary at the back, and each entry back to its line. Chrome followed both links. PDF pop-ups were tried and dropped, because Chrome fixes their size and color and covers the lines below. Chrome also ignores the form-field tooltips written by `pdfcomment`.
 - The private PDF opens book citations in Drive and prints the PDF page under each footer link. Chrome opened a local Bishop copy at PDF page 382 from that number. Drive itself opens at page 1.
 - Checked hover, Escape, keyboard focus and a 390 px touch screen in Chrome. The HTML prose and formulas and the standard PDF text match the build before the change, apart from equation numbers.
-- Open: the definitions were written from the lesson text. Nobody has compared them with the rendered sources. The ledger lists them as pending, and `python -m scripts.source_review` exits with an error until that comparison is recorded.
+- The comparison with the sources is in [definitions.md](definitions.md). The books are done. The papers still need rendered pages, so `python -m scripts.source_review` exits with an error that says so.
 
 ## Equation numbers and review scope, 30 December 2026
 
