@@ -1,6 +1,6 @@
 \lesson{BLOCKS  /  01}{Two ways to get four}
 
-The original head reads 4 at the first token. A second head ignores the scores and averages the same values. It also reads 4. Can we throw one head away? Predict which query will settle the question.
+Our first head has acquired a rival. The newcomer simply averages the values. On the first query both return 4. This time you must leave the measurements alone. Which query would you try before throwing a head away?
 
 \topic{Keep one head and change one operation}
 
@@ -128,7 +128,7 @@ Apply a two-layer network to each row $z$ of $Z$. Take a hidden width $m$ and a 
 F(z)=\mathrm{ReLU}(zW_1+b_1)W_2+b_2 .
 \]
 
-The matrices have shapes $D\times m$ and $m\times D$. Bias rows have lengths $m$ and $D$. The same weights serve all $N$ tokens. A change to $Z_3$ affects only $F(Z_3)$. A change to $X_3$ can reach every row through the preceding attention.
+The matrices have shapes $D\times m$ and $m\times D$. Bias rows have lengths $m$ and $D$. All $N$ rows use the same weights. Edit $Z_3$ and only $F(Z_3)$ can change. Make the edit earlier, at the input $X_3$ to attention, and it can reach every row.
 
 \topic{Follow the first row through the block}
 

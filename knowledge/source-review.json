@@ -1,5 +1,5 @@
 {
-  "inputs": "ec7d531d4810a6504996bfad82a3fdb43ac3aaa1c13003f39fde0903eb66ba1b",
+  "inputs": "e74de17700162e949bf6dca92189edcc5b4242f494130ec77b47712c01990485",
   "papers": "source-review.md",
   "parts": {
     "attention": {
@@ -64,6 +64,13 @@
       "audit": "late-review.md",
       "heading": "Inference and long contexts",
       "records": 30
+    },
+    "routing": {
+      "date": "2026-12-30",
+      "status": "rendered and errata checked",
+      "audit": "routing.md",
+      "heading": "Rendered pages and corrections",
+      "records": 20
     }
   }
 }

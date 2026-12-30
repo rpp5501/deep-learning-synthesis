@@ -799,6 +799,82 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 | [Prince 239](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=253) | 253 | Problem 12.10 | **Feature expansion** · Compute degree one and degree three on the same inputs |
 | [Linear 4](https://arxiv.org/pdf/2006.16236v3#page=4) | 4 | Section 3.3 Causal Masking equations 8–12 | **Prefix state** · Compare a running state against an explicit matrix and exhibit a collision |
 
+## Routing 01
+
+**116 · Four places for four readings**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Prince 216](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=230) | 230 | Fig. 12.7 and Eq. 12.13 | **Independent feed-forward path** · Transpose token columns and isolate the second residual before normalization |
+| [Fedus et al. 5](https://arxiv.org/pdf/2101.03961v3#page=5) | 5 | Fig. 2 | **Replacement branch** · Keep the residual while replacing the shared FFN |
+| [Fedus et al. 6](https://arxiv.org/pdf/2101.03961v3#page=6) | 6 | Fig. 3 | **Empty slots** · Trace a skipped update with room at another expert |
+
+## Routing 02
+
+**117 · What did the router choose?**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [MoE 3](https://arxiv.org/pdf/1701.06538v1#page=3) | 3 | Section 2 Eq. 1 | **Sparse sum** · Recover the single nonzero term |
+| [Fedus et al. 5](https://arxiv.org/pdf/2101.03961v3#page=5) | 5 | Eqs. 1 and 2 | **Expert probabilities** · Transpose the input and add two explicit biases |
+
+## Routing 03
+
+**118 · Who gets the empty place?**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Fedus et al. 6](https://arxiv.org/pdf/2101.03961v3#page=6) | 6 | Fig. 3 | **Unused capacity** · Compare factors one and one and a half |
+| [Fedus et al. 7](https://arxiv.org/pdf/2101.03961v3#page=7) | 7 | Section 2.2 Eq. 3 and following text | **Residual on overflow** · Keep token c even when no expert runs |
+
+## Routing 04
+
+**119 · Eight weights, six in use**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Fedus et al. 4](https://arxiv.org/pdf/2101.03961v3#page=4) | 4 | Section 2 opening | **Stored parameters** · Separate trainable scalars from operations and timing |
+| [MoE 3](https://arxiv.org/pdf/1701.06538v1#page=3) | 3 | Section 2 after Eq. 1 | **Skipped networks** · Log calls to unused modules |
+
+## Routing 05
+
+**120 · Can a choice learn from a mistake?**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Fedus et al. 5](https://arxiv.org/pdf/2101.03961v3#page=5) | 5 | Eq. 2 | **Gate derivative** · Check the selected probability with a finite difference |
+| [Fedus et al. 6](https://arxiv.org/pdf/2101.03961v3#page=6) | 6 | Opening paragraph | **Top one** · Normalize before selecting |
+
+## Routing 06
+
+**121 · Count the slips still waiting**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Fedus et al. 7](https://arxiv.org/pdf/2101.03961v3#page=7) | 7 | Eqs. 4-6 and following paragraph | **Auxiliary objective** · Supply a feasible imbalanced example with penalty below one |
+| [Fedus et al. 8](https://arxiv.org/pdf/2101.03961v3#page=8) | 8 | Paragraph before Section 2.3 | **Differentiated operand** · Keep hard assignments fixed and vary one logit |
+
+## Routing 07
+
+**122 · Two bets with the same mean**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Bishop 362](https://doi.org/10.1007/978-3-031-45468-4_12) | 378 | Section 12.1.3 final paragraph on page | **One value or a blend** · Separate single-value retrieval from stochastic sampling |
+| [Aggarwal 440](https://doi.org/10.1007/978-3-031-29642-0_12) | 454 | Paragraph above Section 12.2.3 | **Two training rules** · Apply loss before or after averaging |
+| [Aggarwal 485](https://doi.org/10.1007/978-3-031-29642-0_12) | 499 | Exercise 1 | **Hard versus soft** · Derive opposite slopes with equal expected outputs |
+
+## Routing 08
+
+**123 · What a single draw can tell us**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Aggarwal 440](https://doi.org/10.1007/978-3-031-29642-0_12) | 454 | Discussion following Fig. 12.3 | **Sampled learning** · Enumerate the score estimator with and without a baseline |
+| [Aggarwal 485](https://doi.org/10.1007/978-3-031-29642-0_12) | 499 | Exercise 1 | **Training exercise** · Distinguish selected probability from the sampled loss gradient |
+| [Prince 213](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=227) | 227 | Section 12.3.1 opening | **Row symmetry** · Carry IDs through all permutations |
+| [Prince 224](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=238) | 238 | Fig. 12.12 | **Future labels** · Append a later competitor with a causal mask in place |
+
 ## Books and corrections
 
 - Simon J. D. Prince, [Understanding Deep Learning](https://udlbook.github.io/udlbook/) · Draft dated 2026-02-08
@@ -827,3 +903,5 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 - Katharopoulos et al., [Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention](https://arxiv.org/abs/2006.16236v3) · 2006.16236v3
 - Beltagy et al., [Longformer: The Long-Document Transformer](https://arxiv.org/abs/2004.05150v2) · 2004.05150v2
 - Ding et al., [DaViT: Dual Attention Vision Transformers](https://arxiv.org/abs/2204.03645v1) · 2204.03645v1
+- Shazeer et al., [Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer](https://arxiv.org/abs/1701.06538v1) · 1701.06538v1
+- Fedus et al., [Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity](https://arxiv.org/abs/2101.03961v3) · 2101.03961v3

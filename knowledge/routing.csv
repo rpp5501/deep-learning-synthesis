@@ -1,0 +1,21 @@
+lesson,idea,source,chapter,pdf_page,printed_page,locator,role,check
+1,Independent feed-forward path,prince,12,230,216,Fig. 12.7 and Eq. 12.13,baseline,Transpose token columns and isolate the second residual before normalization
+1,Replacement branch,switch,,5,5,Fig. 2,architecture,Keep the residual while replacing the shared FFN
+1,Empty slots,switch,,6,6,Fig. 3,visual contrast,Trace a skipped update with room at another expert
+2,Sparse sum,moe,,3,3,Section 2 Eq. 1,definition,Recover the single nonzero term
+2,Expert probabilities,switch,,5,5,Eqs. 1 and 2,notation,Transpose the input and add two explicit biases
+3,Unused capacity,switch,,6,6,Fig. 3,baseline,Compare factors one and one and a half
+3,Residual on overflow,switch,,7,7,Section 2.2 Eq. 3 and following text,mechanism,Keep token c even when no expert runs
+4,Stored parameters,switch,,4,4,Section 2 opening,design goal,Separate trainable scalars from operations and timing
+4,Skipped networks,moe,,3,3,Section 2 after Eq. 1,mechanism,Log calls to unused modules
+5,Gate derivative,switch,,5,5,Eq. 2,derivation,Check the selected probability with a finite difference
+5,Top one,switch,,6,6,Opening paragraph,condition,Normalize before selecting
+6,Auxiliary objective,switch,,7,7,Eqs. 4-6 and following paragraph,qualification,Supply a feasible imbalanced example with penalty below one
+6,Differentiated operand,switch,,8,8,Paragraph before Section 2.3,derivation,Keep hard assignments fixed and vary one logit
+7,One value or a blend,bishop,12,378,362,Section 12.1.3 final paragraph on page,distinction,Separate single-value retrieval from stochastic sampling
+7,Two training rules,aggarwal,12,454,440,Paragraph above Section 12.2.3,mechanism,Apply loss before or after averaging
+7,Hard versus soft,aggarwal,12,499,485,Exercise 1,exercise,Derive opposite slopes with equal expected outputs
+8,Sampled learning,aggarwal,12,454,440,Discussion following Fig. 12.3,extension,Enumerate the score estimator with and without a baseline
+8,Training exercise,aggarwal,12,499,485,Exercise 1,worked extension,Distinguish selected probability from the sampled loss gradient
+8,Row symmetry,prince,12,227,213,Section 12.3.1 opening,transfer,Carry IDs through all permutations
+8,Future labels,prince,12,238,224,Fig. 12.12,transfer,Append a later competitor with a causal mask in place

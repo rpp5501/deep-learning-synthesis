@@ -16,3 +16,5 @@ deepseek,DeepSeek-AI,"DeepSeek-V2: A Strong, Economical, and Efficient Mixture-o
 linear,Katharopoulos et al.,Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention,2006.16236v3,https://arxiv.org/abs/2006.16236v3,17
 longformer,Beltagy et al.,Longformer: The Long-Document Transformer,2004.05150v2,https://arxiv.org/abs/2004.05150v2,17
 davit,Ding et al.,DaViT: Dual Attention Vision Transformers,2204.03645v1,https://arxiv.org/abs/2204.03645v1,23
+moe,Shazeer et al.,Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer,1701.06538v1,https://arxiv.org/abs/1701.06538v1,19
+switch,Fedus et al.,Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity,2101.03961v3,https://arxiv.org/abs/2101.03961v3,40

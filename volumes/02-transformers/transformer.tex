@@ -26,7 +26,7 @@ Concatenate the reads. I chose the identity for the output projection. Are the f
 
 \lesson{DECODER  /  02}{The answer takes a shortcut}
 
-The word itself has taken a shorter route. Add its original row to the projected read. Denote the result by $r$.
+Look at the four numbers you wrote down. They tell us what the heads read. Where is the word that asked the question? Its row $x_1$ comes round the skip path and joins the answer at the plus sign.
 
 \[
 r=x_1+a(1,1/2,0,-1)=(1+a,1+a/2,-1,-1-a).
@@ -227,7 +227,7 @@ At each of $L$ blocks a key array and a value array each have shape $B\times H\t
 
 These are live tensor elements. A preallocated eight-slot cache would reserve twice as much. A growing array built by concatenation copies the prefix too. At length five its new destination holds $5(256)=1{,}280$ bytes. Actual traffic also depends on how the operations run and which data stay nearby.
 
-\topic{Count a different currency}
+\topic{What must the fifth query multiply?}
 
 For the fifth query one head forms five dot products of length four and mixes five four-component values. That is 40 scalar multiplications. Four heads across the two blocks give 160, excluding scaling, softmax and projections. Neither the byte count nor this arithmetic tells us elapsed time.
 

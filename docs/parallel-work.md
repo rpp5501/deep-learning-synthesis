@@ -1,6 +1,6 @@
 # Parallel production plan for Deep Learning Synthesis
 
-Start with [the latest inference handoff](../audits/inference.md). Which token loses its update when the two experts have four places between them and only four tokens arrive?
+The [routing handoff](../audits/routing.md) closes M5C and its hard-attention extension. Start with M5D. The assignments below preserve the original M5B planning baseline.
 
 This is a work plan. The [source inventory](../knowledge/coverage.csv), [review record](../audits/source-review.md) and current manuscript decide what is still open. At the M5B handoff, 230 cited passages had been reviewed across nine parts. Of 95 scoped objectives, 16 were complete, 50 extended, 10 consolidated and 19 deferred. The [89 source chapters](../knowledge/chapters.csv) still need individual inventories. The 19 items measure only the gaps in the counted sample.
 
@@ -46,7 +46,7 @@ Each row can use the same four assignments, followed by one author and an indepe
 | M6 • Volume IV, 21 | Approximation and generalization, optimization dynamics, scientific ML, robustness, interpretation and ethics. | Reconstruct a theorem, violate one hypothesis and identify a decision its guarantee cannot settle. |
 | Final assembly | Audit appendices, exercise sets, figures, unnumbered examples, errata and cross-volume dependencies. | Account for all 89 chapter assignments including the nine in Volume II. Check return links, search, indexes, lab reproducibility and every edition. Publish a scope statement and distinguish learner evidence from tests. |
 
-## Owners for the 19 deferred objectives
+## Original assignments for the 19 deferred objectives
 
 These are proposed homes. Keep each row deferred until the exact original objective and its worked destination have been compared.
 
@@ -54,7 +54,7 @@ These are proposed homes. Keep each row deferred until the exact original object
 | --- | --- | --- |
 | Aggarwal 8 | Exercises 1, 2, 3, 5, 6, 8 | Sequence applications. Compare time splits, grouped state, recommendation, anomalies, labeling and online updates without temporal leakage. |
 | Aggarwal 8 | Exercises 10, 12 | M5D. Test multilingual alignment and a two-dimensional recurrence against changed masks. |
-| Aggarwal 12 | Exercise 1 | M5C extension. Compare stochastic hard and soft training rules. A deterministic dispatch demonstration alone leaves this open. |
+| Aggarwal 12 | Exercise 1 | Resolved in [Routing 07–08](../volumes/02-transformers/routing.tex) and Lab 10. Compare exact gradients and the sampled estimator. |
 | Aggarwal 12 | Exercises 3, 4 | Volume I. Compare competitive learning and two lattice geometries. |
 | Aggarwal 12 | Exercises 5, 6 | Volume III. Solve a saddle problem and check alternating updates. |
 | Aggarwal 12 | Exercises 8, 9, 12 | M5D. Derive the affine sampling grid and compare spatial and channel attention. |

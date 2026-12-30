@@ -37,7 +37,7 @@ aggarwal,8,exercise,9,304,320,extended,STABILITY/06,Refit gains and offsets afte
 aggarwal,8,exercise,10,304,320,deferred,,Study multilingual latent representations
 aggarwal,8,exercise,11,304,320,extended,PREDICTIONS/05-2,Turn a language model into a translator by concatenating the pair and scoring only the target
 aggarwal,8,exercise,12,304,320,deferred,,Define a two-dimensional recurrence for images
-aggarwal,12,exercise,1,485,499,deferred,,Compare training rules for stochastic hard and soft reads
+aggarwal,12,exercise,1,485,499,extended,ROUTING/07,Compare exact gradients with the sampled estimate on ROUTING/08 and Lab 10
 aggarwal,12,exercise,2,485,499,extended,TILES/04,Count arithmetic and memory for rectangular attention
 aggarwal,12,exercise,3,485,499,deferred,,Competitive learning and clustering
 aggarwal,12,exercise,4,485,499,deferred,,Self-organizing maps on two lattices

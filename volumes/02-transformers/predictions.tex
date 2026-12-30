@@ -10,7 +10,7 @@ I have three messages for you, in the order they arrived. The first was “go go
 
 The first line counts the space. The second recovers it by joining words with a single space. Only the first would preserve a second space.
 
-• Characters. We have five letters and a space. The most frequent pair, g then o, occurs four times. Merge it into one symbol. “go home” drops from seven positions to six. Recount and repeat to build word fragments.
+• Characters. Six letters, five distinct, and one space give seven positions. Across the three training messages the pair g then o occurs four times, more than any other pair. Merge it into one symbol. “go home” drops from seven positions to six. Recount and repeat to build word fragments.
 
 • Words. Use 3 for “go”, 4 for “home”, 0 for padding, 1 for START, 5 for STOP and 2 for unknown words. Decode 2 as “?”. Both “go west” and “go east” return “go ?”. Their IDs cannot tell us which was sent.
 
@@ -207,13 +207,13 @@ A correct cache preserves the distribution. Compare all three logits at every st
 
 \credit{Bishop and Bishop, pp. 380–381, 386 and 405, Figs. 12.13–14 and Exercise 12.14. Lab 06 checks stop, truncation and cached logits.}
 
-\continued{The likeliest first step loses}
+\continued{Which message would you send?}
 
 A receiver allows exactly two symbols, each A or B. The first is A with probability $0.60$. If you must commit to one entire message now, is it safe to discard every message beginning with B?
 
 \chart{paths2}
 
-The first fork assigns more mass to A. That mass splits almost evenly at the next fork. B receives less, but passes nine tenths of it to a single leaf. Greedy decoding takes AA with probability $0.60(0.55)=0.33$. The most probable message is BA with probability $0.40(0.90)=0.36$.
+The first fork assigns more mass to A. That mass splits almost evenly at the next fork. B receives less, but passes nine tenths of it to a single leaf. Greedy decoding always chooses AA here. The model assigns AA probability $0.60(0.55)=0.33$. It assigns BA the larger probability $0.40(0.90)=0.36$.
 
 \topic{Recover the branches from the leaves}
 

@@ -1,6 +1,6 @@
 \lesson{POSITION  /  01}{How a token knows its place}
 
-Two copies of a word have identical features. In an unmasked head without position information, their queries coincide, so their reads agree. How can we tell the two occurrences apart?
+Read “go go”. Which copy of “go” came first? An unmasked head sees identical word vectors, forms identical queries and reads the same answer twice. What could we add to each word to tell the copies apart?
 
 \topic{Add an address}
 
@@ -128,7 +128,7 @@ For three steps the totals are 10 versus 6. These count permitted query-key pair
 
 \lesson{DECODING  /  03}{What fits in the cache?}
 
-Suppose a decoder has 32 layers, 32 query heads and 128 coordinates per head. At 4,096 tokens, would one sequence need more than a gigabyte for its stored keys and values?
+Give each of 32 layers 32 heads, each with its own 128-coordinate keys and values. At two bytes per coordinate, will a gigabyte hold the cache for one sequence of 4,096 tokens?
 
 \topic{Start with the stored objects}
 

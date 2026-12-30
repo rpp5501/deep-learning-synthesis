@@ -10,11 +10,11 @@
 (R(m\theta)q)^\top R(n\theta)k=q^\top R((n-m)\theta)k .
 \]
 
-Shift both indices together and the score stays fixed for fixed content. A quarter turn applied four times returns to the start. Relative position does not require monotone decay.
+Shift both indices together and the score stays fixed for fixed content. A quarter turn applied four times returns to the start. The same score can recur at a larger distance.
 
 \topic{What survives an append?}
 
-Under deterministic causal computation with unchanged prefix positions, old states stay the same at each layer. Store keys and values per layer. Process each new query at its absolute position. With $P$ stored tokens and $C$ arrivals the mask is $C\times(P+C)$ and allows $j\leq P+i$ for zero-based indices.
+A causal layer must preserve old outputs on every append. Check positions and expert admission as well as the mask. Store keys and values per layer. Process each new query at its absolute position. With $P$ stored tokens and $C$ arrivals the mask is $C\times(P+C)$ and allows $j\leq P+i$ for zero-based indices.
 
 \topic{What would catch the error?}
 

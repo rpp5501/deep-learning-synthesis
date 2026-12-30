@@ -47,7 +47,7 @@ At ten steps a unit vector grows more than twentyfold. The direction $(1,0)$ sta
 
 \topic{A gate can reverse the prediction}
 
-Give a two-unit recurrent layer the same weight 3.5 on every hidden connection. Along the common direction its linear part multiplies by 7. At zero preactivation a sigmoid has slope $1/4$, giving a local gain of 1.75. At preactivation 5 the gain is about 0.047. The difference direction is killed by the weight matrix.
+Give a two-unit recurrent layer the same weight 3.5 on every hidden connection. Along the common direction its linear part multiplies by 7. At zero preactivation a sigmoid has slope $1/4$, giving a local gain of 1.75. At preactivation 5 the gain is about 0.047. Opposite changes cancel because each row of the matrix adds the same two inputs.
 
 \focus{Lab 02. Compare $J_3 J_2$ with $J_2 J_3$. A shared weight can still produce different Jacobians at different steps because the activation slopes change.}
 

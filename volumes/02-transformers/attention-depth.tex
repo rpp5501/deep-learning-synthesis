@@ -69,9 +69,9 @@ Every term is nonnegative. All weights on the support are positive, so equality 
 
 \continued{Can the head learn its temperature?}
 
-The first query reads 4. Halve the temperature. Will the answer move? Try again after changing the last value from 6 to 9. Leave the scores at $(\ln 2,0,\ln 2)$.
+The first query still reads 4. This time I change the machine instead of the slip. Halve the temperature. Will the answer move? Repeat with 9 in place of 6. Leave the scores at $(\ln 2,0,\ln 2)$.
 
-\topic{A training example that teaches nothing}
+\topic{What changes when the head cools?}
 
 Put $\tau=e^\theta$ so any real parameter $\theta$ gives a positive temperature. Write $r=2^{1/\tau}$ and let $a$ be the weight on either outside record.
 
