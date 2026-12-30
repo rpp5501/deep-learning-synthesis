@@ -1,6 +1,6 @@
 # Deep Learning Synthesis
 
-[Read the book · 130 pages](docs/book.pdf) · [Review from memory · 13 pages](docs/review.pdf) · [Open the nine PyTorch labs](notebooks/)
+[Read the book · 141 pages](docs/book.pdf) · [Review from memory · 14 pages](docs/review.pdf) · [Open the ten PyTorch labs](notebooks/)
 
 An attention head reads three values, 2, 4 and 6. It returns 4. Did it copy the middle value? Change only the 6 to a 9 and predict the new answer. Two heads can agree on the original input and disagree on the change.
 
@@ -21,7 +21,7 @@ Both heads originally return 4. Increasing the last value by 3 raises the first 
 
 </details>
 
-**From memory to attention** opens Volume II of a planned [four-volume study text](knowledge/README.md). Follow the same example from a hand calculation to a working decoder cache. **Exact attention in tiles** then recovers the answer and its gradients without saving the score matrix. **From tokens to predictions** fits a count model and a tiny decoder to three messages. Which model is more surprised by the fourth? **A working decoder** follows the same fourth message through two complete blocks. Which saved computations survive an edit? **Position and stability** moves the same words two places and asks which predictions must agree. **Inference and long contexts** asks what two readers can recover from one shared record. You'll need dot products, matrix multiplication, basic probability and the chain rule.
+**From memory to attention** opens Volume II of a planned [four-volume study text](knowledge/README.md). Follow the same example from a hand calculation to a working decoder cache. **Exact attention in tiles** then recovers the answer and its gradients without saving the score matrix. **From tokens to predictions** fits a count model and a tiny decoder to three messages. Which model is more surprised by the fourth? **A working decoder** follows the same fourth message through two complete blocks. Which saved computations survive an edit? **Position and stability** moves the same words two places and asks which predictions must agree. **Inference and long contexts** asks what two readers can recover from one shared record. **Conditional computation** gives four readings to two experts. Who gets turned away when there are four places? You'll need dot products, matrix multiplication, basic probability and the chain rule.
 
 ## Read, predict, then run
 
@@ -38,10 +38,11 @@ Each part ends with a question set. Write down your answers before turning to th
 | 82–91 | Which saved values survive a correction to the first word? | p. 90 | [07 · A working decoder](notebooks/07-transformer.ipynb) |
 | 92–103 | Does moving the same message alter the prediction? | p. 102 | [08 · Position and stability](notebooks/08-stability.ipynb) |
 | 104–115 | When does a smaller cache change the answer? | p. 114 | [09 · Inference and long contexts](notebooks/09-inference.ipynb) |
+| 116–125 | Can one row change another when the attention heads are gone? | p. 124 | [10 · Conditional computation](notebooks/10-routing.ipynb) |
 
-Pages 116–117 are a delayed assessment and its key. Allow 15 minutes after a day away. Pages 118–130 also appear in the standalone review. Cover each answer and reconstruct the argument.
+Pages 126–127 are a delayed assessment and its key. Allow 15 minutes after a day away. Pages 128–141 also appear in the standalone review. Cover each answer and reconstruct the argument.
 
-### Ten experiments worth trying
+### Eleven experiments worth trying
 
 - **Pages 5–6**. Add the same vector to both queries. Compare their weights before checking the reads. Lab 01 repeats the test with a rectangular mask.
 
@@ -54,6 +55,8 @@ Pages 116–117 are a delayed assessment and its key. Allow 15 minutes after a d
 - **Pages 87–88**. Change the boundary between two packets. Check every logit, then replace the first “go” and see which stored values in each block still agree.
 - **Pages 93 and 101**. Move both copies of “go” and inspect the score difference. Halve the rotary angles and compare losses on familiar and new positions separately.
 - **Pages 104 and 115**. Share one list between opposite queries. Change all three readings while leaving the two degree-one summaries unchanged. Can either query detect the edit?
+
+- **Pages 116–123**. Exchange the first and third slips. Check the difference between changing a queue and changing a probability. In Lab 10 find two training rules that agree on the mean and recommend opposite steps.
 
 ## Follow a reference
 
@@ -77,7 +80,7 @@ python scripts/build.py --pandoc
 python scripts/check_navigation.py
 ```
 
-The runner executes each notebook's Python cells in order with a fresh namespace. Open Jupyter at the repository root or in the notebooks directory with the same environment. Labs 05–09 import the local scripts package. The labs need no downloaded data or model weights.
+The runner executes each notebook's Python cells in order with a fresh namespace. Open Jupyter at the repository root or in the notebooks directory with the same environment. Labs 05–10 import the local scripts package. The labs need no downloaded data or model weights.
 
 The build renders the [chapter](book.tex) and [review](review.tex) into `build/` using Matplotlib and PyMuPDF. Once the dependencies are installed, the build works offline. It regenerates the figures, checks page fit and adds PDF bookmarks. The two PDFs in `docs/` are reviewed snapshots. An optional native typesetting route, `python scripts/build.py --latex`, requires Tectonic and its support bundle. Native drafts go to `build/latex/` and have different pagination and navigation.
 
@@ -114,7 +117,7 @@ Google Drive ignores page numbers in links and opens at page 1, as tested on 30 
 After both public builds, run `python -m scripts.compact` from the root. This optional step uses a local Chromium browser for print layout. Set `BOOK_BROWSER` to its executable if detection fails. The checked build used Edge on Windows with Times New Roman, Arial and Cambria Math. Fonts and browser versions can change page breaks.
 
 - Open `build/Attention-annotated.pdf` to study the full lessons with shorter spacing. Cover the right margin to predict, then uncover the check. The margin has room for handwriting and a PDF comment for each prompt. Use the bookmarks and internal links. The linked passage index uses the standard edition's page numbers.
-- Open `build/Attention-interactive.html` offline. In the first lesson, move the last measurement from 6 to 9, then to 16. Compare copying, uniform averaging and the attention read. On page 13, vary the temperature for both value columns. On page 47, scale the input and compare frozen and recomputed attention. On page 77, vary the first branch probability and compare all four paths. On page 87, move the packet boundary and count the missing pairs. On page 93, move both copies of “go” and compare the weights. On page 115, change the tide record and compare the responses. Reveal a check or a recall answer when ready. External references and notebooks require a connection.
+- Open `build/Attention-interactive.html` offline. In the first lesson, move the last measurement from 6 to 9, then to 16. Compare copying, uniform averaging and the attention read. On page 13, vary the temperature for both value columns. On page 47, scale the input and compare frozen and recomputed attention. On page 77, vary the first branch probability and compare all four paths. On page 87, move the packet boundary and count the missing pairs. On page 93, move both copies of “go” and compare the weights. On page 115, change the tide record and compare the responses. On page 118, swap the arrival order and try all three admission policies. Reveal a check or a recall answer when ready. External references and notebooks require a connection.
 
 Both editions use the lesson order in `book.tex`. Edit the original study prompts in `knowledge/compact-notes.txt` in that order. Each line contains a tag, title, question and answer separated by vertical bars. Keep personal annotations outside the repository.
 
@@ -124,8 +127,8 @@ For the private Drive edition, create `private/drive-sources.json` with each key
 
 ## Check the reasoning
 
-- The [attention review](audits/attention.md), [prediction review](audits/predictions.md), [decoder review](audits/transformer.md), [stability review](audits/stability.md) and [inference review](audits/inference.md) separate proofs, numerical tests and remaining questions.
-- The [reading map](knowledge/README.md) connects the chapter to five books, a correction sheet and seventeen papers. The [source inventory](config/sources.json) identifies the editions, and the [paper list](knowledge/papers.csv) links to specific versions.
+- The [attention review](audits/attention.md), [prediction review](audits/predictions.md), [decoder review](audits/transformer.md), [stability review](audits/stability.md), [inference review](audits/inference.md) and [routing review](audits/routing.md) separate proofs, numerical tests and remaining questions.
+- The [reading map](knowledge/README.md) connects the chapter to five books, a correction sheet and nineteen papers. The [source inventory](config/sources.json) identifies the editions, and the [paper list](knowledge/papers.csv) links to specific versions.
 - The [notation guide](config/notation.yaml) records the two token conventions. The [correction register](config/errata.json) distinguishes published corrections from editorial conjectures.
 - The [source-first inventory](knowledge/coverage.csv) records 95 decisions, including gaps. The audit checks identifiers, destinations and required fields.
 - The [Volume II outline](volumes/02-transformers/README.md) lists the next topics. The other volumes are at the planning stage.

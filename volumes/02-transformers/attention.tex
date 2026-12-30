@@ -1,10 +1,10 @@
 \lesson{ATTENTION  /  01}{What does one token read?}
 
-Give the machine the three measurements, 2, 4 and 6. It returns 4. Which measurement would you change to find out whether it copied the middle one?
+I give the machine the slip marked 2, 4, 6. Back comes 4. You can correct just one entry before I run it again. Which one would tell you whether the machine copied the middle number?
 
 \topic{Let the question choose the summary}
 
-When the translator comes to “crane,” the clue is still there in the last word. We can give a decoder the same freedom by keeping a record at each source position.
+Think of the translator pausing at “crane”. The word “leg” is still there to consult. Give a decoder a record at each source position and it too can look back.
 
 • The query asks a question about the next word.
 
@@ -24,7 +24,7 @@ The scores are $\ln 2$, zero and $\ln 2$. Exponentiating gives $2,1,2$. Divide b
 y_1 = \frac{2}{5}(2) + \frac{1}{5}(4) + \frac{2}{5}(6) = 4.
 \]
 
-\focus{Keep the scores fixed. Raise the last measurement by 10. What would a copier return? What will this head return?}
+\focus{Make the correction from the lost slip. Raise 6 to 16 with the scores fixed. What would a copier return? What will this head return?}
 
 \credit{Aggarwal, 2nd ed., section 12.2.4 and Fig. 12.5, pp. 442-445. Prince, section 12.2, pp. 208-212. The three records are an original example.}
 
@@ -213,7 +213,7 @@ Shift $(2,4,6)$ cyclically right to $(6,2,4)$. Do adjacent sums follow? We get $
 
 \topic{Can attention respect any reordering?}
 
-Use identical projection rules at every position, with no position features, fixed mask or stochastic operations. Let $P$ permute the rows of $X$. Then the output rows follow the same permutation.
+Use the same projections at every position. Leave out position features, masks and randomness. Let $P$ permute the rows of $X$. Then the output rows follow the same permutation.
 
 \[
 Y(PX)=P Y(X).
@@ -257,7 +257,7 @@ For orthogonal vectors of common norm $r$, the error is $(x_2-x_1)/(e^{r^2}+1)$.
 
 But let the rows be $(r,0)$ and $(0,e^{r^2})$. Both norms diverge. The second coordinate of the first output tends to one because it equals $e^{r^2}/(e^{r^2}+1)$. The off-diagonal weight vanishes while the absolute output error persists.
 
-\focus{Always name the quantity that converges. A small probability can multiply a very large value. The unequal-growth example is our own qualification.}
+\focus{Cover the second value and watch its weight tend to zero. Now uncover the value. Which product must tend to zero for the first output to copy the first row?}
 
 \credit{Bishop and Bishop, Eqs. 12.2 and 12.5, pp. 362-363, exercise 12.3, p. 404. Official corrections dated July 12, 2025, p. 5.}
 

@@ -109,6 +109,33 @@ showPacket();
 </script></details>"""
 
 
+ROUTE = """<details class="experiment"><summary>Try it · Exchange the slips</summary>
+<p>Keep the scores fixed. Which letter will come back with a different number?</p>
+<label>Arrival <select id="arrival"><option value="abcd">a b c d</option>
+<option value="cbad">c b a d</option></select></label>
+<label>Policy <select id="policy"><option value="drop">Drop</option>
+<option value="retry">Retry</option><option value="all">No limit</option></select></label>
+<output id="dispatch" for="arrival policy" aria-live="polite"></output>
+<script>
+(() => {
+  const arrival = document.getElementById('arrival'), policy = document.getElementById('policy');
+  function route() {
+    const x = {a:2,b:4,c:6,d:9}, order = [...arrival.value];
+    const a = order.filter(id => x[id] <= 7), b = order.filter(id => x[id] > 7);
+    const waiting = policy.value === 'all' ? [] : a.splice(2);
+    if (policy.value === 'retry') b.push(...waiting.splice(0,2-b.length));
+    const results = Object.keys(x).map(id => id+' = '+x[id]*(a.includes(id)?2:b.includes(id)?3:1));
+    document.getElementById('dispatch').textContent =
+      'A takes '+a.join(', ')+'. B takes '+b.join(', ')+'. Bypass: '+(waiting.join(', ')||'none')+
+      '. In letter order: '+results.join(', ')+'.';
+  }
+  arrival.addEventListener('change',route);
+  policy.addEventListener('change',route);
+  route();
+})();
+</script></details>"""
+
+
 BUOY = """<details class="experiment"><summary>Try it · Change the tide record</summary>
 <p>Keep the keys fixed. Which reader can detect the change at query one?</p>
 <label for="tide">Change to the first reading <strong id="delta">0</strong></label>

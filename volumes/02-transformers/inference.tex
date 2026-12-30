@@ -23,7 +23,7 @@ The answers straddle four by exactly the same amount. The two heads share every 
 
 If it was a duplicate, no prediction has changed. Suppose instead that the second head used to store the values in reverse order. Its old answer was $34/7$. Making it use the first list has changed the model, even though the new calculation above is flawless.
 
-On page 56 we counted the storage for shared lists. That count left a question open. Which computation should match a decoder that keeps only one copy?
+On page 56 we counted the storage for shared lists. That count left a question open. Should the smaller decoder agree with the original, or with a decoder that keeps two identical copies?
 
 \credit{Shazeer, p. 5, Section 3. Bishop and Bishop, p. 368, Algorithm 12.2 with the July 2025 corrections, p. 4. Original two-query intervention.}
 
@@ -242,7 +242,7 @@ Our botanist still opens the notebook at every specimen. Could she close it befo
 
 \lesson{INFERENCE  /  10}{Close the notebook}
 
-For $x\geq0$ take the feature column $\phi(x)$ with entries $x^j/\sqrt{j!}$ for $j=0,\ldots,m$, starting with one. Why the square roots?
+Our botanist wants to put the specimens away before the next leaf arrives. For $x\geq0$ take the feature column $\phi(x)$ with entries $x^j/\sqrt{j!}$ for $j=0,\ldots,m$, starting with one. Why the square roots?
 
 \[
 \phi(q)^\top\phi(k)=\sum_{j=0}^m\frac{(qk)^j}{j!}.
@@ -267,6 +267,6 @@ Expanding the sums recovers exactly the normalized polynomial read. The constant
 
 • The Taylor sums approach the exponential for fixed inputs. A fixed degree has no uniform accuracy guarantee over arbitrarily large scores.
 
-Can two different histories leave exactly the same pair of sums?
+If two histories leave the same sums, which questions can we still answer? Try the tide gauge on the next page.
 
 \credit{Prince, p. 239, problem 12.10. Katharopoulos et al., pp. 3–4, Sections 3.2–3.3. The scalar Taylor comparison is an original example.}

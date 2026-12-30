@@ -42,10 +42,14 @@ On [pages 92–101](stability.tex) move two copies of “go” along the same ro
 
 On [pages 104–113](inference.tex) let two heads consult the same three readings. Trace how many lists, scores and visible pairs survive grouping, latent compression, tiling and windowing. Compare Gaussian votes and polynomial features. Attempt [the tide gauge](../../exercises/inference.tex) before transmitting the two histories in [Lab 09](../../notebooks/09-inference.ipynb). Use [recall](inference-recall.tex) to reconstruct both budgets. The [review](../../audits/inference.md) separates equivalences from changes of model.
 
+## Conditional computation
+
+Hand four readings to two experts on [pages 116–123](routing.tex). Each expert has two places. Which slip returns unchanged? Trace a second choice and try every arrival order in [Lab 10](../../notebooks/10-routing.ipynb). Compare the loss of a mean with the mean loss before attempting [the ferry problem](../../exercises/routing.tex). Rebuild the gradient from [recall](routing-recall.tex). The [review](../../audits/routing.md) records the assumptions and the counterexample to a proposed minimum.
+
 ## Transfer
 
 Attempt the [fresh case](../../exercises/transfer.tex) after a day away. Record the predicted mask, derivatives and ablation before turning to the key.
 
 ## Later work
 
-Study expert routing, graph attention, multimodal models and transformer dynamics. Verify paper versions and experimental conditions before drawing performance conclusions.
+Next, carry the same records through image windows, graph neighborhoods and a rectangular cross-modal mask. Follow with dynamics and reliability. Verify paper versions and experimental conditions before drawing performance conclusions.

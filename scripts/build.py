@@ -19,7 +19,7 @@ import pymupdf
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from figures.attention import INK, TEAL, PALE
-from figures import attention, decoding, lessons as diagrams, predictions, transformer, stability, inference
+from figures import attention, decoding, lessons as diagrams, predictions, transformer, stability, inference, routing
 from scripts import equations, glossary, pdf_glossary
 from scripts.references import BOOKS, MANIFEST, index_links, link_document, reading_map
 from scripts.sources import verify
@@ -98,7 +98,7 @@ def render(page, number, edition, numbers=()):
     label(LEFT+WIDTH-extent(tag,8.6,True,False), 29, tag, 8.6, TEAL, True)
     bar(LEFT, 48, WIDTH, 1, TEAL)
     label(LEFT, 66, title, 21, bold=True)
-    compact = tag.startswith(("PREDICTIONS", "DECODER", "STABILITY", "INFERENCE")) or any(b.startswith("• ") for b in page) or tag.replace(" ", "") in {
+    compact = tag.startswith(("PREDICTIONS", "DECODER", "STABILITY", "INFERENCE", "ROUTING")) or any(b.startswith("• ") for b in page) or tag.replace(" ", "") in {
         "ATTENTION/03-2", "ATTENTION/03-3", "RECALL/01", "PRACTICE/01", "SOLUTIONS/01",
         "BLOCKS/11", "BLOCKS/12", "BLOCKS/PRACTICE", "BLOCKS/SOLUTIONS", "BLOCKS/RECALL"
     }
@@ -116,6 +116,8 @@ def render(page, number, edition, numbers=()):
             raise ValueError(f"Unsupported TeX in {title}: {s}")
         else:
             kind = "body"
+        if kind != "equation":  # Inside a line, put limits beside the sign, clear of the next line.
+            s = re.sub(r"(\\(?:sum|prod|max|min|lim))_", r"\1{}_", s)
         if kind == "credit":
             credit = s
         elif kind == "topic":
@@ -246,7 +248,7 @@ if __name__ == "__main__":
     index_links(lessons, pages, available, OUT)
     plotters = {"attention": attention.plot, "decoding": decoding.plot, "lessons": diagrams.plot,
                 "predictions": predictions.plot, "transformer": transformer.plot,
-                "stability": stability.plot, "inference": inference.plot}
+                "stability": stability.plot, "inference": inference.plot, "routing": routing.plot}
     for group, charts in MANIFEST["figures"].items():
         for chart in charts:
             plotters[group](chart, OUT / f"{chart}.png")

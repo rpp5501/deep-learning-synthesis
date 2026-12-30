@@ -1,8 +1,8 @@
 {
-  "inputs": "293e7a4d07f452c531c321292a764059781521d82f6c4f69160b7c5bfa6c6fe8",
+  "inputs": "d944dbaa1697feeed5d2e9c5df69a7ab966fbe1a8ba16b1c4bc8e4f163d20e26",
   "definitions": {
     "status": "compared with books",
-    "inputs": "2781d68ccea36e23d3b6a63fadb77bba337c1e2d39a58bf599d7df0a21b500ca"
+    "inputs": "33a1a2a4bb5364e57a15cbcd81ec1856920c4b351a1a3832092d6cff44ceec46"
   },
   "papers": "source-review.md",
   "parts": {
@@ -68,6 +68,13 @@
       "audit": "late-review.md",
       "heading": "Inference and long contexts",
       "records": 30
+    },
+    "routing": {
+      "date": "2026-12-30",
+      "status": "rendered and errata checked",
+      "audit": "routing.md",
+      "heading": "Rendered pages and corrections",
+      "records": 20
     }
   }
 }

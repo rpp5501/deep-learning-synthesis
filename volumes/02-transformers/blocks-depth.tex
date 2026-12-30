@@ -192,7 +192,7 @@ Write $O_h$ for the rows of $W^O$ belonging to head $h$. Group terms by input.
 r_i=\sum_j x_j B_{ji},\qquad B_{ji}=\delta_{ij}I_D+\sum_h A_{h,ij} W_h^V O_h.
 \]
 
-Only diagonal blocks receive the identity. Recomputing the weights changes the matrix itself. That is where the prediction $(4,14)$ went wrong.
+The skip adds identity blocks on the diagonal. Doubling $X$ gives $(4,14)$ only if we keep the old weights. Rescoring changes the matrix.
 
 \credit{Bishop and Bishop, pp. 366, 404, Eq. 12.14 and Exercise 12.6. Prince, p. 210, Fig. 12.2. Original block diagram and numerical test.}
 

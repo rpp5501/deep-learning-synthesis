@@ -20,11 +20,11 @@ SKIP = re.compile(r'(<math .*?</math>|<a .*?</a>|<h[12]\b.*?</h[12]>|<summary.*?
 AUTHORS = {
     "bishop-errata": r"errata|corrections", "bishop": r"Bishop(?: and Bishop)?", "prince": "Prince",
     "aggarwal": "Aggarwal", "berlyand-jabin": "Berlyand and Jabin", "bulte": "Chemnitz",
-    "glu": "Shazeer, GLU Variants", "shazeer": "Shazeer", "su": "Su et al", "dao": "Dao et al",
+    "glu": "Shazeer, GLU Variants", "moe": "Shazeer et al", "shazeer": "Shazeer", "su": "Su et al", "dao": "Dao et al",
     "ainslie": "Ainslie et al", "deepseek": "DeepSeek-AI", "longformer": "Beltagy et al",
     "davit": "Ding et al", "linear": "Katharopoulos et al", "vaswani": "Vaswani et al",
     "chen": "Chen et al", "rms": "Zhang and Sennrich", "qkn": "Henry et al", "xiong": "Xiong et al",
-    "press": "Press et al", "bert": "Devlin et al", "online": "Milakov and Gimelshein",
+    "press": "Press et al", "bert": "Devlin et al", "online": "Milakov and Gimelshein", "switch": "Fedus et al",
 }
 AUTHOR = re.compile("|".join(f"(?P<a{i}>{p})" for i, p in enumerate(AUTHORS.values())))
 SPAN = r"\d+(?:[-–]\d+)?(?![\d.]*\d)"

@@ -1,0 +1,200 @@
+\lesson{ROUTING  /  01}{Four places for four readings}
+
+I have found another way to make a machine remember the order of its inputs. I took out the attention heads. I took out the position table. All I left it was a pair of little networks that work on one number at a time.
+
+Here are our three readings again, and the 9 we once used in place of the 6. This time keep all four. Write $a,b,c,d$ on separate slips and put the numbers $2,4,6,9$ beneath the letters.
+
+• Send numbers up to and including 7 to A. Send larger numbers to B. Each network takes the first two slips addressed to it.
+
+• A adds the number on the slip to itself. B adds twice the number. A slip that nobody takes comes back just as you wrote it.
+
+Before you turn over the slips, predict which number comes back unchanged. Now exchange the first and third slips. After processing, put them back in alphabetical order. Can you tell which batch I gave the machine?
+
+\chart{queues}
+
+Compare the two places at A. In either batch it does two pieces of work. The empty place at B tells you why there was room for everybody and somebody still went without an update.
+
+\topic{Where does one slip meet another?}
+
+On page 38 one feed-forward network acted on every row separately. We have replaced it by two such networks, called experts, and a rule for choosing between them, called a router. Each choice still depends on one row alone. To find out whether $c$ gets what it chose, we have to look at the other slips.
+
+\credit{Prince, p. 216, Fig. 12.7 and Eq. 12.13. Fedus et al., pp. 5-7, Figs. 2-3. Original queues with unit gates.}
+
+\lesson{ROUTING  /  02}{What did the router choose?}
+
+Pick up $c$. Its number is 6. Would a router that gives A a probability of $0.73$ sometimes send it to B? I have said nothing yet about tossing a coin.
+
+Stack the slips as a $4\times1$ column $X$. Let the router write two scores on each row. A weight of $-1$ and a bias of 7 give the first score. Set the other weight and bias to zero. All four parameters are trainable.
+
+\[
+s(x)=(7-x,0),\qquad p_A(x)=\frac{e^{7-x}}{e^{7-x}+1},\qquad p_B=1-p_A .
+\]
+
+Softmax runs across the two experts. Read down the first column of the resulting $4\times2$ matrix. The probabilities are $0.993,0.953,0.731,0.119$ to three decimals. Top-one routing takes the larger entry on every row, breaking ties in favor of A. Thus $c$ asks for A every time.
+
+\topic{Remove the limit for a moment}
+
+Write $r(x)=\max(0,x)$. Each expert has one hidden unit with input weight one, its own output weight and no bias. Denote the selected expert by $j$. For now give its answer a multiplier, or gate, of one.
+
+\[
+F_A(x)=r(x),\qquad F_B(x)=2r(x),\qquad y=x+F_j(x).
+\]
+
+• Gather the rows for A into a $3\times1$ column and the row for B into a $1\times1$ column. Their updates are $(2,4,6)^\top$ and $(18)$.
+
+• Scatter the updates back to their original rows before adding $X$. The four answers are $(4,8,12,27)^\top$. Dropping the third update would leave 6 in that row. Dropping the row itself would leave only three answers.
+
+In general a mixture of experts adds $\sum_j g_j(x)F_j(x)$ to the residual. If we know a gate is zero in advance, we can skip that expert. We shall see why the size of the surviving gate matters even when there is only one.
+
+\credit{Shazeer et al., p. 3, Eq. 1. Fedus et al., pp. 5-6, Eqs. 1-2. We postpone the probability multiplier.}
+
+\lesson{ROUTING  /  03}{Who gets the empty place?}
+
+The operator at B offers to take $c$. Will that recover the missing 12?
+
+For $T$ valid rows and $E$ experts we would give each $T/E$ places if demand were even. Multiply by a capacity factor $s$ and round up here. The capacity of one expert is $C=\lceil sT/E\rceil$. Let $n_j$ count first choices. After those choices have been considered, the number still waiting is
+
+\[
+D=\sum_j \max(n_j-C,0)=T-\sum_j\min(n_j,C).
+\]
+
+The second expression counts the rows served and subtracts them from the batch. With $s=1$ our requests $(3,1)$ give $C=2$, admissions $(2,1)$ and $D=1$.
+
+\chart{retry}
+
+In the bottom row, B takes $d$ first. It can then accept $c$. The 6 travels along the residual path in all three cases. It acquires an update of 6, zero or 12. Filling every place gives a third answer.
+
+\topic{Two ways of paying for the last slip}
+
+• Raise $s$ to $1.5$. The original choices all fit. We reserve six places, fill four and recover the unlimited answers on this batch.
+
+• Keep $s=1$ and offer rejected rows their other expert in arrival order, after every first choice. This saves two places. It changes the function evaluated at $c$.
+
+Lab 10 masks padding before counting requests. A blank slip at the front with numerical value zero would otherwise take a place at A. What change would that make to $b$?
+
+\credit{Fedus et al., pp. 6-7, Fig. 3 and Eq. 3. Rounding and the two-pass retry are choices for this example.}
+
+\lesson{ROUTING  /  04}{Eight weights, six in use}
+
+A colleague tells me that the layer has six parameters. I count eight. We compare notes. She followed a single slip. I opened the file in which the network was saved.
+
+A dense feed-forward network of width $h$ maps $D$ features to $h$ and back. Omit both biases in this branch. The two matrices contain $Dh+hD=2Dh$ weights. Put $E$ independent copies beside one another. To choose among them, the affine router needs a $D\times E$ matrix and $E$ biases.
+
+\[
+R=DE+E,\qquad P_{\mathrm{stored}}=R+2EDh,\qquad P_{\mathrm{served}}=R+2Dh.
+\]
+
+Count a parameter when its array participates in the calculation, even if the current entry is zero. The last formula assumes one expert per served row.
+
+• Set $D=h=1$ and $E=2$. A served slip uses all four router parameters and two expert weights. A rejected slip uses only the four router parameters. The original batch uses all eight distinct parameters.
+
+• Send four small numbers instead. With no retry, every request goes to A. The batch touches six distinct parameters even though the saved file still contains eight.
+
+\topic{Give the dense layer the same allowance}
+
+A dense layer with two hidden units has the same four expert weights. Give it input weights $(1,1)$ and output weights $(1,2)^\top$. On $c$ it adds $6+12$ and returns 24. It has no routing expense. To match all eight stored parameters we could instead afford four dense hidden units.
+
+Over the original batch the two-unit dense layer evaluates eight hidden units. Our limited layer evaluates three, or four with retry, and also computes eight router scores. A padded implementation may run empty slots. None of these counts measures elapsed time.
+
+\credit{Shazeer et al., p. 3, Section 2. Fedus et al., pp. 4-5. Counts exclude normalization and include router biases.}
+
+\lesson{ROUTING  /  05}{Can a choice learn from a mistake?}
+
+Give $c$ a place at A and ask for an answer of 14. We get 12. Increase A's bias by a hundredth. The answer is still 12. How does the error tell the router which way to move?
+
+Let $z$ denote A's score minus B's, initially one. Put $p=1/(1+e^{-z})$. Differentiating the reciprocal gives $p'=e^{-z}/(1+e^{-z})^2=p(1-p)$. Freeze the experts and keep the admission decision fixed.
+
+• A unit gate returns $6+6$ throughout $z>0$. Its derivative with respect to $z$ vanishes. At zero the competing answer would be 18, so the jump has no ordinary derivative.
+
+• A Switch gate keeps the winning probability from the full softmax. For $z>0$ it returns $6+6p$. The route stays put while the amount added moves.
+
+\[
+\frac{dy}{dz}=6p(1-p)\simeq1.180,\qquad
+\frac{d(y-14)^2}{dz}=2(y-14)\frac{dy}{dz}.
+\]
+
+The slope of the loss is negative. Gradient descent raises $z$ and takes the answer closer to 12. Even infinite confidence in A cannot bring us to 14. A useful local derivative can take us right up to the limit of a bad choice.
+
+\topic{Two lines of code that look interchangeable}
+
+Normalize over both experts, then gather the winning entry. Reverse those operations and the softmax sees a single score. It returns $e^z/e^z=1$ for every finite $z$. That small change removes the gradient we just computed.
+
+Under the overflow rule, $c$ receives no expert update at all. Its own task loss then gives this router no direct signal. Can a slip that nobody processed still help train the router?
+
+\credit{Fedus et al., pp. 5-6, Eqs. 1-2 and the top-one rule. Lab 10 checks the derivative away from ties.}
+
+\lesson{ROUTING  /  06}{Count the slips still waiting}
+
+Suppose we asked B to help out and recorded two jobs at each desk. Tomorrow we use the same router. Should we expect two requests at each desk?
+
+We can keep a record of demand before we intervene. For expert $j$ let $f_j=n_j/T$ be its fraction of first choices and $P_j$ its mean probability over all $T>0$ valid tokens. Each vector sums to one. One counts decisions. The other can move before a single vote changes.
+
+\[
+L=E\sum_j f_jP_j,\qquad P_j=\frac{1}{T}\sum_{i=1}^T p_{ij}.
+\]
+
+Add a small positive multiple of $L$ to the task loss. To see what this does, let the two fractions stay at $3/4,1/4$. Substituting $P_B=1-P_A$ gives $L=1/2+P_A$. Our slips give $P_A\simeq0.699$ and $L\simeq1.199$. Even $c$ enters that mean.
+
+Increase the bias of A on every row. While the winners stay fixed, the derivative is the mean of $p_{iA}(1-p_{iA})$, about $0.0884$. Descent now lowers that bias. Counting the two jobs completed at each desk instead would give $L=1$ for every $P_A$ and erase this signal.
+
+\topic{Is one the smallest possible value?}
+
+Keep the votes three to one. Give A probabilities $0.51,0.51,0.51,0.01$. Three narrow wins and one emphatic loss put its mean below a half.
+
+\[
+P_A=(3\cdot0.51+0.01)/4=0.385,\qquad L=0.885.
+\]
+
+These are legal probabilities. Use score differences $\log(p/(1-p))$ on four new rows. Equal votes always give one, yet this smaller loss still leaves a slip waiting. To find out how many updates we lost, we must count them.
+
+\credit{Fedus et al., pp. 7-8, Eqs. 4-6 with coefficient one. The counterexample qualifies the minimum claim after Eq. 6.}
+
+\lesson{ROUTING  /  07}{Two bets with the same mean}
+
+You may take $c$ to A with probability $p$ and to B otherwise. Or you may take it to both and keep the weighted average. I offer to settle either bet at its mean. If I charge you the square of the error from 14, which offer would you prefer?
+
+Give both experts room. Read their two answers, 12 and 18, as the two possible values of an attention read. Each rule has mean $m=12p+18(1-p)=18-6p$. The soft read returns $m$ every time. The hard read draws a single answer $Y$.
+
+\[
+L_{\mathrm{soft}}=(4-6p)^2,\qquad L_{\mathrm{hard}}=4p+16(1-p).
+\]
+
+Subtracting gives $36p(1-p)$, precisely the variance of $Y$. At $p=2/3$ the soft answer is perfect. The hard answer is wrong on every draw.
+
+\chart{bets}
+
+At our original $z=1$ the soft answer is already below 14. To lift it we should favor B. On a draw, however, A makes the smaller mistake. Indeed, with $p'=p(1-p)$ the two slopes are
+
+\[
+L'_{\mathrm{soft}}=-12(4-6p)p'>0,\qquad L'_{\mathrm{hard}}=-12p'<0 .
+\]
+
+Ordinary backpropagation follows the soft average. We differentiated the hard expectation by listing every outcome. With a million possible choices, could we estimate its slope after seeing just one?
+
+\credit{Bishop and Bishop, p. 362, Section 12.1.3. Aggarwal, pp. 440 and 485, Exercise 1. The graph uses new payoffs.}
+
+\lesson{ROUTING  /  08}{What a single draw can tell us}
+
+We sampled A and paid 4. Hold that draw fixed and vary the router. The bill still says 4. What did change was the chance of receiving that bill.
+
+For fixed losses $\ell_j$ and positive probabilities $p_j(z)$ on a finite set, multiply and divide each term by its own probability. If $J$ is sampled from that distribution,
+
+\[
+\frac{d}{dz}\sum_j p_j\ell_j
+=\sum_j p_j\ell_j\frac{p'_j}{p_j}
+=\mathbb{E}\left[\ell_J\frac{d}{dz}\log p_J\right].
+\]
+
+This is the score-function estimate used in REINFORCE. For A the logarithmic slope is $1-p$. For B it is $-p$. The two possible estimates are $4(1-p)$ and $-16p$. Weight them by $p$ and $1-p$ and we recover $-12p(1-p)$.
+
+• A single draw of A gives the wrong sign. Subtract a fixed baseline of 10 from both bills. Now both estimates are negative. The mean stays put because the expected logarithmic slope is $\sum_j p'_j=0$.
+
+• If a loss also depends directly on the parameter, add the sampled derivative of that loss by the product rule. Choosing the larger probability every time would invalidate the sampling argument.
+
+\topic{The slip that arrived tomorrow}
+
+Return to the deterministic queue. Give A two places and send $c,b$ today. Both fit. Tomorrow $a$ arrives. If we sort the whole batch by decreasing confidence in A, $a$ and $b$ now win. Yesterday's answer for $c$ changes from 12 to 6.
+
+Even a triangular attention mask cannot prevent that change. For a causal stream, fix capacity in advance and honor earlier admissions as each row arrives. No extension can evict an earlier row. Would the same rule respect a relabeling of an unordered collection?
+
+\credit{Aggarwal, p. 440 and Exercise 1, p. 485. Prince, pp. 213 and 224. The queue is an original causal test.}

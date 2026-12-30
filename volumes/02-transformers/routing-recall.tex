@@ -1,0 +1,37 @@
+\lesson{ROUTING  /  RECALL}{Follow the third slip}
+
+\topic{Where can four places fail?}
+
+• With two places each and requests $(3,1)$, one request fails and one place stays empty. For demand $n_j$ and capacity $C$, add the positive parts of $n_j-C$.
+
+• Keep the letters on the slips. Reversing $a$ and $c$ changes who waits. Sorting on permanent IDs before admission restores equivariance on an unordered batch.
+
+\topic{What does the router compute?}
+
+• Each row has scores $(7-x,0)$. Normalize over experts. The row for 6 gives A probability $0.731$. Top one chooses A deterministically.
+
+\topic{What travels along the skip path?}
+
+• The original 6 survives. Unlimited A adds 6. Dropping adds zero. A second chance at B adds 12 after B has honored first choices.
+
+\topic{How many parameters take part?}
+
+• The router stores $DE+E$. Add $2Dh$ per bias-free expert stored, once per expert used. Count distinct arrays only once across a batch.
+
+\topic{Which operation kills the slope?}
+
+• Normalize one survivor alone and the gate is constant. Keep A's full probability and its update has slope $6p(1-p)$ in the score difference while A serves the row.
+
+\topic{Where did the extra demand go?}
+
+• Record votes before retry. With first fractions $3/4,1/4$ the penalty is $1/2+P_A$. Three narrow wins can give $P_A<1/2$. Inspect overflow separately.
+
+\topic{When does averaging cost less?}
+
+• Squared loss on a draw exceeds the loss on its mean in expectation by the variance. For answers 12 and 18 the gap is $36p(1-p)$.
+
+\topic{What can change after one draw?}
+
+• Multiply the fixed loss minus a constant by the derivative of log probability. The constant contributes zero in expectation. For causal dispatch, test that extending a prefix preserves its earlier answers.
+
+\credit{Routing 01-08 and Lab 10. Cover each answer and reconstruct the missing calculation.}

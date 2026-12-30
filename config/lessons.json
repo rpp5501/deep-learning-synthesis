@@ -161,6 +161,23 @@
         "INFERENCE/PRACTICE",
         "INFERENCE/SOLUTIONS"
       ]
+    },
+    "routing": {
+      "tags": [
+        "ROUTING/01",
+        "ROUTING/02",
+        "ROUTING/03",
+        "ROUTING/04",
+        "ROUTING/05",
+        "ROUTING/06",
+        "ROUTING/07",
+        "ROUTING/08"
+      ],
+      "lab": "10-routing",
+      "practice": [
+        "ROUTING/PRACTICE",
+        "ROUTING/SOLUTIONS"
+      ]
     }
   },
   "review": {
@@ -367,6 +384,24 @@
         "aggarwal:485",
         "linear:4"
       ]
+    },
+    "ROUTING/RECALL": {
+      "topics": [
+        "ROUTING/01",
+        "ROUTING/02",
+        "ROUTING/03",
+        "ROUTING/04",
+        "ROUTING/05",
+        "ROUTING/06",
+        "ROUTING/07",
+        "ROUTING/08"
+      ],
+      "sources": [
+        "switch:7",
+        "moe:3",
+        "aggarwal:440",
+        "prince:224"
+      ]
     }
   },
   "assessment": [
@@ -421,6 +456,11 @@
       "groups",
       "patterns",
       "kernel"
+    ],
+    "routing": [
+      "queues",
+      "retry",
+      "bets"
     ]
   }
 }

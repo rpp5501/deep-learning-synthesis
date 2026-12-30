@@ -10,7 +10,7 @@ Number positions from zero. For width $D=8$, pair the coordinates and give pair 
 
 \chart{phasegrid}
 
-Follow the last two columns down the page. The cosine looks constant. At row 15 it is about $0.99989$. Its partner has reached $0.01500$. The partner gives away a motion we might otherwise miss.
+Follow the last two columns down the page. The cosine looks constant. At row 15 it is about $0.99989$. Its partner has reached $0.01500$. Cover the sine column. How many decimal places must the cosine show before you can see that the pair has moved?
 
 • Each row supplies one address. Adding the grid to a $16\times8$ content matrix leaves the shape unchanged. Prince puts the same tokens in columns, so his addition reads $X^\top+\Pi^\top$ in our notation.
 
@@ -281,7 +281,7 @@ The initial content is unchanged. Within a block every visible pair keeps its ga
 
 Train a fresh rotary decoder with the same three messages and schedule as on page 86. Freeze it. After START, “go”, “go”, its probability for “home” is $0.000505$. Halving the angles raises that probability to $0.192$. The fourth message’s loss falls from $2.173$ to $0.646$ nats per target.
 
-Here is the catch. The prediction that benefited used positions 0, 1 and 2. All three were present during training. On the original message “go go”, the same change raises the loss from $0.367$ to $0.421$.
+Put your finger on the row that predicted “home”. It had seen only positions 0, 1 and 2. The decoder had practiced on all three. On the original message “go go”, the same change raises the loss from $0.367$ to $0.421$.
 
 \focus{The fourth message really is longer. The gain began before we reached a new position. Which targets would you score separately to test the claim about length?}
 

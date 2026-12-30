@@ -17,7 +17,7 @@ details.notes p{margin:.6rem 0}
 details.answer{margin:.75em 0}
 details.answer summary{font: bold 1.04rem Georgia,serif}
 details.answer h2{display:inline;font:inherit}
-details.answer a{font:normal .84rem system-ui,sans-serif;margin-left:.5em}
+details.answer a{white-space:nowrap;font:normal .84rem system-ui,sans-serif;margin-left:.5em}
 footer{margin-top:.7rem;border:0;padding:0}
 input[type=range]{width:100%;accent-color:#00665d}
 output{display:block;font-variant-numeric:tabular-nums}

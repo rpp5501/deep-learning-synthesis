@@ -1915,7 +1915,7 @@
    "text": "The tokens, one per row.",
    "shape": "N × D",
    "see": "BLOCKS/01",
-   "in": ["BLOCKS/01", "BLOCKS/02", "BLOCKS/03", "BLOCKS/04", "BLOCKS/05", "BLOCKS/06", "BLOCKS/08-2", "BLOCKS/11", "BLOCKS/SOLUTIONS", "BLOCKS/RECALL"]
+   "in": ["BLOCKS/01", "BLOCKS/02", "BLOCKS/03", "BLOCKS/04", "BLOCKS/05", "BLOCKS/06", "BLOCKS/08-2", "BLOCKS/11", "BLOCKS/12-2", "BLOCKS/SOLUTIONS", "BLOCKS/RECALL"]
   },
   {
    "match": ["N"],
@@ -5323,6 +5323,351 @@
    "text": "Any nonzero number gives another message with the same last state.",
    "see": "TRANSFER/SOLUTIONS",
    "in": ["TRANSFER/SOLUTIONS"]
+  },
+  {
+   "match": ["a"],
+   "name": "Slip a",
+   "text": "The slip that carries the number 2.",
+   "see": "ROUTING/01",
+   "in": ["ROUTING/01", "ROUTING/08", "ROUTING/PRACTICE", "ROUTING/SOLUTIONS", "ROUTING/RECALL"]
+  },
+  {
+   "match": ["b"],
+   "name": "Slip b",
+   "text": "The slip that carries the number 4.",
+   "see": "ROUTING/01",
+   "in": ["ROUTING/01", "ROUTING/03", "ROUTING/08", "ROUTING/PRACTICE"]
+  },
+  {
+   "match": ["b"],
+   "name": "Slip b, or a baseline",
+   "text": "The slip that carries 4. In answer 5 it is the constant subtracted from both losses.",
+   "see": "ROUTING/SOLUTIONS",
+   "in": ["ROUTING/SOLUTIONS"]
+  },
+  {
+   "match": ["c"],
+   "name": "Slip c",
+   "text": "The slip that carries the number 6.",
+   "see": "ROUTING/01",
+   "in": ["ROUTING/01", "ROUTING/02", "ROUTING/03", "ROUTING/04", "ROUTING/05", "ROUTING/06", "ROUTING/07", "ROUTING/08", "ROUTING/PRACTICE", "ROUTING/SOLUTIONS", "ROUTING/RECALL"]
+  },
+  {
+   "match": ["d"],
+   "name": "Slip d",
+   "text": "The slip that carries the number 9.",
+   "see": "ROUTING/01",
+   "in": ["ROUTING/01", "ROUTING/03", "ROUTING/PRACTICE", "ROUTING/SOLUTIONS"]
+  },
+  {
+   "match": ["X"],
+   "name": "Token rows",
+   "text": "The four numbers in a column, one row per slip.",
+   "shape": "4 × 1",
+   "see": "ROUTING/02",
+   "in": ["ROUTING/02"]
+  },
+  {
+   "match": ["x"],
+   "name": "Number on a slip",
+   "text": "One row of the input.",
+   "see": "ROUTING/02",
+   "in": ["ROUTING/02", "ROUTING/RECALL"]
+  },
+  {
+   "match": ["s"],
+   "name": "Router scores",
+   "text": "One score for each expert, before softmax.",
+   "shape": "1 × 2",
+   "see": "ROUTING/02",
+   "in": ["ROUTING/02"]
+  },
+  {
+   "match": ["p_A"],
+   "name": "Probability of A",
+   "text": "The softmax of the row's scores. It depends on that row alone.",
+   "see": "ROUTING/02",
+   "in": ["ROUTING/02"]
+  },
+  {
+   "match": ["p_B"],
+   "name": "Probability of B",
+   "text": "One minus the probability of A.",
+   "see": "ROUTING/02",
+   "in": ["ROUTING/02"]
+  },
+  {
+   "match": ["r"],
+   "name": "Rectifier",
+   "text": "Keeps positive numbers and replaces negative ones by zero.",
+   "see": "ROUTING/02",
+   "in": ["ROUTING/02"]
+  },
+  {
+   "match": ["j"],
+   "name": "Expert index",
+   "text": "Runs over the experts, here A and B.",
+   "see": "ROUTING/02",
+   "in": ["ROUTING/02", "ROUTING/03", "ROUTING/06"]
+  },
+  {
+   "match": ["F_A", "F_B", "F_j"],
+   "name": "One expert",
+   "text": "A small feed-forward network. It returns the update for one row.",
+   "see": "ROUTING/02",
+   "in": ["ROUTING/02"]
+  },
+  {
+   "match": ["g_j"],
+   "name": "Gate",
+   "text": "The multiplier on an expert's update. A zero lets us skip that expert.",
+   "see": "ROUTING/02",
+   "in": ["ROUTING/02"]
+  },
+  {
+   "match": ["y"],
+   "name": "Answer",
+   "text": "The number on the slip plus the update it receives.",
+   "see": "ROUTING/02",
+   "in": ["ROUTING/02", "ROUTING/05"]
+  },
+  {
+   "match": ["T"],
+   "name": "Number of valid rows",
+   "text": "Padding is not counted.",
+   "see": "ROUTING/03",
+   "in": ["ROUTING/03", "ROUTING/06", "ROUTING/PRACTICE", "ROUTING/SOLUTIONS"]
+  },
+  {
+   "match": ["E"],
+   "name": "Number of experts",
+   "text": "Each expert has its own weights.",
+   "see": "ROUTING/03",
+   "in": ["ROUTING/03", "ROUTING/04", "ROUTING/06", "ROUTING/RECALL"]
+  },
+  {
+   "match": ["s"],
+   "name": "Capacity factor",
+   "text": "Above one it leaves spare places. At one the places match even demand.",
+   "see": "ROUTING/03",
+   "in": ["ROUTING/03"]
+  },
+  {
+   "match": ["C"],
+   "name": "Capacity",
+   "text": "The number of rows that one expert may serve in a batch.",
+   "see": "ROUTING/03",
+   "in": ["ROUTING/03", "ROUTING/RECALL"]
+  },
+  {
+   "match": ["n_j"],
+   "name": "First choices for expert j",
+   "text": "Counted before any limit or second choice applies.",
+   "see": "ROUTING/03",
+   "in": ["ROUTING/03", "ROUTING/06", "ROUTING/RECALL"]
+  },
+  {
+   "match": ["D"],
+   "name": "Rows still waiting",
+   "text": "First choices that found no place.",
+   "see": "ROUTING/03",
+   "in": ["ROUTING/03"]
+  },
+  {
+   "match": ["D"],
+   "name": "Model width",
+   "text": "The number of features in each row.",
+   "see": "ROUTING/04",
+   "in": ["ROUTING/04", "ROUTING/RECALL"]
+  },
+  {
+   "match": ["h"],
+   "name": "Hidden width",
+   "text": "The number of units inside one feed-forward network.",
+   "see": "ROUTING/04",
+   "in": ["ROUTING/04", "ROUTING/RECALL"]
+  },
+  {
+   "match": ["R"],
+   "name": "Router parameters",
+   "text": "One weight per feature and expert, plus one bias per expert.",
+   "see": "ROUTING/04",
+   "in": ["ROUTING/04"]
+  },
+  {
+   "match": ["P_stored"],
+   "name": "Stored parameters",
+   "text": "The router and all experts.",
+   "see": "ROUTING/04",
+   "in": ["ROUTING/04"]
+  },
+  {
+   "match": ["P_served"],
+   "name": "Parameters used for one row",
+   "text": "The router and the one expert that serves the row.",
+   "see": "ROUTING/04",
+   "in": ["ROUTING/04"]
+  },
+  {
+   "match": ["z"],
+   "name": "Score difference",
+   "text": "A's score minus B's.",
+   "see": "ROUTING/05",
+   "in": ["ROUTING/05", "ROUTING/07", "ROUTING/08"]
+  },
+  {
+   "match": ["p"],
+   "name": "Probability of A",
+   "text": "It depends only on the score difference.",
+   "see": "ROUTING/05",
+   "in": ["ROUTING/05", "ROUTING/07", "ROUTING/08", "ROUTING/PRACTICE", "ROUTING/SOLUTIONS", "ROUTING/RECALL"]
+  },
+  {
+   "match": ["p"],
+   "name": "Probability of A",
+   "text": "The larger it is, the more often or strongly the row chooses A.",
+   "see": "ROUTING/06",
+   "in": ["ROUTING/06"]
+  },
+  {
+   "match": ["f_j"],
+   "name": "Fraction of first choices",
+   "text": "The share of valid rows whose top choice is expert j.",
+   "see": "ROUTING/06",
+   "in": ["ROUTING/06"]
+  },
+  {
+   "match": ["P_j"],
+   "name": "Mean probability",
+   "text": "The router's probability for expert j, averaged over the valid rows.",
+   "see": "ROUTING/06",
+   "in": ["ROUTING/06"]
+  },
+  {
+   "match": ["P_A"],
+   "name": "Mean probability of A",
+   "text": "Averaged over all valid rows, served or not.",
+   "see": "ROUTING/06",
+   "in": ["ROUTING/06", "ROUTING/SOLUTIONS", "ROUTING/RECALL"]
+  },
+  {
+   "match": ["P_B"],
+   "name": "Mean probability of B",
+   "text": "One minus the mean probability of A.",
+   "see": "ROUTING/06",
+   "in": ["ROUTING/06", "ROUTING/SOLUTIONS"]
+  },
+  {
+   "match": ["L"],
+   "name": "Balancing penalty",
+   "text": "The number of experts times the sum of first-choice fraction times mean probability.",
+   "see": "ROUTING/06",
+   "in": ["ROUTING/06", "ROUTING/SOLUTIONS"]
+  },
+  {
+   "match": ["p_ij"],
+   "name": "One probability",
+   "text": "The router's probability of expert j for row i.",
+   "see": "ROUTING/06",
+   "in": ["ROUTING/06"]
+  },
+  {
+   "match": ["p_iA"],
+   "name": "Probability of A for row i",
+   "text": "The softmax of that row's scores.",
+   "see": "ROUTING/06",
+   "in": ["ROUTING/06"]
+  },
+  {
+   "match": ["i"],
+   "name": "Row index",
+   "text": "Counts the valid rows.",
+   "see": "ROUTING/06",
+   "in": ["ROUTING/06"]
+  },
+  {
+   "match": ["p_c"],
+   "name": "Probability of A for slip c",
+   "text": "About 0.731.",
+   "see": "ROUTING/SOLUTIONS",
+   "in": ["ROUTING/SOLUTIONS"]
+  },
+  {
+   "match": ["m"],
+   "name": "Mean answer",
+   "text": "The average of the two answers under the router's probabilities.",
+   "see": "ROUTING/07",
+   "in": ["ROUTING/07"]
+  },
+  {
+   "match": ["Y"],
+   "name": "Sampled answer",
+   "text": "12 with probability p, otherwise 18.",
+   "see": "ROUTING/07",
+   "in": ["ROUTING/07"]
+  },
+  {
+   "match": ["L_soft"],
+   "name": "Loss of the mean",
+   "text": "The squared error of the averaged answer.",
+   "see": "ROUTING/07",
+   "in": ["ROUTING/07"]
+  },
+  {
+   "match": ["L_hard"],
+   "name": "Mean loss of a draw",
+   "text": "The squared error of one sampled answer, averaged over the draws.",
+   "see": "ROUTING/07",
+   "in": ["ROUTING/07"]
+  },
+  {
+   "match": ["ℓ_j"],
+   "name": "Loss of choice j",
+   "text": "What it costs to pick option j.",
+   "see": "ROUTING/08",
+   "in": ["ROUTING/08"]
+  },
+  {
+   "match": ["ℓ_J"],
+   "name": "Loss of the sampled choice",
+   "text": "The only loss that a single draw reveals.",
+   "see": "ROUTING/08",
+   "in": ["ROUTING/08"]
+  },
+  {
+   "match": ["p_j"],
+   "name": "Probability of choice j",
+   "text": "Positive, and a function of the score difference.",
+   "see": "ROUTING/08",
+   "in": ["ROUTING/08"]
+  },
+  {
+   "match": ["p_J"],
+   "name": "Probability of the sampled choice",
+   "text": "The chance of the option that was drawn.",
+   "see": "ROUTING/08",
+   "in": ["ROUTING/08"]
+  },
+  {
+   "match": ["J"],
+   "name": "Sampled choice",
+   "text": "A random option drawn with the router's probabilities.",
+   "see": "ROUTING/08",
+   "in": ["ROUTING/08"]
+  },
+  {
+   "match": ["j"],
+   "name": "Choice index",
+   "text": "Runs over the possible options.",
+   "see": "ROUTING/08",
+   "in": ["ROUTING/08"]
+  },
+  {
+   "match": ["𝔼"],
+   "name": "Expectation",
+   "text": "The mean over the random draws.",
+   "see": "ROUTING/08",
+   "in": ["ROUTING/08"]
   }
  ],
  "terms": [
@@ -5352,7 +5697,7 @@
    "name": "Softmax",
    "text": "Exponentiate the scores, then divide by their sum over the visible keys.",
    "see": "ATTENTION/02",
-   "in": ["ATTENTION/01", "ATTENTION/02", "ATTENTION/03", "ATTENTION/03-2", "ATTENTION/03-3", "ATTENTION/04", "ATTENTION/05", "ATTENTION/06", "ATTENTION/07", "ATTENTION/08", "ATTENTION/09", "ATTENTION/09-2", "ATTENTION/10", "ATTENTION/11", "ATTENTION/11-2", "PRACTICE/01", "SOLUTIONS/01", "RECALL/01", "RECALL/02", "RECURRENCE/04", "RECURRENCE/06", "RECURRENCE/RECALL", "TILES/05", "TILES/06", "PREDICTIONS/03-3", "RECALL/07", "DECODER/02", "DECODER/06", "DECODER/07", "DECODER/08", "DECODER/PRACTICE", "DECODER/SOLUTIONS", "STABILITY/07", "STABILITY/RECALL", "INFERENCE/05", "INFERENCE/06", "INFERENCE/08", "INFERENCE/09", "INFERENCE/CHECKS"]
+   "in": ["ATTENTION/01", "ATTENTION/02", "ATTENTION/03", "ATTENTION/03-2", "ATTENTION/03-3", "ATTENTION/04", "ATTENTION/05", "ATTENTION/06", "ATTENTION/07", "ATTENTION/08", "ATTENTION/09", "ATTENTION/09-2", "ATTENTION/10", "ATTENTION/11", "ATTENTION/11-2", "PRACTICE/01", "SOLUTIONS/01", "RECALL/01", "RECALL/02", "RECURRENCE/04", "RECURRENCE/06", "RECURRENCE/RECALL", "TILES/05", "TILES/06", "PREDICTIONS/03-3", "RECALL/07", "DECODER/02", "DECODER/06", "DECODER/07", "DECODER/08", "DECODER/PRACTICE", "DECODER/SOLUTIONS", "STABILITY/07", "STABILITY/RECALL", "INFERENCE/05", "INFERENCE/06", "INFERENCE/08", "INFERENCE/09", "INFERENCE/CHECKS", "ROUTING/02", "ROUTING/05", "ROUTING/PRACTICE"]
   },
   {
    "match": ["cross-attention"],
@@ -5380,14 +5725,14 @@
    "name": "Mask",
    "text": "Says which keys each query may read. True means visible.",
    "see": "ATTENTION/03-3",
-   "in": ["ATTENTION/01", "ATTENTION/02", "ATTENTION/03", "ATTENTION/03-2", "ATTENTION/03-3", "ATTENTION/04", "ATTENTION/05", "ATTENTION/06", "ATTENTION/07", "ATTENTION/08", "ATTENTION/09", "ATTENTION/09-2", "ATTENTION/10", "ATTENTION/11", "ATTENTION/11-2", "PRACTICE/01", "SOLUTIONS/01", "RECALL/01", "RECALL/02", "RECURRENCE/06", "BLOCKS/01", "BLOCKS/10", "POSITION/03", "DECODING/01", "DECODING/02", "DECODING/05", "PRACTICE/04", "SOLUTIONS/04", "TILES/04", "TILES/05", "TILES/PRACTICE", "TILES/SOLUTIONS", "PREDICTIONS/03", "PREDICTIONS/05", "PREDICTIONS/05-2", "PREDICTIONS/PRACTICE", "PREDICTIONS/SOLUTIONS", "RECALL/05", "RECALL/07", "DECODER/06", "DECODER/PRACTICE", "DECODER/SOLUTIONS", "STABILITY/07", "INFERENCE/03", "INFERENCE/06", "INFERENCE/07", "TRANSFER/PRACTICE", "TRANSFER/SOLUTIONS", "INFERENCE/CHECKS"]
+   "in": ["ATTENTION/01", "ATTENTION/02", "ATTENTION/03", "ATTENTION/03-2", "ATTENTION/03-3", "ATTENTION/04", "ATTENTION/05", "ATTENTION/06", "ATTENTION/07", "ATTENTION/08", "ATTENTION/09", "ATTENTION/09-2", "ATTENTION/10", "ATTENTION/11", "ATTENTION/11-2", "PRACTICE/01", "SOLUTIONS/01", "RECALL/01", "RECALL/02", "RECURRENCE/06", "BLOCKS/01", "BLOCKS/10", "POSITION/03", "DECODING/01", "DECODING/02", "DECODING/05", "PRACTICE/04", "SOLUTIONS/04", "TILES/04", "TILES/05", "TILES/PRACTICE", "TILES/SOLUTIONS", "PREDICTIONS/03", "PREDICTIONS/05", "PREDICTIONS/05-2", "PREDICTIONS/PRACTICE", "PREDICTIONS/SOLUTIONS", "RECALL/05", "RECALL/07", "DECODER/06", "DECODER/PRACTICE", "DECODER/SOLUTIONS", "STABILITY/07", "INFERENCE/03", "INFERENCE/06", "INFERENCE/07", "TRANSFER/PRACTICE", "TRANSFER/SOLUTIONS", "INFERENCE/CHECKS", "ROUTING/08"]
   },
   {
    "match": ["equivariance", "equivariant"],
    "name": "Equivariance",
    "text": "Reordering the input reorders the output in the same way.",
    "see": "ATTENTION/05",
-   "in": ["ATTENTION/01", "ATTENTION/02", "ATTENTION/03", "ATTENTION/03-2", "ATTENTION/03-3", "ATTENTION/04", "ATTENTION/05", "ATTENTION/06", "ATTENTION/07", "ATTENTION/08", "ATTENTION/09", "ATTENTION/09-2", "ATTENTION/10", "ATTENTION/11", "ATTENTION/11-2", "PRACTICE/01", "SOLUTIONS/01", "RECALL/01", "RECALL/02"]
+   "in": ["ATTENTION/01", "ATTENTION/02", "ATTENTION/03", "ATTENTION/03-2", "ATTENTION/03-3", "ATTENTION/04", "ATTENTION/05", "ATTENTION/06", "ATTENTION/07", "ATTENTION/08", "ATTENTION/09", "ATTENTION/09-2", "ATTENTION/10", "ATTENTION/11", "ATTENTION/11-2", "PRACTICE/01", "SOLUTIONS/01", "RECALL/01", "RECALL/02", "ROUTING/PRACTICE", "ROUTING/RECALL"]
   },
   {
    "match": ["invariance", "invariant"],
@@ -5534,14 +5879,14 @@
    "name": "Encoder",
    "text": "The network that reads the source.",
    "see": "RECURRENCE/04",
-   "in": ["RECURRENCE/04", "RECURRENCE/06", "RECURRENCE/07", "PRACTICE/04", "PREDICTIONS/05", "PREDICTIONS/05-2"]
+   "in": ["RECURRENCE/04", "RECURRENCE/06", "PRACTICE/04", "PREDICTIONS/05", "PREDICTIONS/05-2"]
   },
   {
    "match": ["decoder"],
    "name": "Decoder",
    "text": "The network that writes the output, one symbol at a time.",
    "see": "RECURRENCE/04",
-   "in": ["RECURRENCE/04", "RECURRENCE/05", "RECURRENCE/06", "RECURRENCE/10", "RECURRENCE/PRACTICE", "RECURRENCE/SOLUTIONS", "RECURRENCE/RECALL", "DECODING/01", "DECODING/03", "PRACTICE/04", "PREDICTIONS/03-3", "PREDICTIONS/04", "PREDICTIONS/05", "PREDICTIONS/05-2", "PREDICTIONS/PRACTICE", "DECODER/04", "DECODER/05", "DECODER/PRACTICE", "STABILITY/03", "STABILITY/10", "STABILITY/PRACTICE", "INFERENCE/01", "INFERENCE/02", "INFERENCE/03", "INFERENCE/PRACTICE", "INFERENCE/SOLUTIONS", "INFERENCE/RECALL"]
+   "in": ["RECURRENCE/04", "RECURRENCE/05", "RECURRENCE/06", "RECURRENCE/10", "RECURRENCE/PRACTICE", "RECURRENCE/SOLUTIONS", "RECURRENCE/RECALL", "DECODING/01", "PRACTICE/04", "PREDICTIONS/03-3", "PREDICTIONS/04", "PREDICTIONS/05", "PREDICTIONS/05-2", "PREDICTIONS/PRACTICE", "PREDICTIONS/RECALL", "DECODER/04", "DECODER/05", "DECODER/PRACTICE", "STABILITY/03", "STABILITY/10", "STABILITY/PRACTICE", "INFERENCE/01", "INFERENCE/02", "INFERENCE/03", "INFERENCE/PRACTICE", "INFERENCE/SOLUTIONS", "INFERENCE/RECALL"]
   },
   {
    "match": ["teacher forcing"],
@@ -5618,14 +5963,14 @@
    "name": "Head",
    "text": "One attention step with its own queries, keys and values.",
    "see": "BLOCKS/01",
-   "in": ["BLOCKS/01", "BLOCKS/02", "BLOCKS/03", "BLOCKS/06", "BLOCKS/08", "BLOCKS/08-2", "BLOCKS/10", "BLOCKS/11", "BLOCKS/12", "BLOCKS/12-2", "BLOCKS/12-3", "BLOCKS/PRACTICE", "BLOCKS/SOLUTIONS", "BLOCKS/RECALL", "POSITION/01", "POSITION/02", "DECODING/02", "PREDICTIONS/03", "PREDICTIONS/03-3", "DECODER/01", "DECODER/02", "DECODER/03", "DECODER/04", "DECODER/05", "DECODER/PRACTICE", "DECODER/SOLUTIONS", "DECODER/RECALL", "STABILITY/03", "STABILITY/07", "TRANSFER/PRACTICE", "TRANSFER/SOLUTIONS"]
+   "in": ["BLOCKS/01", "BLOCKS/02", "BLOCKS/03", "BLOCKS/06", "BLOCKS/08", "BLOCKS/08-2", "BLOCKS/10", "BLOCKS/11", "BLOCKS/12", "BLOCKS/12-2", "BLOCKS/12-3", "BLOCKS/PRACTICE", "BLOCKS/SOLUTIONS", "BLOCKS/RECALL", "POSITION/01", "POSITION/02", "DECODING/02", "PREDICTIONS/03", "PREDICTIONS/03-3", "DECODER/01", "DECODER/02", "DECODER/03", "DECODER/04", "DECODER/05", "DECODER/PRACTICE", "DECODER/SOLUTIONS", "DECODER/RECALL", "STABILITY/03", "STABILITY/07", "TRANSFER/PRACTICE", "TRANSFER/SOLUTIONS", "ROUTING/01"]
   },
   {
    "match": ["residual", "residual sum", "residual sums", "residual stream"],
    "name": "Residual stream",
    "text": "The running state of each token. Every branch adds its update to it.",
    "see": "BLOCKS/04",
-   "in": ["BLOCKS/04", "BLOCKS/05", "BLOCKS/06", "BLOCKS/07", "BLOCKS/08", "BLOCKS/08-2", "BLOCKS/12", "BLOCKS/PRACTICE", "BLOCKS/SOLUTIONS", "BLOCKS/RECALL", "DECODING/01", "DECODING/05", "RECALL/06", "DECODER/02", "DECODER/SOLUTIONS", "STABILITY/04", "TRANSFER/PRACTICE", "TRANSFER/SOLUTIONS"]
+   "in": ["BLOCKS/04", "BLOCKS/05", "BLOCKS/06", "BLOCKS/07", "BLOCKS/08", "BLOCKS/08-2", "BLOCKS/12", "BLOCKS/PRACTICE", "BLOCKS/SOLUTIONS", "BLOCKS/RECALL", "DECODING/01", "DECODING/05", "RECALL/06", "DECODER/02", "DECODER/SOLUTIONS", "STABILITY/04", "TRANSFER/PRACTICE", "TRANSFER/SOLUTIONS", "ROUTING/02", "ROUTING/03"]
   },
   {
    "match": ["skip path", "skip"],
@@ -5646,7 +5991,7 @@
    "name": "Feed-forward network",
    "text": "A small network that treats each token separately.",
    "see": "BLOCKS/05",
-   "in": ["BLOCKS/08", "BLOCKS/12", "BLOCKS/12-3", "DECODING/01", "DECODER/07", "DECODER/08", "DECODER/PRACTICE", "STABILITY/10"]
+   "in": ["BLOCKS/08", "BLOCKS/12", "BLOCKS/12-3", "DECODING/01", "DECODER/07", "DECODER/08", "DECODER/PRACTICE", "STABILITY/10", "ROUTING/01", "ROUTING/04"]
   },
   {
    "match": ["post-ln"],
@@ -5737,21 +6082,21 @@
    "name": "Cache",
    "text": "Keys and values kept from earlier tokens, so they need not be computed again.",
    "see": "DECODING/01",
-   "in": ["DECODING/01", "DECODING/02", "DECODING/05", "DECODING/06", "PRACTICE/04", "SOLUTIONS/04", "PREDICTIONS/04", "DECODER/07", "DECODER/08", "DECODER/PRACTICE", "STABILITY/PRACTICE", "INFERENCE/03", "INFERENCE/06", "INFERENCE/PRACTICE", "INFERENCE/SOLUTIONS", "INFERENCE/RECALL", "INFERENCE/CHECKS"]
+   "in": ["DECODING/01", "DECODING/02", "DECODING/03", "DECODING/05", "DECODING/06", "PRACTICE/04", "SOLUTIONS/04", "PREDICTIONS/04", "DECODER/07", "DECODER/08", "DECODER/PRACTICE", "STABILITY/PRACTICE", "INFERENCE/03", "INFERENCE/06", "INFERENCE/PRACTICE", "INFERENCE/SOLUTIONS", "INFERENCE/RECALL", "INFERENCE/CHECKS"]
   },
   {
    "match": ["prefix", "prefixes"],
    "name": "Prefix",
    "text": "The tokens that come before the current one.",
    "see": "DECODING/01",
-   "in": ["POSITION/02", "DECODING/01", "DECODING/02", "DECODING/05", "DECODING/06", "SOLUTIONS/04", "TILES/06", "TILES/PRACTICE", "PREDICTIONS/03-2", "PREDICTIONS/03-3", "PREDICTIONS/04", "PREDICTIONS/04-2", "PREDICTIONS/PRACTICE", "RECALL/05", "PREDICTIONS/RECALL", "DECODER/05", "DECODER/08", "DECODER/PRACTICE", "DECODER/SOLUTIONS", "DECODER/RECALL", "INFERENCE/03", "INFERENCE/07", "INFERENCE/10", "TRANSFER/PRACTICE", "INFERENCE/RECALL"]
+   "in": ["POSITION/02", "DECODING/01", "DECODING/02", "DECODING/05", "DECODING/06", "SOLUTIONS/04", "TILES/06", "TILES/PRACTICE", "PREDICTIONS/03-2", "PREDICTIONS/03-3", "PREDICTIONS/04", "PREDICTIONS/04-2", "PREDICTIONS/PRACTICE", "PREDICTIONS/RECALL", "DECODER/05", "DECODER/08", "DECODER/PRACTICE", "DECODER/SOLUTIONS", "DECODER/RECALL", "INFERENCE/03", "INFERENCE/07", "INFERENCE/10", "TRANSFER/PRACTICE", "INFERENCE/RECALL", "ROUTING/PRACTICE", "ROUTING/SOLUTIONS", "ROUTING/RECALL"]
   },
   {
    "match": ["padding"],
    "name": "Padding",
    "text": "Filler that makes sequences equally long. It must stay hidden.",
    "see": "DECODING/02",
-   "in": ["DECODING/02", "TILES/PRACTICE", "PREDICTIONS/01", "PREDICTIONS/03-2", "PREDICTIONS/05", "PREDICTIONS/RECALL", "DECODER/08", "TRANSFER/PRACTICE", "TRANSFER/SOLUTIONS"]
+   "in": ["DECODING/02", "TILES/PRACTICE", "PREDICTIONS/01", "PREDICTIONS/03-2", "PREDICTIONS/05", "PREDICTIONS/RECALL", "DECODER/08", "TRANSFER/PRACTICE", "TRANSFER/SOLUTIONS", "ROUTING/03"]
   },
   {
    "match": ["multi-query attention"],
@@ -5849,7 +6194,7 @@
    "name": "Logits",
    "text": "Unnormalized scores. Softmax turns them into probabilities.",
    "see": "PREDICTIONS/03",
-   "in": ["PREDICTIONS/03", "PREDICTIONS/03-2", "PREDICTIONS/03-3", "PREDICTIONS/04", "PREDICTIONS/05-2", "PREDICTIONS/PRACTICE", "PREDICTIONS/SOLUTIONS", "DECODER/02", "DECODER/03", "DECODER/05", "DECODER/06", "DECODER/07", "DECODER/PRACTICE", "DECODER/SOLUTIONS", "DECODER/RECALL", "STABILITY/10", "INFERENCE/03", "INFERENCE/RECALL"]
+   "in": ["PREDICTIONS/03", "PREDICTIONS/03-2", "PREDICTIONS/03-3", "PREDICTIONS/04", "PREDICTIONS/05-2", "PREDICTIONS/PRACTICE", "PREDICTIONS/SOLUTIONS", "DECODER/02", "DECODER/03", "DECODER/05", "DECODER/06", "DECODER/07", "DECODER/PRACTICE", "DECODER/SOLUTIONS", "DECODER/RECALL", "STABILITY/10", "INFERENCE/03", "INFERENCE/RECALL", "ROUTING/PRACTICE"]
   },
   {
    "match": ["cross-entropy"],
@@ -6032,6 +6377,62 @@
    "text": "A match that decays with the squared distance between query and key.",
    "see": "INFERENCE/09",
    "in": ["INFERENCE/09", "INFERENCE/PRACTICE", "INFERENCE/SOLUTIONS", "INFERENCE/CHECKS"]
+  },
+  {
+   "match": ["router"],
+   "name": "Router",
+   "text": "A small rule that scores the experts for each row and picks one.",
+   "see": "ROUTING/01",
+   "in": ["ROUTING/01", "ROUTING/02", "ROUTING/04", "ROUTING/05", "ROUTING/06", "ROUTING/08", "ROUTING/PRACTICE", "ROUTING/RECALL"]
+  },
+  {
+   "match": ["experts", "expert"],
+   "name": "Expert",
+   "text": "One of several feed-forward networks, each with its own weights.",
+   "see": "ROUTING/01",
+   "in": ["ROUTING/01", "ROUTING/02", "ROUTING/03", "ROUTING/04", "ROUTING/05", "ROUTING/06", "ROUTING/07", "ROUTING/PRACTICE", "ROUTING/RECALL"]
+  },
+  {
+   "match": ["mixture of experts"],
+   "name": "Mixture of experts",
+   "text": "A layer that adds the gated updates of a few chosen networks.",
+   "see": "ROUTING/02",
+   "in": ["ROUTING/02"]
+  },
+  {
+   "match": ["top-one", "top one"],
+   "name": "Top one",
+   "text": "Each row asks for the expert with its largest probability. A full expert may turn it away.",
+   "see": "ROUTING/02",
+   "in": ["ROUTING/02", "ROUTING/RECALL"]
+  },
+  {
+   "match": ["capacity factor"],
+   "name": "Capacity factor",
+   "text": "Multiplies the even share of rows to set how many each expert may serve.",
+   "see": "ROUTING/03",
+   "in": ["ROUTING/03"]
+  },
+  {
+   "match": ["baseline"],
+   "name": "Baseline",
+   "text": "A constant subtracted from the loss. It leaves the mean of the estimate unchanged.",
+   "see": "ROUTING/08",
+   "in": ["ROUTING/08", "ROUTING/PRACTICE"]
+  },
+  {
+   "match": ["score-function estimate", "reinforce"],
+   "name": "REINFORCE",
+   "text": "Estimates a gradient from one draw: the loss times the slope of its log probability.",
+   "see": "ROUTING/08",
+   "in": ["ROUTING/08"]
+  },
+  {
+   "match": ["finite difference"],
+   "name": "Finite difference",
+   "text": "A slope measured from two nearby outputs.",
+   "see": "ROUTING/PRACTICE",
+   "in": ["ROUTING/PRACTICE"]
   },
   {
    "match": ["head", "heads"],

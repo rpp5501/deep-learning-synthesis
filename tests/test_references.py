@@ -31,6 +31,8 @@ def test_index_matches_sources(tmp_path):
 
 
 @pytest.mark.parametrize("tag, expected", [
+    ("ROUTING/07", {"bishop": [378], "aggarwal": [454, 499]}),
+    ("ROUTING/08", {"prince": [227, 238], "aggarwal": [454, 499]}),
     ("ATTENTION/03", {"prince": [222, 224, 226, 228], "bishop": [382]}),
     ("BLOCKS/12-2", {"prince": [224], "bishop": [382, 420, 422]}),
     ("INFERENCE/08", {"prince": [252, 253]}),

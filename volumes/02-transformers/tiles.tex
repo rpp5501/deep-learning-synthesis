@@ -1,10 +1,10 @@
 \lesson{TILES  /  01}{A row too long to keep}
 
-The first query reads values 2, 4 and 6 with relative weights 2, 1 and 2. Suppose the first key arrives alone. Its read is 2. The next two arrive together. Their read is $16/3$. Should the final answer be the average of those two reads?
+I send the readings 2, 4 and 6 in two envelopes. Keep the relative weights 2, 1 and 2. The first envelope contains just the 2, so its read is 2. The second gives $16/3$. I have room to write one more number on each envelope. What should I write so you can recover the combined read?
 
 \topic{Save the evidence for each read}
 
-• Equal votes give $(2+16/3)/2=11/3$. That would give the first key half the weight.
+• Averaging the two reads gives $(2+16/3)/2=11/3$. That would give the first key half the weight.
 
 • Count the mass each part carried. The first has 2 and the second has 3, so their shares are $2/5$ and $3/5$.
 
@@ -117,7 +117,7 @@ E_{ij}=\frac{\partial L}{\partial s_{ij}}
 =p_{ij}(g_i^\top v_j-g_i^\top y_i).
 \]
 
-The second inner product is shared by all keys. It replaced an apparent second sweep to sum the probability derivatives. For the first query and unit upstream derivative the three score gradients are $(-0.8,0,0.8)$. They sum to zero as a common shift must.
+The second inner product uses the answer we saved on the forward pass. Compute it once per query and we can visit the tiles in any order. For the first query and unit upstream derivative the three score gradients are $(-0.8,0,0.8)$. They sum to zero as a common shift must.
 
 \topic{Accumulate by tiles}
 

@@ -1,0 +1,57 @@
+\lesson{ROUTING  /  PRACTICE}{The last place on the ferry}
+
+\topic{1. A promise to the reader}
+
+A decoder processes one prefix at a time. Its router admits tokens in arrival order. A colleague proposes recomputing the capacity as $\lceil T/2\rceil$ whenever the prefix grows. Can that change an earlier answer even if nobody jumps the queue? Try the first three slips.
+
+\topic{2. Put the labels back}
+
+Process $c,b,a,d$ with two places per expert. Give the outputs in alphabetical order under dropping and under retry. Find a priority rule that restores permutation equivariance for an unordered batch. State what travels with each row and prove the claim.
+
+\topic{3. A clean log}
+
+After retry, a program computes the balancing penalty from completed jobs. It reports one and a zero derivative. Explain both results. Recover the derivative with respect to the score difference of $c$ alone when the log counts requests instead.
+
+\topic{4. The missing gradient}
+
+A programmer takes the largest logit, applies softmax, then multiplies the selected expert's update by that probability. On $c$ with unlimited capacity, predict the answer and its slope. Repair the calculation. Why is a centered finite difference at the tie a poor check?
+
+\topic{5. A single ticket}
+
+For the sampled read, set $p=1/2$. Give the two gradient estimates with no baseline. Find a constant baseline that makes them equal. Would the same constant work at $p=3/4$?
+
+\topic{6. A ferry with two decks}
+
+Two decks can each carry two cars. Three drivers prefer the upper deck. The fourth must travel below. An attendant sends the third driver downstairs immediately. Reduce each deck to one place. Which three arrivals expose the danger of an immediate second choice? Design a rule that protects first choices. Can it always be implemented irrevocably on arrival?
+
+\credit{Attempt before Lab 10. Use unit gates except in questions 4 and 5. The ferry has one crossing.}
+
+\lesson{ROUTING  /  SOLUTIONS}{Whose ticket changed?}
+
+\topic{1. A growing queue}
+
+At $T=2$ there is one place at A. The answer for $b$ is 4. At $T=3$ there are two places. Replaying the prefix now gives $b$ an answer of 8. A fixed cap and irrevocable first admissions avoid both this change and eviction by later priorities.
+
+\topic{2. Sort once, then scatter}
+
+A takes $c,b$. B takes $d$. Dropping leaves $a$ at 2, giving $(2,8,12,27)$. Retry sends $a$ to B, giving $(6,8,12,27)$.
+
+Give each row a distinct permanent ID and process IDs in increasing order. Every input permutation then yields the same sorted rows, queues and admissions. Scattering to the supplied positions permutes the answers exactly as the inputs. New row numbers assigned after shuffling would lose the proof.
+
+\topic{3. Count before retry}
+
+The recorded fractions are both $1/2$, so $L=P_A+P_B=1$. First choices give $L=1/2+P_A$. Only one term in the mean moves, giving $p_c(1-p_c)/4\simeq0.0492$ with $p_c=0.731$.
+
+\topic{4. Leave the other score in the denominator}
+
+One entry gives gate one, answer 12 and slope zero. Normalize both scores first. Retaining A's probability gives $6+6p\simeq10.386$ with slope $6p(1-p)\simeq1.180$. At a tie the two one-sided outputs approach 9 and 12. A centered quotient crosses the jump.
+
+\topic{5. Cancel the variation}
+
+The estimates are 2 and $-8$. Subtracting 10 gives $-3$ either way. In general $(4-b)(1-p)=-(16-b)p$ gives $b=4+12p$. At $3/4$ use 13.
+
+\topic{6. Save the ticket}
+
+With one place apiece send upper, upper, lower. The second car can take the last lower place before the third arrives. Hold second choices until all first requests have been seen. When the second driver asks, the next car might need either deck. An immediate final decision cannot both guarantee first priority and fill every available fallback place in both futures.
+
+\credit{Lab 10 checks all 24 orders and tests the prefix separately. The proof assumes priorities travel with distinct IDs.}

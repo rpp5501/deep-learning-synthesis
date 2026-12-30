@@ -4,7 +4,7 @@
 
 \topic{What is a head computing?}
 
-• Normalize over visible keys. No weight exceeds one. Mix the values to get an output of their width.
+• Set excluded scores to $-\infty$. Each row needs a visible key with finite score. The weights sum to one and the output has the width of a value.
 
 \[
 S=QK^\top/\sqrt{d_k},\quad A_{ij}=\frac{e^{S_{ij}}}{\sum_{\ell=1}^M e^{S_{i\ell}}},\quad Y=AV .
