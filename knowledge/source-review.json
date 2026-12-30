@@ -1,8 +1,8 @@
 {
   "inputs": "d944dbaa1697feeed5d2e9c5df69a7ab966fbe1a8ba16b1c4bc8e4f163d20e26",
   "definitions": {
-    "status": "compared with books",
-    "inputs": "33a1a2a4bb5364e57a15cbcd81ec1856920c4b351a1a3832092d6cff44ceec46"
+    "status": "compared with sources",
+    "inputs": "365b6dcf51e701ac179da354df3654ba369f8b54b54f44b73725f51177d73478"
   },
   "papers": "source-review.md",
   "parts": {

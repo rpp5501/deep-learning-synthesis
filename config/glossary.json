@@ -4870,7 +4870,7 @@
   {
    "match": ["L"],
    "name": "Number of layers",
-   "text": "Each further layer lets information travel one more window.",
+   "text": "Each further layer extends the reach by the window width minus one.",
    "see": "INFERENCE/07",
    "in": ["INFERENCE/07", "INFERENCE/CHECKS"]
   },
@@ -6355,7 +6355,14 @@
    "name": "Window",
    "text": "The few most recent or nearest positions that a query may read.",
    "see": "INFERENCE/07",
-   "in": ["INFERENCE/07", "INFERENCE/08", "INFERENCE/PRACTICE", "INFERENCE/SOLUTIONS", "INFERENCE/CHECKS"]
+   "in": ["INFERENCE/07", "INFERENCE/PRACTICE", "INFERENCE/SOLUTIONS", "INFERENCE/CHECKS"]
+  },
+  {
+   "match": ["window", "windows"],
+   "name": "Window",
+   "text": "A block of neighboring patches that read one another. The blocks do not overlap.",
+   "see": "INFERENCE/08",
+   "in": ["INFERENCE/08"]
   },
   {
    "match": ["dilation", "stride"],

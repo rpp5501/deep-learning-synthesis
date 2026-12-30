@@ -108,11 +108,11 @@ Next, start M3 with two segmentations of one short corpus. Build reversible toke
 - The HTML shows them on hover. The optional PDF edition links each symbol to a glossary at the back, and each entry back to its line. Chrome followed both links. PDF pop-ups were tried and dropped, because Chrome fixes their size and color and covers the lines below. Chrome also ignores the form-field tooltips written by `pdfcomment`.
 - The private PDF opens book citations in Drive and prints the PDF page under each footer link. Chrome opened a local Bishop copy at PDF page 382 from that number. Drive itself opens at page 1.
 - Checked hover, Escape, keyboard focus and a 390 px touch screen in Chrome. The HTML prose and formulas and the standard PDF text match the build before the change, apart from equation numbers.
-- The comparison with the sources is in [definitions.md](definitions.md). The books are done. The papers still need rendered pages, so `python -m scripts.source_review` exits with an error that says so.
+- The comparison with the sources is in [definitions.md](definitions.md). All cited book and paper pages were read as rendered images.
 
 ## Equation numbers and review scope, 30 December 2026
 
-- Numbered all 163 displayed equations in both editions. No page overflowed and no other words changed. The PDFs in `docs/` are still the reviewed snapshots without numbers. Rebuild them before a release.
+- Numbered all 163 displayed equations in both editions. No page overflowed and no other words changed. The PDFs in `docs/` were rebuilt with the numbers.
 - The PDF now sets the limits of a sum inside a line beside the sign. On pages 15, 112, 117, 123 and 140 they hung below it and could touch the next line.
 - The source-review digest now covers claims only: manuscript, exercises, passage tables, figures, labs and the scripts that labs import. Renderers and link code are covered by tests and navigation checks. The old digest passed at 5c736e4. All 79 files in the new scope that existed there are byte-identical now. The eightieth, `figures/widgets.py`, holds seven interactive experiments and sixteen image descriptions moved unchanged from two renderers. The earlier rendered review therefore still applies to them.
 - The routing chapter arrived from main at a385244, where the old digest also passed. All 86 files of the new scope that exist there are byte-identical here, and `figures/widgets.py` now also holds its queue experiment, unchanged.
