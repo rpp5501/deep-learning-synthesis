@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 284" width="900" height="284" font-family="DejaVu Sans, sans-serif" text-anchor="middle" fill="#162f45">
+<rect width="900" height="284" fill="#fff"/>
+<text x="230" y="47" font-size="21" font-weight="700">a = 2</text>
+<rect x="157.5" y="69.5" width="145" height="77" fill="#c4e8e2" stroke="#006d68"/>
+<text x="230" y="114" font-size="18" font-weight="700">3/8</text>
+<rect x="157.5" y="146.5" width="145" height="77" fill="white" stroke="#006d68"/>
+<text x="230" y="191" font-size="18" font-weight="400">1/8</text>
+<text x="375" y="47" font-size="21" font-weight="700">b = 4</text>
+<rect x="302.5" y="69.5" width="145" height="77" fill="#c4e8e2" stroke="#006d68"/>
+<text x="375" y="114" font-size="18" font-weight="700">3/8</text>
+<rect x="302.5" y="146.5" width="145" height="77" fill="white" stroke="#006d68"/>
+<text x="375" y="191" font-size="18" font-weight="400">1/8</text>
+<text x="520" y="47" font-size="21" font-weight="700">c = 6</text>
+<rect x="447.5" y="69.5" width="145" height="77" fill="white" stroke="#006d68"/>
+<text x="520" y="114" font-size="18" font-weight="400">1/8</text>
+<rect x="447.5" y="146.5" width="145" height="77" fill="#c4e8e2" stroke="#006d68"/>
+<text x="520" y="191" font-size="18" font-weight="700">3/8</text>
+<text x="665" y="47" font-size="21" font-weight="700">d = 9</text>
+<rect x="592.5" y="69.5" width="145" height="77" fill="white" stroke="#006d68"/>
+<text x="665" y="114" font-size="18" font-weight="400">1/8</text>
+<rect x="592.5" y="146.5" width="145" height="77" fill="#c4e8e2" stroke="#006d68"/>
+<text x="665" y="191" font-size="18" font-weight="700">3/8</text>
+<text x="77" y="114" font-size="18" font-weight="700">Top</text>
+<text x="77" y="191" font-size="18" font-weight="700">Bottom</text>
+<text x="819" y="47" font-size="18" font-weight="700">Read</text>
+<text x="819" y="114" font-size="18" font-weight="700">33/8</text>
+<text x="819" y="191" font-size="18" font-weight="700">51/8</text>
+<text x="450" y="262" font-size="18" font-weight="400">Each word distributes one unit across the four patches.</text>
+</svg>

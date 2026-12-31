@@ -1,0 +1,47 @@
+\lesson{VISION  /  PRACTICE}{What disappeared?}
+
+\topic{1. A hidden crease}
+
+Find nonnegative pixels with mean 2 and zero left-right contrast whose top and bottom rows differ. Can a deeper classifier recover the distinction from this token alone?
+
+\topic{2. A corner witness}
+
+A colleague rolls the sixteen pixels by one site along both axes, averages in squares of side two and rolls back. The central answers are correct. Devise a test with just one nonzero pixel to expose a missing mask.
+
+\topic{3. A leak}
+
+A programmer hides the diagonal while feeding unshifted targets. Find a route from the current target to its prediction even when no attention weight uses its key.
+
+\topic{4. The edge of the frame}
+
+Read half a row below each location. Compute the new mean with zero padding and with replication. Would a permutation of all four pixels affect the mean gate?
+
+\topic{5. A new instrument}
+
+A microscope must preserve angles and handedness but may change magnification. A network predicts rows $(2,1)$ and $(0,2)$. The determinant is positive. Is the instrument safe? Give a test that would suffice.
+
+\credit{Vision 01-06 and Lab 11.}
+
+\lesson{VISION  /  SOLUTIONS}{A single bright pixel}
+
+\topic{1. A hidden crease}
+
+Use $(1,1,3,3)$. Each column sums to 4, as on the flat slip. Both cards give the same projected array if we leave the other patches and positions alone. A deterministic function takes equal inputs to equal outputs. Add a top-bottom difference before discarding the pixels.
+
+\topic{2. A corner witness}
+
+Light only the bottom right pixel to intensity 1. The top left should stay dark. With wraparound it shares a square with the light and returns $1/4$. The central four belong to the same window either way.
+
+\topic{3. A leak}
+
+The residual adds the input embedding straight back to its row. Even the query can depend on the target. Shift the inputs and include a fixed start symbol. Changing a target must leave its own logits and all earlier ones unchanged.
+
+\topic{4. The edge of the frame}
+
+The upper pair is $(4,6.5)$. With zeros below the image the lower pair is $(3,4.5)$, giving $18/4=4.5$. With replication it is $(6,9)$, giving $25.5/4=6.375$. A permutation preserves the sum and count, hence the gate.
+
+\topic{5. A new instrument}
+
+The columns have dot product 2. Perpendicular axes would become oblique. Require orthogonal columns of equal positive length and positive determinant. The first normalized column fixes an angle. The second must be its positive quarter turn. This gives precisely a rotation times a positive scalar.
+
+\credit{Vision 01-06 and Lab 11.}

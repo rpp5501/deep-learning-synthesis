@@ -1,0 +1,27 @@
+\lesson{VISION  /  RECALL}{Rebuild the camera}
+
+\topic{Which crease survives?}
+
+• Keep the mean and half the dot product with $(-1,1,-1,1)$. This keeps a left-right difference and misses a top-bottom one.
+
+\topic{Who took the missing share?}
+
+• Five equal scores give the class token one fifth. Hide its key and the mean returns to $21/4$.
+
+\topic{Why move the fence?}
+
+• Shifted windows connect the center. Mask artificial wraparound so the top left remains 2.
+
+\topic{Can the 4 reach the 6?}
+
+• Yes in raster order. No along rightward and downward edges alone. Predict before adding the current pixel.
+
+\topic{Which direction lifts the picture?}
+
+• Sample one row lower and fill missing sites with zeros. A positive scale times a rotation preserves handedness.
+
+\topic{When does a gate commute with sampling?}
+
+• A fixed gain passes through a linear sampler. Recomputing it after cropping can change its input mean from 5.25 to 3.75.
+
+\credit{Vision 01-06 and Lab 11.}

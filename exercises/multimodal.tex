@@ -1,0 +1,47 @@
+\lesson{MULTIMODAL  /  PRACTICE}{Which comparison matters?}
+
+\topic{1. Two normalizations}
+
+A program returns two rows of four weights. Each column sums to one. Could every row also sum to one? What shape would a reverse read have with word values of width three?
+
+\topic{2. A lost word}
+
+A third word has no visible patches. A programmer replaces every forbidden score by the same finite negative number. What does this word read? What if we use negative infinity instead?
+
+\topic{3. A second camera}
+
+A depth camera raises the last value from 9 to 13. Hold keys fixed. Which word changes more? Compute both changes. What if depth also affects the keys?
+
+\topic{4. A tempting shortcut}
+
+Compute the symmetric loss in natural units. Does duplicating the row loss in place of the column loss raise or lower the answer? Why are perfectly matched orthonormal embeddings a poor test?
+
+\topic{5. Birdsong}
+
+A collection pairs bird calls with species names and names with photographs. Morning and evening calls share a name. Can we match a morning call to a morning photograph through that name? What evidence would resolve the ambiguity?
+
+\credit{Multimodal 01-04 and Lab 13.}
+
+\lesson{MULTIMODAL  /  SOLUTIONS}{Count the mass first}
+
+\topic{1. Two normalizations}
+
+Adding column totals gives four units of mass. Adding the proposed row totals gives two, a contradiction. For a reverse read use four patch queries, two word keys and a $2\times3$ word value array. Four vectors of width three return to the patches.
+
+\topic{2. A lost word}
+
+Four equal finite scores give four quarters, returning $21/4$. At negative infinity the exponential sum is zero. Reject the row or bypass attention and return a zero vector with a separate validity bit. Zero alone could be an honest reading from a dark picture.
+
+\topic{3. A second camera}
+
+The change is four times the last weight. The top answer gains $4/8=0.5$ and the bottom gains $12/8=1.5$. If the last key changes, so can the denominator. The other three patches can contribute different amounts even with unchanged values.
+
+\topic{4. A tempting shortcut}
+
+The mean row loss is half the log of $(5/4)(17/16)$, about $0.142$. The column loss is half the log of $(33/32)(3/2)$, about $0.218$. Their average is about $0.180$ nats. Duplicating the row loss understates it. With identical orthonormal rows the score matrix is a multiple of the identity and both losses agree.
+
+\topic{5. Birdsong}
+
+Assign the morning call to either photograph, exchanging the evening call with it. All four name links survive. A time label on both sides, or one synchronized pair under a one-to-one constraint, resolves this pair. More examples bearing only the same name cannot supply the missing distinction.
+
+\credit{Multimodal 01-04 and Lab 13.}

@@ -98,7 +98,7 @@ def render(page, number, edition, numbers=()):
     label(LEFT+WIDTH-extent(tag,8.6,True,False), 29, tag, 8.6, TEAL, True)
     bar(LEFT, 48, WIDTH, 1, TEAL)
     label(LEFT, 66, title, 21, bold=True)
-    compact = tag.startswith(("PREDICTIONS", "DECODER", "STABILITY", "INFERENCE", "ROUTING")) or any(b.startswith("• ") for b in page) or tag.replace(" ", "") in {
+    compact = tag.startswith(("PREDICTIONS", "DECODER", "STABILITY", "INFERENCE", "ROUTING", "VISION", "GRAPHS", "MULTIMODAL")) or any(b.startswith("• ") for b in page) or tag.replace(" ", "") in {
         "ATTENTION/03-2", "ATTENTION/03-3", "RECALL/01", "PRACTICE/01", "SOLUTIONS/01",
         "BLOCKS/11", "BLOCKS/12", "BLOCKS/PRACTICE", "BLOCKS/SOLUTIONS", "BLOCKS/RECALL"
     }

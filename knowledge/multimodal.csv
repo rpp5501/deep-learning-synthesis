@@ -1,0 +1,9 @@
+lesson,idea,source,chapter,pdf_page,printed_page,locator,role,check
+1,Two input streams,prince,12,241,227,Fig. 12.14,notation,Transpose to word queries and visual key rows
+1,Visual context,aggarwal,12,454,440,Fig. 12.3,application,Distinguish the original caption model from our two fixed queries
+2,Rectangular read,prince,12,241,227,Fig. 12.14,extension,Move patch values with keys and mask columns
+2,Independent renamings,bishop,13,428,412,Eqs. 13.4-7,extension,Use two independent permutations instead of a conjugation
+3,Joint space,clip,,5,5,Fig. 3 projections,construction,Use nonzero unit vectors and an explicit positive scale
+3,Symmetric contrast,clip,,5,5,Fig. 3 loss,calculation,Check both axes on an asymmetric batch
+4,Shared code,aggarwal,8,320,304,Ex. 10,construction,Recover an unseen pair through two aligned dictionaries
+4,Duplicate descriptions,clip,,5,5,Fig. 3 diagonal labels,counterexample,Check the two-way tie for a deterministic encoder

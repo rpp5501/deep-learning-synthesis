@@ -53,6 +53,10 @@ The digest covers the manuscript, exercises, passage tables, figures, labs and t
 
 CI rejects missing, pending or stale evidence. A matching digest identifies the reviewed inputs. The reviewer remains responsible for the comparison. Never commit private files, fingerprints of source copies or extracts.
 
+## Chapters 8–10
+
+The separate reading edition adds [14 vision passages](vision.csv), [11 graph passages](graphs.csv) and [8 multimodal passages](multimodal.csv). See the [audit](../audits/structures.md). The counts above still describe the published PDFs.
+
 ## Limits of the map
 
 Bookmarks delimit physical page ranges. Bishop Appendix A starts at PDF 618 despite a missing top-level bookmark. The Bülte part dividers at PDF 401 and 591 sit outside the numbered chapters. Printed page offsets change within books.

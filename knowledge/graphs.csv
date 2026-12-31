@@ -1,0 +1,12 @@
+lesson,idea,source,chapter,pdf_page,printed_page,locator,role,check
+1,Parallel updates,bishop,13,431,415,Algorithm 13.1,algorithm,Preserve the previous states until all receivers have read
+1,Information paths,aggarwal,10,382,366,Fig. 10.2,visual contrast,Track the last node through simultaneous rounds
+1,Self contribution,prince,13,264,250,Fig. 13.7,notation,Stack nodes as rows and include self exactly once
+2,Aggregation,bishop,13,432,416,Eqs. 13.12-14,comparison,Distinguish degree at the sender from degree at the receiver
+2,Symmetric normalization,aggarwal,10,385,369,Eqs. 10.4-5,derivation,Check the fixed vector on an irregular graph
+3,Relabeling,prince,13,260,246,Fig. 13.5,visual argument,Move both axes of the adjacency
+3,Equivariance,bishop,13,428,412,Eqs. 13.4-7,proof,Distinguish row predictions from invariant readout
+3,Stacked updates,bishop,13,434,418,Eqs. 13.18-19,induction,Use shared parameters through the permutation argument
+3,First printing,bishop-errata,,5,5,Entry for p. 418,correction,Read the weight collection as a set of weights
+4,Local scores,prince,13,274,260,Eqs. 13.23-24,baseline,Normalize only over neighbors and the retained self
+4,Graph attention,bishop,13,437,421,Eqs. 13.24-28,comparison,Separate additive ranking from the bilinear alternative

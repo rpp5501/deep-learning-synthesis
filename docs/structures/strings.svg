@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 284" width="900" height="284" font-family="DejaVu Sans, sans-serif" text-anchor="middle" fill="#162f45">
+<rect width="900" height="284" fill="#fff"/>
+<text x="106" y="90" font-size="18" font-weight="700">Start</text>
+<path d="M270 84 L810 84" stroke="#162f45" stroke-width="3"/>
+<text x="270" y="33" font-size="18" font-weight="700">a</text>
+<rect x="211" y="56" width="118" height="56" fill="white" stroke="#006d68"/>
+<text x="270" y="90" font-size="18" font-weight="400">2</text>
+<text x="450" y="33" font-size="18" font-weight="700">b</text>
+<rect x="391" y="56" width="118" height="56" fill="white" stroke="#006d68"/>
+<text x="450" y="90" font-size="18" font-weight="400">4</text>
+<text x="630" y="33" font-size="18" font-weight="700">c</text>
+<rect x="571" y="56" width="118" height="56" fill="white" stroke="#006d68"/>
+<text x="630" y="90" font-size="18" font-weight="400">6</text>
+<text x="810" y="33" font-size="18" font-weight="700">d</text>
+<rect x="751" y="56" width="118" height="56" fill="#c4e8e2" stroke="#006d68"/>
+<text x="810" y="90" font-size="18" font-weight="700">9</text>
+<text x="106" y="168" font-size="18" font-weight="700">One round</text>
+<path d="M270 162 L810 162" stroke="#162f45" stroke-width="3"/>
+<rect x="211" y="134" width="118" height="56" fill="white" stroke="#006d68"/>
+<text x="270" y="168" font-size="18" font-weight="400">3</text>
+<rect x="391" y="134" width="118" height="56" fill="white" stroke="#006d68"/>
+<text x="450" y="168" font-size="18" font-weight="400">4</text>
+<rect x="571" y="134" width="118" height="56" fill="#c4e8e2" stroke="#006d68"/>
+<text x="630" y="168" font-size="18" font-weight="700">19/3</text>
+<rect x="751" y="134" width="118" height="56" fill="#c4e8e2" stroke="#006d68"/>
+<text x="810" y="168" font-size="18" font-weight="700">15/2</text>
+<text x="106" y="246" font-size="18" font-weight="700">Two rounds</text>
+<path d="M270 240 L810 240" stroke="#162f45" stroke-width="3"/>
+<rect x="211" y="212" width="118" height="56" fill="white" stroke="#006d68"/>
+<text x="270" y="246" font-size="18" font-weight="400">7/2</text>
+<rect x="391" y="212" width="118" height="56" fill="#c4e8e2" stroke="#006d68"/>
+<text x="450" y="246" font-size="18" font-weight="700">40/9</text>
+<rect x="571" y="212" width="118" height="56" fill="#c4e8e2" stroke="#006d68"/>
+<text x="630" y="246" font-size="18" font-weight="700">107/18</text>
+<rect x="751" y="212" width="118" height="56" fill="#c4e8e2" stroke="#006d68"/>
+<text x="810" y="246" font-size="18" font-weight="700">83/12</text>
+</svg>

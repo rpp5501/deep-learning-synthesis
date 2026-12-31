@@ -1,0 +1,85 @@
+\lesson{MULTIMODAL  /  01}{Ask the picture two questions}
+
+Put the slips back on the card. I write two words beside it, “top” and “bottom”. I want a brightness for each word. Which of the six objects should receive an answer?
+
+Keep the four brightnesses in a column $V$. Give the two top patches key $+1$ and the two bottom patches key $-1$. Let “top” ask with query $q=(\log 3)/2$ and “bottom” with $-q$. These are hand-set projections of two modalities, text and image, into a common score space.
+
+\chart{words}
+
+The first query gives scores $q,q,-q,-q$. Subtract the smallest and exponentiate. Since $\exp(2q)=3$, the four votes have relative sizes $3,3,1,1$. The top word returns $33/8$. Reversing the votes gives $51/8$ for the other word. Neither answer is the mean of the named half.
+
+\topic{Where the answer lives}
+
+Queries $Q$ have two rows. Keys $K$ and values $V$ have four. With common query and key width $d_k$ and value width $d_v$, cross-attention gives
+
+\[
+Y=\operatorname{softmax}(QK^\top/\sqrt{d_k})V .
+\]
+
+Normalize each word across its visible patches. The weights have shape $2\times4$ and the answer has shape $2\times d_v$. A mask allowing only the named half would recover 3 and 7.5. A captioning decoder can use a different query at every word while the picture stays put.
+
+\credit{Prince, p. 227, Fig. 12.14. Aggarwal, p. 440, Fig. 12.3. Original signed keys.}
+
+\lesson{MULTIMODAL  /  02}{Whose order is it?}
+
+Exchange the two words. The two answers exchange places. Exchange two patch records instead and neither answer should move. Why do these two experiments have different outcomes?
+
+Write $A$ for the rectangle of attention weights. Let $P$ reorder the words and $R$ reorder the patches. The new score rectangle is $P(QK^\top)R^\top$ before scaling. Carry the mask along with its scores, with at least one visible key per row. Reordering a row merely reorders the terms in its softmax denominator. So the new weights are $PAR^\top$, and
+
+\[
+(PAR^\top)(RV)=PAV .
+\]
+
+The patch permutation cancels. The word permutation survives. Here we have moved complete records, position information included. Reordering raw words before a contextual text encoder would ask a different question.
+
+\topic{A careless assistant}
+
+I swap just the 2 and the 9, leaving the position keys in place. The top word gains $7(3/8-1/8)=7/4$. Its answer rises from $33/8$ to $47/8$. The plain mean of the card has not changed by a hair.
+
+• To check a program, scramble the records twice, once with the keys and once without them. Only the second test should change this read.
+
+• To check what the text contributes, replace both queries by zero. With full visibility both answers are now $21/4$.
+
+Suppose instead we have a drawer of photographs and need to find one that goes with a sentence. We could repeat this exchange for every photograph. Could we do most of the work before anyone brings in the sentence?
+
+\credit{Prince, p. 227, Fig. 12.14. Rectangular extension of Bishop and Bishop, p. 412, Eqs. 13.4-7.}
+
+\lesson{MULTIMODAL  /  03}{Two captions in a drawer}
+
+File the card and its upside-down twin under “bright below” and “bright above”. A mean of $21/4$ on both index cards makes the filing system useless. We need an image encoder that preserves the distinction and a text encoder that expresses it in the same coordinates.
+
+In CLIP, project each encoder's output to a common width and divide each nonzero row by its length. Write $U$ for the image rows and $T$ for the text rows. For a batch of paired examples in matching order, the matrix of scaled cosines is $Z=\lambda UT^\top$ with positive scale $\lambda$. Each diagonal entry has to compete twice.
+
+\chart{drawer}
+
+Take image rows $(1,0),(0,1)$, text rows $(1,0),(3/5,4/5)$ and $\lambda=5\log 2$. For the first image the correct caption gets $32/(32+8)=4/5$. For the first caption the correct image gets $32/(32+1)=32/33$.
+
+\topic{Two directions of retrieval}
+
+Let $p_i$ be the diagonal probability after row normalization of the exponentials and $q_i$ its counterpart after column normalization. With $n$ pairs, average both cross-entropies.
+
+\[
+\mathcal{L}=-\frac{1}{2n}\sum_{i=1}^n(\log p_i+\log q_i).
+\]
+
+The other two probabilities are $16/17$ and $2/3$. One normalization used twice would miss the weaker match. We can save the image rows and compare a new text row with all of them. No entry in this table says which patch justified the match.
+
+\credit{Radford et al., p. 5, Fig. 3. Original unit vectors and fixed scale.}
+
+\lesson{MULTIMODAL  /  04}{An unseen translation}
+
+Replace both captions by “a square card”. With a deterministic text encoder the two columns coincide. No increase in scale can lift either row's designated probability above one half. The labels have made a true description into a rival. We could give credit for the total probability of all valid captions, but that would still teach us nothing about which way up the card lies.
+
+Now keep the two distinct meanings and describe each in three languages. We have translations between A and B and between B and C. Nobody has supplied an A to C pair. Can we translate one anyway?
+
+\topic{A small dictionary we can check}
+
+Name the meanings by the two unit vectors $(1,0)$ and $(0,1)$. In A and B list “bright below” first. In C list it second. Encode a sentence by its local one-hot index. Use the identity for the A and B encoders and swap coordinates for C. Decode by the inverse map for the target language.
+
+• The first A sentence has code $(1,0)$. The C decoder swaps it to $(0,1)$, selecting the second C sentence.
+
+• For each meaning, exact agreement on both observed pairs forces agreement across the missing pair by transitivity. Reconstruction in each language keeps the two codes distinct. Agreement alone permits one constant code.
+
+Disconnect C and we can swap its encoder and decoder together without spoiling reconstruction. The unseen translation reverses. Even a connected language graph is insufficient if the bridge omits the very distinction we need. Which pair of examples would you add to catch the reversal?
+
+\credit{Aggarwal, p. 304, Ex. 8.10. Radford et al., p. 5, Fig. 3. Finite dictionary, no claim of generalization.}

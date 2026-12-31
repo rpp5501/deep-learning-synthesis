@@ -1,0 +1,47 @@
+\lesson{GRAPHS  /  PRACTICE}{What do the strings remember?}
+
+\topic{1. A silent neighbor}
+
+A sensor reports the mean signal from nearby transmitters. Find two neighborhoods it cannot distinguish. What feature would let it count working transmitters?
+
+\topic{2. The first signal}
+
+Raise the 9 by one. With self-inclusive means, find the first round in which the 2 changes and the exact change. What would one in-place sweep from right to left report?
+
+\topic{3. A relabeling test}
+
+Swap the first and third feature rows and only the corresponding rows of the mask. Restore the outputs. What does $a$ report? How could this agree with freezing the entire mask?
+
+\topic{4. Two stubborn senders}
+
+Two common senders have score parts $-1$ and $1$. Compare the odds in favor of the second at receiver parts 0 and 2 with leaky slope $0.2$. Give a score that can reverse their ranking.
+
+\topic{5. A molecular puzzle}
+
+Six identical atoms form either a hexagon or two disjoint triangles. Prove that shared message passing with identical initial features, no edge labels, only bonded neighbors and a sum readout cannot distinguish them. What extra measurement would help?
+
+\credit{Graphs 01-04 and Lab 12.}
+
+\lesson{GRAPHS  /  SOLUTIONS}{The first signal}
+
+\topic{1. A silent neighbor}
+
+One message of 4 and three messages of 4 both average to 4. Sum an extra constant feature equal to one. Averaging that feature would still give one.
+
+\topic{2. The first signal}
+
+The only three-edge walk from $d$ to $a$ visits $c$ and $b$ in turn. The receiving counts are 3, 3 and 2, giving $1/18$. No shorter walk exists. Writing $d$ first in place halves its own change. The next three writes propagate that half in the same sweep, giving $1/36$ at $a$.
+
+\topic{3. A relabeling test}
+
+The row for $a$ still selects columns one and two, now holding 6 and 4. Its mean is 5. The third selected mean is also 5, so exchanging those outputs has no effect. Raise the 9 to 12. The third mean rises to 6 while the first stays at 5. The frozen mask now returns 6 at $a$.
+
+\topic{4. Two stubborn senders}
+
+Subtract the smaller score after the rectifier. The gaps are $1.2$ and 2, giving odds $\exp(1.2)$ and $\exp(2)$. Both exceed one. Multiply the sender part by a query that changes sign to reverse the order.
+
+\topic{5. A molecular puzzle}
+
+Suppose all six states in both graphs equal the same vector. Every vertex receives two identical messages and gives the same update. The initial states start the induction. Both sums are six copies of the same vector. Record whether the two neighbors are joined. Only the triangles answer yes.
+
+\credit{Graphs 01-04 and Lab 12.}

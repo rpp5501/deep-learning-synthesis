@@ -46,10 +46,16 @@ On [pages 104–113](inference.tex) let two heads consult the same three reading
 
 Hand four readings to two experts on [pages 116–123](routing.tex). Each expert has two places. Which slip returns unchanged? Trace a second choice and try every arrival order in [Lab 10](../../notebooks/10-routing.ipynb). Compare the loss of a mean with the mean loss before attempting [the ferry problem](../../exercises/routing.tex). Rebuild the gradient from [recall](routing-recall.tex). The [review](../../audits/routing.md) records the assumptions and the counterexample to a proposed minimum.
 
+## Vision, graphs and multimodality
+
+[8 · Vision transformers](../../docs/vision.md) · [9 · Graph neural networks](../../docs/graphs.md) · [10 · Multimodal transformers](../../docs/multimodal.md)
+
+The same four readings sit on a card, exchange messages along a path and answer two words. Change one boundary, one edge and one key in Labs 11–13. See the [source audit](../../audits/structures.md).
+
 ## Transfer
 
 Attempt the [fresh case](../../exercises/transfer.tex) after a day away. Record the predicted mask, derivatives and ablation before turning to the key.
 
 ## Later work
 
-Next, carry the same records through image windows, graph neighborhoods and a rectangular cross-modal mask. Follow with dynamics and reliability. Verify paper versions and experimental conditions before drawing performance conclusions.
+Check the combined editions before continuing to dynamics and reliability. Verify paper versions and experimental conditions before drawing performance conclusions.

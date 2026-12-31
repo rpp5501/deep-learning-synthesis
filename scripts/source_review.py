@@ -7,8 +7,8 @@ from scripts.references import BOOKS, PARTS, ROOT, reading_map, rows
 
 # Independently checked physical minus printed offsets, by edition and chapter.
 OFFSETS = {
-    "prince": {"12": 14}, "bishop": {"7": 17, "12": 16},
-    "aggarwal": {"6": 16, "8": 16, "12": 14},
+    "prince": {"12": 14, "13": 14}, "bishop": {"7": 17, "12": 16, "13": 16},
+    "aggarwal": {"6": 16, "8": 16, "9": 16, "10": 16, "12": 14},
     "berlyand-jabin": {"11": 9, "": 9}, "bulte": {"3": 13},
     "bishop-errata": {"": 0},
 }

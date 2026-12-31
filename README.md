@@ -1,6 +1,10 @@
 # Deep Learning Synthesis
 
-[Read the book · 141 pages](docs/book.pdf) · [Review from memory · 14 pages](docs/review.pdf) · [Open the ten PyTorch labs](notebooks/)
+[Read the book · 141 pages](docs/book.pdf) · [Review from memory · 14 pages](docs/review.pdf) · [Open the thirteen PyTorch labs](notebooks/)
+
+[8 · Vision transformers](docs/vision.md) · [9 · Graph neural networks](docs/graphs.md) · [10 · Multimodal transformers](docs/multimodal.md)
+
+Chapters 8–10 include figures, worked solutions and recall in the links above. The PDF snapshots run through Chapter 7.
 
 An attention head reads three values, 2, 4 and 6. It returns 4. Did it copy the middle value? Change only the 6 to a 9 and predict the new answer. Two heads can agree on the original input and disagree on the change.
 

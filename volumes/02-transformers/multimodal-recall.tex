@@ -1,0 +1,19 @@
+\lesson{MULTIMODAL  /  RECALL}{Words beside a picture}
+
+\topic{Which objects get answers?}
+
+• Two word queries read four patch values. Normalize across visible patches. Votes proportional to $(3,3,1,1)$ give the first word $33/8$.
+
+\topic{Which permutation survives?}
+
+• Move each patch key, value and mask column together. That permutation cancels. The query permutation survives.
+
+\topic{What competes with a match?}
+
+• The first pair has probability $4/5$ among captions and $32/33$ among images. Average both negative log probabilities over all pairs.
+
+\topic{When can a bridge settle a translation?}
+
+• The bridge must preserve the meaning in question. Reconstruction separates meanings. Disconnect a language and its dictionary can reverse.
+
+\credit{Multimodal 01-04 and Lab 13.}

@@ -1,0 +1,15 @@
+lesson,idea,source,chapter,pdf_page,printed_page,locator,role,check
+1,Shared patch embedding,prince,12,245,231,Fig. 12.17,construction,Separate reversible flattening from a projection with a blind direction
+2,Readout token,prince,12,245,231,Fig. 12.17,architecture,Distinguish a class row from a mean over patch rows
+3,Multiscale windows,prince,12,245,231,Fig. 12.18,visual contrast,Isolate the grid shift from the merging of tokens
+3,Cyclic packing,swin,,5,5,Fig. 4 and efficient batch computation,boundary,Compare central and corner outputs with a direct clipped partition
+4,Raster generation,prince,12,244,230,Fig. 12.16 and caption,factorization,Shift the input even with an inclusive causal mask
+4,Spatial recurrence,aggarwal,8,320,304,Ex. 12,extension,Trace two paths from the top left and a missing diagonal dependency
+5,Sampling grid,aggarwal,12,455,441,Fig. 12.4 and interpolation,coordinates,Use output locations to query the source with zero padding
+5,Affine factors,aggarwal,12,456,442,Section 12.2.3,parameterization,Check column-vector rotation and translation against row coordinates
+5,Allowed motions,aggarwal,12,499,485,Ex. 8,proof,Exclude reflections and anisotropy separately
+5,Blank region,aggarwal,12,499,485,Ex. 9,construction,Translate by one row in a two-row image
+6,Channel and spatial attention,aggarwal,12,499,485,Ex. 12,extension,Recompute the brightness gate after the fixed sampler
+6,Spatial localization,aggarwal,12,455,441,Fig. 12.4,control,Distinguish a learned grid from the frozen map in the comparison
+6,Channel selection,aggarwal,9,354,338,Section 9.4.6,construction,Use channel averages and identify the added output bias
+6,Excitation block,aggarwal,9,355,339,Fig. 9.12,architecture,Check that a gate is shared across sites in its channel
