@@ -1,6 +1,6 @@
 # Parallel production plan for Deep Learning Synthesis
 
-The [routing handoff](../audits/routing.md) closes M5C and its hard-attention extension. Start with M5D. The assignments below preserve the original M5B planning baseline.
+The [routing handoff](../audits/routing.md) closes M5C and its hard-attention extension. See the [M5D review](../audits/structures.md). Finish the combined editions before M5E. The assignments below preserve the original M5B planning baseline.
 
 This is a work plan. The [source inventory](../knowledge/coverage.csv), [review record](../audits/source-review.md) and current manuscript decide what is still open. At the M5B handoff, 230 cited passages had been reviewed across nine parts. Of 95 scoped objectives, 16 were complete, 50 extended, 10 consolidated and 19 deferred. The [89 source chapters](../knowledge/chapters.csv) still need individual inventories. The 19 items measure only the gaps in the counted sample.
 

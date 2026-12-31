@@ -22,7 +22,7 @@ I checked the [Bishop corrections dated July 12, 2025, p. 5](https://www.bishopb
 
 ## Coverage and release
 
-Eight deferred entries have worked treatments. Keep their public PDF status unchanged until the combined release.
+Eight deferred entries have worked treatments. The integrated manuscript marks these eight entries extended. Ten of the original 95 items remain deferred. The previous PDFs still describe the earlier scope.
 
 | Inventory | Destination | Discriminating check |
 | --- | --- | --- |
@@ -35,6 +35,10 @@ Eight deferred entries have worked treatments. Keep their public PDF status unch
 | Aggarwal 12, Exercise 12 | VISION/06 | Recompute the gate after moving the grid |
 | Aggarwal 8, Exercise 10 | MULTIMODAL/04 | Reverse an unpaired dictionary without changing reconstruction |
 
-Independent arithmetic checks cover the two graph wiring errors, the window partitions, the two-direction loss and the changes in visual evidence. The first local proof caught a long title and a math command that needed braces. Both were revised. The local machine disconnected before a complete book build. The submitted tests render the new lessons separately and the CPU runner executes Labs 11–13. Check the workflow for actual results. No learner trial or speed measurement has been made.
+Independent arithmetic checks cover the two graph wiring errors, the window partitions, the two-direction loss and the changes in visual evidence. The first local proof caught a long title and a math command that needed braces. Both were revised. The local machine disconnected before a complete book build. [Main run 18](https://github.com/rpp5501/deep-learning-synthesis/actions/runs/52895942117) passed 290 tests, including the isolated layout check for all 23 pages, and all thirteen notebooks. The public builds and link checks in that run used the 141-page edition and its 14 recall pages. No learner trial or speed measurement has been made.
 
-Next, combine these sources with the existing release, regenerate and inspect the public PDFs, narrow HTML and private editions. Preserve the original numbering through page 125. Follow with M5E on residual dynamics and reliability.
+## Combined edition in progress
+
+This draft registers the chapters, charts, prompts, page definitions, paper versions, reference index, exercises and shared recall. A separate check of the masters found 164 book pages and 17 recall pages, matching prompts in reading order, with 59 extended items and 10 deferred. The nine combinations of word and record controls gave the predicted values. The source review covers the content. It cannot establish layout or link quality.
+
+Next, run the rendered-source check, both builds, the full CPU suite and navigation checks on this tree. Inspect the new pages, grayscale figures and narrow interactive view. The two checked-in PDF snapshots still end at Chapter 7. The snapshot test should flag that difference until the combined release is reviewed. Replace only reviewed public files, rebuild private copies separately and verify the workflow before starting M5E.

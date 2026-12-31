@@ -875,6 +875,137 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 | [Prince 213](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=227) | 227 | Section 12.3.1 opening | **Row symmetry** · Carry IDs through all permutations |
 | [Prince 224](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=238) | 238 | Fig. 12.12 | **Future labels** · Append a later competitor with a causal mask in place |
 
+## Vision 01
+
+**126 · Where is the bright corner?**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Prince 231](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=245) | 245 | Fig. 12.17 | **Shared patch embedding** · Separate reversible flattening from a projection with a blind direction |
+
+## Vision 02
+
+**127 · A fifth slip**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Prince 231](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=245) | 245 | Fig. 12.17 | **Readout token** · Distinguish a class row from a mean over patch rows |
+
+## Vision 03
+
+**128 · A seam in the picture**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Prince 231](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=245) | 245 | Fig. 12.18 | **Multiscale windows** · Isolate the grid shift from the merging of tokens |
+| [Liu et al. 5](https://arxiv.org/pdf/2103.14030v1#page=5) | 5 | Fig. 4 and efficient batch computation | **Cyclic packing** · Compare central and corner outputs with a direct clipped partition |
+
+## Vision 04
+
+**129 · Which pixels have happened?**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Prince 230](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=244) | 244 | Fig. 12.16 and caption | **Raster generation** · Shift the input even with an inclusive causal mask |
+| [Aggarwal 304](https://doi.org/10.1007/978-3-031-29642-0_8) | 320 | Ex. 12 | **Spatial recurrence** · Trace two paths from the top left and a missing diagonal dependency |
+
+## Vision 05
+
+**130 · Moving a picture by moving the ruler**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Aggarwal 441](https://doi.org/10.1007/978-3-031-29642-0_12) | 455 | Fig. 12.4 and interpolation | **Sampling grid** · Use output locations to query the source with zero padding |
+| [Aggarwal 442](https://doi.org/10.1007/978-3-031-29642-0_12) | 456 | Section 12.2.3 | **Affine factors** · Check column-vector rotation and translation against row coordinates |
+| [Aggarwal 485](https://doi.org/10.1007/978-3-031-29642-0_12) | 499 | Ex. 8 | **Allowed motions** · Exclude reflections and anisotropy separately |
+| [Aggarwal 485](https://doi.org/10.1007/978-3-031-29642-0_12) | 499 | Ex. 9 | **Blank region** · Translate by one row in a two-row image |
+
+## Vision 06
+
+**131 · A dimmer with a memory**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Aggarwal 485](https://doi.org/10.1007/978-3-031-29642-0_12) | 499 | Ex. 12 | **Channel and spatial attention** · Recompute the brightness gate after the fixed sampler |
+| [Aggarwal 441](https://doi.org/10.1007/978-3-031-29642-0_12) | 455 | Fig. 12.4 | **Spatial localization** · Distinguish a learned grid from the frozen map in the comparison |
+| [Aggarwal 338](https://doi.org/10.1007/978-3-031-29642-0_9) | 354 | Section 9.4.6 | **Channel selection** · Use channel averages and identify the added output bias |
+| [Aggarwal 339](https://doi.org/10.1007/978-3-031-29642-0_9) | 355 | Fig. 9.12 | **Excitation block** · Check that a gate is shared across sites in its channel |
+
+## Graphs 01
+
+**134 · Cut the card apart**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Bishop 415](https://doi.org/10.1007/978-3-031-45468-4_13) | 431 | Algorithm 13.1 | **Parallel updates** · Preserve the previous states until all receivers have read |
+| [Aggarwal 366](https://doi.org/10.1007/978-3-031-29642-0_10) | 382 | Fig. 10.2 | **Information paths** · Track the last node through simultaneous rounds |
+| [Prince 250](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=264) | 264 | Fig. 13.7 | **Self contribution** · Stack nodes as rows and include self exactly once |
+
+## Graphs 02
+
+**135 · Two ways to divide by three**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Bishop 416](https://doi.org/10.1007/978-3-031-45468-4_13) | 432 | Eqs. 13.12-14 | **Aggregation** · Distinguish degree at the sender from degree at the receiver |
+| [Aggarwal 369](https://doi.org/10.1007/978-3-031-29642-0_10) | 385 | Eqs. 10.4-5 | **Symmetric normalization** · Check the fixed vector on an irregular graph |
+
+## Graphs 03
+
+**136 · Move the strings too**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Prince 246](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=260) | 260 | Fig. 13.5 | **Relabeling** · Move both axes of the adjacency |
+| [Bishop 412](https://doi.org/10.1007/978-3-031-45468-4_13) | 428 | Eqs. 13.4-7 | **Equivariance** · Distinguish row predictions from invariant readout |
+| [Bishop 418](https://doi.org/10.1007/978-3-031-45468-4_13) | 434 | Eqs. 13.18-19 | **Stacked updates** · Use shared parameters through the permutation argument |
+| [Errata 5](https://www.bishopbook.com/Concepts_in_Deep_Learning_errata_July_2025.pdf#page=5) | 5 | Entry for p. 418 | **First printing** · Read the weight collection as a set of weights |
+
+## Graphs 04
+
+**137 · Can the receiver change its mind?**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Prince 260](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=274) | 274 | Eqs. 13.23-24 | **Local scores** · Normalize only over neighbors and the retained self |
+| [Bishop 421](https://doi.org/10.1007/978-3-031-45468-4_13) | 437 | Eqs. 13.24-28 | **Graph attention** · Separate additive ranking from the bilinear alternative |
+
+## Multimodal 01
+
+**140 · Ask the picture two questions**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Prince 227](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=241) | 241 | Fig. 12.14 | **Two input streams** · Transpose to word queries and visual key rows |
+| [Aggarwal 440](https://doi.org/10.1007/978-3-031-29642-0_12) | 454 | Fig. 12.3 | **Visual context** · Distinguish the original caption model from our two fixed queries |
+
+## Multimodal 02
+
+**141 · Whose order is it?**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Prince 227](https://github.com/udlbook/udlbook/releases/download/v5.0.3/UnderstandingDeepLearning_02_09_26_C.pdf#page=241) | 241 | Fig. 12.14 | **Rectangular read** · Move patch values with keys and mask columns |
+| [Bishop 412](https://doi.org/10.1007/978-3-031-45468-4_13) | 428 | Eqs. 13.4-7 | **Independent renamings** · Use two independent permutations instead of a conjugation |
+
+## Multimodal 03
+
+**142 · Two captions in a drawer**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Radford et al. 5](https://arxiv.org/pdf/2103.00020v1#page=5) | 5 | Fig. 3 projections | **Joint space** · Use nonzero unit vectors and an explicit positive scale |
+| [Radford et al. 5](https://arxiv.org/pdf/2103.00020v1#page=5) | 5 | Fig. 3 loss | **Symmetric contrast** · Check both axes on an asymmetric batch |
+
+## Multimodal 04
+
+**143 · An unseen translation**
+
+| Source | PDF | Passage | What to check |
+| --- | ---: | --- | --- |
+| [Aggarwal 304](https://doi.org/10.1007/978-3-031-29642-0_8) | 320 | Ex. 10 | **Shared code** · Recover an unseen pair through two aligned dictionaries |
+| [Radford et al. 5](https://arxiv.org/pdf/2103.00020v1#page=5) | 5 | Fig. 3 diagonal labels | **Duplicate descriptions** · Check the two-way tie for a deterministic encoder |
+
 ## Books and corrections
 
 - Simon J. D. Prince, [Understanding Deep Learning](https://udlbook.github.io/udlbook/) · Draft dated 2026-02-08
@@ -905,3 +1036,5 @@ Choose a lesson, then follow a source link. Numbers beside authors are printed p
 - Ding et al., [DaViT: Dual Attention Vision Transformers](https://arxiv.org/abs/2204.03645v1) · 2204.03645v1
 - Shazeer et al., [Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer](https://arxiv.org/abs/1701.06538v1) · 1701.06538v1
 - Fedus et al., [Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity](https://arxiv.org/abs/2101.03961v3) · 2101.03961v3
+- Liu et al., [Swin Transformer: Hierarchical Vision Transformer using Shifted Windows](https://arxiv.org/abs/2103.14030v1) · 2103.14030v1
+- Radford et al., [Learning Transferable Visual Models From Natural Language Supervision](https://arxiv.org/abs/2103.00020v1) · 2103.00020v1

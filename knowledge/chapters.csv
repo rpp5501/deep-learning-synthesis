@@ -11,7 +11,7 @@ prince,9,Regularization,152,174,1,indexed
 prince,10,Convolutional networks,175,199,1,indexed
 prince,11,Residual networks,200,220,1,indexed
 prince,12,Transformers,221,253,2,pilot excerpt
-prince,13,Graph neural networks,254,282,2,indexed
+prince,13,Graph neural networks,254,282,2,pilot excerpt
 prince,14,Unsupervised learning,283,289,3,indexed
 prince,15,Generative adversarial networks,290,317,3,indexed
 prince,16,Normalizing flows,318,340,3,indexed
@@ -32,7 +32,7 @@ bishop,9,Regularization,270,302,1,indexed
 bishop,10,Convolutional Networks,303,340,1,indexed
 bishop,11,Structured Distributions,341,372,3,indexed
 bishop,12,Transformers,373,422,2,pilot excerpt
-bishop,13,Graph Neural Networks,423,443,2,indexed
+bishop,13,Graph Neural Networks,423,443,2,pilot excerpt
 bishop,14,Sampling,444,473,3,indexed
 bishop,15,Discrete Latent Variables,474,508,3,indexed
 bishop,16,Continuous Latent Variables,509,545,3,indexed
@@ -48,8 +48,8 @@ aggarwal,5,Teaching Deep Learners to Generalize,182,230,1,indexed
 aggarwal,6,Radial Basis Function Networks,231,246,1,pilot excerpt
 aggarwal,7,Restricted Boltzmann Machines,247,280,3,indexed
 aggarwal,8,Recurrent Neural Networks,281,320,2,pilot excerpt
-aggarwal,9,Convolutional Neural Networks,321,376,1,indexed
-aggarwal,10,Graph Neural Networks,377,403,2,indexed
+aggarwal,9,Convolutional Neural Networks,321,376,1,pilot excerpt
+aggarwal,10,Graph Neural Networks,377,403,2,pilot excerpt
 aggarwal,11,Deep Reinforcement Learning,404,448,3,indexed
 aggarwal,12,Advanced Topics in Deep Learning,449,499,2,pilot excerpt
 berlyand-jabin,1,About this book,10,11,1,indexed

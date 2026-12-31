@@ -182,7 +182,38 @@ shiftSeats();
 </script></details>"""
 
 
+STRUCTURES = """<details class="experiment"><summary>Try it · Move the 9</summary>
+<p>Exchange the 2 and the 9. Predict the answer before choosing what moves with them.</p>
+<label>Records <select id="slips"><option value="old">Original card</option>
+<option value="all">Move complete records</option>
+<option value="values">Move values alone</option></select></label>
+<label>Query <select id="direction"><option value="1">Top</option>
+<option value="-1">Bottom</option><option value="0">Neither</option></select></label>
+<output for="slips direction" id="patchRead" aria-live="polite"></output>
+<script>
+(() => {
+  const slips = document.getElementById('slips'), word = document.getElementById('direction');
+  function read() {
+    const values = slips.value === 'old' ? [2,4,6,9] : [9,4,6,2];
+    const keys = slips.value === 'all' ? [-1,1,-1,1] : [1,1,-1,-1];
+    const votes = keys.map(k => k * Number(word.value) > 0 ? 3 : 1);
+    const total = votes.reduce((a,b) => a+b);
+    const sum = votes.reduce((a,b,i) => a+b*values[i], 0);
+    document.getElementById('patchRead').textContent =
+      'Values ' + values.join(', ') + ' · Votes ' + votes.join(', ') +
+      ' · Read ' + sum + '/' + total + ' = ' + (sum/total).toFixed(3);
+  }
+  slips.onchange = word.onchange = read;
+  read();
+})();
+</script></details>"""
+
 ALT = {
+    "crease": "All three patches have mean two. Only the vertical crease changes the right minus left mean.",
+    "seams": "The middle four pixels cross both seams and become 5.25. The corners remain 2, 4, 6 and 9.",
+    "strings": "The 9 reaches the third slip in one round and the second slip after two rounds.",
+    "words": "The top query gives each top patch three eighths and each bottom patch one eighth. Bottom reverses them.",
+    "drawer": "Exponentials 32 and 8 above 1 and 16 give first diagonal probabilities 4/5 by row and 32/33 by column.",
     "frozen": ("A shared square value matrix W occurs on the three diagonal blocks, with zeros elsewhere. "
                "After mixing, the first block column is 2W/5, W/5, 2W/5. All nine blocks now contribute."),
     "temperature": ("Cooling from 1 to 0.5 changes weights from (2,1,2)/5 to (4,1,4)/9. "

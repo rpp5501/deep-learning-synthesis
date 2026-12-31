@@ -123,6 +123,26 @@ ROUTING/07|A fair price|What separates the two losses under squared error?|The v
 ROUTING/08|One draw|Why can we subtract a constant from each sampled loss?|The expected slope of log probability is zero.
 ROUTING/PRACTICE|One more row|How could tomorrow change today?|Recompute a growing cap or sort all arrivals by confidence.
 ROUTING/SOLUTIONS|One crossing|When can the ferry offer spare places?|Honor all first choices before considering second choices.
+VISION/01|An invisible crease|What if the top row is dark and the bottom bright?|With identical columns the contrast is zero. The mean can stay fixed too.
+VISION/02|The extra key|Why did the mean fall to 4.2?|The class token took one fifth of the weight and contributed zero.
+VISION/03|A bad seam|Where would you put a single bright pixel to test the top left?|At the opposite corner. Only a wrapped window would bring the two together.
+VISION/04|The other diagonal|Can the upper right affect the lower left?|Raster attention permits it. Messages moving only right and down cannot get there.
+VISION/05|Move the ruler|Which way must the sampler look to lift a picture?|Read one row farther down and fill missing samples with zero.
+VISION/06|A second reading|What must stay fixed for the dimmer to commute with a linear sampler?|Keep the gate fixed. The cropped mean can otherwise change it.
+VISION/PRACTICE|Before you compute|Can later layers recover any lost feature?|Two inputs with identical tokens cannot be separated by those tokens alone.
+VISION/SOLUTIONS|The boundary|What happens to the last row under replication?|The final half step reads the same value twice.
+GRAPHS/01|The last slip|When can the first slip hear from the last?|Three simultaneous rounds cover the three edges.
+GRAPHS/02|Two divisions|Which normalization preserves a constant?|The mean always does. Symmetric normalization fixes the square roots of the counts.
+GRAPHS/03|Two axes|Which axis names the senders?|Columns name senders. Move their features with the columns.
+GRAPHS/04|Order and odds|Can the odds move while the winner stays fixed?|Yes. The bend changes the score gap without reversing the order.
+GRAPHS/PRACTICE|A first difference|What is the shortest route from the 9 to the 2?|Three edges through the 6 and the 4.
+GRAPHS/SOLUTIONS|Two triangles|Which extra bit tells the graphs apart?|Whether the two neighbors are joined.
+MULTIMODAL/01|Count the answers|What determines how many vectors come back?|Two word queries give two vectors even with four patch keys.
+MULTIMODAL/02|Move a record|Which permutation survives the read?|The query permutation. Key and value permutations cancel when the mask travels too.
+MULTIMODAL/03|Read both ways|Why can one pair have two probabilities?|The denominators compare different sets of rivals.
+MULTIMODAL/04|A missing pair|What prevents a constant code?|Each language must reconstruct two different sentences from its codes.
+MULTIMODAL/PRACTICE|A changed camera|Which word is more sensitive to the last value?|The bottom word has three times the weight there.
+MULTIMODAL/SOLUTIONS|A hidden error|What kind of score matrix hides a repeated row loss?|A symmetric matrix gives identical row and column losses.
 TRANSFER/PRACTICE|First attempt|Which answer are you least certain of?|Record your confidence now. Keep the original work when you check the next page.
 TRANSFER/SOLUTIONS|After the test|Which result did you predict correctly for the wrong reason?|Change one assumption in that question. Write a new prediction and justify it before recalculating.
 RECALL/01|Recover the head|Which width can change without changing the score matrix if queries and keys stay fixed?|The value width changes the readout width. It does not enter the scores.
@@ -139,3 +159,6 @@ STABILITY/CHECKS|One overall mean|Can a lower mean hide worse performance on all
 INFERENCE/RECALL|Count the lists|Where does the number of groups enter the payload?|One key and one value per group at every position and layer.
 INFERENCE/CHECKS|Different questions|Which summary can be reused after changing a query?|Feature sums are independent of the query. A tile summary usually depends on it.
 ROUTING/RECALL|A missing update|What do all three policies keep on the third row?|All retain the original 6 on the residual path.
+VISION/RECALL|Keep the gate|What changes after the bottom is blanked?|The mean becomes 3.75 and a recomputed gate dims the 9.
+GRAPHS/RECALL|A fixed signal|Which count belongs to the sender in a symmetric convolution?|One reciprocal square root comes from each endpoint.
+MULTIMODAL/RECALL|The common name|Can one shared label align two distinct times of day?|No. Exchanging the two times preserves every link to the label.

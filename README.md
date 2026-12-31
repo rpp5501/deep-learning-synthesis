@@ -4,7 +4,7 @@
 
 [8 · Vision transformers](docs/vision.md) · [9 · Graph neural networks](docs/graphs.md) · [10 · Multimodal transformers](docs/multimodal.md)
 
-Chapters 8–10 include figures, worked solutions and recall in the links above. The PDF snapshots run through Chapter 7.
+Chapters 8–10 include figures, worked solutions and recall in the links above. The PDF snapshots run through Chapter 7. This integration draft assembles Chapters 8–10 after page 125. It still needs a combined render and inspection before the snapshots can be replaced.
 
 An attention head reads three values, 2, 4 and 6. It returns 4. Did it copy the middle value? Change only the 6 to a 9 and predict the new answer. Two heads can agree on the original input and disagree on the change.
 
@@ -43,8 +43,11 @@ Each part ends with a question set. Write down your answers before turning to th
 | 92–103 | Does moving the same message alter the prediction? | p. 102 | [08 · Position and stability](notebooks/08-stability.ipynb) |
 | 104–115 | When does a smaller cache change the answer? | p. 114 | [09 · Inference and long contexts](notebooks/09-inference.ipynb) |
 | 116–125 | Can one row change another when the attention heads are gone? | p. 124 | [10 · Conditional computation](notebooks/10-routing.ipynb) |
+| 126–133 | Can the opposite corner illuminate this one? | p. 132 | [11 · Vision](notebooks/11-vision.ipynb) |
+| 134–139 | When does a change at the far end reach us? | p. 138 | [12 · Graphs](notebooks/12-graphs.ipynb) |
+| 140–145 | Which objects receive an answer? | p. 144 | [13 · Multimodal](notebooks/13-multimodal.ipynb) |
 
-Pages 126–127 are a delayed assessment and its key. Allow 15 minutes after a day away. Pages 128–141 also appear in the standalone review. Cover each answer and reconstruct the argument.
+The draft places the delayed assessment and key on pages 146–147 and recall on pages 148–164. In the previous PDF these are pages 126–127 and 128–141. Allow 15 minutes after a day away. Cover each answer and reconstruct the argument.
 
 ### Eleven experiments worth trying
 

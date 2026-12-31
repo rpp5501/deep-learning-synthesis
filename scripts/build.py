@@ -19,7 +19,7 @@ import pymupdf
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from figures.attention import INK, TEAL, PALE
-from figures import attention, decoding, lessons as diagrams, predictions, transformer, stability, inference, routing
+from figures import attention, decoding, lessons as diagrams, predictions, transformer, stability, inference, routing, structures
 from scripts import equations, glossary, pdf_glossary
 from scripts.references import BOOKS, MANIFEST, index_links, link_document, reading_map
 from scripts.sources import verify
@@ -248,7 +248,8 @@ if __name__ == "__main__":
     index_links(lessons, pages, available, OUT)
     plotters = {"attention": attention.plot, "decoding": decoding.plot, "lessons": diagrams.plot,
                 "predictions": predictions.plot, "transformer": transformer.plot,
-                "stability": stability.plot, "inference": inference.plot, "routing": routing.plot}
+                "stability": stability.plot, "inference": inference.plot, "routing": routing.plot,
+                "structures": structures.plot}
     for group, charts in MANIFEST["figures"].items():
         for chart in charts:
             plotters[group](chart, OUT / f"{chart}.png")

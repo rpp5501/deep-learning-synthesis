@@ -178,6 +178,47 @@
         "ROUTING/PRACTICE",
         "ROUTING/SOLUTIONS"
       ]
+    },
+    "vision": {
+      "tags": [
+        "VISION/01",
+        "VISION/02",
+        "VISION/03",
+        "VISION/04",
+        "VISION/05",
+        "VISION/06"
+      ],
+      "lab": "11-vision",
+      "practice": [
+        "VISION/PRACTICE",
+        "VISION/SOLUTIONS"
+      ]
+    },
+    "graphs": {
+      "tags": [
+        "GRAPHS/01",
+        "GRAPHS/02",
+        "GRAPHS/03",
+        "GRAPHS/04"
+      ],
+      "lab": "12-graphs",
+      "practice": [
+        "GRAPHS/PRACTICE",
+        "GRAPHS/SOLUTIONS"
+      ]
+    },
+    "multimodal": {
+      "tags": [
+        "MULTIMODAL/01",
+        "MULTIMODAL/02",
+        "MULTIMODAL/03",
+        "MULTIMODAL/04"
+      ],
+      "lab": "13-multimodal",
+      "practice": [
+        "MULTIMODAL/PRACTICE",
+        "MULTIMODAL/SOLUTIONS"
+      ]
     }
   },
   "review": {
@@ -402,6 +443,47 @@
         "aggarwal:440",
         "prince:224"
       ]
+    },
+    "VISION/RECALL": {
+      "topics": [
+        "VISION/01",
+        "VISION/02",
+        "VISION/03",
+        "VISION/04",
+        "VISION/05",
+        "VISION/06"
+      ],
+      "sources": [
+        "prince:231",
+        "swin:5",
+        "aggarwal:485"
+      ]
+    },
+    "GRAPHS/RECALL": {
+      "topics": [
+        "GRAPHS/01",
+        "GRAPHS/02",
+        "GRAPHS/03",
+        "GRAPHS/04"
+      ],
+      "sources": [
+        "bishop:412",
+        "aggarwal:369",
+        "prince:260"
+      ]
+    },
+    "MULTIMODAL/RECALL": {
+      "topics": [
+        "MULTIMODAL/01",
+        "MULTIMODAL/02",
+        "MULTIMODAL/03",
+        "MULTIMODAL/04"
+      ],
+      "sources": [
+        "prince:227",
+        "clip:5",
+        "aggarwal:304"
+      ]
     }
   },
   "assessment": [
@@ -461,6 +543,13 @@
       "queues",
       "retry",
       "bets"
+    ],
+    "structures": [
+      "crease",
+      "seams",
+      "strings",
+      "words",
+      "drawer"
     ]
   }
 }

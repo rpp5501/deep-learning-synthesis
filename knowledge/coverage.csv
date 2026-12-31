@@ -34,9 +34,9 @@ aggarwal,8,exercise,6,304,320,deferred,,Supervised sequence labeling outside thi
 aggarwal,8,exercise,7,304,320,complete,PREDICTIONS/05-2,Initialize input and output rows from monolingual models and state the need for paired supervision
 aggarwal,8,exercise,8,304,320,deferred,,Study an incremental recommendation task
 aggarwal,8,exercise,9,304,320,extended,STABILITY/06,Refit gains and offsets after global and single-record scaling and two recenterings with stabilizer controls
-aggarwal,8,exercise,10,304,320,deferred,,Study multilingual latent representations
+aggarwal,8,exercise,10,304,320,extended,MULTIMODAL/04,Reverse an unpaired dictionary without changing reconstruction
 aggarwal,8,exercise,11,304,320,extended,PREDICTIONS/05-2,Turn a language model into a translator by concatenating the pair and scoring only the target
-aggarwal,8,exercise,12,304,320,deferred,,Define a two-dimensional recurrence for images
+aggarwal,8,exercise,12,304,320,extended,VISION/04,Trace two parents and count paths
 aggarwal,12,exercise,1,485,499,extended,ROUTING/07,Compare exact gradients with the sampled estimate on ROUTING/08 and Lab 10
 aggarwal,12,exercise,2,485,499,extended,TILES/04,Count arithmetic and memory for rectangular attention
 aggarwal,12,exercise,3,485,499,deferred,,Competitive learning and clustering
@@ -44,11 +44,11 @@ aggarwal,12,exercise,4,485,499,deferred,,Self-organizing maps on two lattices
 aggarwal,12,exercise,5,485,499,deferred,,Saddle point conditions in game objectives
 aggarwal,12,exercise,6,485,499,deferred,,Analyze alternating descent and ascent
 aggarwal,12,exercise,7,485,499,extended,DECODER/03,Turn the bilinear translator into a causal reader and reverse a decision at a fixed last word
-aggarwal,12,exercise,8,485,499,deferred,,Constrain a spatial transformation family
-aggarwal,12,exercise,9,485,499,deferred,,Derive a particular affine sampling grid
+aggarwal,12,exercise,8,485,499,extended,VISION/05,Prove the scaled rotation excludes reflections
+aggarwal,12,exercise,9,485,499,extended,VISION/05,Change a blank row by changing the padding
 aggarwal,12,exercise,10,485,499,extended,INFERENCE/09,Derive the Gaussian score correction and test signed votes and output bias
 aggarwal,12,exercise,11,485,499,extended,ATTENTION/09-2,Scaling on p. 7 and ties on p. 12 lead to a learned log-temperature and a zero-gradient control in Lab 01
-aggarwal,12,exercise,12,485,499,deferred,,Combine spatial and channel attention
+aggarwal,12,exercise,12,485,499,extended,VISION/06,Freeze and recompute a gate across a sampler
 aggarwal,12,exercise,13,485,499,extended,ATTENTION/10,Distinguish equivariant elements from invariant sets
 prince,12,equation,1,208,222,consolidated,BLOCKS/05,Shared affine and rectification in the token network
 prince,12,equation,2,208,222,extended,ATTENTION/03-3,Transpose the value projection and prove how a shared bias shifts every read
@@ -85,9 +85,9 @@ prince,12,figure,12,224,238,extended,PREDICTIONS/03,Distinguish shifted inputs a
 prince,12,figure,13,226,240,extended,PREDICTIONS/05,Trace full source and causal target paths and compare a concatenated stream
 prince,12,figure,14,227,241,extended,PREDICTIONS/05,Locate target queries and source keys and values and diagnose triangular cross-attention
 prince,12,figure,15,228,242,extended,INFERENCE/07,Derive causal pair counts and contrast dilation and relay paths with exact tiling
-prince,12,figure,16,230,244,deferred,,Autoregressive image models
-prince,12,figure,17,231,245,deferred,,Vision transformer patch embeddings
-prince,12,figure,18,231,245,deferred,,Shifted local windows
+prince,12,figure,16,230,244,extended,VISION/04,Factor raster probabilities and expose residual leakage
+prince,12,figure,17,231,245,extended,VISION/01,Show a nonzero contrast lost under projection
+prince,12,figure,18,231,245,extended,VISION/03,Check clipped windows on all sixteen impulses
 prince,12,figure,19,233,247,consolidated,RECURRENCE/08,Unrolled states and gradients
 berlyand-jabin,11,definition,11.6.1,130,139,extended,ATTENTION/05,Compute the boundary mismatch for valid sums and restore equivariance with a cyclic pair
 berlyand-jabin,,equation,A.8,144,153,extended,RECURRENCE/08,Apply the matrix chain rule to noncommuting recurrent steps

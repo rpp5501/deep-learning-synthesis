@@ -1,8 +1,8 @@
 {
-  "inputs": "b5ddee98c79b13234093e392da1069663e362b766b43dceaa2f61bbda8d7725a",
+  "inputs": "4ae99cac315bb3a8ae5b10202273e14762d4975ef646b178462496b0663fd8d6",
   "definitions": {
     "status": "compared with sources",
-    "inputs": "365b6dcf51e701ac179da354df3654ba369f8b54b54f44b73725f51177d73478"
+    "inputs": "28d86b7ceff50754c39032709569b1e0260d5fff7d955d6de9a768e4c411b045"
   },
   "papers": "source-review.md",
   "parts": {
@@ -75,6 +75,27 @@
       "audit": "routing.md",
       "heading": "Rendered pages and corrections",
       "records": 20
+    },
+    "vision": {
+      "date": "2026-12-30",
+      "status": "rendered and errata checked",
+      "audit": "structures.md",
+      "heading": "Vision",
+      "records": 14
+    },
+    "graphs": {
+      "date": "2026-12-30",
+      "status": "rendered and errata checked",
+      "audit": "structures.md",
+      "heading": "Graphs",
+      "records": 11
+    },
+    "multimodal": {
+      "date": "2026-12-30",
+      "status": "rendered and errata checked",
+      "audit": "structures.md",
+      "heading": "Multimodal transformers",
+      "records": 8
     }
   }
 }

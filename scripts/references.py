@@ -18,7 +18,8 @@ NAMES = {"bert": "Devlin et al.", "online": "Online", "dao": "Dao et al.", "agga
          "su": "RoFormer", "vaswani": "Vaswani et al.", "shazeer": "Shazeer", "ainslie": "GQA",
          "rms": "Zhang", "glu": "Shazeer (GLU)", "qkn": "Henry", "chen": "Chen",
          "xiong": "Xiong", "press": "Press", "deepseek": "DeepSeek", "linear": "Linear",
-         "longformer": "Beltagy", "davit": "DaViT", "switch": "Fedus et al.", "moe": "MoE"}
+         "longformer": "Beltagy", "davit": "DaViT", "switch": "Fedus et al.", "moe": "MoE",
+         "swin": "Liu et al.", "clip": "Radford et al."}
 MANIFEST = json.loads((ROOT / "config/lessons.json").read_text(encoding="utf-8"))
 PARTS = MANIFEST["parts"]
 STARTS = [p["tags"][0] for p in PARTS.values()] + [MANIFEST["assessment"][0]]

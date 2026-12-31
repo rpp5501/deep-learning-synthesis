@@ -5668,6 +5668,398 @@
    "text": "The mean over the random draws.",
    "see": "ROUTING/08",
    "in": ["ROUTING/08"]
+  },
+  {
+   "match": ["X"],
+   "name": "Patch rows",
+   "text": "Four pixels across each row, with one row per patch.",
+   "see": "VISION/01",
+   "in": ["VISION/01"]
+  },
+  {
+   "match": ["W"],
+   "name": "Patch projection",
+   "text": "The two columns measure brightness and left-right contrast.",
+   "see": "VISION/01",
+   "in": ["VISION/01"]
+  },
+  {
+   "match": ["p"],
+   "name": "Patch side",
+   "text": "Number of pixels on one edge of a square patch.",
+   "see": "VISION/01",
+   "in": ["VISION/01"]
+  },
+  {
+   "match": ["C"],
+   "name": "Channel count",
+   "text": "Number of measurements at each pixel.",
+   "see": "VISION/01",
+   "in": ["VISION/01"]
+  },
+  {
+   "match": ["N"],
+   "name": "Token count",
+   "text": "Number of sites in the attention layer.",
+   "see": "VISION/03",
+   "in": ["VISION/03"]
+  },
+  {
+   "match": ["m"],
+   "name": "Window size",
+   "text": "Number of tokens per full window.",
+   "see": "VISION/03",
+   "in": ["VISION/03"]
+  },
+  {
+   "match": ["p"],
+   "name": "Probability mass",
+   "text": "Probability assigned to the listed discrete brightnesses, conditional on any given past.",
+   "see": "VISION/04",
+   "in": ["VISION/04"]
+  },
+  {
+   "match": ["a", "b", "c", "d"],
+   "name": "Raster readings",
+   "text": "Four brightnesses in reading order, starting at the upper left.",
+   "see": "VISION/04",
+   "in": ["VISION/04"]
+  },
+  {
+   "match": ["h_ij", "h_i−1,j", "h_i,j−1"],
+   "name": "Grid state",
+   "text": "The accumulated reading at the indicated row and column, zero beyond the top and left edges.",
+   "see": "VISION/04",
+   "in": ["VISION/04"]
+  },
+  {
+   "match": ["x_ij"],
+   "name": "Pixel reading",
+   "text": "Current brightness at the indicated row and column.",
+   "see": "VISION/04",
+   "in": ["VISION/04"]
+  },
+  {
+   "match": ["R"],
+   "name": "Rotation",
+   "text": "A length-preserving two-dimensional rotation about the image center.",
+   "see": "VISION/05",
+   "in": ["VISION/05"]
+  },
+  {
+   "match": ["r"],
+   "name": "Log scale",
+   "text": "An unconstrained real number whose exponential sets the sampling step.",
+   "see": "VISION/05",
+   "in": ["VISION/05"]
+  },
+  {
+   "match": ["s"],
+   "name": "Sampling scale",
+   "text": "Positive multiplier of distances between sample points.",
+   "see": "VISION/05",
+   "in": ["VISION/05"]
+  },
+  {
+   "match": ["t"],
+   "name": "Translation",
+   "text": "Two offsets added to source coordinates after rotation and scaling.",
+   "see": "VISION/05",
+   "in": ["VISION/05"]
+  },
+  {
+   "match": ["u", "v"],
+   "name": "Pixel coordinates",
+   "text": "Horizontal and vertical positions measured right and down from zero.",
+   "see": "VISION/05",
+   "in": ["VISION/05"]
+  },
+  {
+   "match": ["z"],
+   "name": "Centered location",
+   "text": "Output location measured from the center, as a two-entry column.",
+   "see": "VISION/05",
+   "in": ["VISION/05"]
+  },
+  {
+   "match": ["θ"],
+   "name": "Angle",
+   "text": "Rotation angle of the sampling map in radians.",
+   "see": "VISION/05",
+   "in": ["VISION/05"]
+  },
+  {
+   "match": ["S"],
+   "name": "Sampler",
+   "text": "Linear map taking weighted sums of source pixels on a fixed grid.",
+   "see": "VISION/06",
+   "in": ["VISION/06"]
+  },
+  {
+   "match": ["X"],
+   "name": "Image channel",
+   "text": "One array of brightnesses before sampling.",
+   "see": "VISION/06",
+   "in": ["VISION/06"]
+  },
+  {
+   "match": ["g"],
+   "name": "Channel gate",
+   "text": "One scalar gain for the whole brightness channel, or the function producing it.",
+   "see": "VISION/06",
+   "in": ["VISION/06"]
+  },
+  {
+   "match": ["m"],
+   "name": "Spatial mean",
+   "text": "Brightness averaged over all sites, including any padded output sites.",
+   "see": "VISION/06",
+   "in": ["VISION/06"]
+  },
+  {
+   "match": ["a", "b", "c", "d"],
+   "name": "Vertex labels",
+   "text": "Permanent names of the four slips bearing 2, 4, 6 and 9 respectively.",
+   "see": "GRAPHS/01",
+   "in": ["GRAPHS/01", "GRAPHS/02", "GRAPHS/03", "GRAPHS/04", "GRAPHS/SOLUTIONS"]
+  },
+  {
+   "match": ["A", "A_ij"],
+   "name": "Adjacency",
+   "text": "The original graph matrix or its entry at a receiver row and a sender column.",
+   "see": "GRAPHS/01",
+   "in": ["GRAPHS/01"]
+  },
+  {
+   "match": ["I"],
+   "name": "Identity matrix",
+   "text": "A square array with ones on the diagonal and zeros elsewhere.",
+   "see": "GRAPHS/01",
+   "in": ["GRAPHS/01", "GRAPHS/03"]
+  },
+  {
+   "match": ["B", "B_ik"],
+   "name": "Visibility with loops",
+   "text": "Adjacency with one self contribution per node. A one admits the sender.",
+   "see": "GRAPHS/01",
+   "in": ["GRAPHS/01", "GRAPHS/02", "GRAPHS/03", "GRAPHS/04"]
+  },
+  {
+   "match": ["D", "D_ii"],
+   "name": "Degree matrix",
+   "text": "The diagonal matrix of row counts including self, or one such count.",
+   "see": "GRAPHS/02",
+   "in": ["GRAPHS/02", "GRAPHS/03"]
+  },
+  {
+   "match": ["H"],
+   "name": "Updated features",
+   "text": "One output row per node after mixing, projection and activation.",
+   "see": "GRAPHS/02",
+   "in": ["GRAPHS/02"]
+  },
+  {
+   "match": ["S"],
+   "name": "Symmetric mixing",
+   "text": "Each allowed edge gets the reciprocal square root of the product of its endpoint counts.",
+   "see": "GRAPHS/02",
+   "in": ["GRAPHS/02", "GRAPHS/03"]
+  },
+  {
+   "match": ["W"],
+   "name": "Feature map",
+   "text": "Learned matrix applied to the features of each node with the same weights.",
+   "see": "GRAPHS/02",
+   "in": ["GRAPHS/02", "GRAPHS/03"]
+  },
+  {
+   "match": ["X"],
+   "name": "Node features",
+   "text": "One row for each vertex, one column for each feature.",
+   "see": "GRAPHS/02",
+   "in": ["GRAPHS/02", "GRAPHS/03"]
+  },
+  {
+   "match": ["f"],
+   "name": "Input width",
+   "text": "Number of features at a vertex before the update.",
+   "see": "GRAPHS/02",
+   "in": ["GRAPHS/02"]
+  },
+  {
+   "match": ["σ"],
+   "name": "Activation",
+   "text": "The same scalar function applied to every entry of the projected array.",
+   "see": "GRAPHS/02",
+   "in": ["GRAPHS/02", "GRAPHS/03"]
+  },
+  {
+   "match": ["P"],
+   "name": "Vertex permutation",
+   "text": "Reorders vertices. Its transpose restores the original order.",
+   "see": "GRAPHS/03",
+   "in": ["GRAPHS/03"]
+  },
+  {
+   "match": ["L"],
+   "name": "Leaky rectifier",
+   "text": "Identity on positive inputs with slope one fifth on negative inputs in this example.",
+   "see": "GRAPHS/04",
+   "in": ["GRAPHS/04"]
+  },
+  {
+   "match": ["e_ij", "e_ik"],
+   "name": "Edge score",
+   "text": "Unnormalized score of a visible sender for the indicated receiver.",
+   "see": "GRAPHS/04",
+   "in": ["GRAPHS/04"]
+  },
+  {
+   "match": ["r_i"],
+   "name": "Receiver term",
+   "text": "Part of the additive score common to all senders at this receiver.",
+   "see": "GRAPHS/04",
+   "in": ["GRAPHS/04"]
+  },
+  {
+   "match": ["s_j", "s_k"],
+   "name": "Sender term",
+   "text": "Part of the additive score that depends on the sender alone.",
+   "see": "GRAPHS/04",
+   "in": ["GRAPHS/04"]
+  },
+  {
+   "match": ["x"],
+   "name": "Node reading",
+   "text": "Positive brightness used both directly and through its logarithm.",
+   "see": "GRAPHS/04",
+   "in": ["GRAPHS/04"]
+  },
+  {
+   "match": ["α_ij"],
+   "name": "Neighbor weight",
+   "text": "Share assigned by the receiver to this visible sender after normalization.",
+   "see": "GRAPHS/04",
+   "in": ["GRAPHS/04"]
+  },
+  {
+   "match": ["K"],
+   "name": "Patch keys",
+   "text": "Rows used to score the patches against each word query.",
+   "see": "MULTIMODAL/01",
+   "in": ["MULTIMODAL/01", "MULTIMODAL/02"]
+  },
+  {
+   "match": ["Q"],
+   "name": "Word queries",
+   "text": "Two text rows with the same width as the keys.",
+   "see": "MULTIMODAL/01",
+   "in": ["MULTIMODAL/01", "MULTIMODAL/02"]
+  },
+  {
+   "match": ["V"],
+   "name": "Visual values",
+   "text": "Patch features to be averaged, with one row for each key.",
+   "see": "MULTIMODAL/01",
+   "in": ["MULTIMODAL/01", "MULTIMODAL/02"]
+  },
+  {
+   "match": ["Y"],
+   "name": "Word outputs",
+   "text": "A row for every word query with the width of a visual value.",
+   "see": "MULTIMODAL/01",
+   "in": ["MULTIMODAL/01"]
+  },
+  {
+   "match": ["d_k"],
+   "name": "Key width",
+   "text": "Shared number of coordinates in each key and query.",
+   "see": "MULTIMODAL/01",
+   "in": ["MULTIMODAL/01"]
+  },
+  {
+   "match": ["d_v"],
+   "name": "Value width",
+   "text": "Number of coordinates in a patch value and in each returned row.",
+   "see": "MULTIMODAL/01",
+   "in": ["MULTIMODAL/01"]
+  },
+  {
+   "match": ["q"],
+   "name": "Signed query",
+   "text": "Half the natural logarithm of three for the top word. Negate it for the bottom word.",
+   "see": "MULTIMODAL/01",
+   "in": ["MULTIMODAL/01"]
+  },
+  {
+   "match": ["A"],
+   "name": "Word to patch weights",
+   "text": "Two rows of probabilities, one over the four patches for each word.",
+   "see": "MULTIMODAL/02",
+   "in": ["MULTIMODAL/02"]
+  },
+  {
+   "match": ["P"],
+   "name": "Word permutation",
+   "text": "Reorders the two text queries and their mask rows.",
+   "see": "MULTIMODAL/02",
+   "in": ["MULTIMODAL/02"]
+  },
+  {
+   "match": ["R"],
+   "name": "Patch permutation",
+   "text": "Reorders the four patch keys, their values and the matching mask columns.",
+   "see": "MULTIMODAL/02",
+   "in": ["MULTIMODAL/02"]
+  },
+  {
+   "match": ["T"],
+   "name": "Text embeddings",
+   "text": "One unit vector per caption, stored as a row.",
+   "see": "MULTIMODAL/03",
+   "in": ["MULTIMODAL/03"]
+  },
+  {
+   "match": ["U"],
+   "name": "Image embeddings",
+   "text": "One unit vector per photograph, stored as a row.",
+   "see": "MULTIMODAL/03",
+   "in": ["MULTIMODAL/03"]
+  },
+  {
+   "match": ["Z"],
+   "name": "Match scores",
+   "text": "Scaled dot products of image rows with text rows, before exponentiation.",
+   "see": "MULTIMODAL/03",
+   "in": ["MULTIMODAL/03"]
+  },
+  {
+   "match": ["p_i"],
+   "name": "Caption probability",
+   "text": "Probability of the paired caption among all captions for this image.",
+   "see": "MULTIMODAL/03",
+   "in": ["MULTIMODAL/03"]
+  },
+  {
+   "match": ["q_i"],
+   "name": "Image probability",
+   "text": "Probability of the paired image among all images for this caption.",
+   "see": "MULTIMODAL/03",
+   "in": ["MULTIMODAL/03"]
+  },
+  {
+   "match": ["λ"],
+   "name": "Logit scale",
+   "text": "Positive multiplier applied to the cosine similarities.",
+   "see": "MULTIMODAL/03",
+   "in": ["MULTIMODAL/03"]
+  },
+  {
+   "match": ["ℒ"],
+   "name": "Symmetric loss",
+   "text": "Mean negative log probability of the paired item over both retrieval directions.",
+   "see": "MULTIMODAL/03",
+   "in": ["MULTIMODAL/03"]
   }
  ],
  "terms": [
@@ -6454,6 +6846,62 @@
    "text": "Numbers kept from earlier tokens, so they need not be computed again.",
    "see": "INFERENCE/05",
    "in": ["INFERENCE/05"]
+  },
+  {
+   "match": ["patch embedding"],
+   "name": "Patch embedding",
+   "text": "A feature vector obtained by applying the same projection to each flattened patch.",
+   "see": "VISION/01",
+   "in": ["VISION/01"]
+  },
+  {
+   "match": ["class token"],
+   "name": "Class token",
+   "text": "An extra learned input row whose final state can summarize the image.",
+   "see": "VISION/02",
+   "in": ["VISION/02"]
+  },
+  {
+   "match": ["spatial transformer"],
+   "name": "Spatial transformer",
+   "text": "Predicts where to sample an input image to form an output grid.",
+   "see": "VISION/05",
+   "in": ["VISION/05"]
+  },
+  {
+   "match": ["permutation equivariance"],
+   "name": "Permutation equivariance",
+   "text": "Renaming vertices and their edges reorders the outputs in exactly the same way.",
+   "see": "GRAPHS/03",
+   "in": ["GRAPHS/03"]
+  },
+  {
+   "match": ["graph attention network"],
+   "name": "Graph attention network",
+   "text": "Uses learned scores to weight messages over a graph neighborhood.",
+   "see": "GRAPHS/04",
+   "in": ["GRAPHS/04"]
+  },
+  {
+   "match": ["cross-attention"],
+   "name": "Cross-attention",
+   "text": "Queries from one stream read keys and values from another.",
+   "see": "MULTIMODAL/01",
+   "in": ["MULTIMODAL/01"]
+  },
+  {
+   "match": ["clip"],
+   "name": "CLIP",
+   "text": "A model trained to match images and captions using separately encoded vectors.",
+   "see": "MULTIMODAL/03",
+   "in": ["MULTIMODAL/03"]
+  },
+  {
+   "match": ["reconstruction"],
+   "name": "Reconstruction",
+   "text": "Decoding a sentence from its shared code back into the original language.",
+   "see": "MULTIMODAL/04",
+   "in": ["MULTIMODAL/04"]
   }
  ]
 }

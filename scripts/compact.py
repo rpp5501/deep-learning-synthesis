@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pymupdf as pdf
 
-from figures.widgets import BUOY, COOLING, EXPERIMENT, FORK, PACKET, ROUTE, SCALING, SEATS
+from figures.widgets import BUOY, COOLING, EXPERIMENT, FORK, PACKET, ROUTE, SCALING, SEATS, STRUCTURES
 from scripts.build import OUT, ROOT, contents
 from scripts.references import (BOOKS, Copy, EXERCISES, LABS, NAMES, RECALL, REPO, STARTS,
                                 public_url, reading_map, source_items)
@@ -140,6 +140,8 @@ def edition(ids=None):
             extra = SEATS + extra
         if tag == "ROUTING/03":
             extra = ROUTE + extra
+        if tag == "MULTIMODAL/02":
+            extra = STRUCTURES + extra
         if tag == "INFERENCE/SOLUTIONS":
             extra = BUOY + extra
         for i, pair in enumerate(EXERCISES[:-1]):
@@ -154,7 +156,7 @@ def edition(ids=None):
             f' · <a href="{escape(url)}" target="_blank" rel="noopener"'
             + (f' title="PDF page {escape(url.rsplit("#page=", 1)[1])}"' if '#page=' in url else '')
             + f'>{escape(label)}</a>' for label, url in links)+'</footer>')
-        if (tag in STARTS or tag.startswith(('PREDICTIONS/0', 'DECODER/0', 'STABILITY/', 'INFERENCE/', 'ROUTING/'))
+        if (tag in STARTS or tag.startswith(('PREDICTIONS/0', 'DECODER/0', 'STABILITY/', 'INFERENCE/', 'ROUTING/', 'VISION/', 'GRAPHS/', 'MULTIMODAL/'))
                 or tag in {'PREDICTIONS/RECALL', 'DECODER/RECALL'}
                 or tag in {'BLOCKS/11', 'BLOCKS/12', 'BLOCKS/12-2', 'BLOCKS/12-3'}
                 or any(tag == pair[1] for pair in EXERCISES) or tag == next(iter(RECALL))):
