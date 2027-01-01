@@ -5,8 +5,9 @@ h1,h2{font-family:Georgia,serif;letter-spacing:normal;color:#163c49}
 h1{font-size:1.65rem;margin:.42em 0 .36em}
 h2{color:#00665d;font-size:1.15rem;margin:.8em 0 .16em}
 p{margin:.41em 0}
-p.point{padding-left:1em;text-indent:-1em;margin:.2em 0}
-p.point::first-letter{color:#00665d}
+.points{margin:.41em 0;padding-left:1em}
+.points li{margin:.2em 0}
+.points li::marker{color:#00665d}
 article>p.credit{margin-top:.65rem;font: .8rem/1.4 system-ui,sans-serif;color:#4b5b62}
 article>p.credit em{font:inherit;color:inherit}
 a{text-underline-offset:.14em}
@@ -44,7 +45,7 @@ article:target header{border-color:#9b4923}
 @media print{
  body{font:10.5pt/14pt "Times New Roman",serif;color:#142939;max-width:none;margin:0}
  main{display:block}
- nav,details,header span,footer a[href="#contents"]{display:none}
+ nav,details,header span,.to-contents{display:none}
  article,article+article{padding:0;margin:0;break-before:auto}
  article.first,article.separate{break-before:page}
  article#p1{break-after:page}
@@ -52,7 +53,8 @@ article:target header{border-color:#9b4923}
  h1{font-size:16pt;line-height:18pt;margin:4pt 0;break-after:avoid}
  h2{font-size:11.5pt;line-height:13pt;margin:6pt 0 1pt;break-after:avoid}
  p{margin:3pt 0;widows:2;orphans:2}
- p.point{margin:1.5pt 0;break-inside:avoid}
+ .points{margin:0}
+ .points li{margin:1.5pt 0;break-inside:avoid}
  p:has(math[display=block]),p:has(img){break-inside:avoid}
  math[display=block]{font-size:11.5pt;margin:.22em auto;padding:.12em;overflow:visible}
  img{width:96%;margin:5pt auto;max-width:none;display:block}
@@ -68,6 +70,6 @@ aside strong{color:#854326}
 aside details{font-size:.96em}
 @media print{
  aside{display:none}
- p:has(+p math[display=block]){break-after:avoid}
+ p:has(+p math[display=block]),.points:has(+p math[display=block]){break-after:avoid}
  article:has(footer a[href^="#p"]):not(#p1):not(.separate){break-inside:avoid}
 }

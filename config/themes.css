@@ -43,12 +43,11 @@
  :root[data-theme]:not([data-theme="light"]) :is(article>p.credit,article>p.credit em,article>p:last-of-type>em:only-child){color:var(--theme-muted)}
  :root[data-theme]:not([data-theme="light"]) aside{border-color:var(--theme-callout)}
  :root[data-theme]:not([data-theme="light"]) aside strong{color:var(--theme-callout)}
- :root[data-theme]:not([data-theme="light"]) p.point::first-letter{color:var(--theme-accent)}
  :root[data-theme]:not([data-theme="light"]) article:target header{border-color:var(--theme-callout)}
  :root[data-theme]:not([data-theme="light"]) input[type=range]{accent-color:var(--theme-accent)}
  :root[data-theme]:not([data-theme="light"]) .contents-resizer::after{background:var(--theme-line)}
  :root[data-theme]:not([data-theme="light"]) :is(.contents-resizer:hover,.contents-resizer:focus-visible,.resizing-contents .contents-resizer){background:var(--theme-box)}
  :root[data-theme]:not([data-theme="light"]) .contents-resizer:focus-visible::after{background:var(--theme-accent)}
- :root[data-theme]:not([data-theme="light"]) img{background:white;border:1px solid var(--theme-line);border-radius:4px;filter:none}
+ :root[data-theme]:not([data-theme="light"]) img{background:white;border:1px solid var(--theme-line);border-radius:4px;padding:.5rem;filter:none}
  :root[data-theme]:not([data-theme="light"]) ::selection{background:var(--theme-accent);color:var(--theme-bg)}
 }

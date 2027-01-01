@@ -3,6 +3,7 @@ import base64
 from html import escape
 import re
 import shutil
+import struct
 import subprocess
 
 from figures.widgets import ALT
@@ -29,9 +30,47 @@ def as_latex(block):
 
 def embed(match):
     name = match.group(1)
-    data = base64.b64encode((ROOT / "build" / (name+".png")).read_bytes()).decode("ascii")
-    alt = ALT.get(name, name + " diagram")
-    return f'<img alt="{escape(alt)}" src="data:image/png;base64,{data}">'
+    png = (ROOT / "build" / (name+".png")).read_bytes()
+    width, height = struct.unpack(">II", png[16:24])
+    data = base64.b64encode(png).decode("ascii")
+    return (f'<img alt="{escape(ALT[name])}" width="{width}" height="{height}" '
+            f'src="data:image/png;base64,{data}">')
+
+
+# The lesson titles are questions, so Contents names each chapter plainly.
+CHAPTERS = {
+    "ATTENTION": "Attention", "RECURRENCE": "Recurrence and cross-attention", "BLOCKS": "Transformer blocks",
+    "POSITION": "Positions and decoding", "TILES": "Exact attention in tiles",
+    "PREDICTIONS": "From tokens to predictions", "DECODER": "A working decoder",
+    "STABILITY": "Position and stability", "INFERENCE": "Inference and long contexts",
+    "ROUTING": "Conditional computation", "VISION": "Vision transformers", "GRAPHS": "Graph neural networks",
+    "MULTIMODAL": "Multimodal transformers", "TRANSFER": "Delayed assessment", "RECALL": "Recall sheets",
+}
+
+
+def contents_list(current):
+    """List the lessons under their chapters. Each number is the page number."""
+    groups = [("", [])]
+    for tag, (n, heading) in current.items():
+        if len(current) > len(RECALL) and (tag in STARTS or tag == next(iter(RECALL))):
+            groups.append((CHAPTERS[tag.partition("/")[0]], []))
+        groups[-1][1].append((n, f'<li value="{n}"><a href="#p{n}">{escape(heading)}</a></li>'))
+    parts = []
+    for name, items in groups:
+        if not items:
+            continue
+        first, last = items[0][0], items[-1][0]
+        listed = "<ol>" + "".join(item for _, item in items) + "</ol>"
+        parts.append(listed if not name else f'<details class="chapter"><summary>{name} '
+                     f'<span>{first}&ndash;{last}</span></summary>{listed}</details>')
+    return "".join(parts)
+
+
+def bullets(body):
+    """Turn each run of paragraphs that start with a bullet into a list."""
+    def group(match):
+        return '<ul class="points">' + re.sub(r"<p>• (.*?)</p>", r"<li>\1</li>", match[0], flags=re.S) + "</ul>"
+    return re.sub(r"<p>• (?:(?!</p>).)*</p>(?:\s*<p>• (?:(?!</p>).)*</p>)*", group, body, flags=re.S)
 
 
 def export(edition, blocks, current, pages, lessons, out, book=None):
@@ -56,9 +95,9 @@ def export(edition, blocks, current, pages, lessons, out, book=None):
         raise ValueError("An image was not embedded")
 
     style = "\n".join((ROOT / "config" / name).read_text(encoding="utf8")
-                      for name in ("reading.css", "themes.css", "hover.css"))
+                      for name in ("reading.css", "themes.css", "hover.css", "contents.css"))
     themes = (ROOT / "config/themes.js").read_text(encoding="utf8")
-    hover = (ROOT / "config/hover.js").read_text(encoding="utf8")
+    hover, search = ((ROOT / "config" / name).read_text(encoding="utf8") for name in ("hover.js", "contents.js"))
     definitions, passages = glossary.load(), links.passages()
 
     def href(tag):
@@ -70,16 +109,18 @@ def export(edition, blocks, current, pages, lessons, out, book=None):
     title = "From memory to attention" if edition == "book" else "Recall sheets"
     parts = ['<!doctype html><html lang="en"><head><meta charset="utf-8">',
              '<meta name="viewport" content="width=device-width, initial-scale=1">',
-             f'<title>{title} | Deep Learning Synthesis</title><style>{style}</style></head>',
+             f'<title>{title} | Deep Learning Synthesis</title><script>{themes}</script><style>{style}</style></head>',
              '<body><nav id="contents"><strong>DEEP LEARNING &nbsp; / &nbsp; VOL. II</strong>',
              '<label class="theme-picker" hidden>Theme <select id="reader-theme">'
              '<option value="light">Light</option><option value="dark">Dark mode</option>'
              '<option value="nord">Nord Grey</option><option value="neon">Neon</option>'
-             '</select></label>',
-             f'<details><summary>{title} &middot; Contents</summary><ol>']
-    for tag, (n, heading) in current.items():
-        parts.append(f'<li><a href="#p{n}">{escape(heading)}</a></li>')
-    parts.append('</ol></details></nav><main>')
+             '<option value="system">Match my device</option></select></label>',
+             f'<details><summary>{title} &middot; Contents</summary>'
+             '<div class="finder" hidden><input id="find-page" type="search" autocomplete="off" '
+             'placeholder="Find a topic, e.g. rotary" aria-label="Find a topic in the lessons" '
+             'aria-describedby="found" title="Press / to search. Left and right arrows turn lessons.">'
+             '<p id="found" role="status"></p></div>',
+             contents_list(current), '</details></nav><main>']
     for (tag, (n, _)), body in zip(current.items(), re.split(r"(?=<h1\b)", html)[1:], strict=True):
         parts.append(f'<article id="p{n}"><header>{escape(tag)} <span>{n:02}</span></header>')
         targets = RECALL.get(tag)
@@ -99,7 +140,7 @@ def export(edition, blocks, current, pages, lessons, out, book=None):
         body = links.link_credits(body, tag, lessons.get(tag.partition("-")[0], ()), passages)
         body = equations.mark(body, tag, index)
         body = links.link_text(body, tag, pages, href, book or index)
-        parts.append(body)
+        parts.append(bullets(body))
         actions = ['<a href="#contents">Contents</a>']
         if tag == "INTRODUCTION":
             actions.append(f'<a href="#p{pages[STARTS[0]][0]}">First lesson</a>')
@@ -114,7 +155,7 @@ def export(edition, blocks, current, pages, lessons, out, book=None):
             elif tag == answers:
                 actions.append(f'<a href="#p{pages[questions][0]}">Questions</a>')
         parts.append('<footer>' + ' &middot; '.join(actions) + '</footer></article>')
-    parts.append(f'</main><script>{themes}</script><script>{hover}</script></body></html>')
+    parts.append(f'</main><script>{hover}</script><script>{search}</script></body></html>')
     path = out / (edition + ".html")
     path.write_text("\n".join(parts), encoding="utf8", newline="\n")
     print(path.name, len(current), "sections,", expected_math, "formulas,", images, "figures")

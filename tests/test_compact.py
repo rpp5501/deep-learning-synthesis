@@ -1,10 +1,12 @@
 import json
+import re
 
 import pymupdf as pdf
 import pytest
 
 from scripts.build import contents, lines
-from scripts.compact import cards, drive_sources, margin, source_note, source_url
+from figures import widgets
+from scripts.compact import cards, drive_sources, margin, page_sources, source_note, source_url
 from scripts.references import BOOKS, reading_map, public_url, source_items
 
 
@@ -65,3 +67,18 @@ def test_drive_footer_splits_same_chapter_into_exact_pages():
     assert links['212'].endswith('#page=226')
     assert links['214'].endswith('#page=228')
     assert links['Bishop 366'].endswith('#page=382')
+
+
+def test_each_page_lists_the_passages_it_cites_and_none_is_lost():
+    rows = [{'source': 'prince', 'pdf_page': page} for page in ('224', '226', '228')]
+    credit = '<a data-source="prince" data-page="{}" data-title="x">1</a>'.format
+    found = page_sources({'A/01': credit(224), 'A/01-2': credit(226), 'A/01-3': ''}, {'A/01': rows})
+    assert [[r['pdf_page'] for r in found[tag]] for tag in found] == [['224', '228'], ['226'], []]
+
+
+def test_experiments_share_no_script_names_or_ids():
+    found = [text for name, text in vars(widgets).items() if name.isupper() and isinstance(text, str)]
+    assert len(found) >= 8
+    assert all('<script>\n(() => {' in text and '})();\n</script>' in text for text in found)
+    ids = [i for text in found for i in re.findall(r'\bid="([\w-]+)"', text)]
+    assert len(ids) == len(set(ids))

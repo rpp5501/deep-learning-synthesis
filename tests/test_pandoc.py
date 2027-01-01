@@ -4,7 +4,10 @@ import shutil
 
 import pytest
 
-from scripts.pandoc_html import ROOT, as_latex, export
+from figures.widgets import ALT
+from scripts.build import contents
+from scripts.pandoc_html import ROOT, as_latex, bullets, contents_list, export
+from scripts.references import MANIFEST, STARTS
 
 
 def test_macro_expansion():
@@ -27,10 +30,32 @@ def test_math_and_navigation(tmp_path):
     assert "Try it</h2>" in html and "<blockquote>" in html
     assert '<select id="reader-theme">' in html
     for value, label in (("light", "Light"), ("dark", "Dark mode"),
-                         ("nord", "Nord Grey"), ("neon", "Neon")):
+                         ("nord", "Nord Grey"), ("neon", "Neon"), ("system", "Match my device")):
         assert f'<option value="{value}">{label}</option>' in html
     assert (ROOT / "config/themes.js").read_text(encoding="utf8") in html
     assert (ROOT / "config/themes.css").read_text(encoding="utf8") in html
+
+
+def test_contents_keep_every_page_once_under_plain_chapter_names():
+    pages = contents("book")
+    html = contents_list(pages)
+    assert re.findall(r'href="#p(\d+)"', html) == [str(n) for n, _ in pages.values()]
+    assert html.count('<details class="chapter">') == len(STARTS) + 1  # The recall sheets follow.
+    numbered = re.findall(r'<li value="(\d+)"><a href="#p(\d+)">', html)  # Filtering keeps these numbers.
+    assert len(numbered) == len(pages) and all(value == page for value, page in numbered)
+    recall = {tag: page for tag, page in pages.items() if tag.startswith("RECALL")}
+    assert "<details" not in contents_list(recall)
+
+
+def test_bullets_become_one_list_per_run():
+    html = bullets("<p>A</p>\n<p>• One <b>x</b></p>\n<p>• Two</p>\n<p>B</p>\n<p>• Three</p>")
+    assert html == ('<p>A</p>\n<ul class="points"><li>One <b>x</b></li>\n<li>Two</li></ul>\n<p>B</p>\n'
+                    '<ul class="points"><li>Three</li></ul>')
+
+
+def test_every_figure_has_a_description():
+    charts = [chart for group in MANIFEST["figures"].values() for chart in group]
+    assert charts and all(len(ALT.get(chart, "")) > 40 for chart in charts)
 
 
 @pytest.mark.parametrize("theme", ["dark", "nord", "neon"])

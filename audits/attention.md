@@ -123,3 +123,11 @@ Next, start M3 with two segmentations of one short corpus. Build reversible toke
 - Page numbers in the source notes link to the cited physical page. Compared 72 distinct private link targets with the printed number on the rendered page of the reviewed copies. All agree.
 - Drive opened a 51-page public PDF at page 1 from both a `#page` and a `#:0.page` address. A local copy opened at the requested page in Chrome.
 - Rebuilt all editions and checked navigation.
+
+## Web edition, 1 January 2027
+
+- Contents now groups the 141 pages under chapter names, marks the current lesson and searches the text. Runs of bullets are real lists. All 38 figures have a description and a fixed size. Each page lists only the passages its own source note cites, and a passage that no page of a lesson cites stays on its first page.
+- The only reviewed input that changed is `figures/widgets.py`. The 21 new figure descriptions were compared with the rendered figures and the lesson text beside them. The first experiment can now change any of the three measurements. Raising the middle one to 5 gives 5, 4.33 and 4.20, in agreement with the margin answer of 5 and 4.2. The other seven experiments and sixteen descriptions are unchanged apart from a private scope for each script. No claim from a source changed, so the earlier rendered review still applies and the digest was updated.
+- Compared the compact print layout before and after in Chrome. Both have 123 pages and every lesson starts on the same page. The manuscript and the PDFs in `docs/` are untouched.
+- Checked search, arrow keys, themes, the first experiment and both kinds of book link at 1280 and 390 px in Chrome on Linux. Edge, Safari, Firefox and a real phone were not tested.
+- Measured a proposal to open up the line spacing. Going from 1.43 to 1.54 with smaller inline formulas reduced paragraphs with uneven lines from 24 to 18 of about 600 and made the book 3% longer, so the spacing stays.

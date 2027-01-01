@@ -88,10 +88,22 @@ def own_copy(ids):
 
 def source_note(r, ids):
     link = f'<a href="{escape(source_url(r, ids))}" target="_blank" rel="noopener">{escape(note(r))}</a>'
-    if r['source'] in ids:
-        direct = f"https://drive.google.com/uc?export=view&id={ids[r['source']]}#page={int(r['pdf_page'])}"
-        link += f' · <a href="{escape(direct)}" target="_blank" rel="noopener">Try PDF view</a>'
     return f'<p>{link}<br>{escape(r["check"])}</p>'
+
+
+def page_sources(blocks, lessons):
+    """Give each page the passages its own source note cites. Its lesson's first page keeps the rest."""
+    def key(r):
+        return r['source'], r['pdf_page']
+    cited = {tag: set(re.findall(r'data-source="([\w-]+)" data-page="(\d+)"', block))
+             for tag, block in blocks.items()}
+    result = {}
+    for tag in blocks:
+        lesson = tag.partition('-')[0]
+        others = set().union(*(cited[t] for t in blocks if t != tag and t.partition('-')[0] == lesson))
+        result[tag] = [r for r in lessons.get(lesson, ())
+                       if key(r) in cited[tag] or (tag == lesson and key(r) not in others)]
+    return result
 
 
 def edition(ids=None):
@@ -107,23 +119,20 @@ def edition(ids=None):
         copies = json.dumps(reading_copies(ids)).replace('<', '\\u003c')
         source = source.replace('</main>', '</main><script type="application/json" '
                                 f'id="reading-copies">{copies}</script>')
-    source = source.replace('<p>• ', '<p class="point">• ')
     source = source.replace('<p><em>', '<p class="credit"><em>')
     source = source.replace('as on the preceding page', 'as in the LSTM derivation')
-    source = source.replace('<a href="#contents">Contents</a> &middot; ',
-                            '<a href="#contents">Contents · </a>')
     sections = re.findall(r'<article id="p\d+">.*?</article>', source, re.S)
-    for tag, block in zip(pages, sections, strict=True):
-        key = tag.partition('-')[0]
+    blocks = dict(zip(pages, sections, strict=True))
+    passages = page_sources(blocks, lessons)
+    for tag, block in blocks.items():
         extra = ''
         links = []
-        if key in lessons:
-            rows = lessons[key]
+        rows = passages[tag]
+        if rows:
             notes = ''.join(source_note(r, ids) for r in rows)
             if ids:
-                notes = ('<p class="source-hint">These open your copies on this computer at the cited page. '
-                         'Drive opens at page 1, so enter the PDF page number there. '
-                         'PDF view may download the original.</p>' + notes)
+                notes = ('<p class="source-hint">Drive opens a book at page 1. '
+                         'Enter the PDF page number there.</p>' + notes)
             extra = f'<details class="notes"><summary>Sources and checks</summary>{notes}</details>'
             links.extend(source_items(rows, set(), resolve=lambda r: source_url(r, ids)))
         if tag == STARTS[0]:
@@ -160,8 +169,9 @@ def edition(ids=None):
                 or any(tag == pair[1] for pair in EXERCISES) or tag == next(iter(RECALL))):
             new = new.replace('<article ', '<article class="separate" ')
         source = source.replace(block, new)
+    source = re.sub(r'<a href="#contents">Contents</a>(?: (?:&middot;|·) )?', r'<span class="to-contents">\g<0></span>', source)
     controls = (ROOT/'config/compact.js').read_text('utf8')
-    return source.replace('</body>', '<script>'+controls+'</script></body>')
+    return source.replace('</body>', '<script>(() => {\n'+controls+'})();</script></body>')
 
 
 def print_pdf(path):
@@ -297,8 +307,10 @@ def verify(folder, ids=None):
         raise ValueError('Invalid HTML link')
     mapped = set()
     lessons = reading_map()
-    for tag, block in zip(contents('book'), re.findall(r'<article\b.*?</article>', source, re.S), strict=True):
-        rows = lessons.get(tag.partition('-')[0], [])
+    blocks = dict(zip(contents('book'), re.findall(r'<article\b.*?</article>', source, re.S), strict=True))
+    passages = page_sources(blocks, lessons)
+    for tag, block in blocks.items():
+        rows = passages[tag]
         expected = {source_url(r, ids) for r in rows}
         footer = Navigation()
         footer.feed(re.search(r'<footer>.*?</footer>', block, re.S).group())

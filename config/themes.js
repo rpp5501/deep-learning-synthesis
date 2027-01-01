@@ -1,19 +1,26 @@
 // Standalone HTML: no network, and storage is optional for local file URLs.
+// This runs in the head, so a saved dark theme applies before the first paint.
 (() => {
-  const picker = document.getElementById('reader-theme');
-  const themes = new Set(Array.from(picker.options, option => option.value));
+  const themes = ['light', 'dark', 'nord', 'neon', 'system'];
   const key = 'dls-reader-theme';
-  function apply(value, remember = false) {
-    const theme = themes.has(value) ? value : 'light';
-    document.documentElement.dataset.theme = theme;
-    picker.value = theme;
-    if (remember) {
-      try { localStorage.setItem(key, theme); } catch (_) {}
-    }
+  const night = matchMedia('(prefers-color-scheme: dark)');
+  let choice = 'light';
+  function apply(value) {
+    choice = themes.includes(value) ? value : 'light';
+    document.documentElement.dataset.theme =
+      choice === 'system' ? (night.matches ? 'dark' : 'light') : choice;
   }
   let saved;
   try { saved = localStorage.getItem(key); } catch (_) {}
   apply(saved);
-  picker.addEventListener('change', () => apply(picker.value, true));
-  picker.closest('.theme-picker').hidden = false;
+  night.addEventListener('change', () => apply(choice));
+  document.addEventListener('DOMContentLoaded', () => {
+    const picker = document.getElementById('reader-theme');
+    picker.value = choice;
+    picker.addEventListener('change', () => {
+      apply(picker.value);
+      try { localStorage.setItem(key, choice); } catch (_) {}
+    });
+    picker.closest('.theme-picker').hidden = false;
+  });
 })();

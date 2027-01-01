@@ -24,8 +24,13 @@
     return true;
   });
   const point = where => books.forEach(a => { a.href = a.dataset[where]; });
-  if (location.protocol === 'file:') {
+  // A phone also opens downloads from disk but has no C: drive, so it keeps the Drive links.
+  const files = Object.values(copies).map(copy => copy.file);
+  const here = location.protocol === 'file:'
+    && (/Windows/.test(navigator.userAgent) || !files.some(file => /^file:\/\/\/[a-z]:/i.test(file)));
+  if (here) {
     point('local');
+    document.querySelectorAll('.source-hint').forEach(hint => { hint.hidden = true; });
     // A printed copy may travel, so it keeps the Drive addresses.
     addEventListener('beforeprint', () => point('drive'));
     addEventListener('afterprint', () => point('local'));
